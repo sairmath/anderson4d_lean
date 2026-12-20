@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CovarianceBlocks
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CovarianceBlocks
+
+@[expose] public section
 
 /-!
 # Concrete blocks removed by Definition 3.1
@@ -95,7 +99,7 @@ theorem extractionBlocksAux_succ_pos
           (active \ relIcc active
             (selectRel κ active h).1
             (selectRel κ active h).2) := by
-  rw [extractionBlocksAux, dif_pos h]
+  rw [extractionBlocksAux, dite_eq_left h]
 
 @[simp]
 theorem extractionBlocksAux_succ_neg
@@ -103,7 +107,7 @@ theorem extractionBlocksAux_succ_neg
     {active : Finset (Fin m)} (fuel : ℕ)
     (h : ¬∃ a b, IsRelFullyPaired κ active a b) :
     extractionBlocksAux κ (fuel + 1) active = [] := by
-  rw [extractionBlocksAux, dif_neg h]
+  rw [extractionBlocksAux, dite_eq_right h]
 
 /-- Public block list for the full Definition 3.1 run. -/
 def extractionBlocks

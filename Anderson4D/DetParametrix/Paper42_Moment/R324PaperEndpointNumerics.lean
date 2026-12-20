@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointZeroShift
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointZeroShift
+
+@[expose] public section
 
 /-!
 # Numerical closure of paper Step 4(A)

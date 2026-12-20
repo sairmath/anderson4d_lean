@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitivePartitionRightFactorBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitivePartitionRightFactorBridge
+
+@[expose] public section
 
 /-!
 # Left-block compatibility for the R-324 primitive partition
@@ -111,7 +115,7 @@ theorem r324LeftBlockOrderIso_transport
         (B.1.image leftMomentIndex).orderEmbOfFin hcard :=
     Finset.orderEmbOfFin_unique hcard hfmem hfmono
   change
-    (((B.1.image leftMomentIndex).orderIsoOfFin _ j :
+    (((B.1.image leftMomentIndex).orderIsoOfFin hcard j :
       B.1.image leftMomentIndex).1) = f j
   rw [Finset.coe_orderIsoOfFin_apply]
   exact (congrFun henum j).symm

@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Core.MomentReduction
-import Anderson4D.DetParametrix.Paper42_Moment.R324PhysicalFiber
-import Anderson4D.Probability.ComplexWickRegroup
-import Anderson4D.Parametrix.WickAtBridge
+module
+
+public import Anderson4D.DetParametrix.Core.MomentReduction
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PhysicalFiber
+public import Anderson4D.Probability.ComplexWickRegroup
+public import Anderson4D.Parametrix.WickAtBridge
+
+@[expose] public section
 
 /-!
 # Probabilistic second-moment reduction for the parametrix coefficients

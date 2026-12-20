@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualStep
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualStep
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+
+@[expose] public section
 
 /-!
 # The within-half successive removal, carrying an outer factor
@@ -114,7 +118,7 @@ theorem reconstruct_split_symm_outside_block
       rw [hset]
       exact fun hmem => hact (Finset.mem_sdiff.mp hmem).1
     unfold R324WithinHalfResidualPrefix.reconstruct
-    rw [dif_neg hact, dif_neg hpost]
+    rw [dite_eq_right hact, dite_eq_right hpost]
 
 /-- Forward form of the previous lemma: outside the current block the
 pre-step reconstruction already agrees with the post-step reconstruction of

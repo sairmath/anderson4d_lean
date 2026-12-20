@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.RealizationData
-import Anderson4D.HeppTree.PairedExistence
-import Anderson4D.HeppTree.Decomposition
+module
+
+public import Anderson4D.HeppTree.RealizationData
+public import Anderson4D.HeppTree.PairedExistence
+public import Anderson4D.HeppTree.Decomposition
+
+@[expose] public section
 
 /-!
 # Concrete incidence data for the fixed-tree form of (5.6)

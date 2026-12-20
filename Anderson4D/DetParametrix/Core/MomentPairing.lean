@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.FinalBound
-import Anderson4D.Combinatorics.PairingHeadCases
+module
+
+public import Anderson4D.DetParametrix.Core.FinalBound
+public import Anderson4D.Combinatorics.PairingHeadCases
+
+@[expose] public section
 
 /-!
 # The doubled pairing behind the deterministic moment expansion
@@ -44,7 +48,7 @@ theorem momentCombinedSumMap_involutive
   · by_cases hi : i ∈ κp.singles
     · have hj : (π ⟨i, hi⟩).1 ∈ κm.singles :=
         (π ⟨i, hi⟩).2
-      simp only [momentCombinedSumMap, dif_pos hi, dif_pos hj]
+      simp only [momentCombinedSumMap, dite_eq_left hi, dite_eq_left hj]
       exact congrArg Sum.inl
         (congrArg Subtype.val (π.symm_apply_apply ⟨i, hi⟩))
     · have hiNe : κp i ≠ i := by
@@ -54,12 +58,12 @@ theorem momentCombinedSumMap_involutive
         rw [PartialPairing.mem_singles]
         intro hfix
         exact hiNe (κp.injective hfix)
-      simp only [momentCombinedSumMap, dif_neg hi, dif_neg hki,
+      simp only [momentCombinedSumMap, dite_eq_right hi, dite_eq_right hki,
         κp.apply_apply]
   · by_cases hj : j ∈ κm.singles
     · have hi : (π.symm ⟨j, hj⟩).1 ∈ κp.singles :=
         (π.symm ⟨j, hj⟩).2
-      simp only [momentCombinedSumMap, dif_pos hj, dif_pos hi]
+      simp only [momentCombinedSumMap, dite_eq_left hj, dite_eq_left hi]
       exact congrArg Sum.inr
         (congrArg Subtype.val (π.apply_symm_apply ⟨j, hj⟩))
     · have hjNe : κm j ≠ j := by
@@ -69,7 +73,7 @@ theorem momentCombinedSumMap_involutive
         rw [PartialPairing.mem_singles]
         intro hfix
         exact hjNe (κm.injective hfix)
-      simp only [momentCombinedSumMap, dif_neg hj, dif_neg hkj,
+      simp only [momentCombinedSumMap, dite_eq_right hj, dite_eq_right hkj,
         κm.apply_apply]
 
 /-- The combined pairing before identifying the disjoint union with
@@ -140,7 +144,7 @@ theorem momentCombinedSumPairing_isFull
       simp [momentCombinedSumMap, hi]
     · change momentCombinedSumMap κp κm π (Sum.inl i) ≠
           Sum.inl i
-      simp only [momentCombinedSumMap, dif_neg hi]
+      simp only [momentCombinedSumMap, dite_eq_right hi]
       intro h
       apply hi
       rw [PartialPairing.mem_singles]
@@ -151,7 +155,7 @@ theorem momentCombinedSumPairing_isFull
       simp [momentCombinedSumMap, hj]
     · change momentCombinedSumMap κp κm π (Sum.inr j) ≠
           Sum.inr j
-      simp only [momentCombinedSumMap, dif_neg hj]
+      simp only [momentCombinedSumMap, dite_eq_right hj]
       intro h
       apply hj
       rw [PartialPairing.mem_singles]

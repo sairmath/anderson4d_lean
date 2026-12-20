@@ -1,6 +1,10 @@
-import Anderson4D.Main.DeterministicAssembly
-import Anderson4D.Parametrix.P35bClosure
-import Anderson4D.Continuum.LogAsymptotics
+module
+
+public import Anderson4D.Main.DeterministicAssembly
+public import Anderson4D.Parametrix.P35bClosure
+public import Anderson4D.Continuum.LogAsymptotics
+
+@[expose] public section
 
 /-!
 # Direct deterministic closure of the conditional main theorem

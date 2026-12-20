@@ -1,5 +1,9 @@
-import Anderson4D.Probability.NoiseRegularity
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import Anderson4D.Probability.NoiseRegularity
+public import Mathlib.Analysis.Calculus.SmoothSeries
+
+@[expose] public section
 
 /-!
 # Smooth sample paths of the mollified noise
@@ -90,7 +94,7 @@ theorem liftedChar_eq_charT4_torusQuotient (k : Z4) (x : R4) :
     charT4 k (torusQuotient x)
   unfold realPlaneWave charT4 torusQuotient
   rw [frequencyPhase_apply]
-  simp only [fourier_coe_apply]
+  simp only [AddCircle.fourier_coe_apply]
   rw [← Complex.exp_sum]
   congr 1
   push_cast

@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseCompositionCount
-import Anderson4D.PermSum.CollapsePrimitivity
-import Anderson4D.PermSum.MergeRuns
+module
+
+public import Anderson4D.PermSum.CollapseCompositionCount
+public import Anderson4D.PermSum.CollapsePrimitivity
+public import Anderson4D.PermSum.MergeRuns
+
+@[expose] public section
 
 /-!
 # Counting expansions of a run-compressed word

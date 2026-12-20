@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322ReductionClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322ReductionClosure
+
+@[expose] public section
 
 /-!
 # Multi-block endpoint fibres for R-322

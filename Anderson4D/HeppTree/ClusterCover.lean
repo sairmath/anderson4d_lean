@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.ClusterDiameter
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
+module
+
+public import Anderson4D.HeppTree.ClusterDiameter
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
+
+@[expose] public section
 
 /-!
 # Linear covers of admissible Hepp clusters
@@ -45,15 +49,15 @@ private theorem exists_double_tour_aux :
           ∀ e, p.edges.count e ≤ 2 := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro V instV instDecV G hcard hconn
       classical
       by_cases hnt : Nontrivial V
-      · letI : Nontrivial V := hnt
+      · let : Nontrivial V := hnt
         obtain ⟨v, hvconn⟩ :=
           hconn.exists_connected_induce_compl_singleton_of_finite_nontrivial
         let S : Set V := {v}ᶜ
-        letI : Fintype S := S.toFinite.fintype
+        let : Fintype S := S.toFinite.fintype
         have hlt : Fintype.card S < Fintype.card V := by
           apply Fintype.card_lt_of_injective_not_surjective
             (fun x : S => (x : V)) Subtype.val_injective
@@ -169,7 +173,7 @@ private theorem exists_double_tour_aux :
               simp [exc, he, he']
             rw [heExc, Nat.add_zero]
             exact hqGle
-      · haveI : Subsingleton V :=
+      · have : Subsingleton V :=
           not_nontrivial_iff_subsingleton.mp hnt
         let r : V := hconn.nonempty.some
         refine ⟨r, SimpleGraph.Walk.nil, ?_, ?_⟩
@@ -392,7 +396,7 @@ private theorem card_sub_one_mul_le_chainLength
       rw [hlen]
       linarith
 
-/-- A finite polygonal tour admits a linear-cardinality radius-`R` cover.
+/-- A finite polygonal tour has a linear-cardinality radius-`R` cover.
 This is the metric-combinatorial core of Step 4(b). -/
 theorem exists_cover_of_chain
     [DecidableEq α] (d : α → α → ℝ)
@@ -531,7 +535,7 @@ def clusterLeafDistance {t : PlaneTree}
     (a b : {l // l ∈ leavesUnder v}) : ℝ :=
   leafDistance z a.1 b.1
 
-private theorem cc_clusterLeafDistance_symm {t : PlaneTree}
+theorem cc_clusterLeafDistance_symm {t : PlaneTree}
     (z : {l // l ∈ Leaves t} → Fin 4 → ℤ) (v : VPos t)
     (a b : {l // l ∈ leavesUnder v}) :
     clusterLeafDistance z v a b = clusterLeafDistance z v b a := by
@@ -645,7 +649,7 @@ theorem exists_clusterCover_of_network
       (Q.card : ℝ) ≤ 3 * (1 + tildeScale Nm v / R) := by
   classical
   obtain ⟨G, hG, hGlen⟩ := hnetwork
-  letI : DecidableRel G.Adj := Classical.decRel G.Adj
+  let : DecidableRel G.Adj := Classical.decRel G.Adj
   let d := clusterLeafDistance z v
   have hd : ∀ a b, 0 ≤ d a b := by
     intro a b

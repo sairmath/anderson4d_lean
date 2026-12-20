@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftTargetIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRouteCases
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectIncomingSourceBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftTargetIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRouteCases
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectIncomingSourceBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+
+@[expose] public section
 
 /-!
 # The completed left endpoint half, in all four literal cases

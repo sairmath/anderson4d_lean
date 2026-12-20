@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RoutedEvalOutput
-import Anderson4D.DetParametrix.Paper42_Moment.R324CountableFinalClosure
-import Anderson4D.Continuum.CutoffFourierDecay
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RoutedEvalOutput
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CountableFinalClosure
+public import Anderson4D.Continuum.CutoffFourierDecay
+public import Mathlib.Algebra.Order.Chebyshev
+
+@[expose] public section
 
 /-!
 # Unconditional bracket-harvest kit for the final hdet assembly

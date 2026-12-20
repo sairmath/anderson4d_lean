@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.CellSingular
-import Anderson4D.Continuum.PeriodizedCovariance
+module
+
+public import Anderson4D.Continuum.CellSingular
+public import Anderson4D.Continuum.PeriodizedCovariance
+
+@[expose] public section
 
 /-!
 # Periodic-boundary bridge for the continuum cell decomposition
@@ -49,7 +53,7 @@ theorem latticeTorusCenter_dist_eq_of_edgeNoWrap
       apply Finset.sup_congr rfl
       intro i _
       apply NNReal.eq
-      simp only [coe_nnnorm]
+      simp only [coe_nnNorm]
       change ‖((ε * (y i : ℝ) - ε * (y' i : ℝ) : ℝ) :
           AddCircle (2 * Real.pi))‖ =
         ‖ε * (y i : ℝ) - ε * (y' i : ℝ)‖
@@ -499,7 +503,7 @@ theorem latticeTorusCenter_nearestPeriodTranslate
       latticeTorusCenter δ y' :=
   latticeTorusCenter_translateCellIndex hq _ _
 
-/-- Every edge on a compatible mesh admits a centre-preserving lattice
+/-- Every edge on a compatible mesh has a centre-preserving lattice
 representative satisfying the exact distance identity required by the
 cell estimates. -/
 theorem exists_periodTranslate_dist_eq

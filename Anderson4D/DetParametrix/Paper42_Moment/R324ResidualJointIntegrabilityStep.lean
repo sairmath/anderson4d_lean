@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+
+@[expose] public section
 
 /-!
 # Joint integrability through one R-324 residual head
@@ -242,9 +246,6 @@ theorem integrable_joint_residualIntegrand_mul_postOuter_afterHead
         |>.mpr hshifted
     apply htranslated.congr
     filter_upwards with t
-    dsimp only [Function.comp_apply]
-    rw [show translation t = fun j => t j + a by
-      exact ctx.physicalBlockTranslation_apply a t]
     change
       (ctx.rawLocalIntegrand ρ ε u
           (fun j => (t j + a) - a) : ℂ) * outer =

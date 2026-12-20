@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingCosineSeam
-import Anderson4D.DetParametrix.Core.MomentReduction
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingCosineSeam
+public import Anderson4D.DetParametrix.Core.MomentReduction
+
+@[expose] public section
 
 /-!
 # Quantitative character cosine estimate for R-324
@@ -61,7 +65,7 @@ theorem charT4_eq_exp_dot_torusLift
   have hcoe :
       ((torusLift u i : ℝ) : AddCircle (2 * Real.pi)) = u i := by
     exact AddCircle.coe_equivIco
-  rw [← hcoe, fourier_coe_apply]
+  rw [← hcoe, AddCircle.fourier_coe_apply]
   congr 1
   push_cast
   field_simp [Real.pi_ne_zero]

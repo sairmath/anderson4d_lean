@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierExpansionClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierExpansionClosure
+
+@[expose] public section
 
 /-!
 # Concrete exact refined Fourier expansion
@@ -426,7 +430,7 @@ theorem sum_r324ConcreteRefinedIncrement
   · simp only [Finset.sum_ite_eq' Finset.univ
       (⟨0, hm⟩ : Fin m)
       (fun _ => z4EuclideanFrequency (α + β)),
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
 
 /-- Summability over all refined schedules and grouped configurations. -/
 theorem summable_all_r324KeyGroupedEndpointConfigurationTerm

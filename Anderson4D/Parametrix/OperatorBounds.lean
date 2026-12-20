@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.Operators
+module
+
+public import Anderson4D.Parametrix.Operators
+
+@[expose] public section
 
 /-!
 # Quantitative bounds for the bounded resolvent realization

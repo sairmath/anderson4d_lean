@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityRightKernelSymmetry
+module
+
+public import Anderson4D.Parametrix.IdentityRightKernelSymmetry
+
+@[expose] public section
 
 /-!
 # Comparing the pairing and graded parametrix expansions
@@ -109,7 +113,7 @@ theorem parametrixP_eq_gradedParametrix_of_integrability
         gradedParametrix M ρ lam ε n x y ω := by
   intro order
   induction order using Nat.strong_induction_on with
-  | h order ih =>
+  | ind order ih =>
     cases order with
     | zero =>
       intro x y _hxy

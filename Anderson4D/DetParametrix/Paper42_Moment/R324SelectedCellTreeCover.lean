@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellSignature
-import Anderson4D.HeppTree.Decomposition
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellSignature
+public import Anderson4D.HeppTree.Decomposition
+
+@[expose] public section
 
 /-!
 # Hepp-tree cover of the augmented selected cell word
@@ -352,8 +356,7 @@ theorem r324SelectedMarkedAugmentedCellWord_mem_repeatedTuples
         (openEdgeAugmentedWord w a b j) := by
     obtain ⟨k, hk⟩ := heven
     omega
-  simpa [wordFiberCount,
-    r324SelectedMarkedAugmentedCellWord, w] using htwo
+  exact htwo
 
 /-! ## The first nonnegative enlargement: overlapping tree slices -/
 

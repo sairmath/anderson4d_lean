@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedTrace
-import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepProjection
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedTrace
+public import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepProjection
+
+@[expose] public section
 
 /-!
 # Discharging `OrdinaryAlong`: the longest ordinary run and the next stop
@@ -129,16 +133,16 @@ theorem r324WithinHalfListPredecessorSlot_ne_zero_of_lt_ordinaryRunLength
         r324WithinHalfOrdinaryRunLength_cons] at hlt
       rw [List.append_nil]
       intro h0
-      rw [if_pos h0] at hlt
+      rw [ite_eq_left h0] at hlt
       exact absurd hlt (by omega)
   | cons a₀ a' ih =>
       rw [List.cons_append,
         r324WithinHalfOrdinaryRunLength_cons] at hlt
       by_cases h0 :
           r324WithinHalfListPredecessorSlot processed a₀ = 0
-      · rw [if_pos h0] at hlt
+      · rw [ite_eq_left h0] at hlt
         exact absurd hlt (by omega)
-      · rw [if_neg h0] at hlt
+      · rw [ite_eq_right h0] at hlt
         have hlt' :
             a'.length <
               r324WithinHalfOrdinaryRunLength
@@ -171,24 +175,24 @@ theorem r324WithinHalfOrdinaryRunLength_drop_eq_slotZero
       by_cases h0 :
           r324WithinHalfListPredecessorSlot processed head = 0
       · refine ⟨head, tail, ?_, ?_⟩
-        · rw [r324WithinHalfOrdinaryRunLength_cons, if_pos h0]
+        · rw [r324WithinHalfOrdinaryRunLength_cons, ite_eq_left h0]
           rfl
-        · rw [r324WithinHalfOrdinaryRunLength_cons, if_pos h0]
+        · rw [r324WithinHalfOrdinaryRunLength_cons, ite_eq_left h0]
           simpa using h0
       · have hlt' :
             r324WithinHalfOrdinaryRunLength
                 (processed ++ [head]) tail <
               tail.length := by
           rw [r324WithinHalfOrdinaryRunLength_cons,
-            if_neg h0] at hlt
+            ite_eq_right h0] at hlt
           simp only [List.length_cons] at hlt
           omega
         obtain ⟨hd, rest, hdrop, hslot⟩ :=
           ih (processed ++ [head]) hlt'
         refine ⟨hd, rest, ?_, ?_⟩
-        · rw [r324WithinHalfOrdinaryRunLength_cons, if_neg h0]
+        · rw [r324WithinHalfOrdinaryRunLength_cons, ite_eq_right h0]
           simpa [List.drop_succ_cons] using hdrop
-        · rw [r324WithinHalfOrdinaryRunLength_cons, if_neg h0]
+        · rw [r324WithinHalfOrdinaryRunLength_cons, ite_eq_right h0]
           rw [List.take_succ_cons, ← List.singleton_append,
             ← List.append_assoc]
           exact hslot
@@ -863,7 +867,7 @@ theorem nonempty_r324WithinHalfNextExceptionalStop_of_lt_length
       _ _ hsplit (le_of_eq hlen)
 
 /-- **The alternative.**  Every residual prefix either is ordinary along
-its whole remaining list, or admits a certified next exceptional stop. -/
+its whole remaining list, or has a certified next exceptional stop. -/
 theorem ordinaryRunLength_eq_length_or_nonempty_nextExceptionalStop
     {C K : ℝ}
     (hε : 0 < ε) (hε1 : ε ≤ 1)
@@ -897,7 +901,7 @@ variable {C K : ℝ} {κ : PartialPairing (Fin m)}
 /-- The `OrdinaryAlong` hypothesis of the proved phased endgame
 theorems holds whenever the ordinary run of the after-head residual
 covers the whole retained suffix.  When it does not, the after-head
-residual instead admits a certified next exceptional stop by
+residual instead has a certified next exceptional stop by
 `nonempty_r324WithinHalfNextExceptionalStop_of_lt_length`. -/
 theorem afterHead_ordinaryAlong_of_ordinaryRunLength_eq_length
     (data :

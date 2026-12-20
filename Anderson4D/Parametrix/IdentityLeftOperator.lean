@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityLeftSource
+module
+
+public import Anderson4D.Parametrix.IdentityLeftSource
+
+@[expose] public section
 
 /-!
 # The paper-facing left parametrix source

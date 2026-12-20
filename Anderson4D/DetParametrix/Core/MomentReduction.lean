@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Core.ResidualPrimitiveRouting
-import Anderson4D.Continuum.CellSingular
-import Anderson4D.Continuum.GreenFourier
+module
+
+public import Anderson4D.DetParametrix.Core.ResidualPrimitiveRouting
+public import Anderson4D.Continuum.CellSingular
+public import Anderson4D.Continuum.GreenFourier
+
+@[expose] public section
 
 /-!
 # Entity-level reduction for the deterministic second moment

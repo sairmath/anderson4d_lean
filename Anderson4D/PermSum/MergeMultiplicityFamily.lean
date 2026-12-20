@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.MergeExpansionCount
+module
+
+public import Anderson4D.PermSum.MergeExpansionCount
+
+@[expose] public section
 
 /-!
 # Finite families of run-compressed multiplicity profiles
@@ -22,7 +26,7 @@ noncomputable section
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 /-- Count/list bridge used to read the defining equation of `validWords`. -/
-private theorem profile_count_ofFn {β : Type*}
+theorem profile_count_ofFn {β : Type*}
     [BEq β] [LawfulBEq β] [DecidableEq β] :
     ∀ {n : ℕ} (g : Fin n → β) (b : β),
       (List.ofFn g).count b =

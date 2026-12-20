@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleOuterMajority
+module
+
+public import Anderson4D.PermSum.SingleScaleOuterMajority
+
+@[expose] public section
 
 /-!
 # Global assembly of the outer single-scale majority estimate
@@ -158,7 +162,7 @@ theorem globalOuterMajorityRefinement :
           (C ^ multiplicityP Nm mu P *
             ∏ l ∈ leavesAtP Nm mu P,
               originalOuterLeafPayoff Nm mu compound l) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro P hP
         positivity
       · intro P hP

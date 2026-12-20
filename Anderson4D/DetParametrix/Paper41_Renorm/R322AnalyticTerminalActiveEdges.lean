@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveEdgeLedger
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalStepCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveEdgeLedger
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalStepCollapse
+
+@[expose] public section
 
 /-!
 # The active-edge ledger at the R-322 terminal step

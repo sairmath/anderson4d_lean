@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Words
+module
+
+public import Anderson4D.PermSum.Words
+
+@[expose] public section
 
 /-!
 # Factorial normalization across run compression

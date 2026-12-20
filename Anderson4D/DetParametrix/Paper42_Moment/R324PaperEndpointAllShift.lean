@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointNumerics
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointNumerics
+
+@[expose] public section
 
 /-!
 # Paper Step 4(A) before the central-frequency case split

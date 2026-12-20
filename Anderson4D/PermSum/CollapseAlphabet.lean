@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseData
-import Anderson4D.PermSum.CollapseSum
+module
+
+public import Anderson4D.PermSum.CollapseData
+public import Anderson4D.PermSum.CollapseSum
+
+@[expose] public section
 
 /-!
 # Alphabet transport for collapse sums
@@ -73,7 +77,7 @@ theorem wordRename_mem_validWords_iff
   · intro h b
     have hb := h (e.symm b)
     simpa only [wordRenameEquiv_apply, renameMultiplicity,
-      Equiv.apply_eq_iff_eq_symm_apply] using hb
+      ← Equiv.eq_symm_apply] using hb
 
 /-- The product of multiplicity factorials is invariant under renaming the
 finite alphabet. -/
@@ -120,11 +124,11 @@ theorem wordSum_rename
       have hvalid :=
         wordRename_mem_validWords_iff e mult w
       by_cases hw : w ∈ validWords mult
-      · rw [if_pos hw, if_pos (hvalid.mpr hw)]
+      · rw [ite_eq_left hw, ite_eq_left (hvalid.mpr hw)]
       · have hnot :
             E w ∉ validWords (renameMultiplicity e mult) :=
           fun h => hw (hvalid.mp h)
-        rw [if_neg hw, if_neg hnot]
+        rw [ite_eq_right hw, ite_eq_right hnot]
     _ = ∑ w : Fin n → β, G w :=
       Equiv.sum_comp E G
     _ = ∑ w ∈ validWords (renameMultiplicity e mult),

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointMajorantClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedOpenEdgeIntegration
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointMajorantClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedOpenEdgeIntegration
+
+@[expose] public section
 
 /-!
 # Cell integration after expanding only the marked residual edge
@@ -81,7 +85,7 @@ theorem measurable_r324MarkedResidualPhysicalComplementMass
           (fun i => v (leftMomentIndex i)) := by
     exact
       (measurable_r324RenormalizedInteriorCore κp).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           measurable_pi_apply (leftMomentIndex i))
   have hright :
       Measurable fun v : Fin (2 * m) → T4 =>
@@ -89,7 +93,7 @@ theorem measurable_r324MarkedResidualPhysicalComplementMass
           (fun i => v (rightMomentIndex i)) := by
     exact
       (measurable_r324RenormalizedInteriorCore κm).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           measurable_pi_apply (rightMomentIndex i))
   unfold r324MarkedResidualPhysicalComplementMass
     r324SelectedInteriorSkeletonNormDensity

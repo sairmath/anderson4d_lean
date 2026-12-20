@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingFinalHeadGeometry
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingFinalHeadGeometry
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+
+@[expose] public section
 
 /-!
 # Fourier integration of the retained full-pairing head
@@ -132,7 +136,7 @@ theorem terminal_rawLocal_translated_eq_groupedCore_mul_greenDifference
             data.terminalData.terminal.1.2) =
         greenFn at h
     exact h
-  rw [ctx.rawLocalIntegrand_translated]
+  erw [ctx.rawLocalIntegrand_translated]
   dsimp only [ctx]
   simp only [R324WithinHalfResidualPrefix.headContext]
   simp only [R324WithinHalfStepContext.outgoingSlot]

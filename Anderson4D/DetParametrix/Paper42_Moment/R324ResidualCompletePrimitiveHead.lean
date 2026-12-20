@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossQuantitativeStep
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualPrimitiveCoordinateExpansion
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossQuantitativeStep
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualPrimitiveCoordinateExpansion
+
+@[expose] public section
 
 /-!
 # Complete primitive sum at one residual R-324 head
@@ -186,7 +190,7 @@ theorem completeCrossGapPrimitiveIntegrand_le_insertedSum
   have hcard : 0 < 2 * ctx.order := by
     have horder := ctx.one_le_order
     omega
-  letI : Nonempty (Fin (2 * ctx.order)) :=
+  let : Nonempty (Fin (2 * ctx.order)) :=
     ⟨⟨0, hcard⟩⟩
   have hgap :
       torusDistSq
@@ -251,7 +255,7 @@ theorem integrable_primitiveInsertedIntegrand_blockAssemble_of_mem
   have hcard : 0 < 2 * ctx.order := by
     have horder := ctx.one_le_order
     omega
-  letI : Nonempty (Fin (2 * ctx.order)) :=
+  let : Nonempty (Fin (2 * ctx.order)) :=
     ⟨⟨0, hcard⟩⟩
   let assemble :=
     fun v : Fin (2 * ctx.order - 2) → T4 =>
@@ -403,7 +407,7 @@ theorem completeCrossGapPrimitiveTerm_le_primitiveKernelInserted
       have hcard : 0 < 2 * ctx.order := by
         have horder := ctx.one_le_order
         omega
-      letI : Nonempty (Fin (2 * ctx.order)) :=
+      let : Nonempty (Fin (2 * ctx.order)) :=
         ⟨⟨0, hcard⟩⟩
       let x :=
         primitiveAssemble

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FourierIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FourierIntegrability
+
+@[expose] public section
 
 /-!
 # Frequency conservation for R-324 Fourier configurations
@@ -30,7 +34,7 @@ theorem charT4_add_argument (k : Z4) (x y : T4) :
   rw [← Finset.prod_mul_distrib]
   apply Finset.prod_congr rfl
   intro i _hi
-  rw [fourier_apply, fourier_apply, fourier_apply]
+  rw [AddCircle.fourier_apply, AddCircle.fourier_apply, AddCircle.fourier_apply]
   rw [Pi.add_apply, smul_add, AddCircle.toCircle_add]
   rfl
 
@@ -40,7 +44,7 @@ theorem charT4_neg_argument (k : Z4) (x : T4) :
   unfold charT4
   apply Finset.prod_congr rfl
   intro i _hi
-  rw [fourier_apply, fourier_apply]
+  rw [AddCircle.fourier_apply, AddCircle.fourier_apply]
   rw [Pi.neg_apply, Pi.neg_apply, smul_neg, neg_smul]
 
 @[simp]
@@ -152,7 +156,7 @@ theorem measurePreserving_r324TranslateLeftPhysical
         if i.val < m then x + a else x)
       (fun i => by
         by_cases hi : i.val < m
-        · simp only [hi, if_pos]
+        · simp only [hi, ite_eq_left]
           exact hadd
         · simp only [hi]
           change MeasurePreserving id paperMeasure paperMeasure
@@ -251,23 +255,23 @@ theorem r324PairModeTerm_translateLeft
   all_goals
     rw [r324LeftInternalTranslateMeasurableEquiv_apply,
       r324LeftInternalTranslateMeasurableEquiv_apply]
-  · simp only [hi, hκi, if_pos, sub_self,
+  · simp only [hi, hκi, ite_eq_left, sub_self,
       charT4_zero, mul_one, add_sub_add_right_eq_sub]
-  · simp only [hi, hκi, if_pos, if_false,
+  · simp only [hi, hκi, ite_eq_left, ite_false,
       sub_zero]
     unfold r324CovarianceModeTerm
     rw [show v i + a - v (κ i) =
       (v i - v (κ i)) + a by abel]
     rw [charT4_add_argument]
     ring
-  · simp only [hi, hκi, if_pos, if_false,
+  · simp only [hi, hκi, ite_eq_left, ite_false,
       zero_sub]
     unfold r324CovarianceModeTerm
     rw [show v i - (v (κ i) + a) =
       (v i - v (κ i)) - a by abel]
     rw [charT4_sub_argument]
     ring
-  · simp only [hi, hκi, if_false, sub_self,
+  · simp only [hi, hκi, ite_false, sub_self,
       charT4_zero, mul_one]
 
 /-- Product characters turn the sum of signed pair contributions into
@@ -341,7 +345,7 @@ theorem assemble_r324LeftInternalTranslate_left
         fun i => v (leftMomentIndex i) + a := by
     funext i
     rw [r324LeftInternalTranslateMeasurableEquiv_apply]
-    rw [if_pos]
+    rw [ite_eq_left]
     exact i.isLt
   rw [hv]
   funext j
@@ -357,7 +361,7 @@ theorem r324LeftInternalTranslate_right
       fun i => v (rightMomentIndex i) := by
   funext i
   rw [r324LeftInternalTranslateMeasurableEquiv_apply]
-  rw [if_neg]
+  rw [ite_eq_right]
   simp only [rightMomentIndex]
   omega
 
@@ -399,7 +403,7 @@ theorem r324Flatten_fullPairingFourierIntegrand_translateLeft
             p.2.2.2.2 (leftMomentIndex i) + a := by
       funext i
       have hlt : (leftMomentIndex i).val < m := i.isLt
-      rw [if_pos hlt]
+      rw [ite_eq_left hlt]
     rw [hv]
     funext j
     unfold assemble
@@ -412,7 +416,7 @@ theorem r324Flatten_fullPairingFourierIntegrand_translateLeft
           p.2.2.2.2 (rightMomentIndex i)) =
         fun i => p.2.2.2.2 (rightMomentIndex i) := by
     funext i
-    rw [if_neg]
+    rw [ite_eq_right]
     simp only [rightMomentIndex]
     omega
   have hv :
@@ -497,11 +501,11 @@ theorem exists_charT4_ne_one_of_ne_zero
     rw [h a, charT4_zero]
   have hzero :
       (∫ a : T4, charT4 k a ∂paperMeasure) = 0 := by
-    rw [integral_charT4_paper, if_neg hk]
+    rw [integral_charT4_paper, ite_eq_right hk]
   have hvolume :
       (∫ a : T4, charT4 0 a ∂paperMeasure) =
         (((2 * Real.pi) ^ dim : ℝ) : ℂ) := by
-    rw [integral_charT4_paper, if_pos rfl]
+    rw [integral_charT4_paper, ite_eq_left rfl]
   have hbad :
       (((2 * Real.pi) ^ dim : ℝ) : ℂ) = 0 := by
     rw [← hvolume, ← hIntegral, hzero]

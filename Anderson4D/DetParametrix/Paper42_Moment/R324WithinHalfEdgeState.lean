@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPrimitiveLocalFactor
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPrimitiveLocalFactor
+
+@[expose] public section
 
 /-! # Heterogeneous edge states for an R-324 within-half prefix -/
 
@@ -267,7 +271,7 @@ theorem productionPredecessor_eq_initialStateEdge
   unfold r324ProductionGreenEdgeFactor
     extractedShortcutGreenEdge originalGreenEdge
     r324InitialWithinHalfEdgeState
-  rw [dif_neg hnot, sub_zero]
+  rw [dite_eq_right hnot, sub_zero]
 
 theorem r324FirstLeftReconstruct_touchingGreenProduct_eq_initialStateLocal
     {m : ℕ} (e₀ : MomentContraction m)

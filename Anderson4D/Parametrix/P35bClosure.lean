@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
-import Anderson4D.Parametrix.PairingMomentClosure
-import Anderson4D.Parametrix.MollifiedWickSecondMoment
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+public import Anderson4D.Parametrix.PairingMomentClosure
+public import Anderson4D.Parametrix.MollifiedWickSecondMoment
+
+@[expose] public section
 
 /-!
 # Constructive closure of Proposition 3.5(b)

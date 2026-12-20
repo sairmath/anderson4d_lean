@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.FourPointFourier
-import Anderson4D.Main.GaussianQuadratic
+module
+
+public import Anderson4D.Continuum.FourPointFourier
+public import Anderson4D.Main.GaussianQuadratic
+
+@[expose] public section
 
 /-!
 # Positive semidefiniteness of the explicit Gaussian limit covariance
@@ -43,10 +47,10 @@ theorem fourPointHCoeff_swap_pairs
   rw [fourPointHCoeff_eq_indicator,
     fourPointHCoeff_eq_indicator]
   by_cases h : α₁ + β₁ + (α₂ + β₂) = 0
-  · rw [if_pos h, if_pos (hfreq.mp h)]
+  · rw [ite_eq_left h, ite_eq_left (hfreq.mp h)]
     push_cast
     ring
-  · rw [if_neg h, if_neg (fun h' => h (hfreq.mpr h'))]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (hfreq.mpr h'))]
 
 /-- After negating the second pair, swapping the two unnegated pairs
 preserves the coefficient. -/
@@ -71,11 +75,11 @@ theorem fourPointHCoeff_cross_swap
   rw [fourPointHCoeff_eq_indicator,
     fourPointHCoeff_eq_indicator]
   by_cases h : α₁ + β₁ + (-α₂ + -β₂) = 0
-  · rw [if_pos h, if_pos (hfreq.mp h)]
+  · rw [ite_eq_left h, ite_eq_left (hfreq.mp h)]
     simp only [greenModeWeight_neg]
     push_cast
     ring
-  · rw [if_neg h, if_neg (fun h' => h (hfreq.mpr h'))]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (hfreq.mpr h'))]
 
 /-- Every four-point Fourier coefficient is real. -/
 theorem fourPointHCoeff_im_eq_zero
@@ -83,8 +87,8 @@ theorem fourPointHCoeff_im_eq_zero
     (fourPointHCoeff α₁ β₁ α₂ β₂).im = 0 := by
   rw [fourPointHCoeff_eq_indicator]
   by_cases h : α₁ + β₁ + (α₂ + β₂) = 0
-  · rw [if_pos h, ← Complex.ofReal_mul, Complex.ofReal_im]
-  · rw [if_neg h]
+  · rw [ite_eq_left h, ← Complex.ofReal_mul, Complex.ofReal_im]
+  · rw [ite_eq_right h]
     norm_num
 
 theorem limitPseudoCov_comm

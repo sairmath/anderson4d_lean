@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322DetIntegrability
-import Anderson4D.DetParametrix.Core.PrimitiveBlockPartition
-import Anderson4D.DetParametrix.Core.ReductionPrimitive
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322DetIntegrability
+public import Anderson4D.DetParametrix.Core.PrimitiveBlockPartition
+public import Anderson4D.DetParametrix.Core.ReductionPrimitive
+
+@[expose] public section
 
 /-!
 # Closing the all-order R-322 reduction
@@ -168,7 +172,7 @@ theorem detJclosedIntegrandWith_eq_primitiveIntegrand_of_full_primitive
   simp only [jReplacementList, hterminal,
     dite_false, List.map_nil, List.toFinset_nil,
     extractedJRightEdges, Finset.notMem_empty,
-    if_false, List.prod_nil, mul_one]
+    ite_false, List.prod_nil, mul_one]
   apply congrArg₂ (· * ·)
   · apply Finset.prod_congr rfl
     intro e _he

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticSchedule
-import Anderson4D.DetParametrix.Core.Constants
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticSchedule
+public import Anderson4D.DetParametrix.Core.Constants
+
+@[expose] public section
 
 /-!
 # Coordinate independence for one analytic R-322 head block

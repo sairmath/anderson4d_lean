@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.L2ParametrixInverse
-import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+module
+
+public import Anderson4D.Parametrix.L2ParametrixInverse
+public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+
+@[expose] public section
 
 /-!
 # One-sided compact-parametrix inversion

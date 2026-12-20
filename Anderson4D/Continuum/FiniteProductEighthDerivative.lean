@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+
+@[expose] public section
 
 /-!
 # Eighth derivative of a finite scalar product
@@ -100,7 +105,7 @@ theorem abs_iteratedDeriv_eight_finsetProd_le_card_pow
       apply Finset.sum_le_sum
       intro p _hp
       apply mul_le_mul_of_nonneg_left
-      · apply Finset.prod_le_prod
+      · apply Finset.prod_le_prod₀
         · intro j _hj
           exact abs_nonneg _
         · intro j hj

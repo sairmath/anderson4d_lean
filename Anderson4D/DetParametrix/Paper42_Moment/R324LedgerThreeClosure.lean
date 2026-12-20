@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeCross
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeCross
+
+@[expose] public section
 
 /-!
 # Closure of the uniform branch over the two residual case ledgers
@@ -161,7 +165,7 @@ theorem exists_r324LedgerThreeCrossMajorant_bound
             ↥(PartialPairing.id :
               PartialPairing (Fin m)).singles : ℝ) *
             (ε⁻¹ ^ (dim : ℕ) * Cη) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun i _ => Finset.sum_nonneg fun j _ =>
           ρ.etaEpsT4_nonneg ε _)
         (fun i _ => hrow i)

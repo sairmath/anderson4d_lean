@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.ReductionBlockReplacement
-import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
+module
+
+public import Anderson4D.DetParametrix.Core.ReductionBlockReplacement
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
+
+@[expose] public section
 
 /-!
 # Rigidity of the smallest-leftmost extraction order

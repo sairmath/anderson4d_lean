@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.Covariance
-import Anderson4D.Continuum.Discretization
+module
+
+public import Anderson4D.Continuum.Covariance
+public import Anderson4D.Continuum.Discretization
+
+@[expose] public section
 
 /-!
 # Bounds for the periodized cutoff covariance

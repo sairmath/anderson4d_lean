@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WholeRootPointwiseNormalization
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualBlockProductClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WholeRootPointwiseNormalization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualBlockProductClosure
+
+@[expose] public section
 
 /-!
 # Independent residual primitive coordinates at one refined R-324 root

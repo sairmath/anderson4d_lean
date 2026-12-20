@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ComplementScheduleCore
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ComplementScheduleCore
+
+@[expose] public section
 
 /-!
 # The order-one contraction bound for the R-324 uniform branch
@@ -30,7 +34,7 @@ open scoped BigOperators
 def oneCrossContraction : MomentContraction 1 :=
   ⟨PartialPairing.id, PartialPairing.id, Equiv.refl _⟩
 
-/-- A one-point half admits only the trivial pairing. -/
+/-- A one-point half has only the trivial pairing. -/
 theorem partialPairing_finOne_eq (κ : PartialPairing (Fin 1)) :
     κ = PartialPairing.id := by
   refine PartialPairing.ext fun i => ?_
@@ -45,7 +49,7 @@ theorem momentContraction_one_eq (e : MomentContraction 1) :
   rcases partialPairing_finOne_eq κp with rfl
   rcases partialPairing_finOne_eq κm with rfl
   have hπ : π = Equiv.refl _ := by
-    haveI :
+    have :
         Subsingleton
           ↥((PartialPairing.id : PartialPairing (Fin 1)).singles) :=
       ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
@@ -101,7 +105,7 @@ theorem detIntegrand_one_id_assemble
           assemble x y u e.succ)) =
         greenFn (x - u 0) * greenFn (u 0 - y) := by
     rw [Fin.prod_univ_two]
-    simp only [List.map_nil, List.not_mem_nil, if_false]
+    simp only [List.map_nil, List.not_mem_nil, ite_false]
     have hc0 : (0 : Fin (1 + 1)).castSucc = (0 : Fin (1 + 2)) := rfl
     have hs0 : (0 : Fin (1 + 1)).succ = (1 : Fin (1 + 2)) := rfl
     have hc1 : (1 : Fin (1 + 1)).castSucc = (1 : Fin (1 + 2)) := rfl
@@ -121,7 +125,7 @@ theorem momentCrossCovarianceProduct_one
         (v (leftMomentIndex 0) - v (rightMomentIndex 0)) := by
   unfold momentCrossCovarianceProduct
   have hsub : Subsingleton (Fin 1) := ⟨fun a b => Fin.ext (by omega)⟩
-  haveI :
+  have :
       Subsingleton
         ↥((PartialPairing.id : PartialPairing (Fin 1)).singles) :=
     ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
@@ -129,7 +133,7 @@ theorem momentCrossCovarianceProduct_one
       (0 : Fin 1) ∈
         (PartialPairing.id : PartialPairing (Fin 1)).singles := by
     decide
-  haveI :
+  have :
       Unique
         ↥((PartialPairing.id : PartialPairing (Fin 1)).singles) :=
     uniqueOfSubsingleton ⟨0, hmem⟩

@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.Statements
-import Anderson4D.HeppTree.BranchExcess
-import Anderson4D.HeppTree.LeafCard
+module
+
+public import Anderson4D.PermSum.Statements
+public import Anderson4D.HeppTree.BranchExcess
+public import Anderson4D.HeppTree.LeafCard
+
+@[expose] public section
 
 /-!
 # Branch count away from a distinguished leaf

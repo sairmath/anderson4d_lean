@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleCopyGlue
+module
+
+public import Anderson4D.PermSum.SingleScaleCopyGlue
+
+@[expose] public section
 
 /-!
 # Exact finite Fubini decomposition for the single-scale proof

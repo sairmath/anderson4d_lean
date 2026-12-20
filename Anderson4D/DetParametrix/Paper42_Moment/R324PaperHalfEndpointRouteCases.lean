@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRoutes
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRoutes
+
+@[expose] public section
 
 /-!
 # Exhaustive one-half and two-half endpoint route cases

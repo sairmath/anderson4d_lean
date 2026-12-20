@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.Basic
+module
+
+public import Anderson4D.Continuum.Basic
+
+@[expose] public section
 
 /-!
 # Frequency routing and endpoint oscillation (paper §4.2, Step 4)

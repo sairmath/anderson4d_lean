@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.Words
-import Mathlib.Combinatorics.Enumerative.Composition
+module
+
+public import Anderson4D.PermSum.Words
+public import Mathlib.Combinatorics.Enumerative.Composition
+
+@[expose] public section
 
 /-!
 # Finite-word collapse data for the Proposition 5.9 induction
@@ -105,21 +109,12 @@ def markerPositions (d : RawCollapseData A B) :
 theorem card_markerPositions (d : RawCollapseData A B) :
     d.markerPositions.card = d.blocks.length := by
   let v : List.Vector (Unit ⊕ B) d.collapsed.length := ⟨d.collapsed, rfl⟩
-  have h :=
-    Fin.card_filter_univ_eq_vector_get_eq_count true
-      (v.map fun x => x.isLeft)
-  have hcount :
-      (v.map fun x => x.isLeft).toList.count true = markerCount d.collapsed := by
-    simp [v, markerCount, List.count, Function.comp_def]
+  have h := List.Vector.countP_toList (fun x : Unit ⊕ B => x.isLeft) v
   calc
     d.markerPositions.card =
-        (Finset.univ.filter fun i => (v.get i).isLeft = true).card := by
-          simp [markerPositions, collapsedWord, v]
-    _ = (Finset.univ.filter fun i =>
-          ((v.map fun x => x.isLeft).get i) = true).card := by
-          simp
-    _ = (v.map fun x => x.isLeft).toList.count true := h
-    _ = markerCount d.collapsed := hcount
+        (Finset.univ.filter fun i => (v.get i).isLeft = true).card := rfl
+    _ = v.toList.countP (fun x => x.isLeft) := h.symm
+    _ = markerCount d.collapsed := rfl
     _ = d.blocks.length := d.2.2.1
 
 /-- Equivalently, the marker set has the length of the block composition. -/

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRoutes
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRoutes
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+
+@[expose] public section
 
 /-!
 # Cross-factor projection for a direct incoming half

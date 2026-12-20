@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointFiber
-import Anderson4D.DetParametrix.Paper42_Moment.R324BlockPairingSum
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointFiber
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BlockPairingSum
+
+@[expose] public section
 
 /-!
 # Pointwise primitive-block factorization for R-322

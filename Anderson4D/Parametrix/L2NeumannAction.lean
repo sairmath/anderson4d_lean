@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.L2KernelBridge
+module
+
+public import Anderson4D.Parametrix.L2KernelBridge
+
+@[expose] public section
 
 /-!
 # Recursive physical realization of the `L²` Neumann powers

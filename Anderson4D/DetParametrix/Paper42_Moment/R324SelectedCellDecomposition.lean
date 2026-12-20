@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.OpenEdgeDiscretization
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorFiberBridge
+module
+
+public import Anderson4D.Continuum.OpenEdgeDiscretization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorFiberBridge
+
+@[expose] public section
 
 /-!
 # Cell decomposition of the genuine selected configuration integral

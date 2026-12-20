@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhysicalBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualIteration
-import Anderson4D.DetParametrix.Paper42_Moment.R324CentralDecayProof
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhysicalBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualIteration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CentralDecayProof
+
+@[expose] public section
 
 /-!
 # Interior-core reduction and unconditional signed block ledger
@@ -68,7 +72,7 @@ theorem exists_prod_abs_renormC2q_le_signedBlockLedger_final
     (∏ i, |renormC2q ρ lam ε (n i)|) ≤
         ∏ i, (ε⁻¹ ^ (2 : ℕ) / |Real.log ε| *
           (Crenorm * lam) ^ (2 * n i)) :=
-      Finset.prod_le_prod (fun i _ => abs_nonneg _)
+      Finset.prod_le_prod₀ (fun i _ => abs_nonneg _)
         (fun i _ =>
           hblock lam ε (n i) hlam hε hε1 (hn i) (hntrunc i))
     _ = (ε⁻¹ ^ (2 : ℕ) / |Real.log ε|) ^ k *

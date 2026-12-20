@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalBridge
+
+@[expose] public section
 
 /-!
 # Exact bridge from one projected cross covariance to the marked residual core
@@ -224,7 +228,7 @@ theorem prod_r324LeftResidualPairLowerEndpoints_marked_eq
       leftMomentIndex_injective heq
     subst i
     exact hnotSingle selected.2
-  rw [if_neg hnotMarked,
+  rw [ite_eq_right hnotMarked,
     momentCombinedPairing_left_pair
       κp κm π i hnotSingle]
 
@@ -267,7 +271,7 @@ theorem prod_r324RightResidualPairLowerEndpoints_marked_eq
       leftMomentIndex] at hval
     have hselectedLt := selected.1.isLt
     omega
-  rw [if_neg hnotMarked,
+  rw [ite_eq_right hnotMarked,
     momentCombinedPairing_right_pair
       κp κm π i hnotSingle]
 
@@ -297,7 +301,7 @@ theorem prod_momentCrossLowerEndpoints_marked_eq
   · subst i
     simp only [
       SmoothCutoff.r324SingleProjectedResidualCovarianceFactor,
-      if_pos, r324ResidualMarkedLowerEndpoint,
+      ite_eq_left, r324ResidualMarkedLowerEndpoint,
       r324ResidualCovarianceDisplacement]
     rw [momentCombinedPairing_left_single
       κp κm π selected.1 selected.2]
@@ -308,7 +312,7 @@ theorem prod_momentCrossLowerEndpoints_marked_eq
       apply his
       apply Subtype.ext
       exact leftMomentIndex_injective heq
-    simp only [hindex, if_false,
+    simp only [hindex, ite_false,
       SmoothCutoff.r324SingleProjectedResidualCovarianceFactor,
       his, r324ResidualCovarianceDisplacement]
     rw [momentCombinedPairing_left_single

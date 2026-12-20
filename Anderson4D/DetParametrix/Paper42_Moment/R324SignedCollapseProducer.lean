@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RawCaseDensityGrouping
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RawCaseDensityGrouping
+
+@[expose] public section
 
 /-!
 # Producer for the signed routed primitive slot collapse datum
@@ -94,11 +98,11 @@ def signedRoutedPrimitiveSlotCollapseData_of_slotInsertedBudget
     by_cases h :
         cases =
           (fun _ => R324EndpointReductionCase.directFourier)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact le_mul_of_one_le_left
         (primitiveInsertedMajorant_nonneg hC hlam)
         (one_le_r324EndpointPrimitiveSacrificeProduct hε hε1 cases)
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact mul_nonneg
         (r324EndpointPrimitiveSacrificeProduct_nonneg ε cases)
         (primitiveInsertedMajorant_nonneg hC hlam)

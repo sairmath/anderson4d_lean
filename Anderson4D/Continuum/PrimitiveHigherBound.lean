@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.PrimitiveEndpointScaling
-import Anderson4D.Continuum.PrimitiveSymmetry
+module
+
+public import Anderson4D.Continuum.PrimitiveEndpointScaling
+public import Anderson4D.Continuum.PrimitiveSymmetry
+
+@[expose] public section
 
 /-!
 # Higher-order primitive kernel bounds
@@ -72,7 +76,7 @@ theorem exists_uniform_primitiveKernelBounds_ge_two
       apply Int.toNat_eq_zero.mp
       simpa only [q] using hqzero
     exact (not_le_of_gt (compatibleCellCount_pos hε)) hqNonpos
-  letI : NeZero q := NeZero.of_pos hqpos
+  let : NeZero q := NeZero.of_pos hqpos
   have hnL :
       n ≤ 1 *
         (Nat.log 2 (4 * (2 * q)) + 1) := by

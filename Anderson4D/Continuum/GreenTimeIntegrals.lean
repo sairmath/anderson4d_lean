@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.GreenBounds
+module
+
+public import Anderson4D.Continuum.GreenBounds
+
+@[expose] public section
 
 /-!
 # Time integrals for derivatives of the four-dimensional Green kernel

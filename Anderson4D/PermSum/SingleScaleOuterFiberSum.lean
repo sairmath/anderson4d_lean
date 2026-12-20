@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleInterpolatedGain
-import Anderson4D.PermSum.SingleScaleOuterAssembly
+module
+
+public import Anderson4D.PermSum.SingleScaleInterpolatedGain
+public import Anderson4D.PermSum.SingleScaleOuterAssembly
+
+@[expose] public section
 
 set_option warningAsError true
 set_option autoImplicit false

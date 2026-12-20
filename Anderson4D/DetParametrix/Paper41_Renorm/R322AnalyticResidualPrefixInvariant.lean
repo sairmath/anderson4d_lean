@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualScheduleClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveEdgeLedger
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualScheduleClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveEdgeLedger
+
+@[expose] public section
 
 /-!
 # Global processed-prefix residual invariant for R-322
@@ -117,8 +121,8 @@ theorem reconstruct_surviving
     ne_of_gt i.2.2.1
   have hlast : i.1.val ≠ 2 * q - 1 :=
     ne_of_lt i.2.2.2
-  rw [dif_neg hzero, dif_neg hlast,
-    dif_pos i.2.1]
+  rw [dite_eq_right hzero, dite_eq_right hlast,
+    dite_eq_left i.2.1]
   apply congrArg v
   apply Subtype.ext
   rfl
@@ -131,8 +135,8 @@ theorem reconstruct_eq_zero_of_internal_inactive
     (hinactive : i ∉ res.state.active) :
     res.reconstruct z v i = 0 := by
   unfold reconstruct
-  rw [dif_neg hzero, dif_neg hlast,
-    dif_neg hinactive]
+  rw [dite_eq_right hzero, dite_eq_right hlast,
+    dite_eq_right hinactive]
 
 /-! ## The complete surviving suffix factor -/
 
@@ -720,8 +724,7 @@ theorem properHeadReferenceTuple_eq_zero_of_mem
   change ctx.reconstructBlockTuple base (fun _ => 0) i =
     base i at hiEq
   unfold R322AnalyticProperStepContext.reconstructBlockTuple at hiEq
-  dsimp only [ctx, r322InitialProperStepContext] at hiEq
-  rw [dif_pos hi] at hiEq
+  rw [dite_eq_left (show i ∈ ctx.step.2 from hi)] at hiEq
   exact hiEq.symm
 
 /-- Under the concrete finite-coordinate reindex, the global residual
@@ -760,7 +763,7 @@ theorem afterInitialProper_reconstruct_reindex
         i = (⟨0, by omega⟩ : Fin (2 * q)) :=
       Fin.ext hzero
     rw [hi]
-    rw [post.reconstruct_zero]
+    erw [post.reconstruct_zero]
     unfold r322AnalyticProperHeadReferenceTuple
       r322AnalyticProperHeadReconstruct
     rw [primitiveAssemble_zero]
@@ -769,7 +772,7 @@ theorem afterInitialProper_reconstruct_reindex
         i = (⟨2 * q - 1, by omega⟩ : Fin (2 * q)) :=
       Fin.ext hlast
     rw [hi]
-    rw [post.reconstruct_last]
+    erw [post.reconstruct_last]
     unfold r322AnalyticProperHeadReferenceTuple
       r322AnalyticProperHeadReconstruct
     have hiLast :
@@ -789,7 +792,7 @@ theorem afterInitialProper_reconstruct_reindex
         primitiveInternalIdx q hq j.1 = i := by
       exact congrArg Subtype.val hej
     unfold R322AnalyticResidualPrefix.reconstruct
-    rw [dif_neg hzero, dif_neg hlast, dif_pos hactive]
+    rw [dite_eq_right hzero, dite_eq_right hlast, dite_eq_left hactive]
     change v si =
       r322AnalyticProperHeadReferenceTuple
         hq κ hκ head tail hschedule hproper z vC i
@@ -814,7 +817,7 @@ theorem afterInitialProper_reconstruct_reindex
       exact Finset.mem_sdiff.mpr
         ⟨Finset.mem_univ _, hi⟩
     unfold R322AnalyticResidualPrefix.reconstruct
-    rw [dif_neg hzero, dif_neg hlast, dif_neg hactive]
+    rw [dite_eq_right hzero, dite_eq_right hlast, dite_eq_right hactive]
     exact
       (properHeadReferenceTuple_eq_zero_of_mem
         hq κ hκ head tail hschedule hproper z vC i hiHead).symm
@@ -1297,7 +1300,7 @@ theorem afterInitialProper_residualChainEdgeFactor_predecessor
           κ hheadMem)
     omega
   unfold residualChainEdgeFactor
-  rw [if_pos hleftActive, if_neg hnotTail,
+  rw [ite_eq_left hleftActive, ite_eq_right hnotTail,
     afterInitialProper_predecessor_successor_eq
       ρ lam ε hq κ hκ head tail hschedule hproper]
 
@@ -1365,13 +1368,13 @@ theorem afterInitialProper_residualChainEdgeFactor_eq_of_ne
         simp only [List.map_cons, List.mem_cons]
         exact Or.inr htailList
       unfold residualChainEdgeFactor
-      rw [if_pos hleft, if_pos htail]
+      rw [ite_eq_left hleft, ite_eq_left htail]
       by_cases hout :
           R322ChainEdgeOutside head.2 edge
-      · rw [if_pos hout]
+      · rw [ite_eq_left hout]
         unfold r322AnalyticChainEdgeFactorWith
-        rw [if_pos hscheduleEdge]
-      · rw [if_neg hout]
+        rw [ite_eq_left hscheduleEdge]
+      · rw [ite_eq_right hout]
     · have htailList :
           edge.val ∉
             tail.map (fun step => step.1.2.val) := by
@@ -1469,11 +1472,11 @@ theorem afterInitialProper_residualChainEdgeFactor_eq_of_ne
         edgeSuccessor_eq_adjacent_of_right_mem_active
           post edge hrightActive
       unfold residualChainEdgeFactor
-      rw [if_pos hleft, if_neg htail,
-        hsuccessor, hedgeGreen, if_pos hout]
+      rw [ite_eq_left hleft, ite_eq_right htail,
+        hsuccessor, hedgeGreen, ite_eq_left hout]
       unfold r322AnalyticChainEdgeFactorWith
         jChainEdgeWith
-      rw [if_neg hnotSchedule]
+      rw [ite_eq_right hnotSchedule]
       apply congrArg greenFn
       congr 1
   · have hleftHead :
@@ -1488,7 +1491,7 @@ theorem afterInitialProper_residualChainEdgeFactor_eq_of_ne
         ¬R322ChainEdgeOutside head.2 edge :=
       fun he => he.1 hleftHead
     unfold residualChainEdgeFactor
-    rw [if_neg hleft, if_neg hout]
+    rw [ite_eq_right hleft, ite_eq_right hout]
 
 /-- Exact chain ledger after the first absorption: the new predecessor edge
 is pulled out once, and every other slot is the old exterior head-chain
@@ -1536,7 +1539,7 @@ theorem afterInitialProper_residualChainProduct_eq
   have hpredOld :
       oldFactor ctx.predecessorEdge = 1 := by
     unfold oldFactor
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hout
     apply hout.2
     have hright :
@@ -1890,7 +1893,7 @@ def properCoordinateEquiv :
               step.2 :=
         (properBlockOrderIso res
           step suffix hremaining hproper j).2
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
       apply congrArg Sum.inl
       exact
         (properBlockOrderIso res
@@ -1903,7 +1906,7 @@ def properCoordinateEquiv :
             step suffix hremaining hproper]
           exact i.2.1
         exact (Finset.mem_sdiff.mp hparts).2
-      rw [dif_neg hi]
+      rw [dite_eq_right hi]
       apply congrArg Sum.inr
       apply Subtype.ext
       rfl
@@ -2080,12 +2083,12 @@ theorem reconstructBlockTuple_properCoordinateSplit
       res.properBlockVertex_mem_active
         step suffix hremaining hproper i hiBlock
     unfold properReconstructBlockTuple
-    rw [dif_pos hiBlock]
+    rw [dite_eq_left hiBlock]
     unfold reconstruct
     rw [
-      dif_neg (ne_of_gt hinternal.1),
-      dif_neg (ne_of_lt hinternal.2),
-      dif_pos hactive]
+      dite_eq_right (ne_of_gt hinternal.1),
+      dite_eq_right (ne_of_lt hinternal.2),
+      dite_eq_left hactive]
     change
       split.1
           ((properBlockOrderIso res
@@ -2107,7 +2110,7 @@ theorem reconstructBlockTuple_properCoordinateSplit
         step suffix hremaining hproper).apply_symm_apply
           ⟨i, hiBlock⟩)
   · unfold properReconstructBlockTuple
-    rw [dif_neg hiBlock]
+    rw [dite_eq_right hiBlock]
     by_cases hzero : i.val = 0
     · have hi :
           i = (⟨0, by omega⟩ : Fin (2 * q)) :=
@@ -2388,7 +2391,7 @@ theorem residualPrimitiveProduct_eq_current_mul_afterProper
           r322ExtractionBlockPrimitiveSum
             ρ ε res.pairing B x)
       apply Subtype.ext
-      rw [
+      erw [
         (res.afterProper step suffix
           hremaining hproper).remainingBlockIndex_val,
         res.remainingBlockIndex_val]
@@ -2872,7 +2875,7 @@ theorem afterProper_predecessor_chain_factor
       later.1.2.val at hcurrentLater
     omega
   unfold residualChainEdgeFactor
-  rw [if_pos hpredActive, if_neg hnotSuffix,
+  rw [ite_eq_left hpredActive, ite_eq_right hnotSuffix,
     res.afterProper_predecessor_successor_eq
       step suffix hremaining hproper]
 
@@ -3058,7 +3061,7 @@ theorem residualChainEdgeFactor_predecessor_eq
         later.1.2.val at hright
       omega
   unfold residualChainEdgeFactor
-  rw [if_pos hpredActive, if_neg hnotRemaining,
+  rw [ite_eq_left hpredActive, ite_eq_right hnotRemaining,
     res.edgeSuccessor_predecessor_eq_step_left
       step suffix hremaining hproper]
   unfold R322AnalyticProperStepContext.predecessorPoint
@@ -3289,7 +3292,7 @@ theorem residualChainEdgeFactor_internal_eq
         later.1.2.val at hright
       omega
   unfold residualChainEdgeFactor
-  rw [if_pos hactive, if_neg hnotRemaining,
+  rw [ite_eq_left hactive, ite_eq_right hnotRemaining,
     res.edgeSuccessor_internalEdge_eq
       step suffix hremaining hproper j]
   unfold R322AnalyticProperStepContext.internalEdges
@@ -3334,7 +3337,7 @@ theorem residualChainEdgeFactor_outgoing_eq
       r322AnalyticOutgoingEdge
     exact congrArg (fun s => s.1.2.val) hctxStep
   unfold residualChainEdgeFactor
-  rw [if_pos hactive, if_pos hremainingRight]
+  rw [ite_eq_left hactive, ite_eq_left hremainingRight]
 
 /-- Ordinary chain slots which remain genuinely exterior to the current
 proper block and its incoming predecessor slot. -/
@@ -3807,10 +3810,10 @@ theorem afterProper_residualChainEdgeFactor_eq_of_outer
     · have hpostReserved :=
         hreserved.mp hpreReserved
       unfold residualChainEdgeFactor
-      rw [if_pos hpostActive,
-        if_pos hpostReserved,
-        if_pos hactive,
-        if_pos hpreReserved]
+      rw [ite_eq_left hpostActive,
+        ite_eq_left hpostReserved,
+        ite_eq_left hactive,
+        ite_eq_left hpreReserved]
     · have hpostReserved :
           edge.val ∉ post.remainingRightValues :=
         fun hmem => hpreReserved (hreserved.mpr hmem)
@@ -3823,10 +3826,10 @@ theorem afterProper_residualChainEdgeFactor_eq_of_outer
         exact ctx.nextState_edges_eq_of_ne
           ρ lam ε edge hnePred
       unfold residualChainEdgeFactor
-      rw [if_pos hpostActive,
-        if_neg hpostReserved,
-        if_pos hactive,
-        if_neg hpreReserved,
+      rw [ite_eq_left hpostActive,
+        ite_eq_right hpostReserved,
+        ite_eq_left hactive,
+        ite_eq_right hpreReserved,
         hedgeEq,
         res.afterProper_edgeSuccessor_eq_of_outer
           step suffix hremaining hproper
@@ -3839,7 +3842,7 @@ theorem afterProper_residualChainEdgeFactor_eq_of_outer
         step suffix hremaining hproper] at hmem
       exact hactive (Finset.mem_sdiff.mp hmem).1
     unfold residualChainEdgeFactor
-    rw [if_neg hpostInactive, if_neg hactive]
+    rw [ite_eq_right hpostInactive, ite_eq_right hactive]
 
 /-- Slots based in the deleted current block are inactive in the post-state,
 so their ordinary post-chain factor is one. -/
@@ -3871,7 +3874,7 @@ theorem afterProper_residualChainEdgeFactor_eq_one_of_mem_blockEdges
     exact fun hmem =>
       (Finset.mem_sdiff.mp hmem).2 hleftBlock
   unfold residualChainEdgeFactor
-  rw [if_neg hpostInactive]
+  rw [ite_eq_right hpostInactive]
 
 /-- Exact post-update ordinary-chain ledger: the newly collapsed
 predecessor edge is pulled out once, and the exterior chain is literally the
@@ -4189,7 +4192,7 @@ theorem properReconstructBlockTuple_eq_of_not_mem
         step suffix hremaining hproper base t i =
       base i := by
   unfold properReconstructBlockTuple
-  rw [dif_neg hi]
+  rw [dite_eq_right hi]
 
 /-- A post-update ordinary chain factor depends only on post-active
 coordinates, hence is insensitive to changes inside the deleted block. -/
@@ -4215,8 +4218,8 @@ theorem afterProper_residualChainEdgeFactor_eq_of_eq_outside_step
     by_cases hreserved :
         edge.val ∈ post.remainingRightValues
     · unfold residualChainEdgeFactor
-      rw [if_pos hactive, if_pos hreserved,
-        if_pos hactive, if_pos hreserved]
+      rw [ite_eq_left hactive, ite_eq_left hreserved,
+        ite_eq_left hactive, ite_eq_left hreserved]
     · have hsuccessorActive :
           post.edgeSuccessor edge ∈
             post.state.active :=
@@ -4233,12 +4236,12 @@ theorem afterProper_residualChainEdgeFactor_eq_of_eq_outside_step
         exact (Finset.mem_sdiff.mp
           hsuccessorActive).2
       unfold residualChainEdgeFactor
-      rw [if_pos hactive, if_neg hreserved,
-        if_pos hactive, if_neg hreserved,
+      rw [ite_eq_left hactive, ite_eq_right hreserved,
+        ite_eq_left hactive, ite_eq_right hreserved,
         hxy _ hleftNot,
         hxy _ hsuccessorNot]
   · unfold residualChainEdgeFactor
-    rw [if_neg hactive, if_neg hactive]
+    rw [ite_eq_right hactive, ite_eq_right hactive]
 
 /-- The exterior ordinary-chain product is independent of every current
 block coordinate. -/

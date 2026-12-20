@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.GreenBounds
-import Anderson4D.Continuum.SingularChain
+module
+
+public import Anderson4D.Continuum.GreenBounds
+public import Anderson4D.Continuum.SingularChain
+
+@[expose] public section
 
 /-!
 # Symmetry and local analytic interfaces for the reduction in paper §4.1
@@ -70,9 +74,9 @@ theorem measurePreserving_coordinateFlipT4 (i : Fin dim) :
       (f := fun j x => if j = i then -x else x) fun j => ?_
     by_cases hji : j = i
     · subst j
-      simp only [if_pos]
+      simp only [ite_eq_left]
       exact Measure.measurePreserving_neg _
-    · simp only [if_neg hji]
+    · simp only [ite_eq_right hji]
       exact MeasurePreserving.id _
   change MeasurePreserving (coordinateFlipT4 i)
     (volume : Measure T4) (volume : Measure T4)

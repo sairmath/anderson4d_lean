@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedSlotClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullTermFactorization
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedSlotClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullTermFactorization
+
+@[expose] public section
 
 /-!
 # The Steps 2--3 dichotomy: cross covariances, or none at all
@@ -84,7 +88,7 @@ theorem r324SinglesDichotomy {m : ℕ} {κp κm : PartialPairing (Fin m)}
       ⟨PartialPairing.isFull_iff_singles_eq_empty.mpr h,
         (r324_isFull_left_iff_right π).mp
           (PartialPairing.isFull_iff_singles_eq_empty.mpr h)⟩
-  · obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr h
+  · obtain ⟨i, hi⟩ := Finset.nonempty_of_ne_empty h
     exact Or.inr ⟨⟨i, hi⟩⟩
 
 /-- Entity-indexed form of the dichotomy. -/

@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.GreenBounds
-import Anderson4D.Continuum.FourPointFourier
+module
+
+public import Anderson4D.Continuum.GreenBounds
+public import Anderson4D.Continuum.FourPointFourier
+
+@[expose] public section
 
 /-!
 # R324PermCross: a uniform positive floor for the Green's function
@@ -148,14 +152,14 @@ theorem r324PermCross_summable_exp_int {c : ℝ} (hc : 0 < c) :
       (by rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by linarith))
   refine Summable.of_nat_of_neg_add_one ?_ ?_
   · refine hgeo.of_nonneg_of_le (fun n => (Real.exp_pos _).le) fun n => ?_
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     have h1 : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
       exact_mod_cast Nat.le_self_pow two_ne_zero n
     push_cast
     nlinarith
   · refine hgeo.of_nonneg_of_le (fun n => (Real.exp_pos _).le) fun n => ?_
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast
     nlinarith [hc, sq_nonneg ((n : ℝ)), Nat.cast_nonneg (α := ℝ) n]
@@ -173,7 +177,7 @@ theorem r324PermCross_tsum_exp_int_le {c : ℝ} (hc : 0 < c) :
     summable_geometric_of_lt_one hr0.le hr1
   have hle : ∀ n : ℕ, Real.exp (-c * ((n : ℤ) : ℝ) ^ 2) ≤ r ^ n := by
     intro n
-    rw [hrdef, ← Real.exp_nat_mul]
+    rw [hrdef, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     have h1 : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
       exact_mod_cast Nat.le_self_pow two_ne_zero n
@@ -182,7 +186,7 @@ theorem r324PermCross_tsum_exp_int_le {c : ℝ} (hc : 0 < c) :
   have hleneg : ∀ n : ℕ,
       Real.exp (-c * ((-((n : ℤ)) - 1 : ℤ) : ℝ) ^ 2) ≤ r ^ n := by
     intro n
-    rw [hrdef, ← Real.exp_nat_mul]
+    rw [hrdef, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast
     nlinarith [hc, sq_nonneg ((n : ℝ)), Nat.cast_nonneg (α := ℝ) n]
@@ -529,7 +533,7 @@ theorem r324PermCross_heat_large (z : T4) {t : ℝ} (ht : 1 ≤ t) :
     have h3 : (t / 4 + 1) ^ 2 ≤ Real.exp (t / 4) ^ 2 := by
       exact pow_le_pow_left₀ h2 h1 2
     have h4 : Real.exp (t / 4) ^ 2 = Real.exp (t / 2) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     nlinarith [sq_nonneg t, ht0.le]
@@ -698,7 +702,7 @@ theorem r324PermCross_greenFn_floor {z : T4} (hz : z ≠ 0) :
   have hstep1 : (∫ t in Ioc (1 : ℝ) 2,
       Real.exp (-t) * heatKernelT4 t z) ≤ greenFn z := by
     unfold greenFn
-    refine setIntegral_mono_set hint ?_ hsub.eventuallyLE
+    refine setIntegral_mono_set hint ?_ (Filter.Eventually.of_forall hsub)
     exact Filter.Eventually.of_forall fun t => hnn t
   have hstep2 : r324PermCrossGreenFloorConst ≤
       ∫ t in Ioc (1 : ℝ) 2, Real.exp (-t) * heatKernelT4 t z := by

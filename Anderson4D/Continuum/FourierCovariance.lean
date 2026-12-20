@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.CutoffFourierSummability
+module
+
+public import Anderson4D.Continuum.CutoffFourierSummability
+
+@[expose] public section
 
 /-!
 # Deterministic Fourier covariance of the mollified noise

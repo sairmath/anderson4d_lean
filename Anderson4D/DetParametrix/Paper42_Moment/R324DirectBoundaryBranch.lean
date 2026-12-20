@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingBoundaryGeometry
-import Anderson4D.DetParametrix.Paper42_Moment.R324OneLegBoundaryModeCoefficient
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectBoundaryModeCoefficient
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingBoundaryGeometry
+public import Anderson4D.DetParametrix.Paper42_Moment.R324OneLegBoundaryModeCoefficient
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectBoundaryModeCoefficient
+
+@[expose] public section
 
 /-!
 # Structural consumers for direct R-324 boundary branches

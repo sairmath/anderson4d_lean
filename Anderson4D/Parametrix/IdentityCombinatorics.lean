@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.Identity
+module
+
+public import Anderson4D.Parametrix.Identity
+
+@[expose] public section
 
 /-!
 # Pairing reindexing for Proposition 3.4
@@ -194,7 +198,7 @@ theorem wickAtSingleLabels_get_eq
     (List.ofFn fun k : Fin κ.singles.card =>
       xt (varIdx (κ.singles.orderEmbOfFin rfl k))).get j =
         xt (varIdx (wickLabelIndexEquiv κ xt j).1)
-  rw [List.get_ofFn]
+  erw [List.get_ofFn]
   apply congrArg xt
   apply congrArg varIdx
   apply Fin.ext
@@ -890,7 +894,7 @@ theorem assembledHeadPrefix_collapse_eq
   intro i
   change Fin (2 * q) at i
   apply Fin.ext
-  rw [HeadPrefixDecomposition.collapsePrefixPairing_apply_val]
+  erw [HeadPrefixDecomposition.collapsePrefixPairing_apply_val]
   change
     (appendPairingTo hq σ τ
       (Fin.castLE hq i)).val = (σ i).val
@@ -1043,7 +1047,7 @@ theorem assembledHeadPrefix_remainder_eq
   apply Fin.ext
   unfold HeadPrefixDecomposition.remainderPairing
   rw [assembled_remainderOrderIso_eq]
-  rw [PartialPairing.congr_apply_apply]
+  erw [PartialPairing.congr_apply_apply]
   let u :
       {i : Fin (m + 1) //
         i ∉ Finset.univ.filter

@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.SingularConv
-import Anderson4D.DetParametrix.Core.Kernels
+module
+
+public import Anderson4D.Continuum.SingularConv
+public import Anderson4D.DetParametrix.Core.Kernels
+
+@[expose] public section
 
 /-!
 # The primitive-pairing kernel and the exact Proposition 4.1 predicate
@@ -90,7 +94,7 @@ def primitiveInternalIdx (n : ℕ) (hn : 1 ≤ n)
     primitiveAssemble n hn z w v (primitiveLast n hn) = w := by
   unfold primitiveAssemble primitiveLast assemble
   simp only [Fin.cast_mk]
-  rw [dif_neg (by omega), dif_pos (by omega)]
+  rw [dite_eq_right (by omega), dite_eq_left (by omega)]
 
 @[simp] theorem primitiveAssemble_internal (n : ℕ) (hn : 1 ≤ n)
     (z w : T4) (v : Fin (2 * n - 2) → T4)
@@ -266,7 +270,7 @@ theorem primitiveInsertedIntegrand_nonneg (ρ : SmoothCutoff) (ε : ℝ)
     (hG : ∀ j z, 0 ≤ G j z) (κ : PartialPairing (Fin (2 * n)))
     (x : Fin (2 * n) → T4) :
     0 ≤ primitiveInsertedIntegrand ρ ε n hn G κ x := by
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   exact mul_nonneg
     (add_nonneg (sq_nonneg ε) (torusTupleDiameterSq_nonneg x))
     (primitiveIntegrand_nonneg ρ ε n hn G hG κ x)

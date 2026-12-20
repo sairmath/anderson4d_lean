@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseEligible
-import Anderson4D.PermSum.WeightFilters
+module
+
+public import Anderson4D.PermSum.CollapseEligible
+public import Anderson4D.PermSum.WeightFilters
+
+@[expose] public section
 
 /-!
 # No-collapse base case for Proposition 5.9
@@ -46,7 +50,7 @@ theorem primitiveSeparatedChainWeight_le_singleScale_empty
       noAdjacentOutside_empty_of_noAdjacentEqual hw.2
     simp [primitiveSeparatedChainWeight, singleScaleChainWeight,
       hw, hout]
-  · rw [primitiveSeparatedChainWeight, if_neg hw]
+  · rw [primitiveSeparatedChainWeight, ite_eq_right hw]
     exact singleScaleChainWeight_nonneg z ∅ w
 
 /-- The pointwise base bridge summed in the exact `paperSum` normalization. -/

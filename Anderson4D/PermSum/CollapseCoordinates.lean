@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseWords
+module
+
+public import Anderson4D.PermSum.CollapseWords
+
+@[expose] public section
 
 /-!
 # Typed coordinates for the Proposition 5.9 collapse
@@ -44,10 +48,10 @@ private theorem length_expand_add_markerCount (bs : List (List A))
               simp [markerCount] at hcount
           | cons blk bs =>
               have htail : markerCount s = bs.length := by
-                simpa [markerCount] using hcount
+                simpa [markerCount, List.countP_cons] using hcount
               have hih := ih bs htail
               simp only [markerCount] at hih
-              simp [expand, markerCount]
+              simp [expand, markerCount, List.countP_cons]
               omega
 
 /-- Exact additive length ledger before solving for the collapsed length. -/

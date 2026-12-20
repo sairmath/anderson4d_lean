@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.VolumeEstimate
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.HeppTree.VolumeEstimate
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Geometric replacement bounds for the collapse induction
@@ -100,7 +104,7 @@ theorem prod_le_four_pow_mul_prod_of_card_le_two_mul
       (4 : ℝ) ^ n * ∏ i ∈ S, g i := by
   calc
     (∏ i ∈ S, f i) ≤ ∏ i ∈ S, 2 * g i :=
-      Finset.prod_le_prod hf hfg
+      Finset.prod_le_prod₀ hf hfg
     _ = (2 : ℝ) ^ S.card * ∏ i ∈ S, g i := by
       rw [Finset.prod_mul_distrib]
       simp

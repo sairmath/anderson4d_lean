@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleSetup
+module
+
+public import Anderson4D.PermSum.SingleScaleSetup
+
+@[expose] public section
 
 /-!
 # Power-counting reduction for the single-scale estimate
@@ -88,7 +92,7 @@ theorem prod_inverseParentScaleRatio_le_exp_cost {t : PlaneTree}
         ∏ v ∈ nonrootBranches t,
           (8 * Real.exp
             ((accumulatedScale Nm mu v : ℝ) / scaleN Nm v)) := by
-      exact Finset.prod_le_prod
+      exact Finset.prod_le_prod₀
         (fun v _ => inverseParentScaleRatio_nonneg Nm v)
         (fun v hv =>
           inverseParentScaleRatio_le_eight_mul_exp Nm mu hscale hv)
@@ -172,7 +176,7 @@ theorem prod_inverseParentScaleRatio_le_uniform_power {t : PlaneTree}
       rw [mul_pow]
       congr 1
       rw [show 4 * (m : ℝ) = (m : ℝ) * 4 by ring,
-        Real.exp_nat_mul]
+        Real.exp_natCast_mul]
 
 end
 

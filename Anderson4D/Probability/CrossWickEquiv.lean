@@ -1,6 +1,10 @@
-import Anderson4D.Probability.ComplexWickRegroup
-import Anderson4D.Probability.PartialPairingWick
-import Anderson4D.Probability.WickOrthogonality
+module
+
+public import Anderson4D.Probability.ComplexWickRegroup
+public import Anderson4D.Probability.PartialPairingWick
+public import Anderson4D.Probability.WickOrthogonality
+
+@[expose] public section
 
 /-!
 # Reindexing cross Wick contractions by finite equivalences
@@ -130,6 +134,7 @@ private def finEquivConsDecomposition
         (PartialPairing.eraseIdxOrderIso ys (e 0)
           (tailFinEquiv ys e i)).1 = e i.succ
       simp [tailFinEquiv]
+      rfl
   right_inv := by
     rintro ⟨j, e⟩
     refine Sigma.ext (by rfl) ?_

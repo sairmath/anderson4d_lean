@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveEstimate
+module
+
+public import Anderson4D.Continuum.PrimitiveEstimate
+
+@[expose] public section
 
 /-!
 # Integral bounds for the primitive-kernel majorant

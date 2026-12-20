@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CountableConfigurations
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
-import Anderson4D.Continuum.CutoffFourierSummability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CountableConfigurations
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
+public import Anderson4D.Continuum.CutoffFourierSummability
+
+@[expose] public section
 
 /-!
 # Summable routed weights for one R-324 full pairing
@@ -270,12 +274,12 @@ theorem summable_standardConfigurationWeight_mul_latticePolynomialWeight
       exact
         (ρ.summable_latticePolynomialWeight_mul_norm_covarianceModeCoeff
           hε).congr fun k => by
-            simp only [f, if_pos, Complex.norm_real,
+            simp only [f, ite_eq_left, Complex.norm_real,
               Real.norm_eq_abs,
               abs_of_nonneg (mul_nonneg (norm_nonneg _)
                 (latticePolynomialWeight_nonneg 8 _))]
             ring
-    · simpa only [f, hji, if_false, mul_one,
+    · simpa only [f, hji, ite_false, mul_one,
         Complex.norm_real, Real.norm_eq_abs,
         abs_of_nonneg (norm_nonneg _)] using
           ρ.summable_norm_covarianceModeCoeff hε
@@ -312,16 +316,16 @@ theorem summable_standardConfigurationWeight_mul_latticePolynomialWeight
           latticePolynomialWeight 8 (q j) else 1) :=
     mul_nonneg (norm_nonneg _) (by
       by_cases hji : j = i
-      · simp only [hji, if_pos]
+      · simp only [hji, ite_eq_left]
         exact latticePolynomialWeight_nonneg 8 _
-      · simp only [hji, if_false]
+      · simp only [hji, ite_false]
         exact zero_le_one)
   simp_rw [Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg (hfactor_nonneg _)]
   rw [Finset.prod_mul_distrib]
   rw [Finset.prod_ite_eq' Finset.univ i
     (fun _ => latticePolynomialWeight 8 (q _))]
-  simp only [Finset.mem_univ, if_true]
+  simp only [Finset.mem_univ, ite_true]
   rw [hconfig]
 
 theorem summable_standardConfigurationWeight_mul_pairDecayCost
@@ -727,7 +731,7 @@ theorem sum_r324NatFullPairingRoutedIncrement
       ρ.r324NatFullPairingFourierTerm
         hm ε α β κ a = 0
   · simp only [r324NatFullPairingRoutedIncrement, hzero,
-      if_pos]
+      ite_eq_left]
     simp
   · simp only [r324NatFullPairingRoutedIncrement, hzero,
       ite_false]

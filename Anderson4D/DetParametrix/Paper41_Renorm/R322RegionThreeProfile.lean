@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322RegionTwoProfile
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322RegionTwoProfile
+
+@[expose] public section
 
 /-!
 # The crude Green profile in region (4.12)

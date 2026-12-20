@@ -1,8 +1,12 @@
-import Anderson4D.PermSum.CollapseRHS
-import Anderson4D.PermSum.CollapseFactorial
-import Anderson4D.PermSum.CollapseConstants
-import Anderson4D.PermSum.CollapseCompositionCount
-import Anderson4D.PermSum.CollapseBranchLedger
+module
+
+public import Anderson4D.PermSum.CollapseRHS
+public import Anderson4D.PermSum.CollapseFactorial
+public import Anderson4D.PermSum.CollapseConstants
+public import Anderson4D.PermSum.CollapseCompositionCount
+public import Anderson4D.PermSum.CollapseBranchLedger
+
+@[expose] public section
 
 /-!
 # Final scalar ledger for the collapse induction

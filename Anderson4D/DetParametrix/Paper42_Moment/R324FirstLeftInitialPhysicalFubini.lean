@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftInitialPhysicalCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftInitialPhysicalCollapse
+
+@[expose] public section
 
 /-!
 # Complement independence and the first physical R-324 collapse
@@ -164,7 +168,7 @@ theorem assemble_leftPhysicalReconstruct_eq_of_not_shifted
       (leftMomentIndex_not_selected_of_not_mem
         e₀ hleft i hiB)
   unfold assemble r324LeftPhysicalTuple
-  simp only [dif_neg hzero, dif_neg hlast]
+  simp only [dite_eq_right hzero, dite_eq_right hlast]
   simpa only [i] using hcoord
 
 theorem r324FirstLeft_extractedShortcutParent_not_shifted
@@ -279,7 +283,7 @@ theorem r324FirstLeftExteriorGreenProduct_physicalReconstruct_eq
   intro edge _hedge
   by_cases hout :
       R324FirstLeftChainEdgeOutside e₀ hleft edge
-  · simp only [hout, if_true]
+  · simp only [hout, ite_true]
     have hparent :=
       assemble_leftPhysicalReconstruct_eq_of_not_shifted
         e₀ hleft vC t t' x y edge.castSucc hout.1
@@ -322,7 +326,7 @@ theorem r324FirstLeftExteriorGreenProduct_physicalReconstruct_eq
         rw [hshortcutParent, hchild]
       · rfl
     rw [horiginal, hshortcut]
-  · simp only [hout, if_false]
+  · simp only [hout, ite_false]
 
 theorem r324FirstLeftPredecessorVertex_not_shifted
     {m : ℕ} (e₀ : MomentContraction m)

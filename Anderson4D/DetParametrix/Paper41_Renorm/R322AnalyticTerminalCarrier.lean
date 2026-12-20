@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticEdgeState
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticEdgeState
+
+@[expose] public section
 
 /-!
 # The terminal carrier of the R-322 analytic schedule
@@ -26,7 +30,7 @@ theorem r322AnalyticTerminal_block_eq_activeCarrier
     (hterminal :
       terminal.1 = r322WholeEndpoint q hq) :
     terminal.2 = r322AnalyticActiveCarrier proper := by
-  letI : NeZero (2 * q) := ⟨by omega⟩
+  let : NeZero (2 * q) := ⟨by omega⟩
   have hblock :=
     r322AnalyticSchedule_step_block_eq_activeCarrier_inter_Icc
       κ proper [] terminal (by simpa using hschedule)

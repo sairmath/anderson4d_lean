@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyBracket
-import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhysicalBudget
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualIteration
-import Anderson4D.Main.DeterministicClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyBracket
+public import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhysicalBudget
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualIteration
+public import Anderson4D.Main.DeterministicClosure
+
+@[expose] public section
 
 /-!
 # Final hdet assembly: conditional closure of the deterministic moment bound

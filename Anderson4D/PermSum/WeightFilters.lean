@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Filtered-sum forms of the paper weights

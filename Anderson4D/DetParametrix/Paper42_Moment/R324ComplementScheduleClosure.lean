@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ComplementScheduleCore
-import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingEstimate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ComplementScheduleCore
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingEstimate
+
+@[expose] public section
 
 /-!
 # Closure of the order-two complement schedules

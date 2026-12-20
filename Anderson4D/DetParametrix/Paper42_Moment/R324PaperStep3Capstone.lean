@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperNestedIntegrable
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperNestedFactorization
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperProperHeadProvider
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperNestedIntegrable
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperNestedFactorization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperProperHeadProvider
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Step 3: nested-reduction handoff

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
+
+@[expose] public section
 
 /-!
 # Final deterministic closure for R-324

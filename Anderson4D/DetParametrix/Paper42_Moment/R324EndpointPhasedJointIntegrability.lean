@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324OrdinaryAlongDischarge
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalSeam
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324OrdinaryAlongDischarge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalSeam
+
+@[expose] public section
 
 /-!
 # Joint integrability for the retained-endpoint transport

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.MomentReduction
+module
+
+public import Anderson4D.DetParametrix.Core.MomentReduction
+
+@[expose] public section
 
 /-!
 # Physical fixed-signature fibers for R-324

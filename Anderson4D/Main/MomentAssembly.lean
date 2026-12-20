@@ -1,4 +1,8 @@
-import Anderson4D.Main.GaussianLimit
+module
+
+public import Anderson4D.Main.GaussianLimit
+
+@[expose] public section
 
 /-!
 # Algebraic moment assembly from Proposition 3.6
@@ -9,10 +13,8 @@ orders, odd total order vanishes, and even total order `m` contributes
 `(λ / (√2 π))^(m - 2)`.  Summing the even contributions is then an
 ordinary geometric series with ratio `λ² / (2π²)`.
 
-The coefficient table furnished by `Prop36` may depend on the
-truncation `B`.  This file deliberately makes no cross-truncation
-identification: that separate P-mom step requires uniqueness in (3.27)
-and positivity of the zero-mode four-point coefficient.
+The corrected input supplies one global coefficient table. The algebraic
+identities below also apply to any table with the same antidiagonal sums.
 -/
 
 set_option warningAsError true
@@ -45,10 +47,7 @@ def prop36EvenRatio (lam : ℝ) : ℝ :=
 def prop36EvenPartialSum (lam : ℝ) (N : ℕ) : ℝ :=
   ∑ n ∈ Finset.range N, prop36MomentBase lam ^ (2 * n)
 
-/-- The part of the existential data in `Prop36` needed for the
-algebraic assembly of (3.28).  It retains the bound clause as well as
-the literal positive-antidiagonal identity, so downstream code does not
-need to destruct the much larger eventual moment-factorization clause. -/
+/-- The algebraic data from Proposition 3.6 used to sum (3.28). -/
 structure Prop36AntidiagonalData (lam : ℝ) (B : ℕ) where
   coeff : ℕ → ℕ → ℝ
   constant : ℝ
@@ -73,11 +72,8 @@ def antidiagonalData
     coeff := hP36.coefficientTable B r
     constant := hP36.boundConstant
     constant_pos := hP36.boundConstant_pos
-    coeff_bound := (hP36.coefficientTable_spec B r).1
-    sum_identity := by
-      intro m hm
-      simpa only [positiveAntidiagonalSum, prop36MomentBase] using
-        (hP36.coefficientTable_spec B r).2.1 m hm
+    coeff_bound := hP36.corrected.coeff_bound_one
+    sum_identity := hP36.corrected.sum_identity
 
 /-- Every chosen truncation and family size in Proposition 3.6 supplies
 the exact algebraic data of (3.28). -/
@@ -99,14 +95,14 @@ theorem odd_sum_eq_zero
     {m : ℕ} (_hmB : m ≤ B) (hm2 : 2 ≤ m) (hm : Odd m) :
     positiveAntidiagonalSum data.coeff m = 0 := by
   rw [data.sum_identity m hm2,
-    if_neg (Nat.not_even_iff_odd.mpr hm)]
+    ite_eq_right (Nat.not_even_iff_odd.mpr hm)]
 
 /-- Literal even-total-order consequence of (3.28). -/
 theorem even_sum_eq_pow
     {m : ℕ} (_hmB : m ≤ B) (hm2 : 2 ≤ m) (hm : Even m) :
     positiveAntidiagonalSum data.coeff m =
       prop36MomentBase lam ^ (m - 2) := by
-  rw [data.sum_identity m hm2, if_pos hm]
+  rw [data.sum_identity m hm2, ite_eq_left hm]
 
 /-- At total order `2n+2`, the antidiagonal contribution has exponent
 exactly `2n`. -/

@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.IdentityCaseThreeSum
-import Anderson4D.Parametrix.IdentityHeadPaired
+module
+
+public import Anderson4D.Parametrix.IdentityCaseThreeSum
+public import Anderson4D.Parametrix.IdentityHeadPaired
+
+@[expose] public section
 
 /-!
 # The paired-head branch with a closed non-split prefix
@@ -583,7 +587,7 @@ theorem diffFactor_prefix_eq_headDeletedJ
       diffFactorJ (prefixWithLeftTuple ha xt)
         (hdSuccPair p) := by
   unfold diffFactor diffFactorJ
-  rw [dif_pos (by
+  rw [dite_eq_left (by
     simp only [hdSuccPair, Fin.val_succ]
     omega)]
   unfold eaPrefixPair prefixWithLeftTuple hdSuccPair
@@ -680,9 +684,9 @@ theorem chainProduct_appendPairingTo_properPrefix
           (prefixWithLeftTuple ha xt e.castSucc -
             prefixWithLeftTuple ha xt e.succ))
     by_cases he : e.val ∈ rvσ
-    · rw [if_pos he, if_pos (hprefixMem.mpr he)]
-    · rw [if_neg he,
-        if_neg (fun h => he (hprefixMem.mp h))]
+    · rw [ite_eq_left he, ite_eq_left (hprefixMem.mpr he)]
+    · rw [ite_eq_right he,
+        ite_eq_right (fun h => he (hprefixMem.mp h))]
       apply congrArg greenFn
       apply congrArg₂ (· - ·)
       · apply congrArg xt
@@ -749,10 +753,10 @@ theorem chainProduct_appendPairingTo_properPrefix
         e'.val ∈
           (extract τ).map
             (fun p => p.2.val + 1)
-    · rw [if_pos he,
-        if_pos (hsuffixMem.mpr he)]
-    · rw [if_neg he,
-        if_neg (fun h => he (hsuffixMem.mp h))]
+    · rw [ite_eq_left he,
+        ite_eq_left (hsuffixMem.mpr he)]
+    · rw [ite_eq_right he,
+        ite_eq_right (fun h => he (hsuffixMem.mp h))]
       apply congrArg greenFn
       apply congrArg₂ (· - ·)
       · apply congrArg xt
@@ -923,10 +927,10 @@ theorem headDeletedPrefixCore_mul_eta_eq_detJintegrand
         e.val ∈
           (extract d.pairing).map
             (fun p => p.2.val + 1)
-    · rw [if_pos he, if_pos ((hmem e).mpr he)]
-    · rw [if_neg he,
-        if_neg (fun h => he ((hmem e).mp h)),
-        dif_pos heNext]
+    · rw [ite_eq_left he, ite_eq_left ((hmem e).mpr he)]
+    · rw [ite_eq_right he,
+        ite_eq_right (fun h => he ((hmem e).mp h)),
+        dite_eq_left heNext]
       congr 2
   have hdiff :
       ((extract σ).map (diffFactorJ xt)).prod =
@@ -1576,7 +1580,7 @@ theorem caseThreeContractionInternal_suffix
         omega)
   rw [← hrep, Fin.insertNth_apply_succAbove]
 
-private def caseThreeContractionIndexCast
+def caseThreeContractionIndexCast
     (q r : ℕ) :
     Fin ((2 * q + r) + 1) ≃
       Fin (2 * q + 1 + r) :=
@@ -1589,7 +1593,7 @@ private theorem finCastEquiv_symm_val
   subst n
   rfl
 
-private def caseThreeContractionFullCastEquiv
+def caseThreeContractionFullCastEquiv
     (q r : ℕ) :
     (Fin (2 * q + 1 + r) → T4) ≃ᵐ
       (Fin ((2 * q + r) + 1) → T4) :=

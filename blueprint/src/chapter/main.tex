@@ -1,29 +1,41 @@
 \chapter{Layer L6: assembly}\label{ch:main}
 
-The external input, the limit law, the finite-mode reduction, and the
-conditional main theorem (paper \S3.4 Steps~2--3 and Theorem~1.1).
+Joint moment limits, the Gaussian law and convergence of finite mode families.
 
-\begin{proposition}[\textbf{External input}: moment factorization; paper
-  Prop.~3.6]\label{P-3.6}
-  \uses{D-para,I-torus,D-limit}
-  \lean{Anderson4D.Prop36, Anderson4D.Prop36Family}\leanok
-  \emph{Quoted by the paper from Gabriel--Rosati (arXiv:2602.22509,
-  Props.~3.9 and 3.12); stated in Lean in full and taken as a hypothesis
-  of the main theorem.}
-  Literal quantifier form (\texttt{PAPER\_MAP.md} remark~6): for every
-  \(B, r\) there exist \(\mathfrak{X}_B\) with
-  \(\lvert\mathfrak{X}_B(m_1,m_2)\rvert \le C(C\lambda)^{m_1+m_2-2}\)
-  for positive orders and (3.28), summed over \(m_1,m_2\ge1\), with
-  value \((\lambda/(\sqrt{2}\,\pi))^{m-2}\) for even \(m\le B\) and \(0\)
-  for odd \(m\le B\), such that for every positive-order mode family,
-  eventually in \(\varepsilon\), (3.26)--(3.27) hold uniformly over orders
-  \(m_j \le B\), with the literal (3.26) error
-  \(O(\lambda_\varepsilon^r/\lvert\log\varepsilon\rvert)\).  The public
-  \texttt{Prop36Family} interface is precisely the hypothesis
-  consumed by \texttt{main\_conditional}.  The interface also exposes the measurability of each coefficient and
-  integrability of every displayed finite product, implicit in the
-  paper's use of these expressions as moments.
+\begin{proposition}[Corrected moment limits for paper Prop.~3.6]\label{P-3.6}
+  \uses{P-36-moment,P-36-table,P-36-admissible,P-36-extract,D-limit}
+  \lean{Anderson4D.Prop36Corrected, Anderson4D.Prop36CorrectedFamily,
+    Anderson4D.prop36WickSum, Anderson4D.Prop36.wick_subtraction,
+    Anderson4D.Prop36.prop36CorrectedFamily_of_spatial,
+    Anderson4D.Prop36.Extract.prop36CorrectedFamily,
+    Anderson4D.Prop36.covariance_limit, Anderson4D.Prop36.wick_limit,
+    Anderson4D.Prop36.normalized_product_limit}\leanok
+  For each positive coupling a single table \(\mathfrak X\) satisfies
+  \(\lvert\mathfrak X(a,b)\rvert \le
+  (\lambda/(\sqrt{2}\pi))^{a+b-2}\) for positive orders.
+  Its sum over \(a+b=m\), \(a,b\ge1\), is
+  \((\lambda/(\sqrt{2}\pi))^{m-2}\) for even \(m\ge2\) and zero for
+  odd \(m\). For every fixed family of orders and modes the coefficients
+  are measurable and their product is integrable. After dividing each
+  coefficient by \(\lambda_\varepsilon\), the pair moments converge to
+  \(\mathfrak X(a,b)\widehat H\) and the difference between the joint
+  moment and its Wick sum tends to zero. This uses the limiting form of
+  (3.26)--(3.27). The printed rate in (3.26) fails for odd families.
 \end{proposition}
+\begin{proof}\leanok
+  Divide the expansion of \ref{P-36-moment} by \(\lambda_\varepsilon^r\).
+  Each diagram contributes \(\lambda^{N-r}L^{-(N-r)/2}I_\varepsilon(\Gamma)\)
+  in the notation of Chapter~\ref{ch:prop36}. Both this normalization and
+  the spatial integral factor over connected components. By
+  \ref{P-36-admissible} and \ref{P-36-extract}, each normalized component
+  is bounded and tends to zero unless it is an admissible pair of chains.
+  Summing the surviving two-chain limits gives exactly the table of
+  \ref{P-36-table}. In the Wick subtraction, each diagram has weight one
+  minus the number of full chain pairings compatible with its cross pairs.
+  A union of admissible two-chain components determines exactly one such
+  pairing, so its weight is zero. The other contributions vanish in the
+  limit and the number of diagrams is finite.
+\end{proof}
 
 \begin{definition}[Limit law; paper (1.3), (3.25), (3.28)]\label{D-limit}
   \uses{I-green,I-torus}
@@ -37,9 +49,9 @@ conditional main theorem (paper \S3.4 Steps~2--3 and Theorem~1.1).
   \mathrm{d}z\); the centered Gaussian law on the realification
   \(\mathbb{R}^{2s}\) of the chosen modes, with the full real covariance
   determined by \(\frac{2\pi^2}{2\pi^2-\lambda^2}\widehat H\) on mode
-  pairs (conjugate modes supplying the pseudo-covariance); positive
-  semidefiniteness and existence for \(\lambda^2 < 2\pi^2\); junk law
-  otherwise.
+  pairs (negating the second mode supplies the conjugated covariance); positive
+  semidefiniteness and existence for \(\lambda^2 < 2\pi^2\). The definition
+  uses a point mass at zero outside this range.
 \end{definition}
 
 \begin{lemma}[Finite-mode reduction; paper \S3.4 Step~2]\label{P-red}
@@ -67,9 +79,8 @@ conditional main theorem (paper \S3.4 Steps~2--3 and Theorem~1.1).
     Anderson4D.tsum_prop36EvenTerms_eq_limitPrefactor}\leanok
   Truncation \(\mathcal{Q}_{B,\varepsilon}\); joint moments converge to
   Gaussian moments ((3.36)--(3.37)) with the mode family closed under
-  negation; invoking Proposition~3.6 at order bound \(2B\) makes (3.28)
-  determine the aggregate pair covariance of
-  \(\mathcal Q_{B,\varepsilon}\) without a cross-truncation choice; the
+  negation. The antidiagonals up to total order \(B\) are complete,
+  and the coefficient bound controls the remaining corner in the
   \(B \to \infty\) geometric summation \(\mathfrak{X}_B \to
   \frac{2\pi^2}{2\pi^2-\lambda^2}\) ((3.38)--(3.39)).
 \end{lemma}
@@ -81,16 +92,43 @@ conditional main theorem (paper \S3.4 Steps~2--3 and Theorem~1.1).
   prefactor.
 \end{proof}
 
-\begin{theorem}[Conditional main theorem; paper Thm.~1.1]\label{T-1.1}
-  \uses{P-red,P-mom,P-3.6}
+\begin{theorem}[Finite-mode convergence in law, paper Thm.~1.1]\label{T-1.1}
+  \uses{P-red,P-mom,P-3.6,I-weakconv}
   \lean{Anderson4D.MainStatement,
     Anderson4D.MainConditional,
     Anderson4D.main_conditional,
-    Anderson4D.main_conditional_law}\leanok
-  Assuming \ref{P-3.6}: for every cutoff \(\rho\) there is
-  \(\lambda_0(\rho) > 0\) such that for all \(\lambda \in (0,\lambda_0)\)
+    Anderson4D.MainLawStatement, Anderson4D.main_law}\leanok
+  For every noise model \(M\) and cutoff \(\rho\) there is
+  \(\lambda_0(M,\rho)>0\) such that for all \(\lambda\in(0,\lambda_0)\)
   and every finite family of modes, the vectors
   \(\big(\widehat{\mathcal{H}_\varepsilon}(\alpha_j,\beta_j)\big)_j\)
   converge in distribution, as \(\varepsilon \to 0^+\), to the Gaussian
   limit law of \ref{D-limit}.
 \end{theorem}
+\begin{proof}\leanok
+  Combine \ref{P-red} and \ref{P-mom} and apply the continuity theorem
+  for characteristic functions to the real and imaginary coordinates.
+  The moment premise is discharged by \ref{P-3.6}.
+\end{proof}
+
+\begin{corollary}[Zero inverse on singular samples, paper (1.2)]\label{I-36-paper}
+  \uses{D-para,P-L2,T-1.1,I-weakconv}
+  \lean{Anderson4D.singular_probability_bound,
+    Anderson4D.paperFredholmFiniteModeLaw,
+    Anderson4D.main_law_paper_convention}\leanok
+  For each model and cutoff, for all sufficiently small positive
+  \(\lambda\) and then sufficiently small positive \(\varepsilon\),
+  the probability that \(1-K_\varepsilon\) fails to be invertible
+  is at most \(2\varepsilon^2\). The limit in \ref{T-1.1} also holds
+  when \(G_\varepsilon\) is set to zero on this event before subtracting
+  the free Green operator.
+\end{corollary}
+\begin{proof}\leanok
+  On the good event of \ref{P-L2}, the Fredholm operator is invertible
+  up to a null set. Its failure probability is thus bounded by the
+  probability of the exceptional set. The two mode vectors agree on
+  invertible samples, so for every bounded continuous real test function
+  \(f\) their expectations of \(f\) differ by at most
+  \(4\|f\|_\infty\varepsilon^2\). Taking the smaller of the two coupling
+  thresholds gives the same weak limit for every finite mode family.
+\end{proof}

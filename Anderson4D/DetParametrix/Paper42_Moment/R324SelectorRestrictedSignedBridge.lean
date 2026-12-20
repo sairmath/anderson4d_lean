@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellEndpointFactorization
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedOpenEdgeIntegration
-import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedMarkedPhysicalBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellEndpointFactorization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedOpenEdgeIntegration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedMarkedPhysicalBridge
+
+@[expose] public section
 
 /-!
 # Exact signed factorization on a canonical selector fibre

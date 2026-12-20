@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedResidualFubini
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedResidualFubini
+
+@[expose] public section
 
 /-!
 # Joint-integrability adapter for the R-324 endpoint bridge

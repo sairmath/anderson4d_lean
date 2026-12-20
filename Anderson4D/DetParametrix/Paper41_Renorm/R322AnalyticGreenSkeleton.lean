@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticSchedule
-import Anderson4D.DetParametrix.Paper41_Renorm.R322BlockIntegrand
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticSchedule
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322BlockIntegrand
+
+@[expose] public section
 
 /-!
 # Reordering the signed R-322 Green skeleton
@@ -82,11 +86,11 @@ theorem r322AnalyticGreenSkeleton_eq_renormalized
   · have hm' :
         e.val ∈ ((extract κ).map fun p => p.2.val) :=
       hmem.mp hm
-    simp only [hm, hm', if_true]
+    simp only [hm, hm', ite_true]
   · have hm' :
         e.val ∉ ((extract κ).map fun p => p.2.val) := by
       exact fun h => hm (hmem.mpr h)
-    simp only [hm, hm', if_false]
+    simp only [hm, hm', ite_false]
 
 end
 

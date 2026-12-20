@@ -4,13 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b6fb8">
-    <meta name="description" content="A Lean 4 formalization of the conditional main theorem in Deng and Shen's four-dimensional Anderson model.">
+    <meta name="description" content="A Lean 4 formalization of the finite-mode theorem in Deng and Shen's four-dimensional Anderson model.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="anderson4d — Lean 4 formalization">
-    <meta property="og:description" content="Conditional Theorem 1.1, connected from the paper to the blueprint and Lean-checked source.">
+    <meta property="og:description" content="An unconditional Lean proof of Deng and Shen’s Theorem 1.1 for finite families of Fourier modes.">
     <meta property="og:url" content="https://sairmath.github.io/anderson4d_lean/">
-    <meta property="og:image" content="https://sairmath.github.io/anderson4d_lean/og.png">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <title>anderson4d — Lean 4 formalization</title>
     <link rel="stylesheet" href="styles.css?v=2">
   </head>
@@ -29,7 +28,7 @@
         <p class="eyebrow">Lean 4 + mathlib</p>
         <h1>The four-dimensional Anderson model</h1>
         <p class="lede">
-          A conditional formalization of Deng&ndash;Shen Theorem&nbsp;1.1, with the
+          A finite-mode formalization of Deng&ndash;Shen Theorem&nbsp;1.1, with the
           mathematical argument linked directly to its blueprint and checked Lean source.
         </p>
 
@@ -41,10 +40,10 @@
         </nav>
 
         <div class="status-line" aria-label="Formalization status">
-          <strong><span aria-hidden="true"></span> Conditional scope complete</strong>
-          <span>53 blueprint nodes</span>
-          <span>167 checked declarations</span>
-          <span>0 project sorrys</span>
+          <strong><span aria-hidden="true"></span> Unconditional finite-mode theorem</strong>
+          <span>59 blueprint nodes</span>
+          <span>Lean-checked blueprint</span>
+          <span>Lean 4.37.0</span>
         </div>
       </div>
     </header>
@@ -56,7 +55,7 @@
             <p class="eyebrow">Start here</p>
             <h2 id="proof-title">The proof at a glance</h2>
           </div>
-          <p>Read left to right. Every stage opens its exact blueprint node; the full graph records all 53 nodes and 103 dependency edges.</p>
+          <p>Read left to right. Every stage opens its exact blueprint node; the full graph records all 59 nodes and 123 dependency edges.</p>
         </div>
 
         <div class="proof-rail" aria-label="Compact dependency path to Theorem 1.1">
@@ -73,23 +72,23 @@
 
         <div class="external-input">
           <span class="external-mark" aria-hidden="true">+</span>
-          <p><strong>External input P-3.6:</strong> the uniform Gabriel&ndash;Rosati estimate enters only at the final probabilistic assembly, as an explicit theorem hypothesis rather than a Lean axiom.</p>
-          <a href="docs/find/#doc/Anderson4D.Prop36Family">Lean declaration <span aria-hidden="true">&rarr;</span></a>
+          <p><strong>Proposition 3.6.</strong> The proof derives the normalized Wick and covariance limits for the same regularization as the main theorem.</p>
+          <a href="docs/find/#doc/Anderson4D.Prop36.Extract.prop36CorrectedFamily">Lean declaration <span aria-hidden="true">&rarr;</span></a>
         </div>
 
         <div class="wide-actions">
-          <a class="button primary" href="blueprint/dep_graph_document.html">Open the full 53-node DAG</a>
+          <a class="button primary" href="blueprint/dep_graph_document.html">Open the full 59-node DAG</a>
           <a class="button secondary" href="blueprint/">Read the mathematical blueprint</a>
         </div>
       </section>
 
       <section class="theorem-section" id="main-theorem" aria-labelledby="theorem-title">
         <div class="theorem-heading">
-          <div><p class="eyebrow">Conditional Theorem 1.1</p><h2 id="theorem-title">The public capstone</h2></div>
-          <code>Prop36Family M rho &rarr; MainLawStatement M rho</code>
+          <div><p class="eyebrow">Finite-mode Theorem 1.1</p><h2 id="theorem-title">Joint convergence in law</h2></div>
+          <code>∀ M ρ, MainLawStatement M ρ</code>
         </div>
         <p class="theorem-copy">
-          For each fixed noise model and cutoff satisfying the external hypothesis,
+          For each fixed noise model and cutoff,
           there is a positive coupling threshold below which every finite family of
           Fourier modes converges in distribution to the stated centered Gaussian
           limit. Lean records joint convergence through characteristic functions and derives the finite-vector form.
@@ -97,8 +96,8 @@
         <div class="theorem-links" aria-label="Theorem 1.1 links">
           <a href="https://arxiv.org/pdf/2607.10105v1#page=1" target="_blank" rel="noopener"><span>Paper statement</span><strong>Theorem 1.1</strong></a>
           <a href="blueprint/ch-main.html#T-1.1"><span>Blueprint node</span><strong>T-1.1</strong></a>
-          <a href="docs/find/#doc/Anderson4D.main_conditional_law"><span>Lean declaration</span><strong>main_conditional_law</strong></a>
-          <a href="https://github.com/sairmath/anderson4d_lean/blob/main/Anderson4D/Main/Final.lean#L59" target="_blank" rel="noopener"><span>Checked source</span><strong>Final.lean</strong></a>
+          <a href="docs/find/#doc/Anderson4D.main_law"><span>Lean declaration</span><strong>main_law</strong></a>
+          <a href="https://github.com/sairmath/anderson4d_lean/blob/main/Anderson4D/Main/Final.lean#L71" target="_blank" rel="noopener"><span>Checked source</span><strong>Final.lean</strong></a>
         </div>
       </section>
 
@@ -109,8 +108,8 @@
         </div>
 
         <div class="results-list">
-          <article class="result-row result-main"><div><span class="result-label">Theorem 1.1</span><h3>Conditional convergence in law</h3></div><p>Finite Fourier-mode families converge to the explicit Gaussian limit.</p><div class="result-links"><a href="blueprint/ch-main.html#T-1.1">Blueprint</a><a href="docs/find/#doc/Anderson4D.main_conditional_law">Lean</a></div></article>
-          <article class="result-row result-external"><div><span class="result-label">Proposition 3.6</span><h3>Explicit external hypothesis</h3></div><p>The uniform family estimate quoted from Gabriel&ndash;Rosati.</p><div class="result-links"><a href="blueprint/ch-main.html#P-3.6">Blueprint</a><a href="docs/find/#doc/Anderson4D.Prop36Family">Lean</a></div></article>
+          <article class="result-row result-main"><div><span class="result-label">Theorem 1.1</span><h3>Joint convergence in law</h3></div><p>Finite Fourier-mode families converge to the explicit Gaussian limit.</p><div class="result-links"><a href="blueprint/ch-main.html#T-1.1">Blueprint</a><a href="docs/find/#doc/Anderson4D.main_law">Lean</a></div></article>
+          <article class="result-row result-external"><div><span class="result-label">Proposition 3.6</span><h3>Normalized moments</h3></div><p>Diagram estimates give the corrected Wick and covariance limits.</p><div class="result-links"><a href="blueprint/ch-main.html#P-3.6">Blueprint</a><a href="docs/find/#doc/Anderson4D.Prop36.Extract.prop36CorrectedFamily">Lean</a></div></article>
           <article class="result-row"><div><span class="result-label">Proposition 4.1</span><h3>Primitive continuum estimate</h3></div><p>The analytic engine for singular kernel bounds.</p><div class="result-links"><a href="blueprint/ch-continuum.html#P-4.1">Blueprint</a><a href="docs/find/#doc/Anderson4D.proposition41">Lean</a></div></article>
           <article class="result-row"><div><span class="result-label">Proposition 5.6</span><h3>Hepp-tree volume bound</h3></div><p>Controls the combinatorial volume assigned to each tree.</p><div class="result-links"><a href="blueprint/ch-hepp.html#P-5.6">Blueprint</a><a href="docs/find/#doc/Anderson4D.volume_estimate">Lean</a></div></article>
           <article class="result-row"><div><span class="result-label">Proposition 5.7</span><h3>Permutation-sum estimate</h3></div><p>Bounds the structured sum over words and permutations.</p><div class="result-links"><a href="blueprint/ch-permsum.html#P-5.7">Blueprint</a><a href="docs/find/#doc/Anderson4D.permSum_estimate">Lean</a></div></article>
@@ -123,7 +122,8 @@
       <section class="provenance" aria-label="Authorship, citation, and license">
         <div><p class="eyebrow">Provenance</p><h2>Built to be inspected.</h2></div>
         <div>
-          <p>Formalization authors: <strong>Yu Deng</strong>, <strong>Hao Shen</strong>, and <strong>sairmath</strong>.</p>
+          <p><strong>Peter Liang</strong> is the author and maintainer of this formalization. He directed the AI agents that wrote the Lean code. He did not write or review the proofs line by line.</p>
+          <p>The <a href="https://github.com/sairmath/anderson4d_lean/blob/main/formalization.yaml" target="_blank" rel="noopener">automation and review record</a> describes the agents’ roles and the scope of the formal statement.</p>
           <p>Based on <a href="https://arxiv.org/abs/2607.10105" target="_blank" rel="noopener">Deng&ndash;Shen, “The four-dimensional Anderson model: a case study for critical SPDEs”</a>.</p>
           <p>See <a href="https://github.com/sairmath/anderson4d_lean/blob/main/CITATION.cff" target="_blank" rel="noopener">citation metadata</a> and the <a href="https://github.com/sairmath/anderson4d_lean/blob/main/LICENSE" target="_blank" rel="noopener">Apache License 2.0</a>.</p>
         </div>

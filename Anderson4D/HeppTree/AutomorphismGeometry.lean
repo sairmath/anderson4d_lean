@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.Automorphism
-import Anderson4D.HeppTree.RealizedSets
+module
+
+public import Anderson4D.HeppTree.Automorphism
+public import Anderson4D.HeppTree.RealizedSets
+
+@[expose] public section
 
 /-!
 # Geometric invariance under Hepp-tree automorphisms
@@ -66,7 +70,7 @@ theorem isAncestor_of_prefix {t : PlaneTree} (v w : VPos t)
     (hpre : v.1 <+: w.1) : IsAncestor v w := by
   generalize hn : w.1.length = n
   induction n using Nat.strong_induction_on generalizing w with
-  | h n ih =>
+  | ind n ih =>
       by_cases hvw : v = w
       · subst w
         exact IsAncestor.refl v

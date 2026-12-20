@@ -1,8 +1,12 @@
-import Anderson4D.Parametrix.Random
-import Anderson4D.Probability.NoiseRegularity
-import Anderson4D.Continuum.FourPointFourier
-import Anderson4D.DetParametrix.Core.MeasurableAssembly
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Anderson4D.Parametrix.Random
+public import Anderson4D.Probability.NoiseRegularity
+public import Anderson4D.Continuum.FourPointFourier
+public import Anderson4D.DetParametrix.Core.MeasurableAssembly
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-!
 # Measurability of random parametrix coefficients

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticEdgeState
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleLedger
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticEdgeState
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleLedger
+
+@[expose] public section
 
 /-! # One carrier-relative proper collapse for R-322
 

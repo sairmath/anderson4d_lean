@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityAmbient
+module
+
+public import Anderson4D.Parametrix.IdentityAmbient
+
+@[expose] public section
 
 /-!
 # Summing the case-(3) parametrix identity

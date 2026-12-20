@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseWords
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.PermSum.CollapseWords
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Predicate transport for the Proposition 5.9 word collapse
@@ -244,7 +248,7 @@ theorem markerCount_eq_one_decompose (s : List (Unit ⊕ B))
       cases x with
       | inl u =>
           have htail : markerCount s = 0 := by
-            simpa [markerCount] using h
+            simpa [markerCount, List.countP_cons] using h
           obtain ⟨post, hpost⟩ :=
             (markerCount_eq_zero_iff_exists_map_inr s).mp htail
           cases u

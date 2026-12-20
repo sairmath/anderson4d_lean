@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleSetup
-import Anderson4D.Combinatorics.SequenceCount
+module
+
+public import Anderson4D.PermSum.SingleScaleSetup
+public import Anderson4D.Combinatorics.SequenceCount
+
+@[expose] public section
 
 /-!
 # The outer `P`-word gain in the single-scale estimate

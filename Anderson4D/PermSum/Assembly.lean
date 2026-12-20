@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Main
+module
+
+public import Anderson4D.PermSum.Main
+
+@[expose] public section
 
 /-!
 # Lattice-level assembly after Proposition 5.7
@@ -50,7 +54,7 @@ theorem sum_dyadicAssignmentWeight_le
     (∏ i : ι, ∑ j : Fin L,
         if i ∈ free then 1 else (1 / 2 : ℝ) ^ j.val) ≤
         ∏ i : ι, if i ∈ free then (L : ℝ) else 2 := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _
         apply Finset.sum_nonneg
         intro j _

@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.PairingHeadCases
-import Anderson4D.Parametrix.WickAtBridge
+module
+
+public import Anderson4D.Combinatorics.PairingHeadCases
+public import Anderson4D.Parametrix.WickAtBridge
+
+@[expose] public section
 
 /-!
 # Dependency-closed pairing collapse for Proposition 3.4

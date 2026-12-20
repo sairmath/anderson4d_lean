@@ -1,4 +1,16 @@
-import Anderson4D.Parametrix.IdentityIntegration
+module
+
+public import Anderson4D.Parametrix.IdentityIntegration
+
+@[expose] public section
+
+/-!
+# Ambient coordinates in the third case of the parametrix identity
+
+Inserting the two endpoints of the paired prefix gives a measure-preserving
+change of variables. Reindexing the integral identifies its ambient term
+with the random kernel and separates the correction in the joint term.
+-/
 
 set_option warningAsError true
 set_option autoImplicit false
@@ -163,13 +175,13 @@ private theorem fin_equivCast_symm_val
   subst n
   rfl
 
-private def caseThreeIndexCast
+def caseThreeIndexCast
     (q r : ℕ) :
     Fin ((2 * q + r) + 2) ≃
       Fin (2 * (q + 1) + r) :=
   Equiv.cast (congrArg Fin (by omega))
 
-private def caseThreeFullCastEquiv
+def caseThreeFullCastEquiv
     (q r : ℕ) :
     (Fin (2 * (q + 1) + r) → T4) ≃ᵐ
       (Fin ((2 * q + r) + 2) → T4) :=
@@ -177,14 +189,14 @@ private def caseThreeFullCastEquiv
     (fun _ : Fin (2 * (q + 1) + r) => T4)
     (caseThreeIndexCast q r)).symm
 
-private def caseThreeFirstEquiv
+def caseThreeFirstEquiv
     (q r : ℕ) :
     (Fin ((2 * q + r) + 2) → T4) ≃ᵐ
       T4 × (Fin ((2 * q + r) + 1) → T4) :=
   MeasurableEquiv.piFinSuccAbove
     (fun _ : Fin ((2 * q + r + 1) + 1) => T4) 0
 
-private def caseThreeSecondEquiv
+def caseThreeSecondEquiv
     (q r : ℕ) :
     (Fin ((2 * q + r) + 1) → T4) ≃ᵐ
       T4 × (Fin (2 * q + r) → T4) :=

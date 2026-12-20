@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticEdgeCertificate
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticIterationClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticEdgeCertificate
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticIterationClosure
+
+@[expose] public section
 
 /-!
 # Actual primitive certificates for production R-322

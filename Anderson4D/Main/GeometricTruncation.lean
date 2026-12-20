@@ -1,4 +1,8 @@
-import Anderson4D.Main.TruncationGlue
+module
+
+public import Anderson4D.Main.TruncationGlue
+
+@[expose] public section
 
 /-!
 # Geometric closure of the moving parametrix tail

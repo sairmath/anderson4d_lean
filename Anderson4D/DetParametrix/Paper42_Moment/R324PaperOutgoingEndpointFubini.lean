@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointReuse
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingHeadGapReindex
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseAIndependence
-import Anderson4D.DetParametrix.Paper42_Moment.R324DriverRootInstantiation
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointReuse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingHeadGapReindex
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseAIndependence
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DriverRootInstantiation
+
+@[expose] public section
 
 /-!
 # Paper Step 4(A): outgoing-gap Fubini and endpoint-free outer factor
@@ -457,7 +461,7 @@ theorem incomingErasedHeadOuterFactor_eq_of_outgoing_endpoint
             hactive x y' (data.terminalPost.reconstruct v)
               hedgeErased).symm
   · unfold R324WithinHalfResidualPrefix.residualChainEdgeFactor
-    rw [if_neg hedgeActive, if_neg hedgeActive]
+    rw [ite_eq_right hedgeActive, ite_eq_right hedgeActive]
 
 /-- The complete coefficient/phase/exterior factor held fixed during the
 outgoing terminal's primitive and endpoint integrations. -/

@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.RealizationData
-import Anderson4D.HeppTree.Admissible
+module
+
+public import Anderson4D.HeppTree.RealizationData
+public import Anderson4D.HeppTree.Admissible
+
+@[expose] public section
 
 /-!
 # Finite realization sets for a fixed marked Hepp tree

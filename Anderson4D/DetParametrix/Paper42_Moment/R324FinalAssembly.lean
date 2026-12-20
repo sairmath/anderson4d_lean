@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedFinalClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedFinalClosure
+
+@[expose] public section
 
 /-!
 # Final assembly of the R-324 deterministic moment bound

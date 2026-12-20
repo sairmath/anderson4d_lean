@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.Admissible
-import Anderson4D.HeppTree.ValidParent
+module
+
+public import Anderson4D.HeppTree.Admissible
+public import Anderson4D.HeppTree.ValidParent
+
+@[expose] public section
 
 /-! # Simple and compound leaves: paper Def 5.8 and (5.30)–(5.31). -/
 namespace Anderson4D
@@ -26,7 +30,7 @@ def gammaInf {t : PlaneTree} (mu : Multiplicities t) (v : VPos t) : ℕ :=
 theorem simple_union_compound (t : PlaneTree) (C : Finset (VPos t)) :
     simpleLeaves t C ∪ compoundLeaves t C = Leaves t := by
   ext v
-  by_cases hv : v ∈ C <;> simp [simpleLeaves, compoundLeaves, hv]
+  by_cases hv : v ∈ C <;> simp [simpleLeaves, compoundLeaves]
 theorem disjoint_simple_compound (t : PlaneTree) (C : Finset (VPos t)) :
     Disjoint (simpleLeaves t C) (compoundLeaves t C) := by
   exact Finset.disjoint_left.mpr fun x hs hc =>
@@ -219,7 +223,7 @@ theorem nonroot_branch_product {t : PlaneTree}
         N p ^ (if p = rootV t then (0 : ℤ) else 2) := by
   rw [← Finset.prod_erase_mul (BranchNodes t)
     (fun p => N p ^ (if p = rootV t then (0 : ℤ) else 2)) hroot]
-  simp only [if_pos, zpow_zero, mul_one]
+  simp only [ite_eq_left, zpow_zero, mul_one]
   apply Finset.prod_congr rfl
   intro v hv
   simp [(Finset.mem_erase.mp hv).1]

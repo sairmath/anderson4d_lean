@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.CellChainComplete
-import Anderson4D.Continuum.SingularConv
+module
+
+public import Anderson4D.Continuum.CellChainComplete
+public import Anderson4D.Continuum.SingularConv
+
+@[expose] public section
 
 /-!
 # Critical logarithmic weight on the four-torus

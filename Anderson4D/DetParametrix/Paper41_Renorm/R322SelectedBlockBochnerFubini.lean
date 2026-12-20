@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockFubiniClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockFubiniClosure
+
+@[expose] public section
 
 /-!
 # Bochner-valued selected-block Fubini for R-322/R-324

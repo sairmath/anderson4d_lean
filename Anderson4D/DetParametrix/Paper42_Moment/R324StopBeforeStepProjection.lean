@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStopTraceAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStopTraceAssembly
+
+@[expose] public section
 
 /-!
 # Coordinate projection to an arbitrary R-324 stopping step
@@ -100,7 +104,7 @@ theorem stopProjection_apply
             (current.postSurvivingCoordinate
               head tail hremaining
               (next.stopCoordinateEmbedding i))
-      rw [ih]
+      erw [ih]
       exact
         current.splitSurvivingPiMeasurableEquiv_apply_snd
           head tail hremaining v

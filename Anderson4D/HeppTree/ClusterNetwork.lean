@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.ClusterCover
-import Anderson4D.HeppTree.ClusterDiameter
-import Mathlib.Combinatorics.SimpleGraph.Sum
+module
+
+public import Anderson4D.HeppTree.ClusterCover
+public import Anderson4D.HeppTree.ClusterDiameter
+public import Mathlib.Combinatorics.SimpleGraph.Sum
+
+@[expose] public section
 
 /-!
 # Recursive connecting networks for admissible Hepp clusters
@@ -157,7 +161,7 @@ private theorem cn_childLinkGraph_connected
     omega
   have hcne : (childrenOf v).Nonempty :=
     Finset.card_pos.mp hcount
-  letI : Nonempty (ClusterChild v) :=
+  let : Nonempty (ClusterChild v) :=
     ⟨⟨hcne.choose, hcne.choose_spec⟩⟩
   refine ⟨?_⟩
   intro c d
@@ -293,7 +297,7 @@ private noncomputable def cn_liftedBridgeEdge
   s(⟨w.l, cn_leaf_under_parent_of_under_child w.c.2 w.l_mem⟩,
     ⟨w.r, cn_leaf_under_parent_of_under_child w.d.2 w.r_mem⟩)
 
-private theorem cn_clusterLeafDistance_symm
+theorem cn_clusterLeafDistance_symm
     {t : PlaneTree}
     (z : {l // l ∈ Leaves t} → Fin 4 → ℤ) (v : VPos t)
     (a b : ClusterLeafAt v) :
@@ -628,7 +632,7 @@ private theorem cn_isPos_append_singleton {t : PlaneTree} {p : Pos}
   | cons a p ih =>
       obtain ⟨cs⟩ := t
       obtain ⟨ha, hp'⟩ := isPos_cons_iff.mp hp
-      rw [childCount, dif_pos ha] at hi
+      rw [childCount, dite_eq_left ha] at hi
       rw [List.cons_append, isPos_cons_iff]
       exact ⟨ha, ih hp' hi⟩
 
@@ -646,8 +650,7 @@ private theorem cn_lt_childCount_of_isPos_append
       obtain ⟨ha, hp'⟩ := isPos_cons_iff.mp hp
       have hi' : IsPos cs[a] (p ++ [i]) := by
         convert (isPos_cons_iff.mp hi).2 using 1
-        simp
-      rw [childCount, dif_pos ha]
+      rw [childCount, dite_eq_left ha]
       exact ih hp' hi'
 
 private def cn_childAt {t : PlaneTree} (v : VPos t)
@@ -708,7 +711,7 @@ private theorem cn_branchNetwork_connected
   let c₀ : ClusterChild v :=
     ⟨cn_childAt v i₀, cn_childAt_mem_childrenOf v i₀⟩
   let a₀ : ClusterLeafAt c₀.1 := (N c₀).connected.nonempty.some
-  letI : Nonempty (ClusterLeafAt v) :=
+  let : Nonempty (ClusterLeafAt v) :=
     ⟨cn_childLeafEmbedding c₀ a₀⟩
   refine ⟨?_⟩
   intro a b
@@ -925,8 +928,8 @@ private theorem cn_exists_leafNetwork
   let lv : {w // w ∈ Leaves t} := ⟨v, hvleaf⟩
   have hlv : lv ∈ leavesUnder v :=
     self_mem_leavesUnder v hvleaf
-  letI : Nonempty (ClusterLeafAt v) := ⟨⟨lv, hlv⟩⟩
-  letI : Subsingleton (ClusterLeafAt v) :=
+  let : Nonempty (ClusterLeafAt v) := ⟨⟨lv, hlv⟩⟩
+  let : Subsingleton (ClusterLeafAt v) :=
     ⟨by
       intro a b
       apply Subtype.ext
@@ -1003,7 +1006,7 @@ private theorem cn_finiteMetricNetwork_aux
           (cn_clusterLeafDistance_symm z v) P ≤
             tildeScale Nm v := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
       intro v hk
       by_cases hzero : childCount t v.1 = 0
       · exact cn_exists_leafNetwork hzero

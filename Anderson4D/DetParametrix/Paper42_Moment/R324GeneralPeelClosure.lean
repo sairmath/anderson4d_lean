@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324GeneralPeelInterface
-import Anderson4D.DetParametrix.Paper42_Moment.R324GeneralPeelOrderOne
-import Anderson4D.DetParametrix.Paper42_Moment.R324ComplementScheduleClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GeneralPeelInterface
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GeneralPeelOrderOne
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ComplementScheduleClosure
+
+@[expose] public section
 
 /-!
 # Closure of the general peel ledger at the proved orders

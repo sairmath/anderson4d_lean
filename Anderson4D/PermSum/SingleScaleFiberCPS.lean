@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleArrangementFubini
-import Anderson4D.PermSum.SingleScaleKernelSchedule
+module
+
+public import Anderson4D.PermSum.SingleScaleArrangementFubini
+public import Anderson4D.PermSum.SingleScaleKernelSchedule
+
+@[expose] public section
 
 /-!
 # Fixed-fiber Fubini to the shared-state CPS eliminator
@@ -210,7 +214,7 @@ theorem nxParityScheduleClassList_markFirstSkippedPairsRough
               rw [ih]
           | pair p =>
               by_cases h : nxPairBlockTouchesSkip p
-              · simp only [markFirstSkippedPairsRough, h, if_true]
+              · simp only [markFirstSkippedPairsRough, h, ite_true]
                 change
                   [p.left.1, p.right.1] ++
                       nxParityScheduleClassList
@@ -751,7 +755,7 @@ theorem classifiedTupleSum_nxParityScheduleKernel
       | single a skipped =>
           simp only [nxParityScheduleArity,
             nxParityScheduleClasses]
-          rw [classifiedTupleSum_succ]
+          erw [classifiedTupleSum_succ]
           rw [classifiedAvailableValues_labeledCopyNXClass]
           simp only [nxParityScheduleKernel, finTupleHead_cons,
             Fin.cons_zero, Fin.tail_cons,
@@ -763,7 +767,7 @@ theorem classifiedTupleSum_nxParityScheduleKernel
       | pair p =>
           simp only [nxParityScheduleArity,
             nxParityScheduleClasses]
-          rw [classifiedTupleSum_succ_succ]
+          erw [classifiedTupleSum_succ_succ]
           rw [classifiedAvailableValues_labeledCopyNXClass]
           simp only [nxParityScheduleKernel, finTupleHead_cons,
             Fin.cons_zero, Fin.tail_cons,
@@ -780,7 +784,7 @@ theorem classifiedTupleSum_nxParityScheduleKernel
       | roughPair p =>
           simp only [nxParityScheduleArity,
             nxParityScheduleClasses]
-          rw [classifiedTupleSum_succ_succ]
+          erw [classifiedTupleSum_succ_succ]
           rw [classifiedAvailableValues_labeledCopyNXClass]
           simp only [nxParityScheduleKernel, finTupleHead_cons,
             Fin.cons_zero, Fin.tail_cons,
@@ -826,7 +830,7 @@ theorem classifiedTupleSum_nxAnchoredScheduleKernel
       | single a skipped =>
           simp only [List.cons_append, nxParityScheduleArity,
             nxParityScheduleClasses]
-          rw [classifiedTupleSum_succ]
+          erw [classifiedTupleSum_succ]
           rw [classifiedAvailableValues_labeledCopyNXClass]
           simp only [nxAnchoredScheduleKernel, finTupleHead_cons,
             Fin.cons_zero, Fin.tail_cons,
@@ -838,7 +842,7 @@ theorem classifiedTupleSum_nxAnchoredScheduleKernel
       | pair p =>
           simp only [List.cons_append, nxParityScheduleArity,
             nxParityScheduleClasses]
-          rw [classifiedTupleSum_succ_succ]
+          erw [classifiedTupleSum_succ_succ]
           rw [classifiedAvailableValues_labeledCopyNXClass]
           simp only [nxAnchoredScheduleKernel, finTupleHead_cons,
             Fin.cons_zero, Fin.tail_cons,
@@ -855,7 +859,7 @@ theorem classifiedTupleSum_nxAnchoredScheduleKernel
       | roughPair p =>
           simp only [List.cons_append, nxParityScheduleArity,
             nxParityScheduleClasses]
-          rw [classifiedTupleSum_succ_succ]
+          erw [classifiedTupleSum_succ_succ]
           rw [classifiedAvailableValues_labeledCopyNXClass]
           simp only [nxAnchoredScheduleKernel, finTupleHead_cons,
             Fin.cons_zero, Fin.tail_cons,

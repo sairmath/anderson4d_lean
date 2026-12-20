@@ -1,10 +1,14 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalTraceFourierBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhaseAnchorGeometry
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingHeadGapReindex
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseATerminalBlockUpdate
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAProperBlockUpdate
-import Anderson4D.DetParametrix.Paper42_Moment.R324Step4CosineLoss
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalTraceFourierBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhaseAnchorGeometry
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingHeadGapReindex
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseATerminalBlockUpdate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAProperBlockUpdate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324Step4CosineLoss
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+
+@[expose] public section
 
 /-!
 # The first Step-4 unit after an incoming exceptional Fourier stop
@@ -582,8 +586,7 @@ theorem lamEps_pow_integral_incomingExceptionalStopFourierDensity_internal_eq
         (paperSecondOrderModeDecay k : ℂ) *
           charT4 k first * core r * outer := by
     rw [data.incomingExceptionalStopFourierDensity_eq_phase]
-    simp only [primitiveAssemble_zero]
-    rfl
+    erw [primitiveAssemble_zero]
   have hcore :=
     data.stopContext
       |>.lamEps_pow_integral_incomingErasedTranslatedRawLocalCore_eq
@@ -1448,7 +1451,7 @@ theorem integrable_incomingExceptionalPrimitiveDefect_of_prop41
   let M : T4 → ℝ :=
     primitiveKernelMajorant C lam ε supportConstant
       (residualBlockOrder ctx.step.2)
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   have hprimitive :
       R324WithinHalfPrimitiveCertificate
@@ -1547,7 +1550,7 @@ theorem norm_incomingExceptionalPrimitiveDefect_le_scaled_of_prop41
   let M : T4 → ℝ :=
     primitiveKernelMajorant C lam ε supportConstant
       (residualBlockOrder data.terminal.2)
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   have hJscale : 0 < Jscale :=
     data.stopCertificate.internalEdgeScaleProduct_pos

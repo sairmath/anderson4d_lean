@@ -1,7 +1,11 @@
-import Anderson4D.HeppTree.ClusterRestriction
-import Anderson4D.HeppTree.LeafCard
-import Anderson4D.HeppTree.OrbitBound
-import Anderson4D.HeppTree.VolumeIteration
+module
+
+public import Anderson4D.HeppTree.ClusterRestriction
+public import Anderson4D.HeppTree.LeafCard
+public import Anderson4D.HeppTree.OrbitBound
+public import Anderson4D.HeppTree.VolumeIteration
+
+@[expose] public section
 
 /-!
 # The volume estimate of Proposition 5.6
@@ -554,7 +558,7 @@ theorem card_clusterFiber_le_exposureProduct
               Nat.cast_zero]
             exact childExposureWeight_nonneg
               (N.toHeppMarking hN) root p W hW0 c
-          · obtain ⟨zbase, hzbase⟩ := Finset.nonempty_iff_ne_empty.mpr hFempty
+          · obtain ⟨zbase, hzbase⟩ := Finset.nonempty_of_ne_empty hFempty
             let ep : ClusterEmbeddingAt (p c).1 :=
               restrictClusterEmbedding (p c).2 zbase
             have hep : ep ∈ clusterRestrictions N hN (p c).1 :=
@@ -584,7 +588,7 @@ theorem card_clusterFiber_le_exposureProduct
                 (fun zv hzv => congrFun (hp zv hzv) c)
                 hfix fc (W c) (hW0 c)
                 (hW c fc)
-            simpa only [I, coord, childExposureWeight, if_neg hcne] using hbound
+            simpa only [I, coord, childExposureWeight, ite_eq_right hcne] using hbound
       rw [hcardEq, Nat.cast_sum]
       simp only [List.map_cons, List.prod_cons]
       calc
@@ -699,7 +703,7 @@ theorem childWeight_le_exposureWeight_mul_lcaScaleGain
           (1 + tildeScale Nm (p c).1 / Nv) *
           (1 + tildeScale Nm c.1 / Nv) ^ 4 := by
         gcongr
-  rw [childExposureWeight, if_neg hc, lcaScaleGain]
+  rw [childExposureWeight, ite_eq_right hc, lcaScaleGain]
   change W c ≤
     ((step5LatticeConstant : ℝ) * Nv ^ 4 *
       (1 + tildeScale Nm (p c).1 / Nv) *
@@ -827,7 +831,7 @@ theorem card_clusterPairFiber_le_exposureProduct
               exact pairChildExposureWeight_nonneg
                 (N.toHeppMarking hN) root₀ root₀ p W hW0 P hP0 c
             · obtain ⟨zbase, hzbase⟩ :=
-                Finset.nonempty_iff_ne_empty.mpr hFempty
+                Finset.nonempty_of_ne_empty hFempty
               let ep : ClusterEmbeddingAt (p c).1 :=
                 restrictClusterEmbedding (p c).2 zbase
               have hep : ep ∈ clusterRestrictions N hN (p c).1 :=
@@ -918,7 +922,7 @@ theorem card_clusterPairFiber_le_exposureProduct
                 exact pairChildExposureWeight_nonneg
                   (N.toHeppMarking hN) root₀ root₁ p W hW0 P hP0 c
               · obtain ⟨zbase, hzbase⟩ :=
-                  Finset.nonempty_iff_ne_empty.mpr hFempty
+                  Finset.nonempty_of_ne_empty hFempty
                 let ep : ClusterEmbeddingAt (p c).1 :=
                   restrictClusterEmbedding (p c).2 zbase
                 have hep : ep ∈ clusterRestrictions N hN (p c).1 :=
@@ -1039,6 +1043,10 @@ noncomputable def anchoredParentCode
       (anchorRootChild hv f)
   else fun c => c
 
+private theorem clusterLeafInclusion_apply' {t : PlaneTree} {v c : VPos t}
+    (hc : c ∈ childrenOf v) (l : ClusterLeafAt c) :
+    clusterLeafInclusion hc l = ⟨l.1, leaf_under_parent_of_under_child hc l.2⟩ := rfl
+
 theorem anchoredParentCode_eq
     {t : PlaneTree} {M : ℕ}
     (N : BranchExponentData t (4 * M)) (hN : N.IsValid)
@@ -1077,7 +1085,7 @@ theorem prod_childExposureWeight_eq
   by_cases hcr : c = root
   · subst c
     simp [childExposureWeight, hpRoot]
-  · simp only [childExposureWeight, if_neg hcr]
+  · simp only [childExposureWeight, ite_eq_right hcr]
     ring
 
 /-- Bound one fiber of the canonical parent code by its full parent weight. -/
@@ -1150,7 +1158,7 @@ theorem card_anchoredParentFiber_le
         exact Finset.prod_eq_zero (Finset.mem_univ root) (by simp [hpRoot])
       rw [hzero, mul_zero]
   · obtain ⟨zbase, hzbaseF⟩ :=
-      Finset.nonempty_iff_ne_empty.mpr hFempty
+      Finset.nonempty_of_ne_empty hFempty
     have hzbaseA : zbase ∈ A :=
       (Finset.mem_filter.mp hzbaseF).1
     have hzbaseActual : zbase ∈ clusterRestrictions N hN v :=
@@ -1197,7 +1205,7 @@ theorem card_anchoredParentFiber_le
             (mem_anchoredClusterRestrictions.mp hzvA).2
           change zv f = x at hanchor
           simpa [froot, root, anchorLeafInRootChild,
-            restrictClusterEmbedding, clusterLeafInclusion] using hanchor)
+            restrictClusterEmbedding, clusterLeafInclusion_apply'] using hanchor)
         (fun d hd => by
           exact (hd (mem_childrenByLinkDistance
             (N.toHeppMarking hN)
@@ -1270,7 +1278,7 @@ theorem prod_pairChildExposureWeight_eq_split
           p *
         lcaScaleGain Nm v := by
   classical
-  simp only [pairChildExposureWeight, if_neg hsplit,
+  simp only [pairChildExposureWeight, ite_eq_right hsplit,
     Finset.prod_mul_distrib]
   rw [Fintype.prod_ite_eq']
   rw [prod_childExposureWeight_eq Nm root₀ p hpRoot W]
@@ -1353,7 +1361,7 @@ theorem card_doublyAnchoredParentFiber_le
     exact pairChildExposureWeight_nonneg
       (N.toHeppMarking hN) root₀ root₁ p W hW0 P hP0 c
   · obtain ⟨zbase, hzbaseF⟩ :=
-      Finset.nonempty_iff_ne_empty.mpr hFempty
+      Finset.nonempty_of_ne_empty hFempty
     have hzbaseA : zbase ∈ A :=
       (Finset.mem_filter.mp hzbaseF).1
     have hzbaseActual : zbase ∈ clusterRestrictions N hN v :=
@@ -1417,14 +1425,14 @@ theorem card_doublyAnchoredParentFiber_le
             (mem_doublyAnchoredClusterRestrictions.mp hzvA).2.1
           change zv f₀ = x₀ at hanchor
           simpa [froot₀, root₀, anchorLeafInRootChild,
-            restrictClusterEmbedding, clusterLeafInclusion] using hanchor)
+            restrictClusterEmbedding, clusterLeafInclusion_apply'] using hanchor)
         (fun zv hzvF => by
           have hzvA := (Finset.mem_filter.mp hzvF).1
           have hanchor :=
             (mem_doublyAnchoredClusterRestrictions.mp hzvA).2.2
           change zv f₁ = x₁ at hanchor
           simpa [froot₁, root₁, anchorLeafInRootChild,
-            restrictClusterEmbedding, clusterLeafInclusion] using hanchor)
+            restrictClusterEmbedding, clusterLeafInclusion_apply'] using hanchor)
         (fun d hd => by
           exact (hd (mem_childrenByLinkDistance
             (N.toHeppMarking hN)
@@ -1493,7 +1501,7 @@ theorem card_doublyAnchoredParentFiber_full_le
               pairChildExposureWeight (N.toHeppMarking hN)
                 root₀ root₁ p W P c by
             unfold pairParentVolumeWeight
-            rw [if_pos hsame]
+            rw [ite_eq_left hsame]
             exact (prod_pairChildExposureWeight_eq_same
               (N.toHeppMarking hN) root₀ root₁ hsame
               p hpr W P).symm]
@@ -1507,7 +1515,7 @@ theorem card_doublyAnchoredParentFiber_full_le
               pairChildExposureWeight (N.toHeppMarking hN)
                 root₀ root₁ p W P c by
             unfold pairParentVolumeWeight
-            rw [if_neg hsame]
+            rw [ite_eq_right hsame]
             exact (prod_pairChildExposureWeight_eq_split
               (N.toHeppMarking hN) root₀ root₁ hsame
               p hpr W P).symm]
@@ -1532,7 +1540,7 @@ theorem card_doublyAnchoredParentFiber_full_le
       unfold pairParentVolumeWeight
       split_ifs <;> rw [hfull] <;> norm_num
   · obtain ⟨zbase, hzbaseF⟩ :=
-      Finset.nonempty_iff_ne_empty.mpr hFempty
+      Finset.nonempty_of_ne_empty hFempty
     have hzbaseA : zbase ∈ A :=
       (Finset.mem_filter.mp hzbaseF).1
     have hzbaseActual : zbase ∈ clusterRestrictions N hN v :=
@@ -1564,7 +1572,7 @@ theorem card_doublyAnchoredParentFiber_full_le
         _ = pairParentVolumeWeight (N.toHeppMarking hN)
               root₀ root₁ p W P := by
           unfold pairParentVolumeWeight
-          rw [if_pos hsame]
+          rw [ite_eq_left hsame]
           exact prod_pairChildExposureWeight_eq_same
             (N.toHeppMarking hN) root₀ root₁ hsame
             p hpRoot W P
@@ -1577,7 +1585,7 @@ theorem card_doublyAnchoredParentFiber_full_le
         _ = pairParentVolumeWeight (N.toHeppMarking hN)
               root₀ root₁ p W P := by
           unfold pairParentVolumeWeight
-          rw [if_neg hsame]
+          rw [ite_eq_right hsame]
           exact prod_pairChildExposureWeight_eq_split
             (N.toHeppMarking hN) root₀ root₁ hsame
             p hpRoot W P
@@ -2077,7 +2085,7 @@ theorem prod_localIterationWeight_children_le
   rw [hsubtype]
   simp only [localIterationWeight]
   rw [← Finset.prod_biUnion hpair]
-  apply Finset.prod_le_prod_of_subset_of_one_le
+  apply Finset.prod_le_prod_of_subset_of_one_le₀
     biUnion_branchDescendants_subset_erase
   · intro u hu
     exact (by norm_num : (0 : ℝ) ≤ 1).trans
@@ -2296,7 +2304,7 @@ theorem clusterJ0_le_localIterationWeight
             localIterationWeight Nm v := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
         intro v hk f x
         rcases leaf_or_branch_of_valid ht v with hvLeaf | hvBranch
         · have hbase := clusterJ0_le_one_of_leaf N hN hvLeaf f x
@@ -2467,7 +2475,7 @@ theorem clusterJ01_le_localIterationWeight_mul_lcaScaleGain
               lcaScaleGain Nm (lcaV f₀.1 f₁.1) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
         intro v hk f₀ f₁ x₀ x₁ hfne
         rcases leaf_or_branch_of_valid ht v with hvLeaf | hvBranch
         · exact (hfne (clusterLeafAt_eq_of_leaf hvLeaf f₀ f₁)).elim
@@ -3216,7 +3224,7 @@ theorem leafCount_mul_iterationScalar_le
   have hexponential :
       Real.exp (12 * (r : ℝ)) = (Real.exp 12) ^ r := by
     rw [show 12 * (r : ℝ) = (r : ℝ) * 12 by ring,
-      Real.exp_nat_mul]
+      Real.exp_natCast_mul]
   rw [hexponential]
   calc
     (r : ℝ) *
@@ -3300,7 +3308,7 @@ theorem leafCountSq_mul_pairIterationScalar_le
   have hexponential :
       Real.exp (12 * (r : ℝ)) = (Real.exp 12) ^ r := by
     rw [show 12 * (r : ℝ) = (r : ℝ) * 12 by ring,
-      Real.exp_nat_mul]
+      Real.exp_natCast_mul]
   rw [hexponential]
   calc
     (r : ℝ) ^ 2 *

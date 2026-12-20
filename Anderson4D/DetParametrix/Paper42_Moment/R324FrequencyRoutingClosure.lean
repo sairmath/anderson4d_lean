@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.MomentReduction
+module
+
+public import Anderson4D.DetParametrix.Core.MomentReduction
+
+@[expose] public section
 
 /-!
 # Frequency-routing closure for R-324

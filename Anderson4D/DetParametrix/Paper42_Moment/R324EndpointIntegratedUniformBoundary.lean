@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalBoundaryLegFourier
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalBoundaryLegFourier
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
+
+@[expose] public section
 
 /-!
 # Uniform endpoint-integrated boundary bounds
@@ -170,13 +174,13 @@ theorem incomingBoundaryFactor_terminal_eq_edgeKernel
     res.incomingBoundaryFactor x y v =
       res.state.edges 0 (x - res.terminalIncomingAnchor v) := by
   unfold incomingBoundaryFactor residualChainEdgeFactor
-  rw [if_pos res.zero_mem_activeEdgeSlots]
+  rw [ite_eq_left res.zero_mem_activeEdgeSlots]
   have hnotReserved :
       (0 : Fin (m + 1)) ∉ res.remainingOutgoingSlots := by
     unfold remainingOutgoingSlots
     rw [hterminal]
     simp
-  rw [if_neg hnotReserved]
+  rw [ite_eq_right hnotReserved]
   unfold edgeDisplacement
   have hzeroCast :
       (0 : Fin (m + 1)).castSucc = (0 : Fin (m + 2)) := by
@@ -195,14 +199,14 @@ theorem outgoingBoundaryFactor_terminal_eq_edgeKernel
       res.state.edges (res.terminalOutgoingEdgeSlot hactive)
         (res.terminalOutgoingAnchor hactive v - y) := by
   unfold outgoingBoundaryFactor residualChainEdgeFactor
-  rw [if_pos (res.terminalOutgoingEdgeSlot_mem_activeEdgeSlots hactive)]
+  rw [ite_eq_left (res.terminalOutgoingEdgeSlot_mem_activeEdgeSlots hactive)]
   have hnotReserved :
       res.terminalOutgoingEdgeSlot hactive ∉
         res.remainingOutgoingSlots := by
     unfold remainingOutgoingSlots
     rw [hterminal]
     simp
-  rw [if_neg hnotReserved]
+  rw [ite_eq_right hnotReserved]
   unfold edgeDisplacement
   rw [res.assemble_terminalOutgoing_castSucc_eq_terminalOutgoingAnchor
       hactive,

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324BetaTailSplit
-import Anderson4D.DetParametrix.Paper42_Moment.R324CollapsePi
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BetaTailSplit
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CollapsePi
+
+@[expose] public section
 
 /-!
 # The central bracket: anchor resolution of the quadruple harvest
@@ -384,15 +388,15 @@ theorem r324ColPartial_centralKeys
     unfold r324CentralKeys
     rcases eq_or_ne j 0 with hj | hj
     · subst hj
-      rw [if_pos rfl, if_pos rfl, if_neg (by omega), add_zero]
-    · rw [if_neg hj, if_neg hj]
+      rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (by omega), add_zero]
+    · rw [ite_eq_right hj, ite_eq_right hj]
       rcases eq_or_ne j a with hja | hja
-      · rw [if_pos hja, zero_add]
-      · rw [if_neg hja, add_zero]
+      · rw [ite_eq_left hja, zero_add]
+      · rw [ite_eq_right hja, add_zero]
   unfold r324ColPartial
   simp only [hpt, Finset.sum_add_distrib, Finset.sum_ite_eq',
     Finset.mem_range]
-  rw [if_pos (by omega), if_pos han]
+  rw [ite_eq_left (by omega), ite_eq_left han]
 
 /-- The head factor of the collapse product is the `ε`-free central
 bracket. -/

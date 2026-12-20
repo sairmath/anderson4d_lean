@@ -1,7 +1,11 @@
-import Anderson4D.PermSum.SingleScalePreciseGainGlue
-import Anderson4D.PermSum.SingleScaleRoughScaleLedger
-import Anderson4D.PermSum.SingleScaleSharedElimination
-import Anderson4D.PermSum.SingleScaleClassFubini
+module
+
+public import Anderson4D.PermSum.SingleScalePreciseGainGlue
+public import Anderson4D.PermSum.SingleScaleRoughScaleLedger
+public import Anderson4D.PermSum.SingleScaleSharedElimination
+public import Anderson4D.PermSum.SingleScaleClassFubini
+
+@[expose] public section
 
 /-!
 # One-phase assembly for the single-scale estimate
@@ -313,7 +317,7 @@ theorem finAnchorOrientedDyadicEdgeGain_eq_activeP
       exact hleft
     rw [finAnchorOrientedDyadicEdgeGain_left_eq_reverseOriginal
       Nm mu anchor cls edge hleft]
-    rw [anchoredOrientedActivePEdgeGain, if_pos hleftj]
+    rw [anchoredOrientedActivePEdgeGain, ite_eq_left hleftj]
     rw [hjcast, hjsucc]
     rfl
   · have hright : anchor.1 ≤ edge.1.1 := by omega
@@ -322,7 +326,7 @@ theorem finAnchorOrientedDyadicEdgeGain_eq_activeP
       exact hleft
     rw [finAnchorOrientedDyadicEdgeGain_right_eq_forwardOriginal
       Nm mu anchor cls edge hright]
-    rw [anchoredOrientedActivePEdgeGain, if_neg hrightj]
+    rw [anchoredOrientedActivePEdgeGain, ite_eq_right hrightj]
     rw [anchoredActivePEdgeGain]
     rw [hjcast, hjsucc]
     rfl

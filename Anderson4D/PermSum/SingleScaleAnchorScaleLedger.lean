@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleBaseCompletion
-import Anderson4D.PermSum.SingleScaleAnchorChoice
+module
+
+public import Anderson4D.PermSum.SingleScaleBaseCompletion
+public import Anderson4D.PermSum.SingleScaleAnchorChoice
+
+@[expose] public section
 
 set_option warningAsError true
 set_option autoImplicit false

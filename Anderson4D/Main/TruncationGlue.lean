@@ -1,5 +1,9 @@
-import Anderson4D.ForMathlib.TwoScaleLimit
-import Anderson4D.Main.FixedTruncationTail
+module
+
+public import Anderson4D.ForMathlib.TwoScaleLimit
+public import Anderson4D.Main.FixedTruncationTail
+
+@[expose] public section
 
 /-!
 # Two-scale characteristic-function glue
@@ -213,19 +217,12 @@ theorem norm_parametrixModeTail_re_le
 
 /-- Proposition 3.6 records measurability of every positive-order mode
 coefficient. -/
-theorem Prop36.measurable_pmCoeff
+theorem Prop36.measurable_pmCoeff_of_pos
     {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ}
     (hP36 : Prop36 M ρ lam)
     {m : ℕ} (hm : 1 ≤ m) (α β : Z4) (ε : ℝ) :
-    Measurable (pmCoeff M ρ lam ε m α β) := by
-  let modes : Fin 1 → (Z4 × Z4) × ℕ :=
-    fun _ => ((α, β), m)
-  have hvalid : ∀ j, 1 ≤ (modes j).2 ∧ (modes j).2 ≤ m := by
-    intro j
-    exact ⟨hm, le_rfl⟩
-  have hclause :=
-    (hP36.fullData m 1).family_clause modes hvalid
-  simpa only [modes] using hclause.1 ε (0 : Fin 1)
+    Measurable (pmCoeff M ρ lam ε m α β) :=
+  hP36.corrected.measurable ε m hm α β
 
 /-- Proposition 3.6 records integrability of every positive-order mode
 coefficient (the family-size-one specialization). -/
@@ -237,12 +234,8 @@ theorem Prop36.integrable_pmCoeff
       (volume : Measure M.Ω) := by
   let modes : Fin 1 → (Z4 × Z4) × ℕ :=
     fun _ => ((α, β), m)
-  have hvalid : ∀ j, 1 ≤ (modes j).2 ∧ (modes j).2 ≤ m := by
-    intro j
-    exact ⟨hm, le_rfl⟩
-  have hclause :=
-    (hP36.fullData m 1).family_clause modes hvalid
-  simpa only [modes, Fin.prod_univ_one] using hclause.2.1 ε
+  simpa only [modes, Fin.prod_univ_one] using
+    hP36.corrected.integrable ε modes (fun _ => hm)
 
 /-- Integrating the pointwise tail bound commutes the two finite sums
 with expectation. -/

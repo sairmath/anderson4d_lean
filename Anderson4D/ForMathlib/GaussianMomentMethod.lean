@@ -1,5 +1,9 @@
-import Anderson4D.ForMathlib.GaussianMoments
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+module
+
+public import Anderson4D.ForMathlib.GaussianMoments
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+
+@[expose] public section
 
 /-!
 # A characteristic-function moment method
@@ -105,7 +109,6 @@ theorem norm_charFun_one_sub_momentPolynomial_le
     taylor_mean_remainder_bound
       (f := charFun μ) (a := (0 : ℝ)) (b := 1)
       (C := ∫ x, x ^ N ∂μ) (x := 1) (n := n)
-      (by norm_num)
       (by
         simpa [← hN] using hdiff.contDiffOn)
       (by norm_num)

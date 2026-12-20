@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.MergeRuns
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.PermSum.MergeRuns
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Run merging and the paper's chain weight

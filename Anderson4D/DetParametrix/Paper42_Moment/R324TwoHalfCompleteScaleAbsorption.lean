@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompatibleAnalyticBudgetTrace
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteOrderAbsorption
-import Anderson4D.DetParametrix.Paper42_Moment.R324PhaseAOrderLedgerBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompatibleAnalyticBudgetTrace
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteOrderAbsorption
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PhaseAOrderLedgerBridge
+
+@[expose] public section
 
 /-!
 # Absorbing the two within-half scale ledgers and the complete cross run

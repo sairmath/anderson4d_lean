@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCommonLeftFourier
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactAllCases
-import Mathlib.MeasureTheory.Measure.Prod
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCommonLeftFourier
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactAllCases
+public import Mathlib.MeasureTheory.Measure.Prod
+
+@[expose] public section
 
 /-!
 # Canonical route packages for the common-left Fourier move
@@ -51,7 +55,7 @@ theorem measurable_r324CommonLeftProjection
       (fun q : T4 × ((I → T4) × (J → T4)) =>
         (r324CommonTranslate q.1 q.2.1, q.2.2)) := by
   apply Measurable.prodMk
-  · apply measurable_pi_lambda
+  · apply Measurable.of_eval
     intro i
     exact
       ((measurable_pi_apply i).comp
@@ -98,7 +102,7 @@ finite-mass outer Haar variable: null sets pull back to null sets because
 every fixed common-left section preserves terminal product Haar. -/
 theorem quasiMeasurePreserving_r324CommonLeftProjection
     (I J : Type*) [Fintype I] [Fintype J] :
-    Measure.QuasiMeasurePreserving
+    MeasureTheory.QuasiMeasurePreserving
       (fun q : T4 × ((I → T4) × (J → T4)) ↦
         (r324CommonTranslate q.1 q.2.1, q.2.2))
       (paperMeasure.prod
@@ -114,7 +118,7 @@ theorem quasiMeasurePreserving_r324CommonLeftProjection
     fun q ↦ (r324CommonTranslate q.1 q.2.1, q.2.2)
   have hprojection : Measurable projection :=
     measurable_r324CommonLeftProjection I J
-  refine ⟨hprojection, Measure.AbsolutelyContinuous.mk fun s hs hs0 ↦ ?_⟩
+  refine ⟨hprojection.aemeasurable, Measure.AbsolutelyContinuous.mk fun s hs hs0 ↦ ?_⟩
   rw [Measure.map_apply hprojection hs]
   apply Measure.measure_prod_null_of_ae_null (hprojection hs)
   filter_upwards with a
@@ -199,7 +203,7 @@ theorem crossCoefficient_commonTranslate_eq_leftInternalTranslate
     unfold r324TwoHalfRootDoubledReconstruct
     simp only [momentDoubleFinEquiv_symm_leftMomentIndex,
       r324LeftInternalTranslateMeasurableEquiv_apply,
-      if_pos hiLeft]
+      ite_eq_left hiLeft]
     exact left.bound.carrier.reconstruct_commonTranslate_of_active
       leftPost a i hiCarrier
   · obtain ⟨i, hi, rfl⟩ :=
@@ -210,7 +214,7 @@ theorem crossCoefficient_commonTranslate_eq_leftInternalTranslate
     unfold r324TwoHalfRootDoubledReconstruct
     simp only [momentDoubleFinEquiv_symm_rightMomentIndex,
       r324LeftInternalTranslateMeasurableEquiv_apply,
-      if_neg hiRight]
+      ite_eq_right hiRight]
 
 /-- The extra common-left Haar parameter is jointly integrable for the
 genuine residual cross coefficient.  Pointwise, the displayed integrand is

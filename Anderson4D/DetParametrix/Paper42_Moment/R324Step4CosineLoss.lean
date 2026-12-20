@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CharacterCosineEstimate
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalCosineIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CharacterCosineEstimate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalCosineIntegrability
+
+@[expose] public section
 
 /-!
 # The frequency-independent cosine loss in R-324 Step 4

@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.OpenEdgePermSumApplication
+module
+
+public import Anderson4D.PermSum.OpenEdgePermSumApplication
+
+@[expose] public section
 
 /-!
 # Augmented multiplicities from an arbitrary open-edge word
@@ -98,7 +102,7 @@ def wordFiberMultiplicities
       0
   two_le := by
     intro v hv
-    rw [dif_pos hv]
+    rw [dite_eq_left hv]
     exact htwo ⟨v, hv⟩
 
 @[simp]
@@ -112,7 +116,7 @@ theorem leafMultiplicity_wordFiberMultiplicities
       wordFiberCount u l := by
   unfold leafMultiplicity wordFiberMultiplicities
   dsimp only
-  rw [dif_pos l.2]
+  rw [dite_eq_left l.2]
 
 /-- The augmented multiplicity record constructed without any old
 profile. -/

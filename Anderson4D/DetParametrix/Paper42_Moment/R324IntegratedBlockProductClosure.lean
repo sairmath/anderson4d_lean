@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedMultiBlockCoordinates
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedOneBlockClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedMultiBlockCoordinates
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedOneBlockClosure
+
+@[expose] public section
 
 /-!
 # The actual R-324 grouped core as a product of primitive block sums
@@ -59,7 +63,7 @@ theorem r324RefinedContractionRepresentative_mem
     r324RefinedContractionRepresentative m s r ∈
       momentRefinedContractionFiber m s r := by
   unfold r324RefinedContractionRepresentative
-  rw [dif_pos hr]
+  rw [dite_eq_left hr]
   exact
     Classical.choose_spec
       (momentRefinedContractionFiber_nonempty_of_mem hr)

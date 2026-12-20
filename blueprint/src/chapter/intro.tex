@@ -34,7 +34,7 @@ Chapter~\ref{ch:detparametrix}. The paper's Theorem~1.1 asserts that
 law, as \(\varepsilon \to 0^+\), to an explicit centered Gaussian field.
 
 \textbf{Formal main statement} (design in \texttt{DESIGN.md}~\S2): for every
-cutoff \(\rho\) there is \(\lambda_0(\rho) > 0\) such that for
+noise model \(M\) and cutoff \(\rho\) there is \(\lambda_0(M,\rho) > 0\) such that for
 \(0 < \lambda < \lambda_0\) and every finite family of Fourier modes
 \((\alpha_j,\beta_j)_{j\le s}\), the random vectors
 \(\big(\widehat{\mathcal{H}_\varepsilon}(\alpha_j,\beta_j)\big)_{j\le s}\)
@@ -42,13 +42,11 @@ converge in distribution to the corresponding Gaussian limit
 (Chapter~\ref{ch:main}). This finite-mode form is exactly what the paper's
 proof establishes at (3.34); no distribution-space topology enters.
 
-\textbf{External input.} The single statement quoted by the paper from
-Gabriel--Rosati (arXiv:2602.22509) --- Proposition~3.6, our node
-\ref{P-3.6} --- is treated as an explicit hypothesis: it is stated in Lean
-in full, marked \emph{external} here, never assumed as an axiom, and the
-main theorem \texttt{main\_conditional} takes it as an argument. No
-unconditional \texttt{main} is declared; a proof of the cited
-Gabriel--Rosati result is outside the scope of this repository.
+\textbf{Moment limits.} The proof of \ref{P-3.6} adapts the diagram
+analysis of Gabriel--Rosati (arXiv:2602.22509) to the kernels and
+subtractions of Deng--Shen. Normalized Wick and covariance limits at
+fixed orders suffice. In particular, the proof of \texttt{main\_law}
+does not require the printed quantitative error bound in (3.26).
 
 \section{Conventions}\label{sec:conventions}
 
@@ -85,10 +83,11 @@ getting them wrong invalidates constants globally, so they form the fixed
   \(\xi_\varepsilon=(2\pi)^{-2}\sum_k
   \widehat\rho(\varepsilon k)g_ke_k\). This half-density is part of the
   normalization ledger.
-\item \textbf{Junk values.} Partial operations are totalized by junk
-  values (\(G_\varepsilon := 0\) off the invertibility event, junk limit law
-  for \(\lambda^2 \ge 2\pi^2\), etc.); every estimate carries the
-  hypotheses that exclude the junk branch.
+\item \textbf{Singular samples.} In \ref{T-1.1}, the recentered operator
+  is set to zero when \(1-K_\varepsilon\) is singular. Equation (1.2)
+  sets \(G_\varepsilon=0\) before recentering, giving \(-G\) for the
+  difference. Corollary~\ref{I-36-paper} proves the same limit with
+  this convention. The threshold keeps \(\lambda^2<2\pi^2\).
 \item \textbf{Constants.} No asymptotic notation in Lean statements.
   Constants referenced by several nodes are named definitions
   (\(C_0 > 1000\), \(D = e^{C_0^{10}}\), \dots); one-off line constants

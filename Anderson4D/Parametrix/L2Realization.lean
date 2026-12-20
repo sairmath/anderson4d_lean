@@ -1,9 +1,13 @@
-import Anderson4D.Continuum.GreenFourier
-import Anderson4D.Continuum.TorusFourier
-import Anderson4D.Parametrix.GoodEvent
-import Anderson4D.Parametrix.Random
-import Anderson4D.Probability.NoiseRegularity
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+module
+
+public import Anderson4D.Continuum.GreenFourier
+public import Anderson4D.Continuum.TorusFourier
+public import Anderson4D.Parametrix.GoodEvent
+public import Anderson4D.Parametrix.Random
+public import Anderson4D.Probability.NoiseRegularity
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+
+@[expose] public section
 
 /-!
 # Concrete bounded operators on torus `L²`
@@ -237,7 +241,7 @@ theorem mollifiedPotentialL2Op_apply_ae_of_continuous
     (f : TorusL2) :
     mollifiedPotentialL2Op M ρ lam ε ω f =ᵐ[haarT4]
       fun x => mollifiedPotentialC M ρ lam ε ω x * f x := by
-  rw [mollifiedPotentialL2Op, dif_pos hξ]
+  rw [mollifiedPotentialL2Op, dite_eq_left hξ]
   exact boundedMultiplicationCLM_apply_ae
     (mollifiedPotentialContinuousMap M ρ lam ε ω hξ)
     ‖mollifiedPotentialContinuousMap M ρ lam ε ω hξ‖
@@ -254,7 +258,7 @@ theorem mollifiedPotentialL2Op_norm_le_of_continuous
     (ω : M.Ω) (hξ : Continuous (M.xiEps ρ ε ω)) :
     ‖mollifiedPotentialL2Op M ρ lam ε ω‖ ≤
       ‖mollifiedPotentialContinuousMap M ρ lam ε ω hξ‖ := by
-  rw [mollifiedPotentialL2Op, dif_pos hξ]
+  rw [mollifiedPotentialL2Op, dite_eq_left hξ]
   exact boundedMultiplicationCLM_norm_le
     (mollifiedPotentialContinuousMap M ρ lam ε ω hξ)
     ‖mollifiedPotentialContinuousMap M ρ lam ε ω hξ‖
@@ -353,7 +357,7 @@ theorem andersonRecenteredInverse_eq_on_good
         (mollifiedPotentialL2Op M ρ lam ε ω)
         (lopInvertible_on_andersonResolventGoodEvent
           M ρ lam ε hω) - greenL2Op := by
-  rw [andersonRecenteredInverse, dif_pos
+  rw [andersonRecenteredInverse, dite_eq_left
     (lopInvertible_on_andersonResolventGoodEvent M ρ lam ε hω)]
 
 /-- `(3.23)`-signed Fourier matrix coefficient of the concrete

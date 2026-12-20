@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseData
+module
+
+public import Anderson4D.PermSum.CollapseData
+
+@[expose] public section
 
 /-!
 # Simple/compound leaf-factor ledger under collapse
@@ -126,8 +130,8 @@ theorem paperLeafFactor_restrict
         leafMultiplicity mu (restrictLeafEquiv r l).1 := by
     rfl
   by_cases h : l.1 ∈ restrictCompound r compound
-  · rw [if_pos h, if_pos (hmem.mp h), hmult]
-  · rw [if_neg h, if_neg (fun hc => h (hmem.mpr hc)), hmult]
+  · rw [ite_eq_left h, ite_eq_left (hmem.mp h), hmult]
+  · rw [ite_eq_right h, ite_eq_right (fun hc => h (hmem.mpr hc)), hmult]
 
 /-- The restricted tree's leaf product is exactly the original inside
 product. -/
@@ -158,7 +162,7 @@ theorem paperLeafProduct_restrict
         (contractCompound r compound) (contractMarkerLeaf r) =
       factorialThreeQuarters (s + 1) := by
   unfold paperLeafFactor
-  rw [if_pos]
+  rw [ite_eq_left]
   · rw [contractMultiplicities_marker]
   · exact contractMarker_mem_contractCompound r compound
 
@@ -176,7 +180,7 @@ theorem paperLeafProduct_restrict
         (contractOutsideLeaf r l).1 ∈
           contractCompound r compound :=
       (contractOutsideLeaf_mem_contractCompound_iff r compound l).mpr h
-    rw [if_pos h, if_pos hc, contractMultiplicities_outside]
+    rw [ite_eq_left h, ite_eq_left hc, contractMultiplicities_outside]
   · have hc :
         (contractOutsideLeaf r l).1 ∉
           contractCompound r compound := by
@@ -184,7 +188,7 @@ theorem paperLeafProduct_restrict
       exact h
         ((contractOutsideLeaf_mem_contractCompound_iff
           r compound l).mp hc)
-    rw [if_neg h, if_neg hc, contractMultiplicities_outside]
+    rw [ite_eq_right h, ite_eq_right hc, contractMultiplicities_outside]
 
 /-- Contracted leaf product = marker factor × original outside product. -/
 theorem paperLeafProduct_contract

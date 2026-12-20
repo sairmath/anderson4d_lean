@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperQuadHarvestCases
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperQuadHarvestCases
+
+@[expose] public section
 
 /-!
 # Paper Step 4(A) consumer at zero conserved shift

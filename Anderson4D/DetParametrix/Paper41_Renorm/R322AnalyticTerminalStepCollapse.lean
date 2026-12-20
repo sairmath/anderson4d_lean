@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepFubini
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalCarrier
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseATerminalBlockUpdate
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepFubini
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalCarrier
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseATerminalBlockUpdate
+
+@[expose] public section
 
 /-!
 # The carrier-relative terminal collapse for R-322

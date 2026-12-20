@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.MomentBounds
-import Anderson4D.Probability.MollifiedWickLaw
-import Anderson4D.Parametrix.WickAtCrossContractions
+module
+
+public import Anderson4D.Parametrix.MomentBounds
+public import Anderson4D.Probability.MollifiedWickLaw
+public import Anderson4D.Parametrix.WickAtCrossContractions
+
+@[expose] public section
 
 /-!
 # Wick second moments for the random parametrix

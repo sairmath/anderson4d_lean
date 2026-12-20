@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CappedRebaseAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CappedRebaseAssembly
+
+@[expose] public section
 
 /-!
 # Capped cross ledger: the grading reduction

@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleInnerAssembly
+module
+
+public import Anderson4D.PermSum.SingleScaleInnerAssembly
+
+@[expose] public section
 
 /-!
 # Shared-state elimination for the two anchored runs

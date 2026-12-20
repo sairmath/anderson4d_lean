@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityRemainder
+module
+
+public import Anderson4D.Parametrix.IdentityRemainder
+
+@[expose] public section
 
 /-!
 # Assembly of the left parametrix identity

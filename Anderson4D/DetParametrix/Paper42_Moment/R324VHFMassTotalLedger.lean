@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324VHFRoutedPigeonhole
-import Anderson4D.DetParametrix.Paper42_Moment.R324TotalMassBudget
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324VHFRoutedPigeonhole
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TotalMassBudget
+
+@[expose] public section
 
 /-!
 # The exact total-mass value of the routed-branch ledger
@@ -163,7 +167,7 @@ private theorem tsum_nat_scaledInvSq_le {δ : ℝ}
   set M : ℕ := ⌈δ⁻¹⌉₊ with hMdef
   have hδinv : (0 : ℝ) < δ⁻¹ := by positivity
   have hM1 : 1 ≤ M := Nat.one_le_ceil_iff.mpr hδinv
-  haveI : NeZero M := ⟨by omega⟩
+  have : NeZero M := ⟨by omega⟩
   have hMδ : 1 ≤ δ * (M : ℝ) := by
     have hceil : δ⁻¹ ≤ (M : ℝ) := Nat.le_ceil δ⁻¹
     calc (1 : ℝ) = δ * δ⁻¹ := by field_simp
@@ -414,7 +418,7 @@ private theorem scaledBracket_le_coordProduct {δ : ℝ}
           (1 + δ * (((k i).natAbs : ℕ) : ℝ)) ^ 2) ≤
           ∏ _i : Fin dim,
             (1 + δ * ‖z4EuclideanFrequency k‖) ^ 2 :=
-        Finset.prod_le_prod (fun i _ => by positivity)
+        Finset.prod_le_prod₀ (fun i _ => by positivity)
           (fun i _ => hcoord i)
       _ = (1 + δ * ‖z4EuclideanFrequency k‖) ^ 8 := by
         rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin,
@@ -477,7 +481,7 @@ private theorem tsum_scaledBracket_le {δ : ℝ}
         (fun _ a => by positivity)
         (fun _ => summable_int_scaledInvSq hδ0 hδ1)
     _ ≤ ∏ _i : Fin dim, (8 / δ) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun _ _ => tsum_nonneg fun n => by positivity)
         (fun _ _ => tsum_int_scaledInvSq_le hδ0 hδ1)
     _ = 4096 / δ ^ 4 := by
@@ -541,7 +545,7 @@ private theorem r324TotalSlotWeight_le {C ε : ℝ}
   rw [← hxdef] at hcov
   unfold r324TotalSlotWeight
   rcases eq_or_ne j i with hji | hji
-  · rw [if_pos hji, if_pos hji]
+  · rw [ite_eq_left hji, ite_eq_left hji]
     have hcost : (1 + x ^ 2) ^ 4 ≤ δ⁻¹ ^ 8 * (1 + δ * x) ^ 8 := by
       have h1 : 1 + x ^ 2 ≤ (1 + x) ^ 2 := by nlinarith
       have h2 : (1 + x ^ 2) ^ 4 ≤ (1 + x) ^ 8 := by
@@ -570,7 +574,7 @@ private theorem r324TotalSlotWeight_le {C ε : ℝ}
         (1 + δ * x) ^ 8 * (1 + δ * x) ^ 8 from by rw [← pow_add],
       mul_inv]
     field_simp
-  · rw [if_neg hji, if_neg hji, mul_one, mul_one]
+  · rw [ite_eq_right hji, ite_eq_right hji, mul_one, mul_one]
     have hb1 : (1 : ℝ) ≤ 1 + δ * x := by nlinarith
     have hmono : ((1 + δ * x) ^ 16)⁻¹ ≤ ((1 + δ * x) ^ 8)⁻¹ :=
       inv_anti₀ (by positivity)
@@ -657,14 +661,14 @@ private theorem tsum_r324TotalSlotWeight_le {C ε : ℝ}
   have h4 : (4096 : ℝ) / δ ^ 4 = 4096 * δ⁻¹ ^ 4 := by
     rw [div_eq_mul_inv, inv_pow]
   rcases eq_or_ne j i with hji | hji
-  · rw [if_pos hji, if_pos hji, h4, hδinv]
+  · rw [ite_eq_left hji, ite_eq_left hji, h4, hδinv]
     have hexp :
         C * ((2 * Real.pi) * ε⁻¹) ^ 8 *
             (4096 * ((2 * Real.pi) * ε⁻¹) ^ 4) =
           C * 4096 * (2 * Real.pi) ^ 12 * ε⁻¹ ^ 4 * ε⁻¹ ^ 8 := by
       ring
     exact le_of_eq hexp
-  · rw [if_neg hji, if_neg hji, h4, hδinv, mul_one, mul_one]
+  · rw [ite_eq_right hji, ite_eq_right hji, h4, hδinv, mul_one, mul_one]
     have hπpow : (2 * Real.pi) ^ 4 ≤ (2 * Real.pi) ^ 12 :=
       pow_le_pow_right₀ hπ1 (by omega)
     have hε4 : (0 : ℝ) ≤ ε⁻¹ ^ 4 := by positivity
@@ -891,7 +895,7 @@ private theorem tsum_rawWeight_mul_modeCost_le
       (∏ j : Fin m, ∑' k : Z4, ρ.r324TotalSlotWeight ε i j k) ≤
           ∏ j : Fin m,
             U * ε⁻¹ ^ 4 * (if j = i then ε⁻¹ ^ 8 else 1) :=
-        Finset.prod_le_prod
+        Finset.prod_le_prod₀
           (fun j _ => tsum_nonneg fun k =>
             ρ.r324TotalSlotWeight_nonneg ε i j k)
           (fun j _ => ρ.tsum_r324TotalSlotWeight_le hε hε1 hcoeff i j)

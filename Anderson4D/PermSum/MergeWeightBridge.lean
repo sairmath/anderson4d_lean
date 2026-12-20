@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.MergeExpansionCount
-import Anderson4D.PermSum.MergeWeights
-import Anderson4D.PermSum.WeightFilters
+module
+
+public import Anderson4D.PermSum.MergeExpansionCount
+public import Anderson4D.PermSum.MergeWeights
+public import Anderson4D.PermSum.WeightFilters
+
+@[expose] public section
 
 /-!
 # Run compression preserves the filtered chain weight
@@ -60,8 +64,8 @@ theorem primitiveSeparatedChainWeight_mergedWord_of_primitive
     primitiveSeparatedChainWeight z (mergedWord w) =
       primitiveChainWeight z w := by
   unfold primitiveSeparatedChainWeight primitiveChainWeight
-  rw [if_pos hprimitive,
-    if_pos
+  rw [ite_eq_left hprimitive,
+    ite_eq_left
       ⟨mergedWord_noProperLeafBlock w hprimitive,
         mergedWord_noAdjacentEqual w⟩,
     heppChainWeight_mergedWord]

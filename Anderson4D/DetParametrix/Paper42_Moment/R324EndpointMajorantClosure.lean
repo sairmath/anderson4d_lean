@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointBudgetClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
-import Anderson4D.DetParametrix.Core.MeasurableAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointBudgetClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+public import Anderson4D.DetParametrix.Core.MeasurableAssembly
+
+@[expose] public section
 
 /-!
 # Internal-variable majorants after the R-324 endpoint integrations
@@ -79,7 +83,7 @@ theorem measurable_r324RefinedEndpointCore
           (fun i => v (leftMomentIndex i)) := by
     exact
       (measurable_r324RenormalizedInteriorCore e₀.1).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           measurable_pi_apply (leftMomentIndex i))
   have hright :
       Measurable fun v : Fin (2 * m) → T4 =>
@@ -87,7 +91,7 @@ theorem measurable_r324RefinedEndpointCore
           (fun i => v (rightMomentIndex i)) := by
     exact
       (measurable_r324RenormalizedInteriorCore e₀.2.1).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           measurable_pi_apply (rightMomentIndex i))
   apply (hleft.mul hright).mul
   apply Finset.measurable_sum

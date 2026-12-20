@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossQuantitativeStep
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfToNestedCrossBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossQuantitativeStep
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfToNestedCrossBridge
+
+@[expose] public section
 
 /-!
 # Exact suffix iteration for the nested cross blocks in R-324

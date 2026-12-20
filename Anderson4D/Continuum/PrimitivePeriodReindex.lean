@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveR51Assembly
+module
+
+public import Anderson4D.Continuum.PrimitiveR51Assembly
+
+@[expose] public section
 
 /-!
 # Period-lift reindexing for the primitive lattice reduction

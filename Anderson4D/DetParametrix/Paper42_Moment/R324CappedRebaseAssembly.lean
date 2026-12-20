@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324OrderCapNecessity
-import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyFinal
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324OrderCapNecessity
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyFinal
+
+@[expose] public section
 
 /-!
 # Order-capped R-324 conditional closure

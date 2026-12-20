@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedMultiBlockCoordinates
-import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointProductClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedMultiBlockCoordinates
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointProductClosure
+
+@[expose] public section
 
 /-!
 # Exact primitive coordinates of one refined R-324 fibre

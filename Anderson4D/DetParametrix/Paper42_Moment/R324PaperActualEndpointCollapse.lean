@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingPhysicalRootBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDirectCrossProjection
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectIncomingSourceBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfExactCompose
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfWeightedExit
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingPhysicalRootBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDirectCrossProjection
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectIncomingSourceBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfExactCompose
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfWeightedExit
+
+@[expose] public section
 
 /-!
 # The actual Step 4(A) endpoint collapse

@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Words
+module
+
+public import Anderson4D.PermSum.Words
+
+@[expose] public section
 
 /-!
 # Across-half pairings and the factorial bound in paper (5.10)
@@ -130,7 +134,7 @@ theorem card_leftFiber_add_card_rightFiber (A : Finset (Fin m))
   ext j
   by_cases hj : j ∈ A <;> simp [hj]
 
-/-- If a valid word admits a compatible across pairing, every prescribed
+/-- If a valid word has a compatible across pairing, every prescribed
 letter multiplicity is even.  This is the multiplicity clause of paper
 Lemma 5.5. -/
 theorem even_mult_of_compatibleAcrossPairing (A : Finset (Fin m))

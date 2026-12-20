@@ -1,5 +1,10 @@
-import Mathlib
-import Anderson4D.Combinatorics.Pairing
+module
+
+public import Mathlib
+public import Anderson4D.Combinatorics.Pairing
+meta import Anderson4D.Combinatorics.Pairing
+
+@[expose] public section
 
 /-!
 # L0 combinatorics: iterated extraction of fully paired subintervals
@@ -313,7 +318,7 @@ theorem extractAux_succ_pos {κ : PartialPairing (Fin m)}
       selectRel κ active h ::
         extractAux κ fuel
           (active \ relIcc active (selectRel κ active h).1 (selectRel κ active h).2) := by
-  rw [extractAux_succ, dif_pos h]
+  rw [extractAux_succ, dite_eq_left h]
 
 /-- Recursion equation, no-candidate case. -/
 @[simp]
@@ -321,7 +326,7 @@ theorem extractAux_succ_neg {κ : PartialPairing (Fin m)}
     {active : Finset (Fin m)} (fuel : ℕ)
     (h : ¬∃ a b, IsRelFullyPaired κ active a b) :
     extractAux κ (fuel + 1) active = [] := by
-  rw [extractAux_succ, dif_neg h]
+  rw [extractAux_succ, dite_eq_right h]
 
 theorem extractAux_nil_of_no_candidate {κ : PartialPairing (Fin m)}
     {active : Finset (Fin m)} (fuel : ℕ)
@@ -402,7 +407,7 @@ theorem extractAuxS_succ_pos {κ : PartialPairing (Fin m)}
         (extractAuxS κ fuel (active \ relIcc active (selectRel κ active h).1
           (selectRel κ active h).2)).2) := by
   rw [extractAuxS]
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 /-- Recursion equation for `extractAuxS`, no-candidate case. -/
 @[simp]
@@ -411,7 +416,7 @@ theorem extractAuxS_succ_neg {κ : PartialPairing (Fin m)}
     (h : ¬∃ a b, IsRelFullyPaired κ active a b) :
     extractAuxS κ (fuel + 1) active = ([], active) := by
   rw [extractAuxS]
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- The extracted list of the stateful recursion is `extractAux`. -/
 theorem extractAuxS_fst (κ : PartialPairing (Fin m)) (fuel : ℕ) :
@@ -556,7 +561,7 @@ theorem leftEndpoints_card_eq_length (κ : PartialPairing (Fin m)) :
 #guard (rightEndpoints (⟨Fin.rev, Fin.rev_involutive⟩ : PartialPairing (Fin 4))) =
   {2, 3}
 
--- Kernel-checked versions (`decide`, no `native_decide`).
+-- Kernel-checked versions using `decide`.
 example :
     extract (⟨Fin.rev, Fin.rev_involutive⟩ : PartialPairing (Fin 2)) = [(0, 1)] := by
   decide

@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.FourPointCoefficient
-import Anderson4D.Continuum.GreenFourier
-import Anderson4D.Continuum.TorusFourier
+module
+
+public import Anderson4D.Continuum.FourPointCoefficient
+public import Anderson4D.Continuum.GreenFourier
+public import Anderson4D.Continuum.TorusFourier
+
+@[expose] public section
 
 /-!
 # Fourier and Gram form of the four-point Green kernel
@@ -27,7 +31,7 @@ open scoped BigOperators ComplexConjugate
 private theorem measurable_torusLift_coord_fourPoint (i : Fin dim) :
     Measurable fun z : T4 => torusLift z i := by
   unfold torusLift
-  exact measurable_subtype_coe.comp
+  exact measurable_subtypeVal.comp
     ((AddCircle.measurableEquivIco (2 * Real.pi) (-Real.pi)).measurable.comp
       (measurable_pi_apply i))
 
@@ -106,12 +110,12 @@ private theorem charT4_add_point (k : Z4) (x z : T4) :
   unfold charT4
   simp only [Pi.add_apply]
   calc
-    (∏ i, fourier (k i) (x i + z i)) =
-        ∏ i, (fourier (k i) (x i) *
-          fourier (k i) (z i)) := by
+    (∏ i, AddCircle.fourier (k i) (x i + z i)) =
+        ∏ i, (AddCircle.fourier (k i) (x i) *
+          AddCircle.fourier (k i) (z i)) := by
       apply Finset.prod_congr rfl
       intro i _hi
-      rw [fourier_apply, zsmul_add, AddCircle.toCircle_add,
+      rw [AddCircle.fourier_apply, zsmul_add, AddCircle.toCircle_add,
         Circle.coe_mul]
       rfl
     _ = _ := Finset.prod_mul_distrib

@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingGroupedHalfTerminalBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfIntegrable
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIteration
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTraceIntegrable
-import Anderson4D.DetParametrix.Paper42_Moment.R324Prop41ProviderAtTruncation
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingGroupedHalfTerminalBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfIntegrable
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIteration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTraceIntegrable
+public import Anderson4D.DetParametrix.Paper42_Moment.R324Prop41ProviderAtTruncation
+
+@[expose] public section
 
 /-!
 # The full/full endpoint half at the Step-1 terminal seam

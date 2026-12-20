@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ShortcutTerminalSchedule
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfStopBeforeLastTrace
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ShortcutTerminalSchedule
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfStopBeforeLastTrace
+
+@[expose] public section
 
 /-!
 # Certified stop traces for the outgoing-shortcut branch

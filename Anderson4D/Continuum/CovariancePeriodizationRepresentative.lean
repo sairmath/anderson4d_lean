@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.CovarianceSymmetry
+module
+
+public import Anderson4D.Continuum.CovarianceSymmetry
+
+@[expose] public section
 
 /-!
 # Arbitrary representatives for the periodized covariance

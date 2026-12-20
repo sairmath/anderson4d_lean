@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleInnerAssembly
-import Anderson4D.PermSum.SingleScaleAnchoredSequence
+module
+
+public import Anderson4D.PermSum.SingleScaleInnerAssembly
+public import Anderson4D.PermSum.SingleScaleAnchoredSequence
+
+@[expose] public section
 
 /-!
 # Position bookkeeping for the fixed-class inner estimate
@@ -99,7 +103,7 @@ theorem paperDyadicSkipXi_mul_XiInv {t : PlaneTree}
           Real.sqrt ((a.2 : ℝ) * paperDyadicY Nm mu a) ≠ 0 :=
         ne_of_gt (Real.sqrt_pos.2 (mul_pos hX hY))
       unfold paperDyadicSkipXi paperDyadicXiInv
-      simp only [if_true]
+      simp only [ite_true]
       exact inv_mul_cancel₀ hsqrt
 
 /-- Exact comparison of a one-variable rough target with the common local
@@ -127,7 +131,7 @@ theorem paperDyadicSingleRoughTarget_eq_common_mul_losses
   cases skipped with
   | false =>
       simp only [paperDyadicSingleRoughTarget, Bool.false_eq_true,
-        if_false, paperDyadicLocalTarget, paperDyadicSkipXi,
+        ite_false, paperDyadicLocalTarget, paperDyadicSkipXi,
         paperDyadicXiInv, paperDyadicRoughScaleGain, mul_one]
       unfold paperDyadicBase
       symm
@@ -144,7 +148,7 @@ theorem paperDyadicSingleRoughTarget_eq_common_mul_losses
   | true =>
       have hXi :=
         paperDyadicSkipXi_mul_XiInv Nm mu ha true
-      simp only [paperDyadicSingleRoughTarget, if_true,
+      simp only [paperDyadicSingleRoughTarget, ite_true,
         paperDyadicLocalTarget, paperDyadicRoughScaleGain]
       symm
       calc
@@ -325,7 +329,7 @@ theorem prod_lossAtoms_le_positionLossBase_pow
     by_cases hs : s = ∅
     · subst s
       simp
-    · obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hs
+    · obtain ⟨i, hi⟩ := Finset.nonempty_of_ne_empty hs
       have hzero : loss i = 0 := by
         have hlo := hnonneg i hi
         have hup := hle i hi
@@ -335,7 +339,7 @@ theorem prod_lossAtoms_le_positionLossBase_pow
       positivity
   calc
     (∏ i ∈ s, loss i) ≤ ∏ _i ∈ s, (m : ℝ) :=
-      Finset.prod_le_prod hnonneg hle
+      Finset.prod_le_prod₀ hnonneg hle
     _ = (m : ℝ) ^ s.card := by simp
     _ ≤ (m : ℝ) ^ 20 := by
       exact pow_le_pow_right₀ (by exact_mod_cast Nat.pos_of_ne_zero hm)
@@ -468,7 +472,7 @@ private theorem pair_mem_pairPositionRun_range'
           have ht :=
             pair_mem_pairPositionRun_false_range'
               (start + 1) len x y htail
-          simpa only [if_true] using ht
+          simpa only [ite_true] using ht
 
 /-- Converse to `pair_mem_pairPositionRun_false_range'`: every adjacent
 pair with the required parity and lying in the arithmetic run is selected
@@ -518,7 +522,7 @@ private theorem pair_mem_pairPositionRun_range'_of_bounds
       | zero => omega
       | succ len =>
           have hparity' : x % 2 = (start + 1) % 2 := by
-            simpa only [if_true] using hparity
+            simpa only [ite_true] using hparity
           rw [List.range'_succ]
           simp only [pairPositionRun, List.mem_cons]
           right
@@ -815,7 +819,7 @@ theorem nxParitySingleCount_markFirstSkippedPairsRough {t : PlaneTree}
                 congrArg (fun n => n + 1) (ih (fuel + 1))
           | pair p =>
               by_cases h : nxPairBlockTouchesSkip p
-              · simpa only [markFirstSkippedPairsRough, h, if_true,
+              · simpa only [markFirstSkippedPairsRough, h, ite_true,
                   nxParitySingleCount_roughPair_cons,
                   nxParitySingleCount_pair_cons] using ih fuel
               · have hb : nxPairBlockTouchesSkip p = false :=
@@ -845,7 +849,7 @@ theorem nxParityRoughPairCount_markFirstSkippedPairsRough_le {t : PlaneTree}
           | pair p =>
               by_cases h : nxPairBlockTouchesSkip p
               · have htail := ih fuel
-                simpa only [markFirstSkippedPairsRough, h, if_true,
+                simpa only [markFirstSkippedPairsRough, h, ite_true,
                   nxParityRoughPairCount_roughPair_cons,
                   nxParityRoughPairCount_pair_cons, Nat.add_assoc,
                   Nat.add_comm, Nat.add_left_comm] using
@@ -939,7 +943,7 @@ theorem map_anchorPositionOutwardOffset_left {m : ℕ}
     intro i hi
     simp only [Function.comp_apply, anchorPositionOutwardOffset,
       complement]
-    rw [if_pos]
+    rw [ite_eq_left]
     exact i.2
   have hvalues :
       (List.finRange anchor.1).reverse.map (fun i => i.1) =
@@ -1002,7 +1006,7 @@ theorem map_anchorPositionOutwardOffset_right {m : ℕ}
           apply List.map_congr_left
           intro i hi
           simp only [Function.comp_apply, anchorPositionOutwardOffset]
-          rw [if_neg]
+          rw [ite_eq_right]
           · omega
           · omega
     _ = List.range (m - (anchor.1 + 1)) :=
@@ -1350,11 +1354,11 @@ private theorem left_phaseCarrier_edge_pair_or_single
           refine ⟨i, j, hb, ?_, ?_⟩
           · apply Fin.ext
             simp only [anchorPositionOutwardOffset,
-              if_pos hj] at hjOffset
+              ite_eq_left hj] at hjOffset
             dsimp [d] at hjOffset
             omega
           · simp only [anchorPositionOutwardOffset,
-              if_pos hi, if_pos hj] at hiOffset hjOffset
+              ite_eq_left hi, ite_eq_left hj] at hiOffset hjOffset
             omega
   | true =>
       have hdeven : d % 2 = 0 := by
@@ -1396,7 +1400,7 @@ private theorem left_phaseCarrier_edge_pair_or_single
             have hieq : i = edge.1 := by
               apply Fin.ext
               simp only [anchorPositionOutwardOffset,
-                if_pos hi] at hbmap
+                ite_eq_left hi] at hbmap
               dsimp [d] at hd
               omega
             left
@@ -1443,11 +1447,11 @@ private theorem left_phaseCarrier_edge_pair_or_single
             refine ⟨i, j, hb, ?_, ?_⟩
             · apply Fin.ext
               simp only [anchorPositionOutwardOffset,
-                if_pos hj] at hjOffset
+                ite_eq_left hj] at hjOffset
               dsimp [d] at hjOffset
               omega
             · simp only [anchorPositionOutwardOffset,
-                if_pos hi, if_pos hj] at hiOffset hjOffset
+                ite_eq_left hi, ite_eq_left hj] at hiOffset hjOffset
               omega
 
 /-- On the forward right run, every selected edge is either the boundary
@@ -1520,12 +1524,12 @@ private theorem right_phaseCarrier_edge_pair_or_single
           refine ⟨i, j, hb, ?_, ?_⟩
           · apply Fin.ext
             simp only [anchorPositionOutwardOffset,
-              if_neg (not_lt_of_ge (Nat.le_of_lt hi))] at hiOffset
+              ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi))] at hiOffset
             dsimp [d] at hiOffset
             omega
           · simp only [anchorPositionOutwardOffset,
-              if_neg (not_lt_of_ge (Nat.le_of_lt hi)),
-              if_neg (not_lt_of_ge (Nat.le_of_lt hj))] at hiOffset hjOffset
+              ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi)),
+              ite_eq_right (not_lt_of_ge (Nat.le_of_lt hj))] at hiOffset hjOffset
             omega
   | true =>
       have hdeven : d % 2 = 0 := by
@@ -1567,7 +1571,7 @@ private theorem right_phaseCarrier_edge_pair_or_single
               PositionBlock.single.injEq] at hbmap
             have hieq : i.1 = edge.1.1 + 1 := by
               simp only [anchorPositionOutwardOffset,
-                if_neg (not_lt_of_ge (Nat.le_of_lt hi))] at hbmap
+                ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi))] at hbmap
               dsimp [d] at hd
               omega
             left
@@ -1577,7 +1581,7 @@ private theorem right_phaseCarrier_edge_pair_or_single
             left
             have hforward : forwardIncomingEdge i = some edge := by
               unfold forwardIncomingEdge
-              rw [dif_pos (by omega)]
+              rw [dite_eq_left (by omega)]
               congr 2
               apply Fin.ext
               simp only
@@ -1624,12 +1628,12 @@ private theorem right_phaseCarrier_edge_pair_or_single
             refine ⟨i, j, hb, ?_, ?_⟩
             · apply Fin.ext
               simp only [anchorPositionOutwardOffset,
-                if_neg (not_lt_of_ge (Nat.le_of_lt hi))] at hiOffset
+                ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi))] at hiOffset
               dsimp [d] at hiOffset
               omega
             · simp only [anchorPositionOutwardOffset,
-                if_neg (not_lt_of_ge (Nat.le_of_lt hi)),
-                if_neg (not_lt_of_ge (Nat.le_of_lt hj))] at hiOffset hjOffset
+                ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi)),
+                ite_eq_right (not_lt_of_ge (Nat.le_of_lt hj))] at hiOffset hjOffset
               omega
 
 /-- Every edge selected by a phase schedule is accounted for by a concrete
@@ -1741,14 +1745,14 @@ theorem finAnchorPositionSchedule_pair_internalEdge_mem_phaseCarrier
           (anchorPositionOutwardOffset anchor i)
           (anchorPositionOutwardOffset anchor j) hmapped
     have hadj : j.1 + 1 = i.1 := by
-      simp only [anchorPositionOutwardOffset, if_pos hi, if_pos hj] at hstep
+      simp only [anchorPositionOutwardOffset, ite_eq_left hi, ite_eq_left hj] at hstep
       omega
     let edge : AdjacentIndex m := ⟨j, by omega⟩
     refine ⟨edge, ?_, Or.inr ⟨rfl, hadj⟩⟩
     rw [mem_finAnchorPositionPhaseCarrierWithPhases]
     simp only [anchorEdgeOutwardDistance,
-      anchorEdgeSelectedPhase, edge, if_pos hj]
-    simp only [anchorPositionOutwardOffset, if_pos hi, if_pos hj] at hstep
+      anchorEdgeSelectedPhase, edge, ite_eq_left hj]
+    simp only [anchorPositionOutwardOffset, ite_eq_left hi, ite_eq_left hj] at hstep
     cases leftPhase <;> simp_all <;> omega
   · have hendpoints :=
       pairPositionRun_pair_endpoints_mem
@@ -1774,18 +1778,18 @@ theorem finAnchorPositionSchedule_pair_internalEdge_mem_phaseCarrier
           (anchorPositionOutwardOffset anchor j) hmapped
     have hadj : i.1 + 1 = j.1 := by
       simp only [anchorPositionOutwardOffset,
-        if_neg (not_lt_of_ge (Nat.le_of_lt hi)),
-        if_neg (not_lt_of_ge (Nat.le_of_lt hj))] at hstep
+        ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi)),
+        ite_eq_right (not_lt_of_ge (Nat.le_of_lt hj))] at hstep
       omega
     let edge : AdjacentIndex m := ⟨i, by omega⟩
     refine ⟨edge, ?_, Or.inl ⟨rfl, hadj⟩⟩
     rw [mem_finAnchorPositionPhaseCarrierWithPhases]
     simp only [anchorEdgeOutwardDistance,
       anchorEdgeSelectedPhase, edge,
-      if_neg (not_lt_of_ge (Nat.le_of_lt hi))]
+      ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi))]
     simp only [anchorPositionOutwardOffset,
-      if_neg (not_lt_of_ge (Nat.le_of_lt hi)),
-      if_neg (not_lt_of_ge (Nat.le_of_lt hj))] at hstep
+      ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi)),
+      ite_eq_right (not_lt_of_ge (Nat.le_of_lt hj))] at hstep
     cases rightPhase <;> simp_all <;> omega
 
 private theorem card_optionToFinset_le_one {α : Type*}
@@ -1832,10 +1836,10 @@ theorem PositionBlock.card_affectedEdges_pair_le_three_of_adjacent
     let e : AdjacentIndex m := ⟨x, by omega⟩
     have hxedge : x.1 + 1 < m := by omega
     have hreverse : reverseIncomingEdge x = some e := by
-      rw [reverseIncomingEdge, dif_pos hxedge]
+      rw [reverseIncomingEdge, dite_eq_left hxedge]
     have hypos : 0 < y.1 := by omega
     have hforward : forwardIncomingEdge y = some e := by
-      rw [forwardIncomingEdge, dif_pos hypos]
+      rw [forwardIncomingEdge, dite_eq_left hypos]
       congr 1
       apply Subtype.ext
       apply Fin.ext
@@ -2039,7 +2043,7 @@ private theorem precisePair_mem_of_mem_markFirstSkippedLocatedPairsRough
           | pair k l q =>
               by_cases htouch : nxPairBlockTouchesSkip q
               · rw [markFirstSkippedLocatedPairsRough,
-                  if_pos htouch] at hmem
+                  ite_eq_left htouch] at hmem
                 rcases List.mem_cons.mp hmem with hbad | htail
                 · cases hbad
                 · exact List.mem_cons.mpr
@@ -2446,7 +2450,7 @@ private theorem pair_mem_leftAnchorPositions_descends
         (anchorPositionOutwardOffset anchor i)
         (anchorPositionOutwardOffset anchor j) hmapped
   simp only [anchorPositionOutwardOffset,
-    if_pos hi, if_pos hj] at hstep
+    ite_eq_left hi, ite_eq_left hj] at hstep
   omega
 
 private theorem pair_mem_rightAnchorPositions_ascends
@@ -2478,8 +2482,8 @@ private theorem pair_mem_rightAnchorPositions_ascends
         (anchorPositionOutwardOffset anchor i)
         (anchorPositionOutwardOffset anchor j) hmapped
   simp only [anchorPositionOutwardOffset,
-    if_neg (not_lt_of_ge (Nat.le_of_lt hi)),
-    if_neg (not_lt_of_ge (Nat.le_of_lt hj))] at hstep
+    ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi)),
+    ite_eq_right (not_lt_of_ge (Nat.le_of_lt hj))] at hstep
   omega
 
 /-- A precise pair in the raw located ledger retains its exact class
@@ -3105,7 +3109,7 @@ theorem finAnchorNX_retained_phaseCarrier_mem_precisePair
             have hreverse :
                 reverseIncomingEdge l = some edge := by
               unfold reverseIncomingEdge
-              rw [dif_pos (by omega)]
+              rw [dite_eq_left (by omega)]
               congr 2
               exact hedgeLeft.symm
             simp [positionIncomingSkipped, hreverse]
@@ -3121,7 +3125,7 @@ theorem finAnchorNX_retained_phaseCarrier_mem_precisePair
             have hforward :
                 forwardIncomingEdge l = some edge := by
               unfold forwardIncomingEdge
-              rw [dif_pos (by omega)]
+              rw [dite_eq_left (by omega)]
               congr 2
               apply Fin.ext
               change l.1 - 1 = edge.1.1

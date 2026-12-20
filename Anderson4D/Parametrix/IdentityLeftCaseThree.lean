@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.IdentityHeadPrefix
-import Anderson4D.Parametrix.IdentityLeftAssembly
+module
+
+public import Anderson4D.Parametrix.IdentityHeadPrefix
+public import Anderson4D.Parametrix.IdentityLeftAssembly
+
+@[expose] public section
 
 /-!
 # Closing the with-prefix branch of the left parametrix identity

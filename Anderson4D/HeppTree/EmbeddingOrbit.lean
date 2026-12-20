@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.AutomorphismGeometry
-import Anderson4D.HeppTree.RealizedSets
-import Anderson4D.HeppTree.Incidence
+module
+
+public import Anderson4D.HeppTree.AutomorphismGeometry
+public import Anderson4D.HeppTree.RealizedSets
+public import Anderson4D.HeppTree.Incidence
+
+@[expose] public section
 
 /-!
 # Free marked-automorphism orbits of admissible embeddings

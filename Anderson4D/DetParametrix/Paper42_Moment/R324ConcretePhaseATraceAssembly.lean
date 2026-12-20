@@ -1,7 +1,11 @@
-import Anderson4D.Continuum.PrimitiveProposition41
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialNestedContextFactorization
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfBudgetInvariant
+module
+
+public import Anderson4D.Continuum.PrimitiveProposition41
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialNestedContextFactorization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfBudgetInvariant
+
+@[expose] public section
 
 /-!
 # Concrete Phase-A trace assembly for R-324

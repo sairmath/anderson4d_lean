@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.L2CoefficientOperator
+module
+
+public import Anderson4D.Parametrix.L2CoefficientOperator
+
+@[expose] public section
 
 /-!
 # The conditioned Hilbert--Schmidt resolvent difference

@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.CovariancePoissonDeterministic
-import Anderson4D.Probability.NoiseRegularity
+module
+
+public import Anderson4D.Continuum.CovariancePoissonDeterministic
+public import Anderson4D.Probability.NoiseRegularity
+
+@[expose] public section
 
 /-!
 # Covariance identity for the random Fourier series

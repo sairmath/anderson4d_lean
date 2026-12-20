@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleFiberCPS
+module
+
+public import Anderson4D.PermSum.SingleScaleFiberCPS
+
+@[expose] public section
 
 /-!
 # Alignment of the located kernel ledger with the fiber CPS kernel
@@ -680,10 +684,8 @@ theorem locatedLedgerEliminationKernelProduct_eq_scheduleKernel
               (labeledCopyPoint z (σ previous))
               (locatedScheduleAssignment σ
                 (.single i a skipped :: bs)) := by
-          simp [locatedBlockEliminationKernel,
-            LocatedNXParityBlock.analyticBlock,
-            locatedScheduleAssignment, nxParityScheduleKernel,
-            hprevious]
+          simp only [locatedBlockEliminationKernel, locatedScheduleAssignment, hprevious]
+          rfl
   | pair previous i j p bs hprevious hinternal hrest ih =>
       calc
         locatedLedgerEliminationKernelProduct
@@ -709,10 +711,8 @@ theorem locatedLedgerEliminationKernelProduct_eq_scheduleKernel
                 LocatedNXParityBlock.analyticBlock)
               (labeledCopyPoint z (σ previous))
               (locatedScheduleAssignment σ (.pair i j p :: bs)) := by
-          simp [locatedBlockEliminationKernel,
-            LocatedNXParityBlock.analyticBlock,
-            locatedScheduleAssignment, nxParityScheduleKernel,
-            hprevious, mul_assoc]
+          simp only [locatedBlockEliminationKernel, locatedScheduleAssignment, hprevious]
+          rfl
   | roughPair previous i j p bs hprevious hinternal hrest ih =>
       calc
         locatedLedgerEliminationKernelProduct
@@ -739,10 +739,8 @@ theorem locatedLedgerEliminationKernelProduct_eq_scheduleKernel
               (labeledCopyPoint z (σ previous))
               (locatedScheduleAssignment σ
                 (.roughPair i j p :: bs)) := by
-          simp [locatedBlockEliminationKernel,
-            LocatedNXParityBlock.analyticBlock,
-            locatedScheduleAssignment, nxParityScheduleKernel,
-            hprevious, mul_assoc]
+          simp only [locatedBlockEliminationKernel, locatedScheduleAssignment, hprevious]
+          rfl
 
 /--
 Two consecutive outward runs give exactly `nxAnchoredScheduleKernel`: the
@@ -830,10 +828,9 @@ theorem locatedOutwardRunsEliminationKernelProduct_eq_anchoredScheduleKernel
               (labeledCopyPoint z (σ previous))
               (locatedAnchoredScheduleAssignment σ
                 (.single i a skipped :: left) right) := by
-          simp [locatedBlockEliminationKernel,
-            LocatedNXParityBlock.analyticBlock,
-            locatedAnchoredScheduleAssignment,
-            nxAnchoredScheduleKernel, hprevious]
+          simp only [locatedBlockEliminationKernel, locatedAnchoredScheduleAssignment,
+            hprevious]
+          rfl
   | pair previous i j p left hprevious hinternal hrest ih =>
       calc
         locatedLedgerEliminationKernelProduct
@@ -867,11 +864,9 @@ theorem locatedOutwardRunsEliminationKernelProduct_eq_anchoredScheduleKernel
               (labeledCopyPoint z (σ previous))
               (locatedAnchoredScheduleAssignment σ
                 (.pair i j p :: left) right) := by
-          simp [locatedBlockEliminationKernel,
-            LocatedNXParityBlock.analyticBlock,
-            locatedAnchoredScheduleAssignment,
-            nxAnchoredScheduleKernel, hprevious,
-            mul_assoc]
+          simp only [locatedBlockEliminationKernel, locatedAnchoredScheduleAssignment,
+            hprevious]
+          rfl
   | roughPair previous i j p left hprevious hinternal hrest ih =>
       calc
         locatedLedgerEliminationKernelProduct
@@ -906,11 +901,9 @@ theorem locatedOutwardRunsEliminationKernelProduct_eq_anchoredScheduleKernel
               (labeledCopyPoint z (σ previous))
               (locatedAnchoredScheduleAssignment σ
                 (.roughPair i j p :: left) right) := by
-          simp [locatedBlockEliminationKernel,
-            LocatedNXParityBlock.analyticBlock,
-            locatedAnchoredScheduleAssignment,
-            nxAnchoredScheduleKernel, hprevious,
-            mul_assoc]
+          simp only [locatedBlockEliminationKernel, locatedAnchoredScheduleAssignment,
+            hprevious]
+          rfl
 
 /--
 Pointwise bridge ready for the finite-Fubini monotonicity theorem.  The only

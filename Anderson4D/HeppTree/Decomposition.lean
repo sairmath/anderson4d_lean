@@ -1,8 +1,12 @@
-import Anderson4D.Combinatorics.AcrossPairing
-import Anderson4D.Combinatorics.Pairing
-import Anderson4D.Combinatorics.TreeCountReal
-import Anderson4D.HeppTree.Admissible
-import Anderson4D.PermSum.Words
+module
+
+public import Anderson4D.Combinatorics.AcrossPairing
+public import Anderson4D.Combinatorics.Pairing
+public import Anderson4D.Combinatorics.TreeCountReal
+public import Anderson4D.HeppTree.Admissible
+public import Anderson4D.PermSum.Words
+
+@[expose] public section
 
 /-!
 # Master decomposition of the lattice chain sum over marked Hepp trees (node R-decomp)

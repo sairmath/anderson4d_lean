@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.SingleScalePosition
-import Anderson4D.PermSum.SingleScaleTargetLedger
-import Anderson4D.PermSum.SingleScaleAnchorGlue
+module
+
+public import Anderson4D.PermSum.SingleScalePosition
+public import Anderson4D.PermSum.SingleScaleTargetLedger
+public import Anderson4D.PermSum.SingleScaleAnchorGlue
+
+@[expose] public section
 
 namespace Anderson4D
 
@@ -162,7 +166,7 @@ theorem finAnchorNXLocatedCoarseLedgerWithPhases_nodup
   exact nodup_flatten_finAnchorPositionScheduleWithPhases
     leftPhase rightPhase anchor
 
-private theorem retained_edge_has_precise_block
+theorem retained_edge_has_precise_block
     {t : PlaneTree} {m : ℕ}
     (Nm : HeppMarking t) (mu : Multiplicities t)
     (leftPhase rightPhase : Bool) (anchor : Fin m)
@@ -242,7 +246,7 @@ theorem retainedEdgePreciseBlock_spec
             edge.1 = i ∧
             i.1 + 1 = j.1 ∧
             p.skipRight = decide (edge ∈ O))) := by
-  rw [retainedEdgePreciseBlock, dif_pos hedge]
+  rw [retainedEdgePreciseBlock, dite_eq_left hedge]
   exact Classical.choose_spec
     (retained_edge_has_precise_block Nm mu
       leftPhase rightPhase anchor cls O edge hedge)
@@ -316,7 +320,7 @@ theorem retainedEdgePreciseBlock_gain_eq
       simp only [adjacentRightPosition]
       omega
     rw [hpLeft, hpRight, finAnchorOrientedDyadicEdgeGain,
-      if_pos hedgeLeft, hrightEndpoint, hedgej]
+      ite_eq_left hedgeLeft, hrightEndpoint, hedgej]
   · obtain ⟨hiRight, hjRight, hedgei, hadj, _hskip⟩ := hright
     have hedgeRight : ¬edge.1.1 < anchor.1 := by
       rw [hedgei]
@@ -328,7 +332,7 @@ theorem retainedEdgePreciseBlock_gain_eq
       simp only [adjacentRightPosition]
       omega
     rw [hpLeft, hpRight, finAnchorOrientedDyadicEdgeGain,
-      if_neg hedgeRight, hrightEndpoint, hedgei]
+      ite_eq_right hedgeRight, hrightEndpoint, hedgei]
 
 /-- Concrete precise blocks selected by the retained original edges. -/
 noncomputable def retainedPreciseBlocks
@@ -382,7 +386,7 @@ private theorem finset_prod_le_prod_of_subset_of_le_one
     ∏ x ∈ t, f x ≤ ∏ x ∈ s, f x := by
   have hdiff :
       ∏ x ∈ t \ s, f x ≤ 1 :=
-    Finset.prod_le_one
+    Finset.prod_le_one₀
       (fun x hx => hnonneg x (Finset.mem_sdiff.mp hx).1)
       (fun x hx => hle x (Finset.mem_sdiff.mp hx).1)
   have hsnonneg :

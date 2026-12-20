@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.L2Realization
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+module
+
+public import Anderson4D.Parametrix.L2Realization
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+
+@[expose] public section
 
 /-!
 # Measurable random multiplication operators
@@ -200,11 +204,11 @@ theorem xiEpsContinuousMap_apply_of_summable
     summable_mollifiedNoiseContinuousTerm_of_summable
       M ρ ε ω hω
   rw [xiEpsContinuousMap,
-    ← ContinuousMap.tsum_apply hterm x, ← tsum_mul_left]
+    tsum_apply hterm x, ← tsum_mul_left]
   apply tsum_congr
   intro k
   simp only [mollifiedNoiseContinuousTerm,
-    ContinuousMap.smul_apply, charT4Continuous_apply,
+    smul_apply, charT4Continuous_apply,
     smul_eq_mul]
   ring
 
@@ -278,7 +282,7 @@ theorem measurableMollifiedPotential_apply_eq_multFun_of_summable
     measurableMollifiedPotential M ρ lam ε ω x =
       (multFun M ρ lam ε x ω : ℝ) := by
   rw [measurableMollifiedPotential,
-    ContinuousMap.sub_apply, ContinuousMap.smul_apply,
+    sub_apply, smul_apply,
     xiEpsContinuousMap_eq_xiEps_of_summable M ρ ε ω hω x]
   simp [multFun]
 
@@ -453,7 +457,7 @@ theorem ae_xiEpsContinuousMapLp_eq
   have henorm :
       ∑' k : Z4,
           ‖mollifiedNoiseContinuousTermLp M ρ ε k‖ₑ ≠ ∞ :=
-    tsum_enorm_ne_top_iff_summable_norm.mpr hnormLp
+    tsum_eNorm_ne_top_iff_summable_norm.mpr hnormLp
   have hcoe :
       ∀ᵐ ω ∂(volume : Measure M.Ω), ∀ k : Z4,
         mollifiedNoiseContinuousTermLp M ρ ε k ω =
@@ -524,7 +528,7 @@ theorem norm_sq_toLp_two_eq_integral_norm_sq
     {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
     {μ : Measure α} {f : α → E} (hf : MemLp f 2 μ) :
     ‖hf.toLp f‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 ∂μ := by
-  rw [Lp.norm_toLp, toReal_eLpNorm hf.aestronglyMeasurable]
+  rw [Lp.norm_toLp, toReal_eLpNorm]
   rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num)
     (by simp) hf.aestronglyMeasurable]
   norm_num

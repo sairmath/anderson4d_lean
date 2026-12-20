@@ -1,8 +1,12 @@
-import Anderson4D.Combinatorics.FactorialBounds
-import Anderson4D.ForMathlib.ConnectedParent
-import Anderson4D.HeppTree.BranchExcess
-import Anderson4D.HeppTree.LatticeBallCount
-import Anderson4D.HeppTree.OrderingBound
+module
+
+public import Anderson4D.Combinatorics.FactorialBounds
+public import Anderson4D.ForMathlib.ConnectedParent
+public import Anderson4D.HeppTree.BranchExcess
+public import Anderson4D.HeppTree.LatticeBallCount
+public import Anderson4D.HeppTree.OrderingBound
+
+@[expose] public section
 
 /-!
 # Volume iteration for Proposition 5.6
@@ -35,7 +39,7 @@ private theorem prod_ite_root_eq_prod_erase
   rw [← Finset.prod_erase_mul (s := Finset.univ)
     (f := fun v => if v = root then 1 else f v)
     (Finset.mem_univ root)]
-  simp only [if_pos, mul_one]
+  simp only [ite_eq_left, mul_one]
   apply Finset.prod_congr rfl
   intro v hv
   simp only [Finset.mem_erase] at hv
@@ -80,18 +84,18 @@ private theorem one_add_weight_prod_le_exp
     calc
       (1 + w i) ^ 4 ≤ Real.exp (w i) ^ 4 := h
       _ = Real.exp (4 * w i) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         norm_num
   calc
     (∏ i ∈ Finset.univ.erase root, (1 + w i) ^ 4)
         ≤ ∏ i ∈ s, Real.exp (4 * w i) := by
-          apply Finset.prod_le_prod
+          apply Finset.prod_le_prod₀
           · intro i hi
             positivity
           · intro i hi
             exact hpoint i
     _ ≤ ∏ i : α, Real.exp (4 * w i) := by
-      exact Finset.prod_le_prod_of_subset_of_one_le
+      exact Finset.prod_le_prod_of_subset_of_one_le₀
         (Finset.erase_subset root Finset.univ)
         (fun i hi => (Real.exp_pos _).le)
         (fun i hi hnot =>
@@ -131,7 +135,7 @@ private theorem parent_power_le_factorial_exp
       _ = S := one_mul S
   have hexp :
       Real.exp (S / q) ^ (q - 1) ≤ Real.exp S := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     exact Real.exp_le_exp.mpr hexponent
   have hfactorial_nat :
       q ^ (q - 1) ≤ 16 ^ (q - 1) * q.factorial :=

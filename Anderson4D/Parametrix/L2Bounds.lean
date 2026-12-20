@@ -1,8 +1,12 @@
-import Anderson4D.Parametrix.L2KernelBridge
-import Anderson4D.Parametrix.L2ParametrixInverse
-import Anderson4D.DetParametrix.Core.MomentReduction
-import Anderson4D.Parametrix.MomentBounds
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
+
+public import Anderson4D.Parametrix.L2KernelBridge
+public import Anderson4D.Parametrix.L2ParametrixInverse
+public import Anderson4D.DetParametrix.Core.MomentReduction
+public import Anderson4D.Parametrix.MomentBounds
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+@[expose] public section
 
 /-!
 # Paper-scale `L²` good event
@@ -448,7 +452,7 @@ theorem lintegral_operatorNormSq_le_of_weightedMomentBound
         μ A hε hεle hmeas hsum
     _ ≤ ∑' p : Z4 × Z4,
           ENNReal.ofReal (bound p) :=
-      ENNReal.tsum_le_tsum hterm
+      tsum_le_tsum (Pi.le_def.mpr hterm)
     _ = ENNReal.ofReal
           (∑' p : Z4 × Z4, bound p) :=
       (ENNReal.ofReal_tsum_of_nonneg
@@ -861,7 +865,7 @@ theorem norm_inverseGreen_sub_parametrix_on_paperScaleGoodEvent
         (lopInvertible_on_paperScaleParametrixGoodEvent
           M Q Rleft Rright ε hdata hεpow hω) -
       Q ω * greenL2Op‖ ≤ ε ^ 12 := by
-  letI : Nontrivial TorusL2 :=
+  let : Nontrivial TorusL2 :=
     nontrivial_of_ne (torusFourierBasis (0 : Z4)) 0
       (torusFourierBasis.orthonormal.ne_zero 0)
   let htwo :

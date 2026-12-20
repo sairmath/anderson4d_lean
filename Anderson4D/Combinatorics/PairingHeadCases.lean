@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.PairingExtract
-import Anderson4D.Combinatorics.PairingRecursion
+module
+
+public import Anderson4D.Combinatorics.PairingExtract
+public import Anderson4D.Combinatorics.PairingRecursion
+
+@[expose] public section
 
 /-!
 # The three head cases in the proof of Proposition 3.4

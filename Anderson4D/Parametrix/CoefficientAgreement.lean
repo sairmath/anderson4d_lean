@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.IdentityGradedComparison
-import Anderson4D.Parametrix.PerrPhysicalBridge
+module
+
+public import Anderson4D.Parametrix.IdentityGradedComparison
+public import Anderson4D.Parametrix.PerrPhysicalBridge
+
+@[expose] public section
 
 /-!
 # From kernel comparison to Fourier-coefficient agreement

@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.L2KernelBridge
-import Anderson4D.Continuum.GreenLiftIntegrability
-import Anderson4D.Continuum.CellSingular
+module
+
+public import Anderson4D.Parametrix.L2KernelBridge
+public import Anderson4D.Continuum.GreenLiftIntegrability
+public import Anderson4D.Continuum.CellSingular
+
+@[expose] public section
 
 /-!
 # Integrability of boundedly weighted Green paths

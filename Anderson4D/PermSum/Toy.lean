@@ -2,7 +2,11 @@
 Copyright (c) 2026 The Anderson4D Project Authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Toy model for the permutation-sum machine (paper (1.14)/(1.15))

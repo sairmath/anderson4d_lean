@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.ClusterDiameter
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.HeppTree.ClusterDiameter
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Admissibility implies the Proposition 5.9 diameter hypothesis

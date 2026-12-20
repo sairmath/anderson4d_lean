@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FinalAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectFourierBranch
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedCollapseProducer
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FinalAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectFourierBranch
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedCollapseProducer
+
+@[expose] public section
 
 /-!
 # Mode-free reduction of the R-324 middle estimate

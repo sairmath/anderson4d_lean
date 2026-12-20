@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrabilityProducer
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrabilityProducer
+
+@[expose] public section
 
 /-!
 # Terminal residual-sum joint integrability for R-324
@@ -37,7 +41,7 @@ variable {ρ : SmoothCutoff} {lam ε : ℝ}
 measurable for the product measurable spaces. -/
 theorem measurable_reconstruct :
     Measurable res.reconstruct := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   unfold reconstruct
   split_ifs with hi
@@ -58,7 +62,7 @@ variable {ρ : SmoothCutoff} {lam ε : ℝ}
 carriers is measurable. -/
 theorem measurable_terminalDoubledReconstruct :
     Measurable terminal.terminalDoubledReconstruct := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   generalize hs :
       (momentDoubleFinEquiv m).symm k = s

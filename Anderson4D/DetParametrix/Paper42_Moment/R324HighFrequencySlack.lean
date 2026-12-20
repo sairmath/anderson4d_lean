@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+
+@[expose] public section
 
 /-!
 # Spare cutoff decay in the high-frequency R-324 branch

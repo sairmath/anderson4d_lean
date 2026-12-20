@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.CriticalLatticeShells
-import Mathlib.Analysis.PSeries
+module
+
+public import Anderson4D.Parametrix.CriticalLatticeShells
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-!
 # The sharp critical Green-square convolution
@@ -42,15 +46,15 @@ theorem summable_z4EighthRadialTail (N : ℕ) :
     (fun k => by
       unfold z4EighthRadialTail
       by_cases hk : N ≤ z4SupRadius k
-      · rw [if_pos hk]
+      · rw [ite_eq_left hk]
         unfold l2LatticeRadialWeight
         positivity
-      · rw [if_neg hk])
+      · rw [ite_eq_right hk])
     (fun k => by
       unfold z4EighthRadialTail
       by_cases hk : N ≤ z4SupRadius k
-      · rw [if_pos hk]
-      · rw [if_neg hk]
+      · rw [ite_eq_left hk]
+      · rw [ite_eq_right hk]
         unfold l2LatticeRadialWeight
         positivity)
 
@@ -85,14 +89,14 @@ theorem tsum_z4EighthRadialTail_le
     hg.of_nonneg_of_le
       (fun n => by
         by_cases hn : N ≤ n
-        · rw [if_pos hn]
+        · rw [ite_eq_left hn]
           dsimp only [g]
           positivity
-        · rw [if_neg hn])
+        · rw [ite_eq_right hn])
       (fun n => by
         by_cases hn : N ≤ n
-        · rw [if_pos hn]
-        · rw [if_neg hn]
+        · rw [ite_eq_left hn]
+        · rw [ite_eq_right hn]
           dsimp only [g]
           positivity)
   have hshell (n : ℕ) :
@@ -102,17 +106,17 @@ theorem tsum_z4EighthRadialTail_le
             l2LatticeRadialWeight 8 k
         else 0 := by
     by_cases hn : N ≤ n
-    · rw [if_pos hn]
+    · rw [ite_eq_left hn]
       apply Finset.sum_congr rfl
       intro k hk
       unfold z4EighthRadialTail
-      rw [if_pos]
+      rw [ite_eq_left]
       simpa only [(mem_z4SupShell n k).1 hk] using hn
-    · rw [if_neg hn]
+    · rw [ite_eq_right hn]
       apply Finset.sum_eq_zero
       intro k hk
       unfold z4EighthRadialTail
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hNk
       apply hn
       simpa only [(mem_z4SupShell n k).1 hk] using hNk
@@ -128,9 +132,9 @@ theorem tsum_z4EighthRadialTail_le
         if N ≤ n then g n else 0 := by
     rw [hshell]
     by_cases hn : N ≤ n
-    · rw [if_pos hn, if_pos hn]
+    · rw [ite_eq_left hn, ite_eq_left hn]
       exact sum_z4SupShell_l2LatticeRadialWeight_eight_le n
-    · rw [if_neg hn, if_neg hn]
+    · rw [ite_eq_right hn, ite_eq_right hn]
   have htailReindex :
       (∑' n : ℕ, if N ≤ n then g n else 0) =
         ∑' j : ℕ, g (j + N) := by
@@ -458,13 +462,13 @@ theorem l2LatticeRadialConvolution_term_le_criticalMajor
           z4EighthRadialTail N α =
             l2LatticeRadialWeight 8 α := by
         unfold z4EighthRadialTail
-        rw [if_pos]
+        rw [ite_eq_left]
         simpa only [A] using hNA
       have htailBEq :
           z4EighthRadialTail N (γ - α) =
             l2LatticeRadialWeight 8 (γ - α) := by
         unfold z4EighthRadialTail
-        rw [if_pos]
+        rw [ite_eq_left]
         simpa only [B] using hNB
       rw [htailAEq, htailBEq]
       rcases le_total A B with hAB | hBA

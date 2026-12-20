@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseCoordinates
-import Anderson4D.PermSum.CollapseLedger
+module
+
+public import Anderson4D.PermSum.CollapseCoordinates
+public import Anderson4D.PermSum.CollapseLedger
+
+@[expose] public section
 
 /-!
 # Exact change of variables for collapse sums
@@ -183,7 +187,7 @@ theorem paperSum_eq_sum_fixedRawCollapseData
   apply Finset.sum_congr rfl
   intro d _
   by_cases hd : CollapseMultiplicitySpec mult d.1
-  · simp only [hd, if_true]
+  · simp only [hd, ite_true]
     rw [collapse_factorialLedger_raw mult d.1]
   · simp [hd]
 
@@ -214,7 +218,7 @@ theorem paperSumFiltered_eq_sum_fixedRawCollapseData
   by_cases hd :
       CollapseMultiplicitySpec mult d.1 ∧
         P ((finWordRawCollapseEquiv A B n).symm d)
-  · simp only [hd.1, hd.2, true_and, if_true]
+  · simp only [hd.1, hd.2, true_and, ite_true]
     rw [collapse_factorialLedger_raw mult d.1]
   · simp [hd]
 

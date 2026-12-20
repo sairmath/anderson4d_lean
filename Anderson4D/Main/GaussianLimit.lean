@@ -1,5 +1,9 @@
-import Anderson4D.Main.External
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
+module
+
+public import Anderson4D.Main.External
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+
+@[expose] public section
 
 /-!
 # The finite-dimensional Gaussian limit law

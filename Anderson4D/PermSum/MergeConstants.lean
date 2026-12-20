@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.BranchExcess
-import Anderson4D.HeppTree.LeafCard
-import Anderson4D.PermSum.MergeScaleLedger
+module
+
+public import Anderson4D.HeppTree.BranchExcess
+public import Anderson4D.HeppTree.LeafCard
+public import Anderson4D.PermSum.MergeScaleLedger
+
+@[expose] public section
 
 /-!
 # Final constant absorption for Proposition 5.7

@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorTransport
-import Anderson4D.DetParametrix.Paper42_Moment.R324CharacterCosineEstimate
-import Anderson4D.Continuum.FourPointFourier
-import Anderson4D.Continuum.CellSingular
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorTransport
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CharacterCosineEstimate
+public import Anderson4D.Continuum.FourPointFourier
+public import Anderson4D.Continuum.CellSingular
+
+@[expose] public section
 
 /-!
 # Difference-retaining block estimates for R-324
@@ -96,7 +100,7 @@ theorem exists_integral_torusDistSq_mul_greenFn_mul_etaEpsT4_le :
       paperMeasure_singleton 0
     refine (ae_iff.mpr ?_)
     refine measure_mono_null (fun z hz => ?_) hnull
-    simp only [Set.mem_setOf_eq, not_le] at hz
+    simp only [Set.mem_ofPred_eq, not_le] at hz
     by_contra hz0
     have hzne : torusDistSq z ≠ 0 := by
       intro h0
@@ -244,12 +248,12 @@ theorem charT4_point_add (k : Z4) (x z : T4) :
   unfold charT4
   simp only [Pi.add_apply]
   calc
-    (∏ i, fourier (k i) (x i + z i)) =
-        ∏ i, (fourier (k i) (x i) *
-          fourier (k i) (z i)) := by
+    (∏ i, AddCircle.fourier (k i) (x i + z i)) =
+        ∏ i, (AddCircle.fourier (k i) (x i) *
+          AddCircle.fourier (k i) (z i)) := by
       apply Finset.prod_congr rfl
       intro i _hi
-      rw [fourier_apply, zsmul_add, AddCircle.toCircle_add,
+      rw [AddCircle.fourier_apply, zsmul_add, AddCircle.toCircle_add,
         Circle.coe_mul]
       rfl
     _ = _ := Finset.prod_mul_distrib
@@ -296,9 +300,9 @@ theorem detIntegrand_pairingFinTwo_assemble
         ((2 : Fin (2 + 1)).val ∈
           [((0 : Fin 2), (1 : Fin 2))].map
             (fun p => p.2.val + 1)) = True := by decide
-    rw [if_neg (by rw [h0]; exact id),
-      if_neg (by rw [h1]; exact id),
-      if_pos (by rw [h2]; trivial)]
+    rw [ite_eq_right (by rw [h0]; exact id),
+      ite_eq_right (by rw [h1]; exact id),
+      ite_eq_left (by rw [h2]; trivial)]
     have hc0 : (0 : Fin (2 + 1)).castSucc = (0 : Fin (2 + 2)) := rfl
     have hs0 : (0 : Fin (2 + 1)).succ = (1 : Fin (2 + 2)) := rfl
     have hc1 : (1 : Fin (2 + 1)).castSucc = (1 : Fin (2 + 2)) := rfl

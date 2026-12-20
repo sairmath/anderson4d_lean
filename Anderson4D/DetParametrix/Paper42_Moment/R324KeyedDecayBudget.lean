@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SlotBudgetEstimate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SlotBudgetEstimate
+
+@[expose] public section
 
 /-!
 # The keyed-decay ledger for the R-324 slot budget
@@ -239,7 +243,7 @@ theorem tsum_latticeSummabilityWeight_le :
         ∏ _i : Fin dim, ∑' n : ℤ, (((n.natAbs : ℝ) + 1) ^ 2)⁻¹ :=
       hfact
     _ ≤ ∏ _i : Fin dim, (4 : ℝ) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun _ _ => tsum_nonneg fun n => by positivity)
         (fun _ _ => tsum_intCoordWeight_le)
     _ = 256 := by
@@ -275,7 +279,7 @@ theorem eighthOrderFrequencyDecay_le_latticeWeight (k : Z4) :
     calc
       (∏ i : Fin dim, ((Int.natAbs (k i) : ℝ) + 1) ^ 2) ≤
           ∏ _i : Fin dim, 2 * (1 + paperModeNormSq k) :=
-        Finset.prod_le_prod (fun i _ => by positivity)
+        Finset.prod_le_prod₀ (fun i _ => by positivity)
           (fun i _ => hcoord i)
       _ = (2 * (1 + paperModeNormSq k)) ^ (4 : ℕ) := by
         rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
@@ -406,13 +410,13 @@ private theorem prod_sq_mul_slot_eq
     ← Finset.mul_prod_erase Finset.univ
       (fun j => if j = i then D j else D j ^ 2)
       (Finset.mem_univ i),
-    if_pos rfl]
+    ite_eq_left rfl]
   have herase :
       (∏ j ∈ Finset.univ.erase i,
         (if j = i then D j else D j ^ 2)) =
         ∏ j ∈ Finset.univ.erase i, D j ^ 2 :=
     Finset.prod_congr rfl fun j hj =>
-      if_neg (Finset.ne_of_mem_erase hj)
+      ite_eq_right (Finset.ne_of_mem_erase hj)
   rw [herase]
   calc
     D i ^ 2 * (∏ j ∈ Finset.univ.erase i, D j ^ 2) * C =
@@ -538,7 +542,7 @@ theorem tsum_keyedDecaySquared_mul_cost_le
         (fun j k => r324KeyedSlotWeight_nonneg i j k)
         (fun j => summable_r324KeyedSlotWeight i j)
     _ ≤ ∏ _j : Fin m, (4096 : ℝ) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun j _ => tsum_nonneg fun k =>
           r324KeyedSlotWeight_nonneg i j k)
         (fun j _ => tsum_r324KeyedSlotWeight_le i j)

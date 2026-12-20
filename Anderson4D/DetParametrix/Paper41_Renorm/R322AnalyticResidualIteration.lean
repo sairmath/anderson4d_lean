@@ -1,9 +1,13 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualIntegrability
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalActiveEdges
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticQuantitativePrefix
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBudgetProductInvariant
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalIntegrability
-import Anderson4D.DetParametrix.Paper41_Renorm.R322DetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualIntegrability
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalActiveEdges
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticQuantitativePrefix
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBudgetProductInvariant
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalIntegrability
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322DetIntegrability
+
+@[expose] public section
 
 /-!
 # Exact iteration of the R-322 residual invariant
@@ -179,7 +183,7 @@ variable {ρ : SmoothCutoff} {lam ε : ℝ}
     (hterminal :
       terminal.1 = r322WholeEndpoint q hq)
 
-private abbrev terminalContext :
+abbrev terminalContext :
     R322AnalyticTerminalStepContext q hq :=
   res.terminalStepContext terminal hremaining hterminal
 
@@ -215,9 +219,7 @@ theorem terminal_residualStepDifference
   unfold residualStepDifference
   rw [hterminal]
   simp only [r322WholeEndpoint]
-  split_ifs with hguard
-  · omega
-  · rfl
+  exact dite_eq_right (lt_irrefl _)
 
 include hremaining hterminal in
 theorem terminal_residualDifferenceProduct
@@ -389,7 +391,7 @@ theorem terminal_residualChainEdgeFactor_internal
     simp only [List.mem_singleton]
     exact ne_of_lt (ctx.internalEdge j).isLt
   unfold residualChainEdgeFactor
-  rw [if_pos hactive, if_neg hnotReserved]
+  rw [ite_eq_left hactive, ite_eq_right hnotReserved]
   change
     ctx.state.edges (ctx.internalEdge j)
         (x (r322AnalyticEdgeLeftVertex (ctx.internalEdge j)) -
@@ -430,7 +432,7 @@ theorem terminal_residualChainEdgeFactor_eq_one_of_not_active
       edge ∉ r322AnalyticActiveEdges res.state) :
     res.residualChainEdgeFactor x edge = 1 := by
   unfold residualChainEdgeFactor
-  rw [if_neg]
+  rw [ite_eq_right]
   simpa only [mem_r322AnalyticActiveEdges] using hedge
 
 include hremaining hterminal in
@@ -1110,7 +1112,7 @@ theorem eventually_integrable_weightedLocal_of_integrable
           (ctx.predecessorPoint (base outer) -
             ctx.successorPoint (base outer)) t *
         outerFactor outer
-  rw [ctx.ambientLocalIntegrand_reconstructRelativeBlockTuple]
+  erw [ctx.ambientLocalIntegrand_reconstructRelativeBlockTuple]
 
 /-- A weighted local section suffices for the exact collapse.  On the zero
 weight set both sides vanish; away from it, scalar cancellation recovers
@@ -1221,7 +1223,7 @@ theorem R322AnalyticProperStepContext.processedResidualOuterIntegral_eq_updated_
       (2 * residualBlockOrder ctx.step.2) * value)
   apply integral_congr_ae
   filter_upwards with t
-  rw [ctx.ambientLocalIntegrand_reconstructRelativeBlockTuple]
+  erw [ctx.ambientLocalIntegrand_reconstructRelativeBlockTuple]
 
 /-- Strengthened exact one-step residual identity.  Full current
 integrability supplies weighted sections automatically, so the only
@@ -1575,7 +1577,7 @@ theorem integrable_residualIntegrand_afterProper_of_weighted
       _ = _ := by
         apply integral_congr_ae
         filter_upwards with t
-        rw [
+        erw [
           ctx.ambientLocalIntegrand_reconstructRelativeBlockTuple]
   have hcollapse :=
     R322AnalyticProperStepContext.rawLocalSpatialIntegral_mul_outer_eq_nextState_of_weighted
@@ -1739,7 +1741,7 @@ structure R322AnalyticAlignedTerminalData
     R322AnalyticEdgeCertificate
       finish.state scale
 
-/-- The canonical proper prefix admits an honest exact run.  Quantitative
+/-- The canonical proper prefix has an exact run.  Quantitative
 edge certificates are propagated on the very same residual object, rather
 than selecting unrelated states with the same processed list. -/
 theorem exists_r322AnalyticAlignedTerminalData

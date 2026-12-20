@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseMassLedger
-import Anderson4D.PermSum.CollapseScalar
-import Anderson4D.PermSum.CollapseWRegroup
+module
+
+public import Anderson4D.PermSum.CollapseMassLedger
+public import Anderson4D.PermSum.CollapseScalar
+public import Anderson4D.PermSum.CollapseWRegroup
+
+@[expose] public section
 
 /-!
 # Fixed-datum scalar and skipped-set assembly

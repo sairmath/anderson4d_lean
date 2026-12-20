@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
+
+@[expose] public section
 
 /-!
 # One genuine integrated primitive-block collapse for R-324

@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIteration
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep23
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep4
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualIteration
-import Anderson4D.Main.DeterministicClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIteration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep23
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep4
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualIteration
+public import Anderson4D.Main.DeterministicClosure
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Steps 2--4 closed onto the frozen deterministic moment

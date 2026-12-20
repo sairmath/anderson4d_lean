@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Parent maps extracted from finite connected graphs
@@ -47,7 +51,7 @@ theorem adj_parentTowardRoot
     [DecidableEq α] (hG : G.Connected) (root : α)
     {v : α} (hv : v ≠ root) :
     G.Adj v (parentTowardRoot G hG root v) := by
-  rw [parentTowardRoot, if_neg hv]
+  rw [parentTowardRoot, ite_eq_right hv]
   exact (shortestWalkToRoot G hG root v).adj_snd
     ((shortestWalkToRoot G hG root v).not_nil_of_ne hv)
 
@@ -66,7 +70,7 @@ theorem dist_parentTowardRoot_lt
       p.tail.length + 1 = p.length := p.length_tail_add_one hp
       _ = G.dist v root := shortestWalkToRoot_length G hG root v
   dsimp [p] at hdist hlen
-  rw [parentTowardRoot, if_neg hv]
+  rw [parentTowardRoot, ite_eq_right hv]
   omega
 
 /-- In particular, a parent chain cannot cycle away from the root. -/

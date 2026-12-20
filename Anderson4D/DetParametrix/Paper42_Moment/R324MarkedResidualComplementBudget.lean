@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalModeIntegration
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalModeIntegration
+
+@[expose] public section
 
 /-!
 # Finiteness of the marked-residual physical complement
@@ -177,7 +181,7 @@ theorem r324InteriorExpandedGreenBranch_eq_tree
           else r324InteriorShortcutGreenEdge κ v i := by
     intro i
     by_cases hi : i ∈ original
-    · rw [if_pos hi,
+    · rw [ite_eq_left hi,
         r324InteriorExpandedTreeParentVertex_original
           κ original i hi]
       unfold r324InteriorOriginalGreenEdge originalGreenEdge
@@ -185,12 +189,12 @@ theorem r324InteriorExpandedGreenBranch_eq_tree
         r324InteriorFullEdge_succ,
         assemble_varIdx, assemble_varIdx]
     · have hextract := hshortcut i hi
-      rw [if_neg hi,
+      rw [ite_eq_right hi,
         r324InteriorExpandedTreeParentVertex_shortcut
           κ original i hi hextract]
       unfold r324InteriorShortcutGreenEdge
         extractedShortcutGreenEdge
-      rw [dif_pos hextract,
+      rw [dite_eq_left hextract,
         r324InteriorShortcutParent_fullVertex,
         r324InteriorFullEdge_succ,
         assemble_varIdx, assemble_varIdx]
@@ -354,7 +358,7 @@ theorem norm_r324RenormalizedInteriorCore_le_internalMajorant
   rw [r324RenormalizedInteriorCore_eq_internalDifferenceProduct]
   unfold r324InteriorExpandedGreenMajorant
   rw [norm_prod, norm_prod]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro i _hi
     exact norm_nonneg _
   intro i _hi
@@ -381,7 +385,7 @@ theorem norm_r324RenormalizedInteriorCore_le_internalMajorant
         r324InteriorShortcutGreenEdge κ v i = (b : ℂ) := by
       unfold r324InteriorShortcutGreenEdge
         extractedShortcutGreenEdge
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
     rw [haeq, hbeq]
     have ha : 0 ≤ a := greenFn_nonneg _
     have hb : 0 ≤ b := greenFn_nonneg _
@@ -560,7 +564,7 @@ theorem
             v (momentCombinedPairing κp κm π i)) : ℂ)‖) ≤
         markedBound
     dsimp only [markedBound]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _hi
       exact norm_nonneg _
     intro i _hi
@@ -581,7 +585,7 @@ theorem
         unmarkedBound
     rw [norm_prod]
     dsimp only [unmarkedBound]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro block _hblock
       exact norm_nonneg _
     intro block _hblock
@@ -597,7 +601,7 @@ theorem
             (v i -
               v (momentCombinedPairing κp κm π i))) ≤
         ∏ _i ∈ blockLowerSet block, (1 + A)
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _hi
       exact ρ.etaEpsT4_nonneg ε _
     intro i _hi

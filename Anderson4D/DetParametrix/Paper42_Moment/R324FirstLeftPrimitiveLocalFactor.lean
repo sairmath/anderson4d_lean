@@ -1,5 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftCarrierEdges
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepFubini
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftCarrierEdges
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepFubini
+
+@[expose] public section
+
 /-! # Primitive local-factor form of the first-left production chain -/
 set_option warningAsError true
 set_option autoImplicit false
@@ -179,7 +184,7 @@ theorem productionInternalFactor_eq_primitiveEdge
       κ e₀ hleft hsig j
   unfold r324ProductionGreenEdgeFactor
     extractedShortcutGreenEdge originalGreenEdge
-  rw [dif_neg hnot, sub_zero]
+  rw [dite_eq_right hnot, sub_zero]
   rfl
 
 theorem r324FirstLeftTouchingGreenProduct_eq_primitiveLocal

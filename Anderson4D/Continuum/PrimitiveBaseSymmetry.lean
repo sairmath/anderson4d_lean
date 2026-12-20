@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.CovarianceSymmetry
-import Anderson4D.Continuum.PrimitiveBase
-import Anderson4D.Continuum.PrimitiveBaseUniform
+module
+
+public import Anderson4D.Continuum.CovarianceSymmetry
+public import Anderson4D.Continuum.PrimitiveBase
+public import Anderson4D.Continuum.PrimitiveBaseUniform
+
+@[expose] public section
 
 /-!
 # Symmetry of the first primitive kernel

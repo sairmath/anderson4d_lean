@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEdgeState
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEdgeState
+
+@[expose] public section
 
 /-! # Transport of the R-324 within-half predecessor
 

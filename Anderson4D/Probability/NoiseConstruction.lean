@@ -1,7 +1,11 @@
-import Anderson4D.Probability.Noise
-import Mathlib.Probability.HasLawExists
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
-import Mathlib.Probability.Independence.Integration
+module
+
+public import Anderson4D.Probability.Noise
+public import Mathlib.Probability.HasLawExists
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+public import Mathlib.Probability.Independence.Integration
+
+@[expose] public section
 
 /-!
 # Construction of the Fourier white-noise model
@@ -73,7 +77,7 @@ theorem noiseOrbitSign_neg (k : Z4) :
   · have hneg : -k ≠ 0 := neg_ne_zero.mpr hk
     have hne := encode_ne_encode_neg hk
     unfold noiseOrbitSign
-    simp only [hneg, hk, if_false, neg_neg]
+    simp only [hneg, hk, ite_false, neg_neg]
     by_cases hle : Encodable.encode k ≤ Encodable.encode (-k)
     · have hlt : Encodable.encode k < Encodable.encode (-k) :=
         lt_of_le_of_ne hle hne
@@ -134,9 +138,9 @@ theorem nonempty_standardGaussianFamily :
     Nonempty StandardGaussianFamily := by
   obtain ⟨Ω, mΩ, P, X, hmeas, hlaw, hindep, hprob⟩ :=
     exists_iid NoiseGenerator (gaussianReal 0 1)
-  letI : MeasurableSpace Ω := mΩ
-  letI : MeasureSpace Ω := ⟨P⟩
-  letI : IsProbabilityMeasure (volume : Measure Ω) := by
+  let : MeasurableSpace Ω := mΩ
+  let : MeasureSpace Ω := ⟨P⟩
+  let : IsProbabilityMeasure (volume : Measure Ω) := by
     change IsProbabilityMeasure P
     exact hprob
   exact ⟨{
@@ -188,7 +192,7 @@ theorem integral_X_mul_X (i j : NoiseGenerator) :
     ∫ ω, F.X i ω * F.X j ω = if i = j then 1 else 0 := by
   by_cases hij : i = j
   · subst j
-    simp only [if_pos]
+    simp only [ite_eq_left]
     simpa only [pow_two] using F.integral_X_sq i
   · have hindep : IndepFun (F.X i) (F.X j)
         (volume : Measure F.Ω) :=
@@ -235,10 +239,10 @@ theorem noiseScale_sq_add (k : Z4) :
       norm_num
     by_cases henc : Encodable.encode k ≤ Encodable.encode (-k)
     · unfold noiseRealScale noiseImagScale noiseOrbitSign
-      simp only [hk, if_false, henc, if_true]
+      simp only [hk, ite_false, henc, ite_true]
       exact hsqrt
     · unfold noiseRealScale noiseImagScale noiseOrbitSign
-      simp only [hk, if_false, henc]
+      simp only [hk, ite_false, henc]
       calc
         (1 / Real.sqrt 2) ^ 2 + (-1 / Real.sqrt 2) ^ 2 =
             (1 / Real.sqrt 2) ^ 2 + (1 / Real.sqrt 2) ^ 2 := by ring
@@ -248,10 +252,10 @@ theorem noiseScale_sq_sub_of_ne {k : Z4} (hk : k ≠ 0) :
     noiseRealScale k ^ 2 - noiseImagScale k ^ 2 = 0 := by
   by_cases henc : Encodable.encode k ≤ Encodable.encode (-k)
   · unfold noiseRealScale noiseImagScale noiseOrbitSign
-    simp only [hk, if_false, henc, if_true]
+    simp only [hk, ite_false, henc, ite_true]
     ring
   · unfold noiseRealScale noiseImagScale noiseOrbitSign
-    simp only [hk, if_false, henc]
+    simp only [hk, ite_false, henc]
     ring
 
 /-- Fourier coefficient assembled from the two real Gaussian generators of
@@ -310,11 +314,7 @@ theorem integrable_fourierCoeff_mul (k l : Z4) :
     Integrable (fun ω => F.fourierCoeff k ω * F.fourierCoeff l ω) := by
   rw [← Integrable.re_im_iff]
   constructor
-  · change Integrable (fun ω =>
-      (noiseRealScale k * F.X (noiseOrbitRep k, false) ω) *
-          (noiseRealScale l * F.X (noiseOrbitRep l, false) ω) -
-        (noiseImagScale k * F.X (noiseOrbitRep k, true) ω) *
-          (noiseImagScale l * F.X (noiseOrbitRep l, true) ω))
+  · simp only [RCLike.re_to_complex, Complex.mul_re, fourierCoeff]
     have hre : Integrable (fun ω =>
         (noiseRealScale k * noiseRealScale l) *
           (F.X (noiseOrbitRep k, false) ω *
@@ -328,11 +328,7 @@ theorem integrable_fourierCoeff_mul (k l : Z4) :
     exact (hre.sub him).congr (ae_of_all _ fun ω => by
       simp only [Pi.sub_apply]
       ring)
-  · change Integrable (fun ω =>
-      (noiseRealScale k * F.X (noiseOrbitRep k, false) ω) *
-          (noiseImagScale l * F.X (noiseOrbitRep l, true) ω) +
-        (noiseImagScale k * F.X (noiseOrbitRep k, true) ω) *
-          (noiseRealScale l * F.X (noiseOrbitRep l, false) ω))
+  · simp only [RCLike.im_to_complex, Complex.mul_im, fourierCoeff]
     have hri : Integrable (fun ω =>
         (noiseRealScale k * noiseImagScale l) *
           (F.X (noiseOrbitRep k, false) ω *
@@ -420,13 +416,7 @@ theorem integral_fourierCoeff_mul (k l : Z4) :
           ∫ ω, (F.fourierCoeff k ω * F.fourierCoeff l ω).re :=
         (integral_re hprod).symm
       _ = _ := by
-        change
-          (∫ ω,
-            (noiseRealScale k * F.X (noiseOrbitRep k, false) ω) *
-                (noiseRealScale l * F.X (noiseOrbitRep l, false) ω) -
-              (noiseImagScale k * F.X (noiseOrbitRep k, true) ω) *
-                (noiseImagScale l * F.X (noiseOrbitRep l, true) ω)) =
-            _
+        simp only [Complex.mul_re, fourierCoeff]
         rw [integral_sub]
         · rw [hrr, hii]
           simp only [Complex.ofReal_re]
@@ -445,13 +435,7 @@ theorem integral_fourierCoeff_mul (k l : Z4) :
           ∫ ω, (F.fourierCoeff k ω * F.fourierCoeff l ω).im :=
         (integral_im hprod).symm
       _ = _ := by
-        change
-          (∫ ω,
-            (noiseRealScale k * F.X (noiseOrbitRep k, false) ω) *
-                (noiseImagScale l * F.X (noiseOrbitRep l, true) ω) +
-              (noiseImagScale k * F.X (noiseOrbitRep k, true) ω) *
-                (noiseRealScale l * F.X (noiseOrbitRep l, false) ω)) =
-            _
+        simp only [Complex.mul_im, fourierCoeff]
         rw [integral_add]
         · rw [hri, hir]
           simp
@@ -480,14 +464,14 @@ theorem fourierCovarianceScalar (k l : Z4) :
       · have hself : k ≠ -k := by
           intro h
           exact hk (self_eq_neg.mp h)
-        simp only [if_pos, hself, if_false, mul_one]
+        simp only [ite_eq_left, hself, ite_false, mul_one]
         calc
           noiseRealScale k * noiseRealScale k -
               noiseImagScale k * noiseImagScale k =
               noiseRealScale k ^ 2 - noiseImagScale k ^ 2 := by ring
           _ = 0 := noiseScale_sq_sub_of_ne hk
     · subst l
-      simp only [noiseOrbitRep_neg, if_pos, neg_neg]
+      simp only [noiseOrbitRep_neg, ite_eq_left, neg_neg]
       rw [noiseRealScale_neg, noiseImagScale_neg]
       simp only [mul_one]
       calc
@@ -530,13 +514,13 @@ def noiseGeneratorSet (s : Finset Z4) : Finset NoiseGenerator :=
   (s.image fun k => (noiseOrbitRep k, false)) ∪
     (s.image fun k => (noiseOrbitRep k, true))
 
-private theorem realGenerator_mem_noiseGeneratorSet
+theorem realGenerator_mem_noiseGeneratorSet
     (s : Finset Z4) {k : Z4} (hk : k ∈ s) :
     (noiseOrbitRep k, false) ∈ noiseGeneratorSet s := by
   apply Finset.mem_union_left
   exact Finset.mem_image.mpr ⟨k, hk, rfl⟩
 
-private theorem imagGenerator_mem_noiseGeneratorSet
+theorem imagGenerator_mem_noiseGeneratorSet
     (s : Finset Z4) {k : Z4} (hk : k ∈ s) :
     (noiseOrbitRep k, true) ∈ noiseGeneratorSet s := by
   apply Finset.mem_union_right

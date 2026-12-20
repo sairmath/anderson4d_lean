@@ -1,5 +1,9 @@
-import Anderson4D.Main.GaussianLimit
-import Anderson4D.Parametrix.FredholmCoefficientBridge
+module
+
+public import Anderson4D.Main.GaussianLimit
+public import Anderson4D.Parametrix.FredholmCoefficientBridge
+
+@[expose] public section
 
 /-!
 # The conditional main statement (blueprint nodes D-limit and T-1.1)
@@ -8,9 +12,8 @@ Paper: P-mom — Thm 1.1 — the conditional main statement
 
 The characteristic-function form (paper (3.34)) of Deng–Shen's Theorem 1.1
 for the mode coefficients of `H_ε = λ_ε⁻¹(G_ε − G)`, stated conditionally
-on Proposition 3.6 (`Prop36`). The targets in this file are
-`Prop`-valued definitions; `Prop36` itself is witness data carrying the
-uniform coefficient constant, never an axiom. The proofs of the conditional
+on the corrected Proposition 3.6. Its uniform coefficient bound has
+constant one. The proofs of the conditional
 characteristic-function and convergence-in-law forms are `main_conditional`
 and `main_conditional_law`.
 -/

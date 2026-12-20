@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PermCrossGreenFloor
-import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorLogBudgetProof
-import Anderson4D.DetParametrix.Paper41_Renorm.R322Normalize
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PermCrossGreenFloor
+public import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorLogBudgetProof
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322Normalize
+
+@[expose] public section
 
 /-!
 # R324PermCross: the factorial minorant of the pure-cross fibre
@@ -97,7 +101,7 @@ theorem r324PermCross_integral_eta_eq_one
       rw [integral_const_mul, integral_charT4_paper]
     rw [tsum_congr hterm]
     exact tsum_eq_single 0 fun k hk => by
-      rw [if_neg hk, mul_zero]
+      rw [ite_eq_right hk, mul_zero]
   have hmass :
       ((∫ z, ρ.etaEpsT4 ε z ∂paperMeasure : ℝ) : ℂ) =
       ((NoiseModel.whiteNoiseFourierScale ^ 2 *
@@ -169,13 +173,13 @@ def r324PermCrossPairEquiv (m : ℕ) : Fin m ⊕ Fin m ≃ Fin (2 * m) where
     rintro (i | i)
     · have h : (leftMomentIndex i).val < m := i.isLt
       simp only [Sum.elim_inl]
-      rw [dif_pos h]
+      erw [dite_eq_left h]
       congr 1
     · have h : ¬ (rightMomentIndex (m := m) i).val < m := by
         simp only [rightMomentIndex]
         omega
       simp only [Sum.elim_inr]
-      rw [dif_neg h]
+      erw [dite_eq_right h]
       congr 1
       apply Fin.ext
       simp [rightMomentIndex]
@@ -183,10 +187,10 @@ def r324PermCrossPairEquiv (m : ℕ) : Fin m ⊕ Fin m ≃ Fin (2 * m) where
     intro j
     dsimp only
     by_cases h : j.val < m
-    · rw [dif_pos h, Sum.elim_inl]
+    · rw [dite_eq_left h, Sum.elim_inl]
       apply Fin.ext
       rfl
-    · rw [dif_neg h, Sum.elim_inr]
+    · rw [dite_eq_right h, Sum.elim_inr]
       apply Fin.ext
       simp only [rightMomentIndex]
       have := j.isLt
@@ -310,7 +314,7 @@ theorem r324PermCross_integral_crossProd_pi
           PartialPairing (Fin m)).singles)).card := by
     intro q
     rw [hGdef, ← Finset.prod_const]
-    refine Finset.prod_le_prod
+    refine Finset.prod_le_prod₀
       (fun i _ => ρ.etaEpsT4_nonneg ε _) fun i _ => ?_
     rw [hBdef]
     exact hCηb hε hε1 _
@@ -419,7 +423,8 @@ theorem r324PermCross_map_internal (m : ℕ) :
   rw [Measure.map_snd_prod]
   rw [smul_smul, smul_smul, smul_smul]
   congr 1
-  ring
+  · ring
+  all_goals fun_prop
 
 /-- Integrals of internal-coordinate observables against the physical
 measure carry four paper volumes. -/
@@ -607,7 +612,7 @@ theorem r324PermCross_assemble_mid {m : ℕ} (x y : T4)
     assemble x y w j =
       w ⟨j.val - 1, by have := j.isLt; omega⟩ := by
   unfold assemble
-  rw [dif_neg h0, dif_neg h1]
+  rw [dite_eq_right h0, dite_eq_right h1]
 
 /-- Almost every physical point has all edges of an assembled chain off
 the diagonal.  Stated for either half through the index embedding
@@ -742,7 +747,7 @@ theorem r324PermCross_ae_chains_floor (m : ℕ) (hm : 1 ≤ m) :
         ∏ _e : Fin (m + 1), r324PermCrossGreenFloorConst := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       _ ≤ _ := by
-          refine Finset.prod_le_prod (fun _ _ => hg0.le)
+          refine Finset.prod_le_prod₀ (fun _ _ => hg0.le)
             fun e _ => ?_
           exact r324PermCross_greenFn_floor
             (sub_ne_zero.mpr (hpL e))
@@ -753,7 +758,7 @@ theorem r324PermCross_ae_chains_floor (m : ℕ) (hm : 1 ≤ m) :
         ∏ _e : Fin (m + 1), r324PermCrossGreenFloorConst := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
       _ ≤ _ := by
-          refine Finset.prod_le_prod (fun _ _ => hg0.le)
+          refine Finset.prod_le_prod₀ (fun _ _ => hg0.le)
             fun e _ => ?_
           exact r324PermCross_greenFn_floor
             (sub_ne_zero.mpr (hpR e))
@@ -825,7 +830,7 @@ theorem r324PermCross_integrable_crossProd_physical
   · intro p
     unfold momentCrossCovarianceProduct
     rw [← Finset.prod_const]
-    exact Finset.prod_le_prod
+    exact Finset.prod_le_prod₀
       (fun i _ => ρ.etaEpsT4_nonneg ε _)
       (fun i _ => hCηb hε hε1 _)
 

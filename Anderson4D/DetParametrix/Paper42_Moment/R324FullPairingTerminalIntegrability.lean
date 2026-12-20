@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingIntegratedTerminal
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingIntegratedTerminal
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+
+@[expose] public section
 
 /-!
 # Certificate-produced integrability for the full-pairing terminal block

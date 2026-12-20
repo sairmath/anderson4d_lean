@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBudgetScaleInvariant
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleLedger
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalActiveEdges
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBudgetScaleInvariant
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleLedger
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalActiveEdges
+
+@[expose] public section
 
 /-!
 # Exact product invariant for the quantitative R-322 schedule

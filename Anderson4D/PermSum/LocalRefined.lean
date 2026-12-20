@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Local
+module
+
+public import Anderson4D.PermSum.Local
+
+@[expose] public section
 
 /-!
 # Refined bilinear lattice-cluster bound (Lemma 5.14 of arXiv:2607.10105, eq. (5.58))

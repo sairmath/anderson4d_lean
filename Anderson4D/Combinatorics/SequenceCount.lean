@@ -1,5 +1,9 @@
-import Mathlib
-import Anderson4D.Combinatorics.BinomialBounds
+module
+
+public import Mathlib
+public import Anderson4D.Combinatorics.BinomialBounds
+
+@[expose] public section
 
 /-!
 # Counting sequences with geometric-decay weights
@@ -127,10 +131,10 @@ private theorem card_filter_drop_le (m n : ℕ) (E : Finset (Fin m))
       rw [extWeight_fin]
       by_cases hj : j ∈ E
       · have h1 : (y j.castSucc : ℕ) < n := (y j.castSucc).isLt
-        simp only [if_pos hj]
+        simp only [ite_eq_left hj]
         omega
       · have h1 := hy j hj
-        simp only [if_neg hj]
+        simp only [ite_eq_right hj]
         omega
     simp only [Fin.val_castSucc, Fin.val_succ, Finset.sum_range_succ]
     omega
@@ -219,7 +223,7 @@ private theorem sum_skip_core (θ α : ℝ) (hα : 1 < α)
         min 1 ((2 : ℝ) ^ (-(θ * (((z j.castSucc : ℕ) - (z j.succ : ℕ) : ℤ) : ℝ))))
         ≤ ∏ j ∈ Finset.univ \ E,
             (α⁻¹ ^ 2) ^ ((z j.castSucc : ℕ) - (z j.succ : ℕ)) := by
-          refine Finset.prod_le_prod
+          refine Finset.prod_le_prod₀
             (fun j _ => le_min zero_le_one (Real.rpow_nonneg (by norm_num) _))
             (fun j _ => ?_)
           have h := min_rpow_le_pow θ (z j.castSucc : ℕ) (z j.succ : ℕ)
@@ -241,7 +245,7 @@ private theorem sum_skip_core (θ α : ℝ) (hα : 1 < α)
       _ = ∏ _j : Fin m, ∑ v : Fin n, α⁻¹ ^ (v : ℕ) := by
           rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
       _ ≤ ∏ _j : Fin m, (1 - α⁻¹)⁻¹ := by
-          refine Finset.prod_le_prod
+          refine Finset.prod_le_prod₀
             (fun j _ => Finset.sum_nonneg fun v _ => pow_nonneg hr0.le _)
             (fun j _ => ?_)
           rw [Fin.sum_univ_eq_sum_range (fun i => α⁻¹ ^ i) n]
@@ -549,7 +553,7 @@ theorem sum_min_ratio_pow_skip_le_rect (θ : ℝ) (hθ : 0 < θ) (B : ℕ) :
             (2 : ℝ) ^ e (x j.castSucc)) ^ θ)
         ≤ ∑ x : Fin (m + 1) → Fin ν, ∏ j ∈ Finset.univ \ E, w (φ x) j := by
           refine Finset.sum_le_sum fun x _ =>
-            Finset.prod_le_prod
+            Finset.prod_le_prod₀
               (fun j _ => le_min zero_le_one
                 (Real.rpow_nonneg
                   (div_nonneg (zpow_nonneg (by norm_num) _)
@@ -602,7 +606,7 @@ theorem sum_min_ratio_pow_le (θ : ℝ) (hθ : 0 < θ) :
                 j.castSucc : ℕ)
               - (((fun a : Fin (n + 1) => (⟨rank e a, rank_lt e a⟩ : Fin (n + 1))) ∘ x)
                 j.succ : ℕ) : ℤ) : ℝ)))) := by
-        refine Finset.sum_le_sum fun x _ => Finset.prod_le_prod
+        refine Finset.sum_le_sum fun x _ => Finset.prod_le_prod₀
           (fun j _ => le_min zero_le_one (Real.rpow_nonneg
             (div_nonneg (zpow_nonneg (by norm_num) _) (zpow_nonneg (by norm_num) _)) _))
           (fun j _ => ?_)

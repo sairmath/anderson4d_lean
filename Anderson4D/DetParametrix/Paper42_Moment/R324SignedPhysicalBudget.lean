@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InsertedMajorantBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InsertedMajorantBridge
+
+@[expose] public section
 
 /-!
 # Signed-physical budget route for the R-324 routed branch
@@ -96,9 +100,9 @@ theorem countableCentralRoutedMomentReductionOutput_of_signedCentralDecay
   · exact (tsum_ite_eq (0 : ℕ)
       (fun _ => deterministicMomentPairingSum ρ lam ε m α β)).symm
   · exact summable_of_ne_finset_zero (s := {0})
-      (fun b hb => if_neg (by simpa using hb))
+      (fun b hb => ite_eq_right (by simpa using hb))
   · exact summable_of_ne_finset_zero (s := {0})
-      (fun b hb => if_neg (by simpa using hb))
+      (fun b hb => ite_eq_right (by simpa using hb))
   · intro a
     split_ifs
     · exact hB
@@ -286,7 +290,7 @@ theorem exists_prod_abs_renormC2q_le_signedBlockLedger
     (∏ i, |renormC2q ρ lam ε (n i)|) ≤
         ∏ i, (ε⁻¹ ^ (2 : ℕ) / |Real.log ε| *
           (Crenorm * lam) ^ (2 * n i)) :=
-      Finset.prod_le_prod (fun i _ => abs_nonneg _)
+      Finset.prod_le_prod₀ (fun i _ => abs_nonneg _)
         (fun i _ =>
           hblock ρ lam ε (n i) hlam hε hlog (hn i) (hred i))
     _ = (ε⁻¹ ^ (2 : ℕ) / |Real.log ε|) ^ k *

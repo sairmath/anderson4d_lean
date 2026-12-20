@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDEDDAEMajorant
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperExceptionalDirectEndpointBound
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDEDDAEMajorant
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperExceptionalDirectEndpointBound
+
+@[expose] public section
 
 /-!
 # Uniform interface for the four literal one-half endpoint branches

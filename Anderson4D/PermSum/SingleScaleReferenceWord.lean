@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleAnchorScaleLedger
+module
+
+public import Anderson4D.PermSum.SingleScaleAnchorScaleLedger
+
+@[expose] public section
 
 /-!
 # A canonical valid active class word

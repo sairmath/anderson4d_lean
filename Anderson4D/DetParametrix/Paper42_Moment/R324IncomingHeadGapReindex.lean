@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
+
+@[expose] public section
 
 /-!
 # Gap-first coordinates for an incoming R-324 head

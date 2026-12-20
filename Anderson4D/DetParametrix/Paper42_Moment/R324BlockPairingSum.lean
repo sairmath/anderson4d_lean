@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.PairingBlockEquiv
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteBlockFactorization
+module
+
+public import Anderson4D.Combinatorics.PairingBlockEquiv
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteBlockFactorization
+
+@[expose] public section
 
 /-!
 # Exact primitive-pairing sums on one R-324 block

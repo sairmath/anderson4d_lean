@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseEmbedding
+module
+
+public import Anderson4D.PermSum.CollapseEmbedding
+
+@[expose] public section
 
 /-!
 # Gamma-two transport under subtree restriction

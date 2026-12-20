@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324BracketCoreFourier
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BracketCoreFourier
+
+@[expose] public section
 
 /-!
 # The endpoint harvest: integrating the external character before the norm
@@ -89,7 +93,7 @@ theorem detIntegrand_eq_head_mul_headless
   unfold detIntegrand r324DetHeadless
   rw [Fin.prod_univ_succ]
   simp only [Fin.val_zero]
-  rw [if_neg (detIntegrand_head_not_excluded κ)]
+  simp only [detIntegrand_head_not_excluded κ, ↓reduceIte]
   have h0 : ((0 : Fin (m + 1)).castSucc : Fin (m + 2)) = 0 := by
     apply Fin.ext; simp
   have h1 : ((0 : Fin (m + 1)).succ : Fin (m + 2)) = 1 := by
@@ -152,7 +156,7 @@ theorem assemble_eq_of_ne_zero
     {m : ℕ} (x x' y : T4) (v : Fin m → T4)
     (j : Fin (m + 2)) (hj : j.val ≠ 0) :
     assemble x y v j = assemble x' y v j := by
-  simp only [assemble, dif_neg hj]
+  simp only [assemble, dite_eq_right hj]
 
 /-- The head anchor of an assembled tuple is `v 0`. -/
 theorem assemble_one
@@ -163,7 +167,7 @@ theorem assemble_one
     exact Nat.mod_eq_of_lt (by omega)
   have h0 : ¬ ((1 : Fin (m + 2)).val = 0) := by omega
   have h1 : ¬ ((1 : Fin (m + 2)).val = m + 1) := by omega
-  simp only [assemble, dif_neg h0, dif_neg h1]
+  simp only [assemble, dite_eq_right h0, dite_eq_right h1]
   exact congrArg v (Fin.ext (by simp))
 
 /-- **The head split on an assembled tuple**, with the head factor written

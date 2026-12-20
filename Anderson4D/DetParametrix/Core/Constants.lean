@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.Renormalized
+module
+
+public import Anderson4D.DetParametrix.Core.Renormalized
+
+@[expose] public section
 
 /-!
 # Recursive `J` kernels and Proposition 3.3

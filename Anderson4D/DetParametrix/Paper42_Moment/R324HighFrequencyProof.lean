@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreProof
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreProof
+
+@[expose] public section
 
 /-!
 # Shrinking the high-frequency residue (band closure)
@@ -253,8 +257,8 @@ theorem exists_deterministicMoment_paper_bound_of_interiorCore_and_veryHighFrequ
       have h1 :
           paperFourthOrderModeDecay α * paperFourthOrderModeDecay β ≤
             1 :=
-        mul_le_one₀ (paperFourthOrderModeDecay_le_one α)
-          (paperFourthOrderModeDecay_nonneg β)
+        (mul_le_of_le_one_left (paperFourthOrderModeDecay_nonneg β)
+          (paperFourthOrderModeDecay_le_one α)).trans
           (paperFourthOrderModeDecay_le_one β)
       calc
         paperFourthOrderModeDecay α * paperFourthOrderModeDecay β *

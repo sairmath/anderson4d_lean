@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEndpointStopAtTerminal
-import Anderson4D.DetParametrix.Paper42_Moment.R324ShortcutTerminalSchedule
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEndpointStopAtTerminal
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ShortcutTerminalSchedule
+
+@[expose] public section
 
 /-!
 # Geometry at the endpoint-stop terminal

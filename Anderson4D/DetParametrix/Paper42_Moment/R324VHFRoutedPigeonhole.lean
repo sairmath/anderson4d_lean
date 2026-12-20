@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencyProof
-import Anderson4D.DetParametrix.Paper42_Moment.R324NonzeroRoutedDensity
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencyProof
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NonzeroRoutedDensity
+
+@[expose] public section
 
 /-!
 # The very-high-frequency residue via the routed-key pigeonhole
@@ -46,7 +50,7 @@ theorem r324VHF_exists_norm_sum_le_card_mul_norm
     ∃ i : Fin N, ‖∑ j, v j‖ ≤ (N : ℝ) * ‖v i‖ := by
   by_contra hcon
   push Not at hcon
-  haveI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+  have : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
   have hNR : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN
   have hlt :
       (∑ i : Fin N, (N : ℝ) * ‖v i‖) <

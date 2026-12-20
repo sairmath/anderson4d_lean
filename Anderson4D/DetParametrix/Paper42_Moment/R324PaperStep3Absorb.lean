@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep3Chain
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep3Chain
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Step 3: absorbing the chain constant into the base

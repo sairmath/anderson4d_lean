@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRefinedExpansionInstance
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRefinedExpansionInstance
+
+@[expose] public section
 
 /-!
 # Cancellation-preserving grouped route weights for R-324

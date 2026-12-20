@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
+
+@[expose] public section
 
 /-!
 # Endpoint-erased Phase-A boundary for R-324
@@ -143,7 +147,7 @@ theorem residualChainProduct_eq_boundary_mul_endpointErased
       apply Finset.prod_subset (Finset.subset_univ _)
       intro edge _hedgeUniv hedge
       unfold residualChainEdgeFactor
-      rw [if_neg hedge]
+      rw [ite_eq_right hedge]
     _ =
         res.residualChainEdgeFactor x y v 0 *
           res.residualChainEdgeFactor x y v

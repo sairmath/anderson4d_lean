@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324NatCovarianceConfigurations
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NatCovarianceConfigurations
+
+@[expose] public section
 
 /-!
 # Fourier expansion of a residual-refined R-324 core

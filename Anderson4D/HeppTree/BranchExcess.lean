@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.ScaleGeometric
+module
+
+public import Anderson4D.HeppTree.ScaleGeometric
+
+@[expose] public section
 
 /-!
 # Branch excess and the final geometric exponent bound

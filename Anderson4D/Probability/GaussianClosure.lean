@@ -1,6 +1,10 @@
-import Anderson4D.Probability.WickOrthogonality
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+module
+
+public import Anderson4D.Probability.WickOrthogonality
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+
+@[expose] public section
 
 /-!
 # Closure of centered Gaussian random variables in `L²`
@@ -111,17 +115,14 @@ theorem hasGaussianLaw_of_tendsto_eLpNorm_two
   have hnorm :
       Filter.Tendsto (fun n => ‖X₂ n‖) Filter.atTop (nhds ‖Y₂‖) :=
     tendsto_norm.comp hconvLp
-  let v : NNReal := ⟨‖Y₂‖ ^ 2, sq_nonneg ‖Y₂‖⟩
+  let v : NNReal := (‖Y₂‖ ^ 2).toNNReal
   have hmap (n : ℕ) :
       Measure.map (X n) μ =
         gaussianReal 0
-          ⟨(eLpNorm (X n) 2 μ).toReal ^ 2,
-            sq_nonneg _⟩ := by
+          ((eLpNorm (X n) 2 μ).toReal ^ 2).toNNReal := by
     rw [(hX n).map_eq_gaussianReal, hcenter n,
       variance_eq_eLpNorm_two_toReal_sq (X n) (hmem n)
         (hcenter n)]
-    congr 1
-    exact Real.toNNReal_of_nonneg (sq_nonneg _)
   have hchar :
       ∀ t : ℝ,
         charFun (Measure.map Y μ) t =
@@ -159,7 +160,7 @@ theorem hasGaussianLaw_of_tendsto_eLpNorm_two
                 ‖t‖ₑ * eLpNorm (X n - Y) 2 μ)
               Filter.atTop (nhds 0) := by
           simpa using ENNReal.Tendsto.const_mul hconv
-            (Or.inr enorm_ne_top)
+            (Or.inr eNorm_ne_top)
         apply tendsto_of_tendsto_of_tendsto_of_le_of_le
             tendsto_const_nhds hupper
         · intro n
@@ -178,14 +179,14 @@ theorem hasGaussianLaw_of_tendsto_eLpNorm_two
                 ENNReal.ofReal_mul (norm_nonneg t)] using
                 ENNReal.ofReal_le_ofReal hreal
             _ = ‖t‖ₑ * eLpNorm (X n - Y) 1 μ := by
-              rw [lintegral_const_mul'']
-              · simp only [eLpNorm_one_eq_lintegral_enorm,
-                  Pi.sub_apply]
-              · exact (hmem n).1.sub hY.1 |>.enorm
+              have hsub :=
+                (hmem n).aestronglyMeasurable.sub hY.aestronglyMeasurable
+              rw [MeasureTheory.eLpNorm_one_eq_lintegral_eNorm hsub,
+                ← lintegral_const_mul'' _ hsub.eNorm]
+              rfl
             _ ≤ ‖t‖ₑ * eLpNorm (X n - Y) 2 μ := by
               gcongr
-              exact eLpNorm_le_eLpNorm_of_exponent_le
-                (by norm_num) ((hmem n).1.sub hY.1)
+              exact eLpNorm_le_eLpNorm_of_exponent_le (by norm_num)
       have htendsto :=
         tendsto_integral_of_L1
           (fun ω => Complex.exp ((Y ω * t : ℂ) * I))
@@ -194,15 +195,15 @@ theorem hasGaussianLaw_of_tendsto_eLpNorm_two
             Continuous
               (fun r : ℝ =>
                 Complex.exp ((r * t : ℂ) * I))).comp_aestronglyMeasurable
-            hY.1)
+            hY.aestronglyMeasurable)
           (Filter.Eventually.of_forall fun n =>
-            hInt (X n) (hmem n).1)
+            hInt (X n) (hmem n).aestronglyMeasurable)
           hlintegral
       have hcharX (n : ℕ) :
           charFun (Measure.map (X n) μ) t =
             ∫ ω, Complex.exp ((X n ω * t : ℂ) * I) ∂μ := by
         rw [charFun_apply,
-          integral_map (hmem n).1.aemeasurable (by fun_prop)]
+          integral_map (hmem n).aestronglyMeasurable.aemeasurable (by fun_prop)]
         simp only [RCLike.inner_apply, conj_trivial, ofReal_mul]
         apply integral_congr_ae
         filter_upwards with ω
@@ -212,7 +213,7 @@ theorem hasGaussianLaw_of_tendsto_eLpNorm_two
           charFun (Measure.map Y μ) t =
             ∫ ω, Complex.exp ((Y ω * t : ℂ) * I) ∂μ := by
         rw [charFun_apply,
-          integral_map hY.1.aemeasurable (by fun_prop)]
+          integral_map hY.aestronglyMeasurable.aemeasurable (by fun_prop)]
         simp only [RCLike.inner_apply, conj_trivial, ofReal_mul]
         apply integral_congr_ae
         filter_upwards with ω
@@ -233,7 +234,7 @@ theorem hasGaussianLaw_of_tendsto_eLpNorm_two
       let F : ℝ → ℂ := fun r =>
         Complex.exp
           ((t : ℂ) * (0 : ℂ) * I -
-            (((⟨r ^ 2, sq_nonneg r⟩ : NNReal) : ℝ) : ℂ) *
+            (((r ^ 2).toNNReal : ℝ) : ℂ) *
               (t : ℂ) ^ 2 / 2)
       have hF : Continuous F := by
         fun_prop
@@ -243,7 +244,7 @@ theorem hasGaussianLaw_of_tendsto_eLpNorm_two
           Filter.atTop (nhds (F ‖Y₂‖))
       exact (hF.tendsto ‖Y₂‖).comp hnorm'
     exact tendsto_nhds_unique hcharLimit hgaussianLimit
-  refine ⟨?_⟩
+  refine ⟨hY.aestronglyMeasurable.aemeasurable, ?_⟩
   have hmeasure :
       Measure.map Y μ = gaussianReal 0 v := by
     apply Measure.ext_of_charFun

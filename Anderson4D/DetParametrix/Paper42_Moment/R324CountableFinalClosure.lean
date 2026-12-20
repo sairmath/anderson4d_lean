@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
+
+@[expose] public section
 
 /-!
 # Final deterministic closure from countable R-324 routing

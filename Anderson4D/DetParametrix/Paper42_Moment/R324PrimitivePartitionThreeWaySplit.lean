@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiberExact
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiberExact
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+
+@[expose] public section
 
 /-!
 # Three-way block split of the exact R-324 primitive partition
@@ -107,7 +111,7 @@ theorem r324PrimitivePartitionBlockSum_of_mem
           ρ ε (momentPrimitiveBlockPartition κp κm π)
           ⟨B, hB⟩ σ v := by
   unfold r324PrimitivePartitionBlockSum
-  rw [dif_pos hB]
+  rw [dite_eq_left hB]
 
 /-! ## Exact split of the dependent block product -/
 

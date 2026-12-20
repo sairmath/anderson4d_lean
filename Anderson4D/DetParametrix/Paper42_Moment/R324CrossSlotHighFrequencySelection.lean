@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CrossSlotFrequencyConservation
-import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedSlotClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CrossSlotFrequencyConservation
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedSlotClosure
+
+@[expose] public section
 
 /-!
 # Selecting the high-frequency cross-contraction slot

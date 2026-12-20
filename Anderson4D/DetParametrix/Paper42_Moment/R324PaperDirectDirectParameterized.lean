@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRouteCases
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRouteCases
+
+@[expose] public section
 
 /-!
 # Parameterized direct/direct half splice

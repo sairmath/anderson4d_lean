@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfRouteAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialEndpointGroupedToCompleteRun
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfRouteAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialEndpointGroupedToCompleteRun
+
+@[expose] public section
 
 /-!
 # The common weighted-majorant exit for the EE x EE endpoint branch
@@ -392,7 +396,7 @@ theorem firstExceptionalScale_mul_K_le_afterHeadBudgetScale
   have hinternalLe : internalScale <= budgetInternalScale := by
     dsimp only [internalScale, budgetInternalScale,
       r324WithinHalfInternalEdgeScaleProduct, stopCtx]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro j _hj
       exact pack.data.trace.stopCertificate.scale_pos
         (pack.data.stopContext.internalSlot j) |>.le
@@ -909,8 +913,8 @@ theorem integral_eeeeFinalRaw_eq_integral_nestedEndpointDensity
         rightData rightOutgoing pi alpha beta)]
     apply integral_congr_ae
     filter_upwards with p
-    simp only [eeeeNestedEndpointDensity, terminal,
-      MeasurableEquiv.symm_apply_apply, productDensity, F]
+    simp only [eeeeNestedEndpointDensity, terminal, productDensity, F]
+    erw [MeasurableEquiv.symm_apply_apply]
   exact hreorder.trans hnested
 
 /-- After the left `EE` operation, reassociating
@@ -1559,7 +1563,7 @@ theorem incomingErasedHeadOuterFactor_eq_terminalPost_endpointErasedSignedChain
       exact hedgeOut.trans hpredOut.symm
     · rw [data.outgoing.terminalPost.residualChainEdgeFactor_of_remaining_nil
           data.outgoing.terminalPost_remaining,
-        if_neg hedgeActive]
+        ite_eq_right hedgeActive]
 
 /-- The literal complete-budget scale after consuming the retained outgoing
 terminal. -/
@@ -2689,7 +2693,7 @@ theorem ae_norm_eeeeNestedEndpointDensity_le_compensatedGrouped
           rightEE.outgoing.terminalPost.SurvivingCoordinate => paperMeasure)]
         majorant := by
     filter_upwards [hleftProduct, hrightProduct] with p hp hq
-    simpa only [density, majorant, endpointWeight, terminal, Prod.eta] using
+    exact
       norm_endpointDensity_mul_endpointDensity_le_compensatedGrouped
         leftEE rightEE pi hleftPred hrightPred hleft hright p.1 p.2 hp hq
   have hpull := terminal.ae_norm_initialNestedPullback_le

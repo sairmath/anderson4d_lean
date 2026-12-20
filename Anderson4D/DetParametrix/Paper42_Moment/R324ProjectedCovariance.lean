@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.CovariancePoissonDeterministic
-import Anderson4D.Continuum.FiniteTsumProduct
-import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencySymbol
+module
+
+public import Anderson4D.Continuum.CovariancePoissonDeterministic
+public import Anderson4D.Continuum.FiniteTsumProduct
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencySymbol
+
+@[expose] public section
 
 /-!
 # Projected covariance for the R-324 frequency route

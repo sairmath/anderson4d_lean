@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingInitialFourier
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointTwoHalfSplice
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformEE
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfEndpointProduct
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingInitialFourier
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointTwoHalfSplice
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformEE
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfEndpointProduct
+
+@[expose] public section
 
 /-!
 # The right direct-incoming source after the completed left half

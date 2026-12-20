@@ -1,5 +1,9 @@
-import Anderson4D.ForMathlib.GoodEventConvergence
-import Mathlib.MeasureTheory.Measure.LevyConvergence
+module
+
+public import Anderson4D.ForMathlib.GoodEventConvergence
+public import Mathlib.MeasureTheory.Measure.LevyConvergence
+
+@[expose] public section
 
 /-!
 # Filter-indexed weak-convergence glue
@@ -41,7 +45,7 @@ theorem TendstoInDistribution.tendsto_boundedContinuous_integral
   have hf :=
     (ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto ℂ).1
       h.tendsto f
-  simpa only [ProbabilityMeasure.coe_mk] using hf
+  simpa only [Measure.coe_toProbabilityMeasure] using hf
 
 /-- Filter-indexed forward Lévy implication for convergence in
 distribution. -/

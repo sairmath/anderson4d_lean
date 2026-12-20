@@ -1,4 +1,8 @@
-import Anderson4D.Main.FixedTruncationGaussian
+module
+
+public import Anderson4D.Main.FixedTruncationGaussian
+
+@[expose] public section
 
 /-!
 # Removing the fixed perturbative truncation
@@ -134,7 +138,7 @@ theorem fixedTruncationPairVariance_eq_rectangle_mul
   rw [Finset.mul_sum]
   apply Fintype.sum_congr
   intro d
-  ring
+  cases b <;> cases d <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> ring
 
 /-- Simultaneously negating all four external modes leaves the real
 four-point coefficient unchanged. -/
@@ -261,7 +265,7 @@ theorem fixedModePairVariance_eq_unscaled
   unfold fixedModePairVariance fixedModeSignCoeff fixedModeSignPair
     unscaledLimitVariance
   simp only [Fintype.sum_prod_type, Fintype.sum_bool,
-    Bool.false_eq_true, if_false, if_true]
+    Bool.false_eq_true, ite_false, ite_true]
   simp_rw [fourPointHCoeff_neg_all,
     fourPointHCoeff_neg_left_eq_neg_right]
   simp_rw [Finset.sum_add_distrib]
@@ -316,11 +320,11 @@ theorem prop36RectangleSum_eq_sum_pairs
       apply Finset.sum_congr rfl
       intro m₁ hm₁
       have hm₁B := Finset.mem_range.mp hm₁
-      rw [dif_pos hm₁B, Finset.sum_fin_eq_sum_range]
+      rw [dite_eq_left hm₁B, Finset.sum_fin_eq_sum_range]
       apply Finset.sum_congr rfl
       intro m₂ hm₂
       have hm₂B := Finset.mem_range.mp hm₂
-      rw [dif_pos hm₂B]
+      rw [dite_eq_left hm₂B]
     _ = ∑ m₁ ∈ Finset.Ico 1 (B + 1),
           ∑ m₂ ∈ Finset.Ico 1 (B + 1), X m₁ m₂ := by
       rw [Finset.sum_Ico_eq_sum_range]
@@ -381,7 +385,7 @@ theorem Prop36FullData.triangleAntidiagonalSum_eq_partialSum
         · subst B
           simpa using positiveAntidiagonalSum_one data.coeff
         · rw [data.sum_identity (2 * B + 1) (by omega)]
-          rw [if_neg]
+          rw [ite_eq_right]
           intro heven
           obtain ⟨k, hk⟩ := heven
           omega
@@ -389,7 +393,7 @@ theorem Prop36FullData.triangleAntidiagonalSum_eq_partialSum
           positiveAntidiagonalSum data.coeff (2 * B + 2) =
             prop36MomentBase lam ^ (2 * B) := by
         rw [data.sum_identity (2 * B + 2) (by omega),
-          if_pos (by
+          ite_eq_left (by
             use B + 1
             omega)]
         congr
@@ -593,8 +597,7 @@ theorem Prop36.abs_rectangle_sub_partialSum_le
   let data := hP36.fullData B 2
   have hq0 : 0 ≤ data.constant * lam := by
     exact mul_nonneg data.constant_pos.le hlam.le
-  have hq1 : data.constant * lam ≤ 1 := by
-    simpa only [data, Prop36.fullData] using hsmall.le
+  have hq1 : data.constant * lam ≤ 1 := hsmall.le
   have hsum := data.rectangle_add_corner_eq_partialSum B
   have hdiff :
       prop36RectangleSum data.coeff B -
@@ -602,8 +605,7 @@ theorem Prop36.abs_rectangle_sub_partialSum_le
         -(∑ p ∈ prop36CornerPairs B, data.coeff p.1 p.2) := by
     linarith
   rw [show hP36.fullData B 2 = data by rfl, hdiff, abs_neg]
-  simpa only [data, Prop36.fullData] using
-    data.abs_cornerSum_le B hq0 hq1
+  exact data.abs_cornerSum_le B hq0 hq1
 
 /-- The square coefficient sums `𝔛_B` converge to the explicit
 geometric prefactor. -/

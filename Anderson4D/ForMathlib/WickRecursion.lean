@@ -1,4 +1,8 @@
-import Anderson4D.ForMathlib.GaussianMoments
+module
+
+public import Anderson4D.ForMathlib.GaussianMoments
+
+@[expose] public section
 
 /-!
 # Recursive Wick pairing sums

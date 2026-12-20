@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Core.Estimates
-import Anderson4D.DetParametrix.Core.ReductionEndpoints
-import Anderson4D.Continuum.CellSingular
-import Anderson4D.Continuum.PrimitiveMajorantIntegral
+module
+
+public import Anderson4D.DetParametrix.Core.Estimates
+public import Anderson4D.DetParametrix.Core.ReductionEndpoints
+public import Anderson4D.Continuum.CellSingular
+public import Anderson4D.Continuum.PrimitiveMajorantIntegral
+
+@[expose] public section
 
 /-!
 # Final deterministic estimate ledgers

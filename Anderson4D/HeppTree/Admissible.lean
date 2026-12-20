@@ -1,5 +1,10 @@
-import Anderson4D.HeppTree.Basic
-import Anderson4D.PermSum.Local
+module
+
+public import Anderson4D.HeppTree.Basic
+public import Anderson4D.PermSum.Local
+meta import Anderson4D.HeppTree.Basic
+
+@[expose] public section
 
 /-!
 # Admissible embeddings of marked Hepp trees (nodes D-adm, L-5.5)
@@ -67,7 +72,7 @@ theorem lcaPath_prefix_left (p q : List ℕ) : lcaPath p q <+: p := by
       · subst h
         simp only [lcaPath]
         exact List.cons_prefix_cons.mpr ⟨rfl, ih bs⟩
-      · simp only [lcaPath, if_neg h]
+      · simp only [lcaPath, ite_eq_right h]
         exact List.nil_prefix
 
 /-- The longest common prefix is a prefix of the second argument. -/

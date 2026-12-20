@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.SingularConv
+module
+
+public import Anderson4D.Continuum.SingularConv
+
+@[expose] public section
 
 /-!
 # Iterated singular convolutions on the four-dimensional torus

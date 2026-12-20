@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScalePhaseAssembly
-import Anderson4D.PermSum.SingleScaleKernelSchedule
+module
+
+public import Anderson4D.PermSum.SingleScalePhaseAssembly
+public import Anderson4D.PermSum.SingleScaleKernelSchedule
+
+@[expose] public section
 
 set_option warningAsError true
 

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ComplementScheduleCore
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ComplementScheduleCore
+
+@[expose] public section
 
 /-!
 # Shifted-window lattice sums for the general-`m` cross peel
@@ -165,8 +169,8 @@ theorem r324SW_symbol_mass_le (ρ : SmoothCutoff) :
     intro k
     simp only [hgdef]
     by_cases hk : k ∈ z4Cube N
-    · rw [if_pos hk]; norm_num
-    · rw [if_neg hk]
+    · rw [ite_eq_left hk]; norm_num
+    · rw [ite_eq_right hk]
   have hh0 : ∀ k, 0 ≤ h k := fun k =>
     mul_nonneg (by positivity) (z4EighthRadialTail_nonneg _ _)
   have hfg : ∀ k, f k ≤ g k + h k := by
@@ -174,7 +178,7 @@ theorem r324SW_symbol_mass_le (ρ : SmoothCutoff) :
     by_cases hk : k ∈ z4Cube N
     · refine le_trans ?_ (le_add_of_nonneg_right (hh0 k))
       simp only [hfdef, hgdef]
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
       exact pow_le_one₀ (norm_nonneg _) (ρ.norm_symbol_le_one ε k)
     · refine le_trans ?_ (le_add_of_nonneg_left (hg0 k))
       have hrad : N + 1 ≤ z4SupRadius k := by
@@ -184,7 +188,7 @@ theorem r324SW_symbol_mass_le (ρ : SmoothCutoff) :
       have htail : z4EighthRadialTail (N + 1) k =
           l2LatticeRadialWeight 8 k := by
         unfold z4EighthRadialTail
-        rw [if_pos hrad]
+        rw [ite_eq_left hrad]
       rw [htail, l2LatticeRadialWeight_eq_z4SupRadius]
       exact (r324SW_symbol_sq_le_of_decay_eight
         ρ hdecay hε hε1 k).trans_eq (by ring)
@@ -192,7 +196,7 @@ theorem r324SW_symbol_mass_le (ρ : SmoothCutoff) :
     apply summable_of_ne_finset_zero (s := z4Cube N)
     intro k hk
     simp only [hgdef]
-    exact if_neg hk
+    exact ite_eq_right hk
   have hhsummable : Summable h := by
     simp only [hhdef]
     exact (summable_z4EighthRadialTail (N + 1)).mul_left _
@@ -203,10 +207,10 @@ theorem r324SW_symbol_mass_le (ρ : SmoothCutoff) :
     have hgeq : (∑' k, g k) = ∑ k ∈ z4Cube N, (1 : ℝ) := by
       rw [tsum_eq_sum (s := z4Cube N) ?_]
       · exact Finset.sum_congr rfl fun k hk => by
-          simp only [hgdef]; exact if_pos hk
+          simp only [hgdef]; exact ite_eq_left hk
       · intro k hk
         simp only [hgdef]
-        exact if_neg hk
+        exact ite_eq_right hk
     rw [hgeq, Finset.sum_const, nsmul_eq_mul, mul_one,
       card_z4Cube]
     have hside : ((2 * N + 1 : ℕ) : ℝ) ≤ 6 * ε⁻¹ := by
@@ -336,10 +340,10 @@ theorem r324SW_translated_window_le_log (ρ : SmoothCutoff) :
     intro j
     simp only [hGdef]
     by_cases hj : j ∈ z4Cube N
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       unfold l2LatticeRadialWeight
       positivity
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
   have hg0 : ∀ k, 0 ≤ g k := fun k => hG0 (k + γ)
   have hh0 : ∀ k, 0 ≤ h k := by
     intro k
@@ -352,7 +356,7 @@ theorem r324SW_translated_window_le_log (ρ : SmoothCutoff) :
     by_cases hk : k + γ ∈ z4Cube N
     · refine le_trans ?_ (le_add_of_nonneg_right (hh0 k))
       simp only [hfdef, hgdef, hGdef]
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
       calc
         ‖ρ.symbol ε k‖ ^ 2 *
             ((1 + paperModeNormSq (k + γ))⁻¹) ^ 2 ≤
@@ -394,7 +398,7 @@ theorem r324SW_translated_window_le_log (ρ : SmoothCutoff) :
     apply summable_of_ne_finset_zero (s := z4Cube N)
     intro j hj
     simp only [hGdef]
-    exact if_neg hj
+    exact ite_eq_right hj
   have hgsummable : Summable g := by
     rw [hgdef]
     have hcomp := hGsummable.comp_injective (add_left_injective γ)
@@ -414,10 +418,10 @@ theorem r324SW_translated_window_le_log (ρ : SmoothCutoff) :
       rw [tsum_eq_sum (s := z4Cube N) ?_]
       · exact Finset.sum_congr rfl fun j hj => by
           simp only [hGdef]
-          exact if_pos hj
+          exact ite_eq_left hj
       · intro j hj
         simp only [hGdef]
-        exact if_neg hj
+        exact ite_eq_right hj
     rw [hGeq, ← Finset.mul_sum]
     have hshell := sum_z4Cube_l2LatticeRadialWeight_four_le_log N
     have hlogN : Real.log ((N : ℝ) + 1) ≤ 2 + L := by
@@ -485,8 +489,8 @@ theorem r324SW_summable_shifted_window
           (1 + paperModeNormSq (k + β))⁻¹) ≤
         ‖ρ.symbol ε k‖ ^ 2 * 1 := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
-      exact mul_le_one₀ (r324SW_bracket_le_one (k + α))
-        (r324SW_bracket_nonneg (k + β))
+      exact (mul_le_of_le_one_left (r324SW_bracket_nonneg (k + β))
+        (r324SW_bracket_le_one (k + α))).trans
         (r324SW_bracket_le_one (k + β))
     _ = ‖ρ.symbol ε k‖ ^ 2 := mul_one _
 

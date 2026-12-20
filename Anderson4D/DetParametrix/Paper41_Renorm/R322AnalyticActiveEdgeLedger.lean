@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
+
+@[expose] public section
 
 /-!
 # Active-edge product ledger for the R-322 analytic schedule

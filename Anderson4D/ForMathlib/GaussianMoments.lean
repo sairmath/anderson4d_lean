@@ -1,4 +1,9 @@
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
+
+public import Mathlib
+public import Mathlib.Probability.Distributions.Gaussian.Real
+
+@[expose] public section
 
 /-!
 # Exact moments of a centered real Gaussian

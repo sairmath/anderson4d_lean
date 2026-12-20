@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.MergeScaleLedger
+module
+
+public import Anderson4D.PermSum.MergeScaleLedger
+
+@[expose] public section
 
 /-!
 # Factored target for Proposition 5.7

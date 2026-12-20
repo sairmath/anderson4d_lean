@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.ScaleGeometric
-import Anderson4D.PermSum.CollapseEligible
-import Anderson4D.PermSum.CollapseGeometry
+module
+
+public import Anderson4D.HeppTree.ScaleGeometric
+public import Anderson4D.PermSum.CollapseEligible
+public import Anderson4D.PermSum.CollapseGeometry
+
+@[expose] public section
 
 /-!
 # Boundary separation for the collapse step

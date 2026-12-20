@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.CutoffFourier
-import Anderson4D.Continuum.TorusFourier
-import Anderson4D.Probability.NoiseProducts
+module
+
+public import Anderson4D.Continuum.CutoffFourier
+public import Anderson4D.Continuum.TorusFourier
+public import Anderson4D.Probability.NoiseProducts
+
+@[expose] public section
 
 /-!
 # Finite Fourier approximations of the mollified noise

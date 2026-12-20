@@ -1,4 +1,9 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+module
+
+public import Mathlib
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+
+@[expose] public section
 
 /-!
 # Convergence from high-probability good events
@@ -46,7 +51,7 @@ theorem tendstoInMeasure_sub_of_goodEvent
   filter_upwards [herror.eventually_lt_const hε, hclose] with i hi hclose_i
   refine measureReal_mono ?_ (measure_ne_top μ _)
   intro ω hω
-  simp only [Set.mem_setOf_eq, Pi.sub_apply, Pi.zero_apply, sub_zero] at hω
+  simp only [Set.mem_ofPred_eq, Pi.sub_apply, Pi.zero_apply, sub_zero] at hω
   show ω ∈ (good i)ᶜ
   intro hω_good
   exact (not_le_of_gt hi) (hω.trans (hclose_i ω hω_good))

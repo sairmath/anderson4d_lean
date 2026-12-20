@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Hepp trees: carrier, canonicalization, automorphism group, markings (node D-hepp)
@@ -18,11 +22,8 @@ branching vertices, leaves, dyadic markings, leaf multiplicities.
 * `BranchNodes`, `Leaves`, `HeppMarking`, `Multiplicities` — Def 5.1 data.
 * `card_aut_eq_autCard` — the D-hepp cross-check tying both descriptions.
 
-Implementation note: children are sorted with mathlib's structurally
-recursive `List.insertionSort` instead of `List.mergeSort`, because `mergeSort`
-is defined by well-founded recursion and does not reduce in the kernel; the
-carrier needs `decide`/`rfl` to evaluate `autCard`.
-All helpers below are structurally recursive.
+Children are sorted by `List.insertionSort`. Its public equations let
+the examples compute `autCard` independently of the permutation count.
 -/
 
 namespace Anderson4D
@@ -212,9 +213,9 @@ theorem isPos_nil (t : PlaneTree) : IsPos t [] := by cases t; rfl
 theorem isPos_cons_iff {cs : List PlaneTree} {i : ℕ} {p : Pos} :
     IsPos (node cs) (i :: p) ↔ ∃ h : i < cs.length, IsPos cs[i] p := by
   by_cases h : i < cs.length
-  · have e : isPos (node cs) (i :: p) = isPos cs[i] p := by simp only [isPos, dif_pos h]
+  · have e : isPos (node cs) (i :: p) = isPos cs[i] p := by simp only [isPos, dite_eq_left h]
     simp only [IsPos, e]; exact ⟨fun hp => ⟨h, hp⟩, fun ⟨_, hp⟩ => hp⟩
-  · have e : isPos (node cs) (i :: p) = false := by simp only [isPos, dif_neg h]
+  · have e : isPos (node cs) (i :: p) = false := by simp only [isPos, dite_eq_right h]
     simp only [IsPos, e]
     exact ⟨fun hf => absurd hf (by decide), fun ⟨h', _⟩ => absurd h' h⟩
 
@@ -512,14 +513,14 @@ instance : DecidableEq PlaneTree := fun a b =>
 /-! ### The lexicographic comparator is a total preorder, antisymmetric on keys -/
 
 theorem lexLe_cons_lt {a b : ℕ} {as bs : List ℕ} (h : a < b) :
-    lexLe (a :: as) (b :: bs) = true := by rw [lexLe, if_pos h]
+    lexLe (a :: as) (b :: bs) = true := by rw [lexLe, ite_eq_left h]
 
 theorem lexLe_cons_gt {a b : ℕ} {as bs : List ℕ} (h : b < a) :
-    lexLe (a :: as) (b :: bs) = false := by rw [lexLe, if_neg (Nat.lt_asymm h), if_pos h]
+    lexLe (a :: as) (b :: bs) = false := by rw [lexLe, ite_eq_right (Nat.lt_asymm h), ite_eq_left h]
 
 theorem lexLe_cons_eq {a : ℕ} {as bs : List ℕ} :
     lexLe (a :: as) (a :: bs) = lexLe as bs := by
-  rw [lexLe, if_neg (Nat.lt_irrefl a), if_neg (Nat.lt_irrefl a)]
+  rw [lexLe, ite_eq_right (Nat.lt_irrefl a), ite_eq_right (Nat.lt_irrefl a)]
 
 theorem lexLe_total : ∀ (a b : List ℕ), lexLe a b = true ∨ lexLe b a = true
   | [], _ => Or.inl rfl
@@ -1244,13 +1245,13 @@ theorem go_pairwise : ∀ (ds : List PlaneTree) (c : PlaneTree) (k : ℕ),
     have htail : (d :: ds).Pairwise KeyLe := (List.pairwise_cons.mp h).2
     by_cases hkey : key c = key d
     · have hgo : runsProdFactorial.go c k (d :: ds) = runsProdFactorial.go c (k + 1) ds := by
-        rw [runsProdFactorial.go, if_pos (beq_iff_eq.mpr hkey)]
+        rw [runsProdFactorial.go, ite_eq_left (beq_iff_eq.mpr hkey)]
       have hcds : (c :: ds).Pairwise KeyLe := by
         rw [List.pairwise_cons] at h ⊢
         exact ⟨fun b hb => h.1 b (List.mem_cons_of_mem d hb), (List.pairwise_cons.mp h.2).2⟩
       rw [hgo, go_pairwise ds c (k + 1) hcds, List.map_cons]
       have h1 : ((key d :: ds.map key).count (key c)) = (ds.map key).count (key c) + 1 := by
-        rw [List.count_cons, if_pos (beq_iff_eq.mpr hkey.symm)]
+        rw [List.count_cons, ite_eq_left (beq_iff_eq.mpr hkey.symm)]
       have h2 : (key d :: ds.map key).toFinset.erase (key c)
           = (ds.map key).toFinset.erase (key c) := by
         rw [List.toFinset_cons, ← hkey, Finset.erase_insert_eq_erase]
@@ -1258,7 +1259,7 @@ theorem go_pairwise : ∀ (ds : List PlaneTree) (c : PlaneTree) (k : ℕ),
             ((key d :: ds.map key).count j).factorial
           = ∏ j ∈ (ds.map key).toFinset.erase (key c), ((ds.map key).count j).factorial :=
         Finset.prod_congr rfl fun j hj => by
-          rw [List.count_cons, if_neg (fun hcon =>
+          rw [List.count_cons, ite_eq_right (fun hcon =>
             (Finset.mem_erase.mp hj).1 ((beq_iff_eq.mp hcon).symm.trans hkey.symm)),
             Nat.add_zero]
       rw [h1, h2, h3]
@@ -1266,7 +1267,7 @@ theorem go_pairwise : ∀ (ds : List PlaneTree) (c : PlaneTree) (k : ℕ),
       omega
     · have hgo : runsProdFactorial.go c k (d :: ds)
           = k.factorial * runsProdFactorial.go d 1 ds := by
-        rw [runsProdFactorial.go, if_neg (by simp [beq_iff_eq, hkey])]
+        rw [runsProdFactorial.go, ite_eq_right (by simp [beq_iff_eq, hkey])]
       have hnotmem : key c ∉ (key d :: ds.map key) := by
         have hn := key_notMem_map_of_pairwise h hkey
         rwa [List.map_cons] at hn
@@ -1279,7 +1280,7 @@ theorem go_pairwise : ∀ (ds : List PlaneTree) (c : PlaneTree) (k : ℕ),
       have hmem : key d ∈ (key d :: ds.map key).toFinset := by
         rw [List.mem_toFinset]; exact List.mem_cons_self ..
       have h4 : (key d :: ds.map key).count (key d) = 1 + (ds.map key).count (key d) := by
-        rw [List.count_cons, if_pos (beq_iff_eq.mpr rfl)]; omega
+        rw [List.count_cons, ite_eq_left (beq_iff_eq.mpr rfl)]; omega
       have h5 : (key d :: ds.map key).toFinset.erase (key d)
           = (ds.map key).toFinset.erase (key d) := by
         rw [List.toFinset_cons, Finset.erase_insert_eq_erase]
@@ -1287,7 +1288,7 @@ theorem go_pairwise : ∀ (ds : List PlaneTree) (c : PlaneTree) (k : ℕ),
             ((key d :: ds.map key).count j).factorial
           = ∏ j ∈ (ds.map key).toFinset.erase (key d), ((ds.map key).count j).factorial :=
         Finset.prod_congr rfl fun j hj => by
-          rw [List.count_cons, if_neg (fun hcon =>
+          rw [List.count_cons, ite_eq_right (fun hcon =>
             (Finset.mem_erase.mp hj).1 ((beq_iff_eq.mp hcon).symm)), Nat.add_zero]
       rw [h1, Nat.add_zero, h2, ← Finset.mul_prod_erase _ _ hmem, h4, h5, h6]
 
@@ -1303,7 +1304,7 @@ theorem runsProdFactorial_pairwise {l : List PlaneTree} (h : l.Pairwise KeyLe) :
     have hmem : key c ∈ (key c :: ds.map key).toFinset := by
       rw [List.mem_toFinset]; exact List.mem_cons_self ..
     have h4 : (key c :: ds.map key).count (key c) = 1 + (ds.map key).count (key c) := by
-      rw [List.count_cons, if_pos (beq_iff_eq.mpr rfl)]; omega
+      rw [List.count_cons, ite_eq_left (beq_iff_eq.mpr rfl)]; omega
     have h5 : (key c :: ds.map key).toFinset.erase (key c)
         = (ds.map key).toFinset.erase (key c) := by
       rw [List.toFinset_cons, Finset.erase_insert_eq_erase]
@@ -1311,7 +1312,7 @@ theorem runsProdFactorial_pairwise {l : List PlaneTree} (h : l.Pairwise KeyLe) :
           ((key c :: ds.map key).count j).factorial
         = ∏ j ∈ (ds.map key).toFinset.erase (key c), ((ds.map key).count j).factorial :=
       Finset.prod_congr rfl fun j hj => by
-        rw [List.count_cons, if_neg (fun hcon =>
+        rw [List.count_cons, ite_eq_right (fun hcon =>
           (Finset.mem_erase.mp hj).1 ((beq_iff_eq.mp hcon).symm)), Nat.add_zero]
     rw [← Finset.mul_prod_erase _ _ hmem, h4, h5, h6]
 
@@ -1320,12 +1321,12 @@ theorem runsProdFactorial_pairwise {l : List PlaneTree} (h : l.Pairwise KeyLe) :
 theorem prod_ite_zero {n : ℕ} (p : Fin n → Prop) [DecidablePred p] (a : Fin n → ℕ) :
     (∏ i, if p i then a i else 0) = if (∀ i, p i) then ∏ i, a i else 0 := by
   by_cases hall : ∀ i, p i
-  · rw [if_pos hall]
-    exact Finset.prod_congr rfl fun i _ => if_pos (hall i)
-  · rw [if_neg hall]
+  · rw [ite_eq_left hall]
+    exact Finset.prod_congr rfl fun i _ => ite_eq_left (hall i)
+  · rw [ite_eq_right hall]
     rw [not_forall] at hall
     obtain ⟨i, hi⟩ := hall
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
 
 theorem nat_card_subtype_filter {α : Type} [Fintype α] (P : α → Prop) [DecidablePred P] :
     Nat.card {x // P x} = (Finset.univ.filter P).card := by
@@ -1379,10 +1380,6 @@ theorem pres_card_eq_runs (cs : List PlaneTree) :
     congr 1
     rw [count_map_get, nat_card_subtype_filter]
     congr 1
-    apply Finset.filter_congr
-    intro i _
-    show (canon (cs.get i) = k) ↔ ((key ∘ canon) (cs.get i) = key k)
-    exact ⟨fun h => by rw [Function.comp_apply, h], fun h => key_injective h⟩
 
 /-! ## The D-hepp cross-check: `|Aut t| = t.autCard` -/
 
@@ -1409,13 +1406,13 @@ theorem card_aut_eq_autCard : ∀ t : PlaneTree, Fintype.card (Aut t) = t.autCar
           = if canon (cs.get (π i)) = canon (cs.get i) then autCard (cs.get i) else 0 := by
       intro π i
       by_cases hc : canon (cs.get (π i)) = canon (cs.get i)
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         have hne : Nonempty (Iso (cs.get i) (cs.get (π i))) :=
           ⟨((nonempty_iso_canon (cs.get i)).some.trans (Iso.ofEq hc.symm)).trans
             (nonempty_iso_canon (cs.get (π i))).some.symm⟩
         rw [nat_card_iso_of_nonempty hne, Nat.card_congr (isoAutEquiv (cs.get i)),
           Nat.card_eq_fintype_card, IH i]
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
         have hemp : IsEmpty (Iso (cs.get i) (cs.get (π i))) := by
           by_contra hcon
           rw [not_isEmpty_iff] at hcon
@@ -1437,14 +1434,19 @@ decreasing_by
   omega
 
 /-- Cross-check instance, kernel-checked: the cherry, `|Aut| = 2 = autCard`. -/
-example : Fintype.card (Aut cherry) = cherry.autCard := by decide
+example : Fintype.card (Aut cherry) = cherry.autCard := by
+  trans 2
+  · decide
+  · simp [cherry, leaf, autCard, autCardList, canonList, runsProdFactorial, runsProdFactorial.go]
 
 -- Cross-check instance, kernel-checked: the two-cherry tree,
 -- `|Aut| = 8 = 2! · 2 · 2 = autCard` (all 5040 vertex permutations examined).
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 example : Fintype.card (Aut (node [cherry, cherry])) = (node [cherry, cherry]).autCard := by
-  decide
+  trans 8
+  · decide
+  · simp [cherry, leaf, autCard, autCardList, canonList, runsProdFactorial, runsProdFactorial.go]
 
 end PlaneTree
 

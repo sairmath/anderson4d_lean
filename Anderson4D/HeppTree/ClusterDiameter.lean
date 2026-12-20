@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.Admissible
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import Anderson4D.HeppTree.Admissible
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
 
 /-!
 # Cluster diameter from the Hepp-tree link condition
@@ -67,7 +71,7 @@ private theorem cd_isPos_append_singleton {t : PlaneTree} {p : Pos}
   | cons a p ih =>
       obtain ⟨cs⟩ := t
       obtain ⟨ha, hp'⟩ := isPos_cons_iff.mp hp
-      rw [childCount, dif_pos ha] at hi
+      rw [childCount, dite_eq_left ha] at hi
       rw [List.cons_append, isPos_cons_iff]
       exact ⟨ha, ih hp' hi⟩
 
@@ -84,8 +88,7 @@ private theorem cd_lt_childCount_of_isPos_append {t : PlaneTree} {p : Pos}
       obtain ⟨ha, hp'⟩ := isPos_cons_iff.mp hp
       have hi' : IsPos cs[a] (p ++ [i]) := by
         convert (isPos_cons_iff.mp hi).2 using 1
-        simp
-      rw [childCount, dif_pos ha]
+      rw [childCount, dite_eq_left ha]
       exact ih hp' hi'
 
 /-- Child number `i` of `v`, represented as a vertex position. -/
@@ -508,7 +511,7 @@ private theorem cd_clusterDiameter_aux
         l ∈ leavesUnder v → l' ∈ leavesUnder v →
           znorm (z l - z l') ≤ tildeScale Nm v := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
       intro v hk l l' hl hl'
       by_cases hzero : childCount t v.1 = 0
       · have hlv : l.1 = v :=

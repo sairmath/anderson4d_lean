@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConfigurationDecay
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConfigurationDecay
+
+@[expose] public section
 
 /-!
 # Natural-number covariance configurations for one full pairing

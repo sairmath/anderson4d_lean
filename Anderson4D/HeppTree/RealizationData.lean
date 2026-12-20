@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.RestrictedData
-import Anderson4D.HeppTree.ExistenceBounds
-import Anderson4D.HeppTree.ValidParent
+module
+
+public import Anderson4D.HeppTree.RestrictedData
+public import Anderson4D.HeppTree.ExistenceBounds
+public import Anderson4D.HeppTree.ValidParent
+
+@[expose] public section
 
 /-!
 # Finite restricted realization data

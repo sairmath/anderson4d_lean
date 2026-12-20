@@ -1,9 +1,13 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperPrefixReachability
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualFubini
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticEdgeCertificate
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticIterationClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepEstimate
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperPrefixReachability
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualFubini
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticEdgeCertificate
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticIterationClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepEstimate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
+
+@[expose] public section
 
 /-!
 # Analytic side conditions for reachable R-322 states
@@ -125,7 +129,7 @@ theorem integrable_primitiveIntegrand_assemble_of_admissible_ge_two
       apply Int.toNat_eq_zero.mp
       simpa only [q] using hqzero
     exact (not_le_of_gt (compatibleCellCount_pos hε)) hqNonpos
-  letI : NeZero q := NeZero.of_pos hqpos
+  let : NeZero q := NeZero.of_pos hqpos
   have hnL :
       n ≤ n * (Nat.log 2 (4 * (2 * q)) + 1) := by
     calc
@@ -193,6 +197,11 @@ theorem integrable_primitiveIntegrand_assemble_of_admissible_ge_two
     apply lt_of_le_of_lt _ hordinaryTop
     dsimp only [ordinarySum]
     exact Finset.single_le_sum
+      (f := fun κ => ∫⁻ v,
+          ENNReal.ofReal
+            |primitiveIntegrand ρ ε n hn1 G κ
+              (primitiveAssemble n hn1 z w v)|
+          ∂μ)
       (fun κ _hκ => (bot_le : (0 : ℝ≥0∞) ≤ _)) κB.2
   have hmeas :
       Measurable

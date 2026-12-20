@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.CovarianceProductFourierDecay
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualPrimitiveCoordinateRealization
-import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedMarkedPhysicalBridge
+module
+
+public import Anderson4D.Continuum.CovarianceProductFourierDecay
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualPrimitiveCoordinateRealization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedMarkedPhysicalBridge
+
+@[expose] public section
 
 /-!
 # Common-left Fourier decay of the residual covariance product
@@ -46,14 +50,14 @@ Fourier character. -/
 theorem charT4_coordinateDisplacementT4
     (mode : Z4) (coord : Fin dim) (t : ℝ) :
     charT4 mode (r324CoordinateDisplacementT4 coord t) =
-      fourier (mode coord) (t : AddCircle (2 * Real.pi)) := by
+      AddCircle.fourier (mode coord) (t : AddCircle (2 * Real.pi)) := by
   unfold charT4 r324CoordinateDisplacementT4
     r324CoordinateDisplacementR4 periodizeR4
   rw [Fintype.prod_eq_mul_prod_compl coord]
   simp only [Function.update_self]
   have hprod :
       (∏ x ∈ ({coord}ᶜ : Finset (Fin dim)),
-        fourier (mode x)
+        AddCircle.fourier (mode x)
           ((Function.update (0 : R4) coord t x : ℝ) :
             AddCircle (2 * Real.pi))) = 1 := by
     apply Finset.prod_eq_one
@@ -211,7 +215,7 @@ theorem norm_fourierCoeffOn_r324MomentCrossCommonLeftCoordLineC_le
     (pi : kappaPlus.singles ≃ kappaMinus.singles)
     (v : Fin (2 * m) → T4) (coord : Fin dim)
     {n : ℤ} (hn : n ≠ 0) :
-    ‖fourierCoeffOn (neg_lt_self Real.pi_pos)
+    ‖AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
         (r324MomentCrossCommonLeftCoordLineC
           rho eps kappaPlus kappaMinus pi v coord) n‖ ≤
       |(n : ℝ)|⁻¹ ^ 8 * (2 * Real.pi)⁻¹ *
@@ -403,7 +407,7 @@ theorem pairingCovarianceProductOn_le_auxiliary
           (rho.etaDerivativeMajorantConstant *
             rho.auxiliaryCutoff.etaEpsT4 eps
               (v i - v (kappa i))) := by
-      exact Finset.prod_le_prod
+      exact Finset.prod_le_prod₀
         (fun i _ => rho.etaEpsT4_nonneg eps _)
         (fun i _ =>
           etaEpsT4_le_etaDerivativeMajorantConstant_mul_auxiliary
@@ -667,7 +671,7 @@ theorem norm_fourierCoeffOn_r324MomentCrossCommonLeftCoordLineC_le_orderPow
     (pi : kappaPlus.singles ≃ kappaMinus.singles)
     (v : Fin (2 * m) → T4) (coord : Fin dim)
     {n : ℤ} (hn : n ≠ 0) :
-    ‖fourierCoeffOn (neg_lt_self Real.pi_pos)
+    ‖AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
         (r324MomentCrossCommonLeftCoordLineC
           rho eps kappaPlus kappaMinus pi v coord) n‖ ≤
       |(n : ℝ)|⁻¹ ^ 8 * (2 * Real.pi)⁻¹ *
@@ -767,7 +771,7 @@ theorem norm_fourierCoeffOn_r324ResidualPrimitiveCoordinateCommonLeftCoordLineC_
       e0.1 e0.2.1 e0.2.2)
     (v : Fin (2 * m) → T4) (coord : Fin dim)
     {n : ℤ} (hn : n ≠ 0) :
-    ‖fourierCoeffOn (neg_lt_self Real.pi_pos)
+    ‖AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
         (r324ResidualPrimitiveCoordinateCommonLeftCoordLineC
           rho eps e0 coordinates v coord) n‖ ≤
       |(n : ℝ)|⁻¹ ^ 8 * (2 * Real.pi)⁻¹ *
@@ -847,7 +851,7 @@ theorem norm_fourierCoeffOn_r324ResidualPrimitiveCoordinateCommonLeftCoordLineC_
                 (one_le_r324ResidualFourierMajorantBase rho)) _))
           (pow_nonneg (inv_nonneg.mpr heps.le) _))
         hint)
-  rw [hfun, fourierCoeffOn.const_mul, norm_mul,
+  rw [hfun, AddCircle.fourierCoeffOn_const_mul, norm_mul,
     norm_r324ResidualRealizedStationaryFactorC]
   calc
     _ ≤ r324ResidualRealizedStationaryFactor
@@ -909,7 +913,7 @@ theorem norm_fourierCoeffOn_r324ResidualPrimitiveCoordinateCommonLeftCoordLineC_
       e0.1 e0.2.1 e0.2.2)
     (v : Fin (2 * m) → T4) (coord : Fin dim)
     {n : ℤ} (hn : n ≠ 0) :
-    ‖fourierCoeffOn (neg_lt_self Real.pi_pos)
+    ‖AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
         (r324ResidualPrimitiveCoordinateCommonLeftCoordLineC
           rho eps e0 coordinates v coord) n‖ ≤
       ‖r324ResidualRealizedStationaryFactorC
@@ -947,7 +951,7 @@ theorem norm_fourierCoeffOn_r324ResidualPrimitiveCoordinateCommonLeftCoordLineC_
     funext t
     exact r324ResidualPrimitiveCoordinateCommonLeftCoordLineC_eq
       rho eps e0 he0 coordinates v coord t
-  rw [hfun, fourierCoeffOn.const_mul, norm_mul]
+  rw [hfun, AddCircle.fourierCoeffOn_const_mul, norm_mul]
   exact mul_le_mul_of_nonneg_left
     (norm_fourierCoeffOn_r324MomentCrossCommonLeftCoordLineC_le
       rho heps
@@ -1087,12 +1091,12 @@ theorem fourierCoeffOn_r324ResidualPrimitiveSumCommonLeftCoordLineC_eq_sum
     {s r : Finset (Fin (2 * m)) × Finset (Fin (2 * m))}
     (he0 : e0 ∈ momentRefinedContractionFiber m s r)
     (v : Fin (2 * m) → T4) (coord : Fin dim) (n : ℤ) :
-    fourierCoeffOn (neg_lt_self Real.pi_pos)
+    AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
         (r324ResidualPrimitiveSumCommonLeftCoordLineC
           rho eps e0 v coord) n =
       ∑ coordinates : R324ResidualPrimitiveCoordinates
           e0.1 e0.2.1 e0.2.2,
-        fourierCoeffOn (neg_lt_self Real.pi_pos)
+        AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
           (r324ResidualPrimitiveCoordinateCommonLeftCoordLineC
             rho eps e0 coordinates v coord) n := by
   have hline :
@@ -1107,7 +1111,7 @@ theorem fourierCoeffOn_r324ResidualPrimitiveSumCommonLeftCoordLineC_eq_sum
     exact r324ResidualPrimitiveSumCommonLeftCoordLineC_eq_sum
       rho eps e0 v coord t
   rw [hline]
-  simp_rw [fourierCoeffOn_eq_integral]
+  simp_rw [AddCircle.fourierCoeffOn_eq_integral]
   simp_rw [Finset.smul_sum]
   rw [intervalIntegral.integral_finsetSum]
   · simp only [Finset.smul_sum]
@@ -1115,7 +1119,7 @@ theorem fourierCoeffOn_r324ResidualPrimitiveSumCommonLeftCoordLineC_eq_sum
     exact
       (intervalIntegrable_r324ResidualPrimitiveCoordinateCommonLeftCoordLineC
         rho heps e0 he0 coordinates v coord).continuousOn_smul
-          (((map_continuous (fourier (-n))).comp
+          (((map_continuous (AddCircle.fourier (-n))).comp
             (AddCircle.continuous_mk' _)).continuousOn)
 
 /-- Grouped common-left Fourier estimate for the residual primitive sum.
@@ -1129,7 +1133,7 @@ theorem norm_fourierCoeffOn_r324ResidualPrimitiveSumCommonLeftCoordLineC_le
     (he0 : e0 ∈ momentRefinedContractionFiber m s r)
     (v : Fin (2 * m) → T4) (coord : Fin dim)
     {n : ℤ} (hn : n ≠ 0) :
-    ‖fourierCoeffOn (neg_lt_self Real.pi_pos)
+    ‖AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
         (r324ResidualPrimitiveSumCommonLeftCoordLineC
           rho eps e0 v coord) n‖ ≤
       ∑ coordinates : R324ResidualPrimitiveCoordinates
@@ -1210,7 +1214,7 @@ theorem norm_fourierCoeffOn_r324ResidualPrimitiveSumCommonLeftCoordLineC_le_auxi
     (he0 : e0 ∈ momentRefinedContractionFiber m s r)
     (v : Fin (2 * m) → T4) (coord : Fin dim)
     {n : ℤ} (hn : n ≠ 0) :
-    ‖fourierCoeffOn (neg_lt_self Real.pi_pos)
+    ‖AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
         (r324ResidualPrimitiveSumCommonLeftCoordLineC
           rho eps e0 v coord) n‖ ≤
       (|(n : ℝ)|⁻¹ ^ 8 * (2 * Real.pi)⁻¹ *
@@ -1229,12 +1233,12 @@ theorem norm_fourierCoeffOn_r324ResidualPrimitiveSumCommonLeftCoordLineC_le_auxi
   calc
     ‖∑ coordinates : R324ResidualPrimitiveCoordinates
           e0.1 e0.2.1 e0.2.2,
-        fourierCoeffOn (neg_lt_self Real.pi_pos)
+        AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
           (r324ResidualPrimitiveCoordinateCommonLeftCoordLineC
             rho eps e0 coordinates v coord) n‖ ≤
         ∑ coordinates : R324ResidualPrimitiveCoordinates
             e0.1 e0.2.1 e0.2.2,
-          ‖fourierCoeffOn (neg_lt_self Real.pi_pos)
+          ‖AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
             (r324ResidualPrimitiveCoordinateCommonLeftCoordLineC
               rho eps e0 coordinates v coord) n‖ :=
       norm_sum_le _ _

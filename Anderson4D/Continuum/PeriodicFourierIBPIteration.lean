@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Anderson4D.Continuum.PeriodicFourierIBP
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Anderson4D.Continuum.PeriodicFourierIBP
+
+@[expose] public section
 
 /-!
 # Iterated periodic Fourier integration by parts
@@ -30,9 +34,9 @@ theorem fourierCoeffOn_negPi_pi_eq_inv_I_pow_mul_iteratedDeriv
     (hn : n ≠ 0) (r : ℕ)
     (hf : ContDiff ℝ r f)
     (hperiod : NegPiPiPeriodicJets f r) :
-    fourierCoeffOn (neg_lt_self Real.pi_pos) f n =
+    AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos) f n =
       ((Complex.I * (n : ℂ))⁻¹) ^ r *
-        fourierCoeffOn
+        AddCircle.fourierCoeffOn
           (neg_lt_self Real.pi_pos)
           (iteratedDeriv r f) n := by
   induction r generalizing f with
@@ -51,10 +55,10 @@ theorem fourierCoeffOn_negPi_pi_eq_inv_I_pow_mul_iteratedDeriv
         simpa [NegPiPiPeriodicJets, iteratedDeriv_zero] using
           hperiod 0 (Nat.zero_lt_succ r)
       have hone :
-          fourierCoeffOn
+          AddCircle.fourierCoeffOn
               (neg_lt_self Real.pi_pos) f n =
             (Complex.I * (n : ℂ))⁻¹ *
-              fourierCoeffOn
+              AddCircle.fourierCoeffOn
                 (neg_lt_self Real.pi_pos) (deriv f) n :=
         fourierCoeffOn_negPi_pi_eq_inv_I_mul_deriv
           hn
@@ -68,22 +72,22 @@ theorem fourierCoeffOn_negPi_pi_eq_inv_I_pow_mul_iteratedDeriv
       have hih :=
         ih hderiv hperiod_deriv
       calc
-        fourierCoeffOn
+        AddCircle.fourierCoeffOn
             (neg_lt_self Real.pi_pos) f n =
           (Complex.I * (n : ℂ))⁻¹ *
-            fourierCoeffOn
+            AddCircle.fourierCoeffOn
               (neg_lt_self Real.pi_pos) (deriv f) n :=
           hone
         _ =
           (Complex.I * (n : ℂ))⁻¹ *
             (((Complex.I * (n : ℂ))⁻¹) ^ r *
-              fourierCoeffOn
+              AddCircle.fourierCoeffOn
                 (neg_lt_self Real.pi_pos)
                 (iteratedDeriv r (deriv f)) n) := by
           rw [hih]
         _ =
           ((Complex.I * (n : ℂ))⁻¹) ^ (r + 1) *
-            fourierCoeffOn
+            AddCircle.fourierCoeffOn
               (neg_lt_self Real.pi_pos)
               (iteratedDeriv (r + 1) f) n := by
           rw [iteratedDeriv_succ', pow_succ]
@@ -95,10 +99,10 @@ theorem norm_fourierCoeffOn_negPi_pi_le_inv_abs_pow_mul_iteratedDeriv
     (hn : n ≠ 0) (r : ℕ)
     (hf : ContDiff ℝ r f)
     (hperiod : NegPiPiPeriodicJets f r) :
-    ‖fourierCoeffOn
+    ‖AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos) f n‖ ≤
       |(n : ℝ)|⁻¹ ^ r *
-        ‖fourierCoeffOn
+        ‖AddCircle.fourierCoeffOn
           (neg_lt_self Real.pi_pos)
           (iteratedDeriv r f) n‖ := by
   rw [
@@ -111,29 +115,29 @@ theorem norm_fourierCoeffOn_negPi_pi_le_inv_abs_pow_mul_iteratedDeriv
 normalized `L¹` norm on that interval. -/
 theorem norm_fourierCoeffOn_negPi_pi_le_average_norm
     (g : ℝ → ℂ) (n : ℤ) :
-    ‖fourierCoeffOn
+    ‖AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos) g n‖ ≤
       (2 * Real.pi)⁻¹ *
         ∫ t in -Real.pi..Real.pi, ‖g t‖ := by
-  rw [fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   have hpi : 0 ≤ 2 * Real.pi := by positivity
   rw [norm_smul]
   have hint :
       ‖∫ t in -Real.pi..Real.pi,
-          fourier (-n)
+          AddCircle.fourier (-n)
               (t : AddCircle (Real.pi - -Real.pi)) • g t‖ ≤
         ∫ t in -Real.pi..Real.pi,
-          ‖fourier (-n)
+          ‖AddCircle.fourier (-n)
               (t : AddCircle (Real.pi - -Real.pi)) • g t‖ :=
     intervalIntegral.norm_integral_le_integral_norm
       (le_of_lt (neg_lt_self Real.pi_pos))
   have hpoint :
       (fun t : ℝ =>
-          ‖fourier (-n)
+          ‖AddCircle.fourier (-n)
               (t : AddCircle (Real.pi - -Real.pi)) • g t‖) =
         fun t : ℝ => ‖g t‖ := by
     funext t
-    rw [norm_smul, fourier_apply, Circle.norm_coe, one_mul]
+    rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
   rw [hpoint] at hint
   have hnorm :
       ‖(1 / (Real.pi - -Real.pi) : ℝ)‖ =
@@ -152,16 +156,16 @@ theorem norm_fourierCoeffOn_negPi_pi_le_iteratedDeriv_integral
     (hn : n ≠ 0) (r : ℕ)
     (hf : ContDiff ℝ r f)
     (hperiod : NegPiPiPeriodicJets f r) :
-    ‖fourierCoeffOn
+    ‖AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos) f n‖ ≤
       |(n : ℝ)|⁻¹ ^ r * (2 * Real.pi)⁻¹ *
         ∫ t in -Real.pi..Real.pi,
           ‖iteratedDeriv r f t‖ := by
   calc
-    ‖fourierCoeffOn
+    ‖AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos) f n‖ ≤
       |(n : ℝ)|⁻¹ ^ r *
-        ‖fourierCoeffOn
+        ‖AddCircle.fourierCoeffOn
           (neg_lt_self Real.pi_pos)
           (iteratedDeriv r f) n‖ :=
       norm_fourierCoeffOn_negPi_pi_le_inv_abs_pow_mul_iteratedDeriv
@@ -188,7 +192,7 @@ theorem norm_fourierCoeffOn_negPi_pi_le_eighthDeriv_integral
     (hn : n ≠ 0)
     (hf : ContDiff ℝ 8 f)
     (hperiod : NegPiPiPeriodicJets f 8) :
-    ‖fourierCoeffOn
+    ‖AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos) f n‖ ≤
       |(n : ℝ)|⁻¹ ^ 8 * (2 * Real.pi)⁻¹ *
         ∫ t in -Real.pi..Real.pi,

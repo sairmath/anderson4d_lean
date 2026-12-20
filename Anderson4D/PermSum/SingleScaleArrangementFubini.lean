@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScalePosition
-import Anderson4D.PermSum.SingleScaleAnchorChoice
+module
+
+public import Anderson4D.PermSum.SingleScalePosition
+public import Anderson4D.PermSum.SingleScaleAnchorChoice
+
+@[expose] public section
 
 /-!
 # Anchored reindexing for the arrangement Fubini step

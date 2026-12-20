@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveBlockLedger
-import Anderson4D.DetParametrix.Paper42_Moment.R324MomentFiberReindex
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveBlockLedger
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MomentFiberReindex
+
+@[expose] public section
 
 /-!
 # Exponential residual-chain signatures for R-324

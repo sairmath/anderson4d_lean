@@ -1,5 +1,9 @@
-import Anderson4D.ForMathlib.Isserlis
-import Mathlib.Analysis.Analytic.IteratedFDeriv
+module
+
+public import Anderson4D.ForMathlib.Isserlis
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+
+@[expose] public section
 
 /-!
 # Derivatives of exponential covariance quadratics

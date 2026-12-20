@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.Basic
+module
+
+public import Anderson4D.Continuum.Basic
+
+@[expose] public section
 
 /-!
 # The torus Green's function via the heat-kernel representation

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.ReductionExtractionBlocks
+module
+
+public import Anderson4D.DetParametrix.Core.ReductionExtractionBlocks
+
+@[expose] public section
 
 /-!
 # Complete primitive-block factorization of an R-324 contraction

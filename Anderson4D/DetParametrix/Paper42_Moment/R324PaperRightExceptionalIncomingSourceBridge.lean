@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperActualEndpointCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperActualEndpointCollapse
+
+@[expose] public section
 
 /-!
 # The right exceptional-incoming source after the completed left half

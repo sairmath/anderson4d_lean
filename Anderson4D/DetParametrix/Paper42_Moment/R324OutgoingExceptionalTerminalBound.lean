@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324OutgoingPreCollapseFourier
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertificateScaledPrimitiveDefect
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324OutgoingPreCollapseFourier
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertificateScaledPrimitiveDefect
+
+@[expose] public section
 
 /-!
 # The outgoing-shortcut terminal Step-4 charge

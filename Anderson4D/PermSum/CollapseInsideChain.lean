@@ -1,7 +1,11 @@
-import Anderson4D.PermSum.CollapseBoundaryChain
-import Anderson4D.PermSum.CollapsePredicates
-import Anderson4D.PermSum.CollapseTreeCoordinates
-import Anderson4D.PermSum.MergeWeights
+module
+
+public import Anderson4D.PermSum.CollapseBoundaryChain
+public import Anderson4D.PermSum.CollapsePredicates
+public import Anderson4D.PermSum.CollapseTreeCoordinates
+public import Anderson4D.PermSum.MergeWeights
+
+@[expose] public section
 
 /-!
 # Inside-block chains and the cut-exception chain

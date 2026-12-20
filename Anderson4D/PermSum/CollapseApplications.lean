@@ -1,8 +1,12 @@
-import Anderson4D.PermSum.CollapseEmbedding
-import Anderson4D.PermSum.CollapseGamma
-import Anderson4D.PermSum.CollapseLeafExistence
-import Anderson4D.PermSum.CollapsePredicates
-import Anderson4D.PermSum.CollapseTreeCoordinates
+module
+
+public import Anderson4D.PermSum.CollapseEmbedding
+public import Anderson4D.PermSum.CollapseGamma
+public import Anderson4D.PermSum.CollapseLeafExistence
+public import Anderson4D.PermSum.CollapsePredicates
+public import Anderson4D.PermSum.CollapseTreeCoordinates
+
+@[expose] public section
 
 /-!
 # Ready-to-use analytic calls in the Proposition 5.9 collapse

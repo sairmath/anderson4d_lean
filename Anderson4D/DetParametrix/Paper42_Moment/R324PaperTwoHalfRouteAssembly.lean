@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfRouteProvidersUniform
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointRouteTerminalAdapter
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfRouteProvidersUniform
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointRouteTerminalAdapter
+
+@[expose] public section
 
 /-!
 # Uniform two-half endpoint-route assembly

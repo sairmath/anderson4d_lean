@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322BlockIntegrand
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322BlockIntegrand
+
+@[expose] public section
 
 /-!
 # Canonical ambient tails of an R-322 extraction fibre

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftDirectExactTransform
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftDirectExactTransform
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+
+@[expose] public section
 
 /-!
 # Closed direct-left exact transforms for paper Step 4(A)
@@ -128,8 +132,6 @@ theorem integrable_leftDirectTerminalCanonicalDensity
     convert
       (integrable_initial_residualIntegrand_pair
         ρ lam hε hε1 κm).ofReal using 1
-    funext p
-    rfl
   have hproduct : Integrable
       (fun p :
           (T4 × (left.SurvivingCoordinate → T4)) × Rest =>
@@ -567,7 +569,8 @@ theorem leftDirectExceptional_exactTransform_and_source_eq_physical_closed_with_
           dsimp only [Outer, Stop, muOuter, muStop, coefficient,
             R324WithinHalfEndpointTerminalGeometry.paperOutgoingTerminal,
             R324PaperHalfDirectExceptionalRoute.geometry]
-          convert hstop using 1 <;> rfl)
+          convert hstop using 1
+          rfl)
         hint
   have htargetGeometry' : Integrable
       (fun q : Outer ×
@@ -618,7 +621,8 @@ theorem leftDirectExceptional_exactTransform_and_source_eq_physical_closed_with_
       (by
         dsimp only [Outer, Stop, muOuter, muStop, coefficient,
           R324PaperHalfDirectExceptionalRoute.geometry]
-        convert hstop using 1 <;> rfl)
+        convert hstop using 1
+        rfl)
       hint
   refine ⟨transform, htransform, ?_⟩
   simpa only [Outer, muOuter, coefficient,

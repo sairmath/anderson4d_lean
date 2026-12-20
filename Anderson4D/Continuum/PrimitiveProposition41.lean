@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.PrimitiveBaseSymmetry
-import Anderson4D.Continuum.PrimitiveHigherBound
-import Anderson4D.PermSum.Main
+module
+
+public import Anderson4D.Continuum.PrimitiveBaseSymmetry
+public import Anderson4D.Continuum.PrimitiveHigherBound
+public import Anderson4D.PermSum.Main
+
+@[expose] public section
 
 /-!
 # Proposition 4.1

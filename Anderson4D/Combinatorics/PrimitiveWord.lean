@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.Pairing
-import Anderson4D.Combinatorics.AcrossPairing
+module
+
+public import Anderson4D.Combinatorics.Pairing
+public import Anderson4D.Combinatorics.AcrossPairing
+
+@[expose] public section
 
 /-!
 # Primitive across pairings and the word condition in paper (5.11)(c)
@@ -66,7 +70,7 @@ theorem acrossMap_involutive (A : Finset (Fin m)) (κ : AcrossPairing A) :
     rw [hmap]
     have hout : (κ ⟨i, hi⟩).1 ∉ A :=
       Finset.mem_compl.mp (κ ⟨i, hi⟩).2
-    rw [acrossMap, dif_neg hout]
+    rw [acrossMap, dite_eq_right hout]
     exact congrArg Subtype.val (κ.symm_apply_apply ⟨i, hi⟩)
   · have hmap :
         acrossMap A κ i =
@@ -75,7 +79,7 @@ theorem acrossMap_involutive (A : Finset (Fin m)) (κ : AcrossPairing A) :
     rw [hmap]
     have hin : (κ.symm ⟨i, Finset.mem_compl.mpr hi⟩).1 ∈ A :=
       (κ.symm ⟨i, Finset.mem_compl.mpr hi⟩).2
-    rw [acrossMap, dif_pos hin]
+    rw [acrossMap, dite_eq_left hin]
     exact congrArg Subtype.val
       (κ.apply_symm_apply ⟨i, Finset.mem_compl.mpr hi⟩)
 
@@ -214,7 +218,7 @@ theorem mem_primitiveCompatibleAcrossPairings
       RespectsWord A w κ ∧ IsPrimitiveAcross A κ := by
   simp [primitiveCompatibleAcrossPairings, and_comm]
 
-/-- A word violating (5.11)(c) admits no primitive compatible across
+/-- A word violating (5.11)(c) has no primitive compatible across
 pairing. -/
 theorem primitiveCompatibleAcrossPairings_eq_empty_of_not_noProperLeafBlock
     {A : Finset (Fin m)} {w : Fin m → α}

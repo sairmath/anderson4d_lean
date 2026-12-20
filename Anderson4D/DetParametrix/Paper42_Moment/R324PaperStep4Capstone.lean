@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointZeroShift
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRefinedStep23Closure
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperScaleMainConditional
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorRetainingSlotRegroup
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointZeroShift
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRefinedStep23Closure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperScaleMainConditional
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorRetainingSlotRegroup
+
+@[expose] public section
 
 /-!
 # Paper Step 4 capstone

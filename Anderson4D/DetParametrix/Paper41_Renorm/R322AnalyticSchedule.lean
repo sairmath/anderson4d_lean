@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectorFubiniClosure
-import Mathlib.Data.List.Sort
-import Mathlib.Data.List.Zip
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectorFubiniClosure
+public import Mathlib.Data.List.Sort
+public import Mathlib.Data.List.Zip
+
+@[expose] public section
 
 /-!
 # The analytic schedule for R-322

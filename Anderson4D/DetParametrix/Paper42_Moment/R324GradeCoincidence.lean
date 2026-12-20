@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324GradeLedger
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GradeLedger
+
+@[expose] public section
 
 /-!
 # The σ-grading count from a coincidence count

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+
+@[expose] public section
 
 /-!
 # Endpoint independence after the R-324 Phase-A boundary split
@@ -222,11 +226,11 @@ theorem residualChainEdgeFactor_eq_zeroEndpoints_of_mem_endpointErased
     res.edgeDisplacement_eq_zeroEndpoints_of_mem_endpointErased
       hactive x y v hedge
   unfold residualChainEdgeFactor
-  rw [if_pos hedgeActive, if_pos hedgeActive]
+  rw [ite_eq_left hedgeActive, ite_eq_left hedgeActive]
   by_cases hreserved :
       edge ∈ res.remainingOutgoingSlots
-  · rw [if_pos hreserved, if_pos hreserved]
-  · rw [if_neg hreserved, if_neg hreserved, hdisplacement]
+  · rw [ite_eq_left hreserved, ite_eq_left hreserved]
+  · rw [ite_eq_right hreserved, ite_eq_right hreserved, hdisplacement]
 
 /-- The complete signed endpoint-erased chain is independent of its two
 external endpoint arguments. -/

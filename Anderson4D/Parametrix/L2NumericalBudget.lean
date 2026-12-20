@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.PerrLeftBoundaryMoment
-import Anderson4D.DetParametrix.Core.FrequencyRouting
-import Anderson4D.Continuum.LogAsymptotics
+module
+
+public import Anderson4D.Parametrix.PerrLeftBoundaryMoment
+public import Anderson4D.DetParametrix.Core.FrequencyRouting
+public import Anderson4D.Continuum.LogAsymptotics
+
+@[expose] public section
 
 /-!
 # Numerical closure of the one-sided `L²` good-event budgets
@@ -126,7 +130,7 @@ theorem tsum_norm_symbol_le_cutoffSymbolSumConstant
           ∏ i,
               (d * ((Int.natAbs (k i) : ℝ) + 1)) ^ 2 ≤
             ∏ _i : Fin dim, (1 + ‖w‖) ^ 2 := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i hi
           positivity
         · intro i hi
@@ -237,7 +241,7 @@ theorem exp_neg_nat_pow_truncOrder_le
     Real.exp (-(N : ℝ)) ^ truncOrder ε =
         Real.exp
           ((truncOrder ε : ℝ) * (-(N : ℝ))) := by
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
     _ = Real.exp
           (-(N : ℝ) * (truncOrder ε : ℝ)) := by
       congr 1
@@ -251,7 +255,7 @@ theorem exp_neg_nat_pow_truncOrder_le
           -(N : ℝ) * (-Real.log ε - 1) =
             (N : ℝ) + (N : ℝ) * Real.log ε := by
         ring
-      rw [hexponent, Real.exp_add, Real.exp_nat_mul,
+      rw [hexponent, Real.exp_add, Real.exp_natCast_mul,
         Real.exp_log hε]
 
 /-- One fewer geometric factor costs one further fixed exponential
@@ -366,7 +370,7 @@ theorem canonicalParametrixOrderL2SecondMomentBudget_le_coarse
           ε⁻¹ ^ (20 : ℕ) := by
       ring
 
-/-- The moving physical finite sum admits a deliberately coarse
+/-- The moving physical finite sum has a deliberately coarse
 `ε⁻²²` bound.  This leaves two full powers for absorbing its fixed
 constant into the paper's `ε⁻²⁴` threshold. -/
 theorem canonicalPhysicalTruncatedParametrixL2SecondMomentBudget_le_coarse
@@ -609,7 +613,7 @@ theorem sqrt_canonicalPhysicalParametrixOrderL2SecondMomentBudget_le
     unfold lamEps
     exact (div_le_self hlam hsqrt).trans hlamle
   rw [canonicalPhysicalParametrixOrderL2SecondMomentBudget,
-    if_neg hm0,
+    ite_eq_right hm0,
     sqrt_canonicalParametrixOrderL2SecondMomentBudget_eq
       hm houter hpower hlam]
   have hfixed :
@@ -929,7 +933,7 @@ theorem canonicalPerrLeftBoundaryFirstMomentBudget_le_coarse
         simpa using hroute
       dsimp [T]
       rw [canonicalPhysicalParametrixOrderL2SecondMomentBudget,
-        if_pos rfl, Real.sqrt_one, one_mul]
+        ite_eq_left rfl, Real.sqrt_one, one_mul]
       calc
         R q ≤ ε⁻¹ ^ (2 : ℕ) * c ^ (2 * q) :=
           hRle q

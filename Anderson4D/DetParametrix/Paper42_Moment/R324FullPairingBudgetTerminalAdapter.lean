@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingBudgetStopTrace
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalFourier
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingBudgetStopTrace
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalFourier
+
+@[expose] public section
 
 /-!
 # One coherent budget and terminal-Fourier package for a full pairing

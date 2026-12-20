@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleSequence
+module
+
+public import Anderson4D.PermSum.SingleScaleSequence
+
+@[expose] public section
 
 /-!
 # Anchored bidirectional sequence gain
@@ -63,7 +67,7 @@ def anchoredRightWord {α : Type*} {n : ℕ} (a : Fin (n + 1))
 @[simp] theorem anchoredRightWord_zero {α : Type*} {n : ℕ}
     (a : Fin (n + 1)) (w : Fin (n + 1) → α) :
     anchoredRightWord a w 0 = w a := by
-  rw [anchoredRightWord, dif_pos (by simpa using a.isLt)]
+  rw [anchoredRightWord, dite_eq_left (by simpa using a.isLt)]
   congr 1
 
 theorem anchoredLeftWord_recover {α : Type*} {n : ℕ}
@@ -72,7 +76,7 @@ theorem anchoredLeftWord_recover {α : Type*} {n : ℕ}
         ⟨a.1 - j.1, by omega⟩ = w j := by
   let i : Fin (n + 1) := ⟨a.1 - j.1, by omega⟩
   change anchoredLeftWord a w i = w j
-  rw [anchoredLeftWord, dif_pos (by dsimp only [i]; omega)]
+  rw [anchoredLeftWord, dite_eq_left (by dsimp only [i]; omega)]
   congr 1
   apply Fin.ext
   dsimp only [i]
@@ -84,7 +88,7 @@ theorem anchoredRightWord_recover {α : Type*} {n : ℕ}
         ⟨j.1 - a.1, by omega⟩ = w j := by
   let i : Fin (n + 1) := ⟨j.1 - a.1, by omega⟩
   change anchoredRightWord a w i = w j
-  rw [anchoredRightWord, dif_pos (by dsimp only [i]; omega)]
+  rw [anchoredRightWord, dite_eq_left (by dsimp only [i]; omega)]
   congr 1
   apply Fin.ext
   dsimp only [i]

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
-import Anderson4D.PermSum.OpenEdgeWeight
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+public import Anderson4D.PermSum.OpenEdgeWeight
+
+@[expose] public section
 
 /-!
 # The complementary low-frequency branch in R-324

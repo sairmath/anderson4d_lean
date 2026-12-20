@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransform
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransform
+
+@[expose] public section
 
 /-!
 # Exact signed transform adapter for the paper `ED` endpoint half

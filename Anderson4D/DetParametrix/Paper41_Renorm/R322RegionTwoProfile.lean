@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322ScaleInvSq
-import Anderson4D.Continuum.PrimitiveMajorantIntegral
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322ScaleInvSq
+public import Anderson4D.Continuum.PrimitiveMajorantIntegral
+
+@[expose] public section
 
 /-!
 # The crude Green profile in region (4.11)

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualFubini
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperPrefixReachability
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualFubini
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperPrefixReachability
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
+
+@[expose] public section
 
 /-! # Schedule closure for the R-322 residual integral
 
@@ -290,7 +294,7 @@ theorem reconstructBlockTuple_reference_eq
   dsimp only [r322InitialProperStepContext]
   by_cases hi : i ∈ head.2
   · unfold R322AnalyticProperStepContext.reconstructBlockTuple
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     let j : Fin (2 * residualBlockOrder head.2) :=
       (ctx₀).blockOrderIso.symm ⟨i, hi⟩
     have hj := congrFun hread j
@@ -302,7 +306,7 @@ theorem reconstructBlockTuple_reference_eq
     rw [hjimage] at hj
     exact hj.symm
   · unfold R322AnalyticProperStepContext.reconstructBlockTuple
-    rw [dif_neg hi]
+    rw [dite_eq_right hi]
     change base i = x i
     exact
       (r322AnalyticProperHeadReconstruct_eq_of_not_mem

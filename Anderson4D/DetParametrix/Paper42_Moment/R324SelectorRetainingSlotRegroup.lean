@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCovarianceReassembly
-import Anderson4D.ForMathlib.FirstHighTelescope
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCovarianceReassembly
+public import Anderson4D.ForMathlib.FirstHighTelescope
+
+@[expose] public section
 
 /-!
 # Selector-retaining regrouping by the paper's operator slot
@@ -668,7 +672,7 @@ theorem r324CanonicalFirstLargeGuardedPairModeFactor_eq_selectedHigh
       apply r324CrossSlotPairIndex_injective κp κm π
       exact hr.symm.trans heq
     unfold r324SelectedHighPairModeFactor
-    rw [if_neg hrne]
+    rw [ite_eq_right hrne]
     unfold r324PairModeTerm
     have hlow :=
       ρ.r324LowCovarianceModeTerm_before_firstLarge_eq
@@ -904,7 +908,7 @@ theorem r324FixedSelectorGuardedCovarianceConfigurationTerm_eq_ite
   unfold r324FixedSelectorFilteredCovarianceConfigurationTerm
   by_cases hcondition : r324FixedSelectorConfigurationCondition
       ε L κp κm π selectedOrder q
-  · rw [if_pos hcondition]
+  · rw [ite_eq_left hcondition]
     unfold r324FixedSelectorGuardedCovarianceConfigurationTerm
       r324CovarianceFourierConfigurationTerm
       finSeriesAssignmentTerm
@@ -933,7 +937,7 @@ theorem r324FixedSelectorGuardedCovarianceConfigurationTerm_eq_ite
       unfold r324PairModeTerm
       rfl
     · rfl
-  · rw [if_neg hcondition]
+  · rw [ite_eq_right hcondition]
     unfold r324FixedSelectorConfigurationCondition at hcondition
     by_cases hselected :
         q (r324CrossSlotPairIndex κp κm π
@@ -958,7 +962,7 @@ theorem r324FixedSelectorGuardedCovarianceConfigurationTerm_eq_ite
           (r324ResidualCovarianceSlotEquiv κp j)))
       unfold r324FixedSelectorGuardedPairModeFactor
       dsimp only
-      rw [if_pos ⟨j, hj, rfl⟩]
+      rw [ite_eq_left ⟨j, hj, rfl⟩]
       unfold r324LowCovarianceModeTerm
       simp [hjhigh]
     · unfold r324FixedSelectorGuardedCovarianceConfigurationTerm
@@ -978,7 +982,7 @@ theorem r324FixedSelectorGuardedCovarianceConfigurationTerm_eq_ite
         have hslot := r324CrossSlotPairIndex_injective κp κm π heq
         have horder := (r324ResidualCovarianceSlotEquiv κp).injective hslot
         exact (ne_of_gt hj) horder
-      rw [if_neg hnotBefore, if_pos rfl]
+      rw [ite_eq_right hnotBefore, ite_eq_left rfl]
       unfold r324HighCovarianceModeTerm
       simp [hselected]
 

@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.LocalTripleScale
-import Anderson4D.Continuum.PeriodicCellBridge
+module
+
+public import Anderson4D.Continuum.LocalTripleScale
+public import Anderson4D.Continuum.PeriodicCellBridge
+
+@[expose] public section
 
 /-!
 # Complete cell-chain dichotomy for paper §5.1
@@ -1205,7 +1209,7 @@ def localTripleCellLIntegral
         (invSqKer (x - z₁) * invSqKer (z₁ - z₂) *
           invSqKer (z₂ - y)) ∂paperMeasure ∂paperMeasure
 
-private def localTripleProduct (x y : T4) (p : T4 × T4) : ℝ :=
+def localTripleProduct (x y : T4) (p : T4 × T4) : ℝ :=
   invSqKer (x - p.1) * invSqKer (p.1 - p.2) *
     invSqKer (p.2 - y)
 

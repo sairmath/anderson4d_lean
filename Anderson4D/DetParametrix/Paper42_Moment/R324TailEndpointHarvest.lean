@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324BracketRegionSplit
-import Anderson4D.DetParametrix.Paper42_Moment.R324BracketHeadHarvest
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BracketRegionSplit
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BracketHeadHarvest
+
+@[expose] public section
 
 /-!
 # The head harvest at both copies: the `⟨α⟩⁻⁴` half of the tail ledger

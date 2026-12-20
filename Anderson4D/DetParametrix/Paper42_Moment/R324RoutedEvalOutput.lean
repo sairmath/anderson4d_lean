@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RoutedEvalLowOrder
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RoutedEvalLowOrder
+
+@[expose] public section
 
 /-!
 # Unconditional routed outputs from the low-order window ledgers

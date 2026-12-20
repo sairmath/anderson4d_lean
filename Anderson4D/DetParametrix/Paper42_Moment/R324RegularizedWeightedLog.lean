@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.MomentReduction
-import Anderson4D.Continuum.CriticalLogWeight
+module
+
+public import Anderson4D.DetParametrix.Core.MomentReduction
+public import Anderson4D.Continuum.CriticalLogWeight
+
+@[expose] public section
 
 /-!
 # The regularized weighted logarithm in R-324 Step 3

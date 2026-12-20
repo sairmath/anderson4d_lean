@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfIntegrable
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIteration
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfIntegrable
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIteration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+
+@[expose] public section
 
 /-!
 # The full/full refined-fibre branch of R-324

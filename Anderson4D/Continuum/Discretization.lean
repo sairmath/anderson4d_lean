@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.SingularChain
-import Anderson4D.DetParametrix.Core.Kernels
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.Continuum.SingularChain
+public import Anderson4D.DetParametrix.Core.Kernels
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Cell discretization for the primitive-pairing estimate
@@ -180,7 +184,7 @@ def torusCell (ε : ℝ) (y : Z4) : Set T4 :=
 
 theorem measurable_torusFloorCell (ε : ℝ) :
     Measurable (torusFloorCell ε) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact Int.measurable_floor.comp
     (((measurable_const.mul
@@ -418,9 +422,9 @@ theorem pairingAnchor_apply {m : ℕ} (κ : PartialPairing (Fin m)) (i : Fin m) 
     · have hki : κ i = i := heq.symm
       rw [hki]
     · have hnot : ¬κ i ≤ i := fun hback => heq (le_antisymm h hback)
-      rw [if_pos h, if_neg hnot]
+      rw [ite_eq_left h, ite_eq_right hnot]
   · have h' : κ i ≤ i := le_of_not_ge h
-    rw [if_neg h, if_pos h']
+    rw [ite_eq_right h, ite_eq_left h']
 
 /-- The lattice label used in (5.2): choose a floor cell only at the
 smaller endpoint of every pair and copy that label to its mate. -/
@@ -453,7 +457,7 @@ theorem pairedCellAssignment_respectsPairing {m : ℕ}
 theorem measurable_pairedCellAssignment {m : ℕ}
     (κ : PartialPairing (Fin m)) (ε : ℝ) :
     Measurable (pairedCellAssignment κ ε) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact (measurable_torusFloorCell ε).comp
     (measurable_pi_apply (pairingAnchor κ i))

@@ -1,7 +1,11 @@
-import Anderson4D.Parametrix.HilbertSchmidtDifference
-import Anderson4D.Parametrix.L2GreenCompact
-import Mathlib.NumberTheory.Harmonic.Bounds
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import Anderson4D.Parametrix.HilbertSchmidtDifference
+public import Anderson4D.Parametrix.L2GreenCompact
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-!
 # Sup-norm shells for the critical four-dimensional lattice convolution
@@ -120,7 +124,7 @@ theorem card_z4SupShell : ∀ n : ℕ,
   | 0 => by
       simp [z4SupShell, card_z4Cube]
   | n + 1 => by
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       unfold z4SupShell
       rw [Finset.card_sdiff_of_subset
           (z4Cube_mono (Nat.le_succ n)),
@@ -133,7 +137,7 @@ theorem card_z4SupShell_le (n : ℕ) :
   rw [card_z4SupShell]
   by_cases hn : n = 0
   · simp [hn]
-  · rw [if_neg hn]
+  · rw [ite_eq_right hn]
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
     have hminus :
         2 * (m + 1) - 1 = 2 * m + 1 := by omega

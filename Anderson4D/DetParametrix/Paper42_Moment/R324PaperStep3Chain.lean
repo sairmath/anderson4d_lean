@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep23
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep23
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Step 3(c)--(d): the nested chain reduced, in closed form

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualCompletePrimitiveHead
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualCompletePrimitiveHead
+
+@[expose] public section
 
 /-!
 # Why the central gap factor is there

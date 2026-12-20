@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullTermFactorization
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiberExact
-import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointFiber
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullTermFactorization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiberExact
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointFiber
+
+@[expose] public section
 
 /-!
 # Exact full/full factorization of a refined R-324 fibre

@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.LeafCard
+module
+
+public import Anderson4D.HeppTree.LeafCard
+
+@[expose] public section
 
 /-!
 # Subtrees and contractions of plane Hepp trees
@@ -428,7 +432,7 @@ theorem childCount_contractAt_self {t : PlaneTree} {p : Pos}
       rw [contractAt_cons_of_lt hi]
       have hi' : i < (cs.set i (contractAt cs[i] p)).length := by
         simpa using hi
-      simp only [childCount, dif_pos hi']
+      simp only [childCount, dite_eq_left hi']
       rw [List.getElem_set_self]
       exact ih hp'
 
@@ -469,10 +473,10 @@ theorem childCount_contractAt_eq_of_ne {t : PlaneTree} {p q : Pos}
               apply hne
               simp [h]
             have hrec := ih hp' hq' hne'
-            simp only [childCount, dif_pos hj', dif_pos hi]
+            simp only [childCount, dite_eq_left hj', dite_eq_left hi]
             rw [List.getElem_set_self]
             exact hrec
-          · simp only [childCount, dif_pos hj', dif_pos hj]
+          · simp only [childCount, dite_eq_left hj', dite_eq_left hj]
             rw [List.getElem_set_of_ne (Ne.symm hji)]
 
 /-- Original branch vertices surviving contraction.  The root of the removed
@@ -664,7 +668,7 @@ private theorem sum_set_add_getElem (xs : List ℕ) (i : ℕ)
         rw [List.sum_set]
         simp [hi]
   rw [hnew, hold]
-  simp only [if_pos hi]
+  simp only [ite_eq_left hi]
   omega
 
 private theorem sizeList_set_add_get {cs : List PlaneTree} (i : Fin cs.length)

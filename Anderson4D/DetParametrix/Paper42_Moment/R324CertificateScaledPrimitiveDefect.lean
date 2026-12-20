@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStep4HeadBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324AlternatingDriver
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStep4HeadBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324AlternatingDriver
+
+@[expose] public section
 
 /-!
 # Certificate-scaled ordinary primitive defect
@@ -70,7 +74,7 @@ theorem norm_incomingExceptionalPrimitiveDefect_le_scaled_of_certificate
   let M : T4 → ℝ :=
     primitiveKernelMajorant C lam ε supportConstant
       (residualBlockOrder ctx.step.2)
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   have hJscale : 0 < Jscale :=
     certificate.internalEdgeScaleProduct_pos

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324FinalAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FinalAssembly
+
+@[expose] public section
 
 /-!
 # Difference-retaining order-two middle estimate

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The torus model, symmetry class, and cutoff (paper §1.1, Def. 2.1)
@@ -44,7 +48,7 @@ abbrev T4 := Fin dim → AddCircle (2 * Real.pi)
 instance : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
 
 /-- Product character `e_k(x) = ∏ i, e^{i k_i x_i}` (paper's `e^{ik·x}`). -/
-def charT4 (k : Z4) (x : T4) : ℂ := ∏ i, fourier (k i) (x i)
+def charT4 (k : Z4) (x : T4) : ℂ := ∏ i, AddCircle.fourier (k i) (x i)
 
 @[simp] lemma charT4_zero (x : T4) : charT4 0 x = 1 := by simp [charT4]
 

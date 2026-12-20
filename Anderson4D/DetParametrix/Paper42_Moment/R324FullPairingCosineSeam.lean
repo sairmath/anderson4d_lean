@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalFourier
-import Anderson4D.Continuum.PrimitiveSymmetry
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalFourier
+public import Anderson4D.Continuum.PrimitiveSymmetry
+
+@[expose] public section
 
 /-!
 # The full-pairing terminal primitive kernel and its cosine seam
@@ -355,7 +359,7 @@ private theorem charT4_neg_argument_conj
       unfold charT4
       apply Finset.prod_congr rfl
       intro i _hi
-      rw [fourier_apply, fourier_apply]
+      rw [AddCircle.fourier_apply, AddCircle.fourier_apply]
       rw [Pi.neg_apply, Pi.neg_apply, smul_neg, neg_smul]
     _ = conj (charT4 β u) := charT4_neg β u
 

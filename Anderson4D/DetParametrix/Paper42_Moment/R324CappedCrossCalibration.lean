@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CappedCrossGrading
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CappedCrossGrading
+
+@[expose] public section
 
 /-!
 # Capped cross ledger, part 1: entity integrals and the graded reduction

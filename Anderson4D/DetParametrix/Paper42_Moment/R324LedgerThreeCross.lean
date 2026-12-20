@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeInterface
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeInterface
+
+@[expose] public section
 
 /-!
 # Reduction of the pure-cross fibres to the permutation multi-window
@@ -55,7 +59,7 @@ theorem r324LedgerThree_detIntegrand_id
       ∏ e : Fin (m + 1), greenFn (xt e.castSucc - xt e.succ) := by
   unfold detIntegrand
   rw [r324LedgerThree_extract_id, r324LedgerThree_pairSupport_id]
-  simp only [List.map_nil, List.not_mem_nil, if_false,
+  simp only [List.map_nil, List.not_mem_nil, ite_false,
     List.prod_nil, mul_one, Finset.filter_empty, Finset.prod_empty]
 
 /-- The plain Green chain is nonnegative. -/

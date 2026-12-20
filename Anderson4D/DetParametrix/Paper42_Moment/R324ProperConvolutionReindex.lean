@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.MomentReduction
-import Anderson4D.Continuum.CriticalLogWeight
+module
+
+public import Anderson4D.DetParametrix.Core.MomentReduction
+public import Anderson4D.Continuum.CriticalLogWeight
+
+@[expose] public section
 
 /-!
 # Haar reindexing for the proper R-324 convolution
@@ -28,7 +32,7 @@ def r324KernelTriple
   invSqKer (u - p.1) * q (p.1 - p.2) *
     invSqKer (p.2 - v)
 
-private def r324AddProdMeasurableEquiv :
+def r324AddProdMeasurableEquiv :
     T4 × T4 ≃ᵐ T4 × T4 :=
   (MeasurableEquiv.prodComm :
       T4 × T4 ≃ᵐ T4 × T4).trans
@@ -36,7 +40,7 @@ private def r324AddProdMeasurableEquiv :
       (MeasurableEquiv.prodComm :
         T4 × T4 ≃ᵐ T4 × T4))
 
-private def r324KernelTripleShearMeasurableEquiv
+def r324KernelTripleShearMeasurableEquiv
     (v : T4) :
     T4 × T4 ≃ᵐ T4 × T4 :=
   (MeasurableEquiv.prodCongr

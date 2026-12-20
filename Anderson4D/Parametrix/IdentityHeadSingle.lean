@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityExtraction
+module
+
+public import Anderson4D.Parametrix.IdentityExtraction
+
+@[expose] public section
 
 /-!
 # The head-single branch of the parametrix identity
@@ -146,13 +150,13 @@ theorem chainProduct_wickHeadEquiv_creation
         if e.val ∈ rvK then 1
         else greenFn (xt e.castSucc - xt e.succ)) = _
   rw [Fin.prod_univ_succ]
-  simp only [Fin.val_zero, if_neg hzero]
+  simp only [Fin.val_zero, hzero, ↓reduceIte]
   apply congrArg (greenFn (xt 0 - xt 1) * ·)
   apply Finset.prod_congr rfl
   intro e _he
   by_cases h : e.val ∈ rvκ
-  · rw [if_pos h, if_pos ((hsucc e).mpr h)]
-  · rw [if_neg h, if_neg (fun h' => h ((hsucc e).mp h'))]
+  · rw [ite_eq_left h, ite_eq_left ((hsucc e).mpr h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h ((hsucc e).mp h'))]
     apply congrArg greenFn
     apply congrArg₂ (· - ·)
     · apply congrArg xt
@@ -224,7 +228,7 @@ theorem wickAtSingleLabels_eq_sort_map
   convert
     (List.ofFn_getElem_eq_map κ.singles.sort
       (fun i => xt (varIdx i))) using 1
-  all_goals simp
+  simp
 
 /-- Creation prepends the new head value to the old ordered list of
 single labels. -/

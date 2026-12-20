@@ -1,5 +1,9 @@
-import Anderson4D.ForMathlib.QuadraticExpDeriv
-import Anderson4D.Probability.NoiseProducts
+module
+
+public import Anderson4D.ForMathlib.QuadraticExpDeriv
+public import Anderson4D.Probability.NoiseProducts
+
+@[expose] public section
 
 /-!
 # Isserlis formulas for finite Fourier-noise coordinates
@@ -57,7 +61,7 @@ theorem isGaussian_map_coordinateEuclideanVector {n : ℕ}
         (volume : Measure M.Ω)) := by
   let μv : Measure (Fin n × Bool → ℝ) :=
     Measure.map (M.coordinateVector k) (volume : Measure M.Ω)
-  letI : IsGaussian μv := M.isGaussian_map_coordinateVector k
+  let : IsGaussian μv := M.isGaussian_map_coordinateVector k
   let L : (Fin n × Bool → ℝ) ≃L[ℝ]
       EuclideanSpace ℝ (Fin n × Bool) :=
     (PiLp.continuousLinearEquiv 2 ℝ
@@ -78,7 +82,7 @@ theorem integral_id_map_coordinateEuclideanVector {n : ℕ}
       (volume : Measure M.Ω) = 0 := by
   let μv : Measure (Fin n × Bool → ℝ) :=
     Measure.map (M.coordinateVector k) (volume : Measure M.Ω)
-  letI : IsGaussian μv := M.isGaussian_map_coordinateVector k
+  let : IsGaussian μv := M.isGaussian_map_coordinateVector k
   let L : (Fin n × Bool → ℝ) →L[ℝ]
       EuclideanSpace ℝ (Fin n × Bool) :=
     (PiLp.continuousLinearEquiv 2 ℝ
@@ -89,7 +93,7 @@ theorem integral_id_map_coordinateEuclideanVector {n : ℕ}
     (M.measurable_coordinateVector k)]
   calc
     (∫ x, x ∂μv.map L) = L (∫ x, x ∂μv) := by
-      haveI : IsGaussian (μv.map L) := inferInstance
+      have : IsGaussian (μv.map L) := inferInstance
       calc
         _ = ∫ x, L x ∂μv :=
           integral_map (μ := μv) (φ := L) (f := id)
@@ -111,7 +115,7 @@ theorem memLp_coordinate {n : ℕ} (k : Fin n → Z4)
   let μE : Measure (EuclideanSpace ℝ (Fin n × Bool)) :=
     Measure.map (M.coordinateEuclideanVector k)
       (volume : Measure M.Ω)
-  letI : IsGaussian μE := M.isGaussian_map_coordinateEuclideanVector k
+  let : IsGaussian μE := M.isGaussian_map_coordinateEuclideanVector k
   have hproj :
       MemLp (fun x : EuclideanSpace ℝ (Fin n × Bool) => x p) r μE := by
     simpa [EuclideanSpace.coe_proj] using
@@ -131,7 +135,7 @@ theorem integral_coordinate {n : ℕ} (k : Fin n → Z4)
   let μE : Measure (EuclideanSpace ℝ (Fin n × Bool)) :=
     Measure.map (M.coordinateEuclideanVector k)
       (volume : Measure M.Ω)
-  letI : IsGaussian μE := M.isGaussian_map_coordinateEuclideanVector k
+  let : IsGaussian μE := M.isGaussian_map_coordinateEuclideanVector k
   let P : EuclideanSpace ℝ (Fin n × Bool) →L[ℝ] ℝ :=
     EuclideanSpace.proj p
   have hcenter := congrArg P
@@ -183,7 +187,7 @@ theorem integrable_coordinateProduct {n r : ℕ} (k : Fin n → Z4)
     simp
   · have hrpos : 0 < r := Nat.pos_of_ne_zero hr
     have hprod :=
-      MemLp.prod'
+      MeasureTheory.MemLp.fun_prod
         (s := (Finset.univ : Finset (Fin r)))
         (p := fun _ : Fin r => (r : ℝ≥0∞))
         (f := fun i ω => M.coordinateVector k ω (p i))
@@ -220,7 +224,7 @@ theorem integral_coordinateProduct_even_eq_wickPairingSum
   let μE : Measure (EuclideanSpace ℝ (Fin n × Bool)) :=
     Measure.map (M.coordinateEuclideanVector k)
       (volume : Measure M.Ω)
-  letI : IsGaussian μE := M.isGaussian_map_coordinateEuclideanVector k
+  let : IsGaussian μE := M.isGaussian_map_coordinateEuclideanVector k
   let b : Fin (2 * q) → EuclideanSpace ℝ (Fin n × Bool) :=
     fun i => (EuclideanSpace.basisFun (Fin n × Bool) ℝ) (p i)
   have hIsserlis :=
@@ -274,7 +278,7 @@ theorem integral_coordinateProduct_odd_eq_zero
   let μE : Measure (EuclideanSpace ℝ (Fin n × Bool)) :=
     Measure.map (M.coordinateEuclideanVector k)
       (volume : Measure M.Ω)
-  letI : IsGaussian μE := M.isGaussian_map_coordinateEuclideanVector k
+  let : IsGaussian μE := M.isGaussian_map_coordinateEuclideanVector k
   let b : Fin (2 * q + 1) → EuclideanSpace ℝ (Fin n × Bool) :=
     fun i => (EuclideanSpace.basisFun (Fin n × Bool) ℝ) (p i)
   have hIsserlis :=

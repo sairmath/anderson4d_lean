@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseCompositionCount
+module
+
+public import Anderson4D.PermSum.CollapseCompositionCount
+
+@[expose] public section
 
 /-!
 # Absorbing the outer collapse-shape sum

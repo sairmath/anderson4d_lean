@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseRatios
-import Anderson4D.PermSum.CollapseSkippedBranches
+module
+
+public import Anderson4D.PermSum.CollapseRatios
+public import Anderson4D.PermSum.CollapseSkippedBranches
+
+@[expose] public section
 
 /-!
 # Parent-scale-ratio ledger for the collapse induction
@@ -218,7 +222,7 @@ theorem prod_liftContractFinset
     (f : VPos t → M) :
     (∏ v ∈ liftContractFinset hp W, f v) =
       ∏ u ∈ W, f (contractVertex hp u) := by
-  simp [liftContractFinset, contractVertexEmbedding]
+  simp [liftContractFinset]
 
 /-- Exact complement partition underlying `W ↦ W'`.  If `s = 1`, the
 selected branch is removed from the complement; otherwise it remains. -/
@@ -248,7 +252,7 @@ theorem nonrootBranches_sdiff_liftWPrime
       (fun _ h => h)
   rw [hpartition, liftContractFinset_sdiff]
   by_cases hs : s = 1
-  · simp only [liftWPrime, hs, if_pos]
+  · simp only [liftWPrime, hs, ite_eq_left]
     ext v
     simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_insert]
     have hsubW :
@@ -275,7 +279,7 @@ theorem nonrootBranches_sdiff_liftWPrime
           hvInsert.elim
             (fun hvr => hrContract (hvr.symm ▸ hvContract))
             hvNotW⟩
-  · simp only [liftWPrime, hs, if_false]
+  · simp only [liftWPrime, hs, ite_false]
     ext v
     simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_insert]
     have hsubW :
@@ -349,7 +353,7 @@ theorem prod_nonrootBranches_sdiff_liftWPrime
           (nonrootBranches (contractAt t r.1)) :=
     liftContractFinset_mono r.2 Finset.sdiff_subset
   by_cases hs : s = 1
-  · simp only [hs, if_pos]
+  · simp only [hs, ite_eq_left]
     have hdisjoint :
         Disjoint (liftSubtreeNonrootBranches r)
           (liftContractFinset r.2
@@ -358,7 +362,7 @@ theorem prod_nonrootBranches_sdiff_liftWPrime
         hcontractSubset
     rw [Finset.prod_union hdisjoint,
       prod_liftContractFinset]
-  · simp only [hs, if_false]
+  · simp only [hs, ite_false]
     have hdisjoint :
         Disjoint (insert r (liftSubtreeNonrootBranches r))
           (liftContractFinset r.2
@@ -464,7 +468,7 @@ theorem min_two_mul_eq_root_ratio_exponent
     min (2 * s) 3 = if s = 1 then 2 else 3 := by
   by_cases hs1 : s = 1
   · simp [hs1]
-  · simp only [hs1, if_false]
+  · simp only [hs1, ite_false]
     omega
 
 /-- Restriction contribution in (5.45): the selected-root gain and all
@@ -522,9 +526,9 @@ theorem restriction_mul_contraction_parentRatioFactor
       (nonrootBranches (contractAt t r.1) \ W)
       (parentScaleRatio Nm)]
   by_cases hs1 : s = 1
-  · simp only [hs1, if_pos]
+  · simp only [hs1, ite_eq_left]
     ring
-  · simp only [hs1, if_false]
+  · simp only [hs1, ite_false]
     ring
 
 end

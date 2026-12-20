@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Universal-constant absorption for the single-scale estimate

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualCompletePrimitiveHead
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualCompletePrimitiveHead
+
+@[expose] public section
 
 /-!
 # Exact first-head bridge for the complete R-324 residual sum

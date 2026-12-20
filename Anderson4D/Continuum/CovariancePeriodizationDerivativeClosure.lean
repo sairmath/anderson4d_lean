@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.CovariancePeriodizationFiniteDerivatives
+module
+
+public import Anderson4D.Continuum.CovariancePeriodizationFiniteDerivatives
+
+@[expose] public section
 
 /-!
 # Global derivative bounds for the covariance periodization

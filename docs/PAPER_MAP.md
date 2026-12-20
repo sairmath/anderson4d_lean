@@ -51,16 +51,22 @@ its **chaos-integrated random kernel** (L5); the Wick reduction lemma
 | P-3.5a | (3.22) | $\lvert\mathcal{C}_{2q}\rvert \le \varepsilon^{-2}\lvert\log\varepsilon\rvert^{-1}(C\lambda)^{2q}$ — deterministic | L3 | D-C2q, P-4.1, R-322 | `DetParametrix/Paper41_Renorm/R322AnalyticResidualIteration.lean` · `R322AnalyticResidualPrefix.exists_r322_renormC2q_bound` |
 | P-3.5b-det | §4.2 content | Deterministic pairing-sum bound underlying (3.24), incl. the $\langle\alpha\rangle^{-4}\langle\beta\rangle^{-4}\langle\varepsilon^2(\alpha+\beta)\rangle^{-8}$ decay. Step 4(B) uses a signed whole-series common-left Fourier proof of the same decay conclusion, retaining cancellation until the single post-extraction norm. | L3 | P-4.1, R-324 | `DetParametrix/Paper42_Moment/R324PaperWholeSeries{HighProducer,Capstone}.lean` · `SmoothCutoff.exists_r324PaperHighWholeSeriesWeightedMajorantBound`; realized right side `paperDeterministicMomentRHS` |
 | D-Im | (3.1)–(3.2) | random kernels $\mathcal{I}_m$, $\mathcal{I}_{m,\kappa}$ = deterministic profile ∫-ed against chaos projections of $\prod\xi_\varepsilon$ | L5 | D-Kdet, I-chaos | `Parametrix/Random.lean` · `wickAt`, `randIntegrand`, `randRI` |
-| D-para | (3.13)–(3.15) | random $\mathcal{RI}_{m,\kappa}$, $\mathcal{P}_m$, parametrix $\mathcal{P}_\varepsilon$; operator realization `Kop`, invertibility predicate; **primary mode objects = matrix coefficients** $\langle e_{-\alpha}, ((1-K_\varepsilon)^{-1}G - G)e_\beta\rangle$ (sign aligned to (3.23), checked by a rank-one roundtrip) with junk `0` off the invertibility event; HS-difference lemma **conditioned on invertibility** with the $(1+\log)$-weighted bound (DESIGN §5.2) | L5 | D-Im, D-RI, D-C2q, I-noise | `Parametrix/Random.lean`, `Parametrix/Operators.lean` · `parametrixP`, `Kop`, `operatorModeCoeffH` |
+| D-para | (3.13)–(3.15) | Random parametrix and Fredholm mode coefficients. The observable is the rescaled matrix element of $(1-K_\varepsilon)^{-1}G-G$ on invertible samples and zero elsewhere (DESIGN §5.2). | L5 | D-Im, D-RI, D-C2q, I-noise | `Parametrix/Random.lean`, `Parametrix/FredholmCoefficientBridge.lean` · `parametrixP`, `measurableFredholmModeHcoeff` |
 | P-3.4 | Prop 3.4 | key algebraic identity (3.16)–(3.17) of random kernels | L5 | D-para, P-wick, P-3.2, P-3.3 | `Parametrix/IdentityGradedComparison.lean`, `IdentityAECoefficientClosure.lean` · `PartialPairing.xi_comp_parametrix`, `ae_parametrixGradedCoefficientAgreement` |
 | P-err | (3.20)–(3.21) | $\mathcal{L}_\varepsilon\mathcal{P}_\varepsilon = 1 + \mathcal{R}_\varepsilon$ (multiplier form), explicit $\mathcal{R}_\varepsilon, \mathcal{R}'_\varepsilon$ | L5 | P-3.4 | `Parametrix/IdentityGradedComparison.lean` · `PartialPairing.leftPreconditionedParametrixAction_eq_green_add_remainder_of_ledger`, right-hand analogue |
 | P-3.5b | (3.24) | $\mathbb{E}\lvert\widehat{\mathcal{P}_m}(\alpha,\beta)\rvert^2$ bound = Wick reduction to P-3.5b-det | L5 | P-3.5b-det, P-wick, D-para | `Parametrix/MomentBounds.lean` · `parametrix_coeff_bound` |
-| **P-3.6** | Prop 3.6 | moment factorization (3.26)–(3.28) — **external input** (Gabriel–Rosati); quantifier prescription in remark 6 | L6 | D-para, I-torus, D-limit | `Main/External.lean` · `Prop36WithConstant`, witness structure `Prop36`, uniform `Prop36Family` |
+| D-36-diagram | Prop. 3.6 | Chain diagrams, admissibility and ranked histories | L6 | D-pair, D-para | `Prop36/Diagram.lean` · `ChainDiagram` |
+| P-36-moment | Prop. 3.6 | Finite product expansion and coefficient regularity | L6 | D-36-diagram, P-wick | `Prop36/Moment.lean` · `integral_prod_pmCoeff` |
+| P-36-table | (3.28) | History count and antidiagonal sums | L6 | D-36-diagram | `Prop36/HistoryCount.lean` · `sum_twoChainHistorySum` |
+| P-36-admissible | (3.26)–(3.27) | Admissible pairs and decay for larger connected components | L6 | D-36-diagram, I-green, I-torus, D-limit | `Prop36/Asymp/PairLimits.lean` · `pairLimits` |
+| P-36-extract | (3.26)–(3.27) | Decay for connected diagrams with extracted intervals | L6 | D-36-diagram, P-4.1, R-322, P-36-admissible | `Prop36/Extract/Complete.lean` · `extractionLimits` |
+| **P-3.6** | Prop 3.6 | normalized moment limits and exact sums, remark 6 | L6 | P-36-moment, P-36-table, P-36-admissible, P-36-extract, D-limit | `Prop36/Extract/Complete.lean` · `prop36CorrectedFamily` |
 | P-L2 | §3.4 Step 1, (3.30)–(3.33) | $\mathbb{E}\lVert\mathcal{P}_m\rVert^2_{L^2\to L^2}$ via Plancherel double sums; $\mathbb{E}\lVert\xi_\varepsilon\rVert^2$ input; Chebyshev good event; one-sided compact Fredholm inversion from the paper's left residual (no $\lVert K_\varepsilon\rVert<1$ assumption); $\lVert\mathcal{L}_\varepsilon^{-1}-\mathcal{P}_\varepsilon\rVert \le \varepsilon^{12}$ | L5 | P-3.5a, P-3.5b, P-err, I-noise, I-l2op, D-para | `Main/GoodEventConstruction.lean`, `Main/DeterministicClosure.lean`, `Parametrix/FredholmCoefficientBridge.lean` |
 | P-red | §3.4 Step 2 (finite-mode part) | replacement $\mathcal{H}_\varepsilon \to \mathcal{Q}_\varepsilon$ on the good event for fixed modes (mode functional ≤ op-norm comparison; $\mathbb{P}(Z_\varepsilon)\to 0$). **No tightness** is needed for the finite-mode target | L6 | P-L2, I-weakconv | `Main/GoodEventCharacteristic.lean` · `Prop36.tendsto_fullResolventChar_of_second_moment_and_goodEvent` |
 | D-limit | (1.3), (3.25), (3.28) | four-point kernel $H$; $\mathfrak{X}$; nonnegative Cramér–Wold quadratic form on finite complex mode families; realified Gaussian-law interface (incl. conjugate pairs) | L6 | I-green, I-torus | `Continuum/FourPointCoefficient.lean`, `Main/GaussianLimit.lean`, `Main/GaussianPSD.lean` · `fourPointHCoeff`, `limitVar` |
 | P-mom | §3.4 Step 3, (3.35)–(3.39) | truncation $\mathcal{Q}_{B,\varepsilon}$; moments → Gaussian ((3.36)–(3.37)); $B \to \infty$ geometric sum $\mathfrak{X}_B \to \frac{2\pi^2}{2\pi^2-\lambda^2}$; conjugate-mode closure (remark 7) | L6 | P-3.5b, P-3.6, I-gaussmm, D-limit | `Main/FixedTruncationGaussian.lean`, `GeometricTruncation.lean`, `TruncationGlue.lean`, `MomentAssembly.lean` |
-| **T-1.1** | Thm 1.1 | Conditional Fourier-mode characteristic-function theorem and its finite-vector convergence-in-distribution corollary, with $\forall\rho\,\exists\lambda_0$ quantifiers (DESIGN §2); no unconditional `main` because Proposition 3.6 is an explicit external premise. | L6 | P-red, P-mom, P-3.6 | `Main/Final.lean` · `deterministic_second_moment_bound`, `main_conditional`, `main_conditional_law` |
+| **T-1.1** | Thm 1.1 | Finite-family convergence in law with \(\forall M\,\forall\rho\,\exists\lambda_0\) quantifiers | L6 | P-red, P-mom, P-3.6, I-weakconv | `Main/Final.lean` · `deterministic_second_moment_bound`, `main_conditional`, `main_law` |
+| I-36-paper | (1.2) | Finite-mode law with zero inverse on singular samples | L6 | D-para, P-L2, T-1.1, I-weakconv | `Main/SingularConvention.lean` · `main_law_paper_convention` |
 
 <a id="paper-map-section-4"></a>
 ## §4 — Reduction to primitive pairing estimates
@@ -130,7 +136,7 @@ substitution for the exact weighted Cayley identity), iteration (5.23)–(5.29).
 | I-torus | **deterministic Fourier core** on $\mathbb{T}^4$ (`Fin 4 → AddCircle (2π)`): characters, coefficients (3.23), Plancherel, multiplier calculus — required already by I-green, R-324, D-limit | L2/I | `Continuum/TorusFourier.lean` · `torusFourierBasis`, `paperKernelCoeff_eq_volume_sq_smul_normalized` |
 | I-noise | white noise as random Fourier series; canonical product space; $\xi_\varepsilon$ a.s. smooth; covariance $\eta_\varepsilon$ | L4 | `Probability/Noise.lean`, `NoiseConstruction.lean`, `NoiseSmoothness.lean`, `Probability/CovariancePoisson.lean` |
 | I-isserlis | Isserlis/Wick theorem for finite jointly-Gaussian families | L4 | `Probability/NoiseIsserlis.lean`, `ComplexNoiseIsserlis.lean` |
-| I-chaos | minimal chaos-projection API: `Proj_k` of Gaussian polynomials, orthogonality (enough for (2.4), (3.2); Prop 3.6 externalized) | L4 | `Probability/Chaos.lean`, `ChaosDecomposition.lean` |
+| I-chaos | minimal chaos-projection API: `Proj_k` of Gaussian polynomials, orthogonality (enough for (2.4), (3.2)) | L4 | `Probability/Chaos.lean`, `ChaosDecomposition.lean` |
 | I-gaussmm | Gaussian moment method: joint moments → Gaussian moments implies convergence in law (moment-determinacy of Gaussians) | L4 | `Main/FixedTruncationGaussian.lean` |
 | I-weakconv | convergence in distribution glue for realified mode vectors; good-event restriction; **filter-indexed** weak-convergence lemmas | L4 | `Probability/WeakConvGlue.lean`, `Main/LawCorollary.lean` |
 | I-l2op | kernel ↔ `ContinuousLinearMap` on $L^2(\mathbb{T}^4)$; (3.30) as Plancherel double sums — no named Hilbert–Schmidt API assumed; compact Fredholm inversion; Borel measurable totalized inverse and fixed-mode coefficient bridge | L5 | `Parametrix/L2Bounds.lean`, `Parametrix/L2Fredholm.lean`, `Parametrix/FredholmCoefficientBridge.lean` |
@@ -158,30 +164,14 @@ substitution for the exact weighted Cayley identity), iteration (5.23)–(5.29).
    (e.g. $(C\lambda)^A \varepsilon^{-2} \ll 1$); blueprint records each use site.
 5. **Junk-value conventions** (DESIGN §5.7) are stated once in the blueprint
    preliminaries and referenced, not repeated per node.
-6. **P-3.6 quantifiers**: one
-   positive coefficient-bound constant $C$ is selected uniformly for the
-   small-coupling family.  At a fixed coupling, `Prop36WithConstant` says
-   that **for every $B$, $r$** there exists a function
-   $\mathfrak{X}_B : \mathbb{N}\times\mathbb{N} \to \mathbb{R}$ with
-   $\lvert\mathfrak{X}_B(m_1,m_2)\rvert \le C(C\lambda)^{m_1+m_2-2}$ for
-   positive orders and the identity (3.28), summed over $m_1,m_2\ge1$:
-   $(\lambda/(\sqrt{2}\,\pi))^{m-2}$ for even $m\le B$ and $0$ for odd
-   $m\le B$, such that for every positive-order mode family
-   there exist $C'$ and $\varepsilon_0 > 0$ with (3.26)–(3.27) holding for
-   all $\varepsilon \in (0, \varepsilon_0)$ (`∀ᶠ ε in 𝓝[>] 0`) uniformly over
-   orders $m_j \le B$; in particular the (3.26) error is exactly
-   $C'\lambda_\varepsilon^r/\lvert\log\varepsilon\rvert$. This matches the
-   paper's local quantifier order ($B, r$ fixed *before* $\mathfrak{X}$ is
-   produced), while `Prop36Family` retains the one $C$ needed to choose
-   $\lambda_0$ before quantifying $\lambda$.  `Prop36` is witness data, not
-   an axiom or a Prop-valued structure with hidden data. The statement also
-   exposes the measurability and
-   integrability of every displayed finite product, which are implicit
-   whenever the paper writes these expectations and are required by the
-   formal moment method. No global-$\mathfrak{X}$ upgrade is needed: for the
-   truncation $\mathcal Q_{B,\varepsilon}$, invoke the proposition at
-   order bound $2B$; the aggregate pair covariance is then fixed directly
-   by (3.28) through total order $2B$, independently of the chosen table.
+6. **P-3.6 quantifiers**. For each $\lambda>0$, one explicit coefficient
+   table works at every positive order. Its bound has constant one, and
+   (3.28) holds on every antidiagonal of total order at least two.
+   For each fixed family the measurable coefficients have integrable
+   products. The covariance divided by $\lambda_\varepsilon^2$
+   converges to the table entry times $\widehat H$. The Wick error
+   divided by $\lambda_\varepsilon^r$ tends to zero. The proof uses
+   these limits and makes no uniform rate claim for (3.26) or (3.27).
 7. **Conjugate modes**: P-mom must produce all real moments of the realified
    mode vector; the mode family is closed under negation (adding
    $(-\alpha_j,-\beta_j)$ costs nothing), so that

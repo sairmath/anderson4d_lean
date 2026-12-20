@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CentralAnchorBracket
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CentralAnchorBracket
+
+@[expose] public section
 
 /-!
 # The anchor-resolved suffix sums, and the exact conserved-mode count
@@ -175,8 +179,8 @@ theorem r324Anchor_head_suffix (α β : Z4) {a : ℕ} (k : ℕ → Z4) {n : ℕ}
     (han : a < n) :
     r324AnchorSuffix (r324AnchorKeys α β a k) n 0 =
       r324ColPartial k n + (α + β) := by
-  rw [r324Anchor_suffix_eq α β k (by omega) han, if_pos rfl,
-    if_pos (by omega), r324AnchorSuffix_eq_sub _ (by omega : 0 ≤ n)]
+  rw [r324Anchor_suffix_eq α β k (by omega) han, ite_eq_left rfl,
+    ite_eq_left (by omega), r324AnchorSuffix_eq_sub _ (by omega : 0 ≤ n)]
   unfold r324ColPartial
   simp only [Finset.range_zero, Finset.sum_empty, sub_zero]
   abel
@@ -318,21 +322,21 @@ theorem r324Anchor_single_le_prod {n : ℕ} (k : ℕ → Z4) {j : ℕ}
         1 + paperModeNormSq (k i) := by
     intro i _
     rcases eq_or_ne i j with h | h
-    · rw [if_pos h]
-    · rw [if_neg h]
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right h]
       have := r324Anchor_paperModeNormSq_nonneg (k i)
       linarith
   have hnn : ∀ i ∈ Finset.range n,
       (0 : ℝ) ≤ (if i = j then 1 + paperModeNormSq (k i) else 1) := by
     intro i _
     rcases eq_or_ne i j with h | h
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have := r324Anchor_paperModeNormSq_nonneg (k i)
       linarith
-    · rw [if_neg h]; norm_num
-  refine le_trans (le_of_eq ?_) (Finset.prod_le_prod hnn hle)
+    · rw [ite_eq_right h]; norm_num
+  refine le_trans (le_of_eq ?_) (Finset.prod_le_prod₀ hnn hle)
   rw [Finset.prod_ite_eq' (Finset.range n) j
-    (fun i => 1 + paperModeNormSq (k i)), if_pos hj]
+    (fun i => 1 + paperModeNormSq (k i)), ite_eq_left hj]
 
 /-- **The conserved mode is bought from the key brackets.**  On the
 closed sector the free keys must sum to `-(α+β)`, so a large conserved
@@ -345,7 +349,7 @@ theorem r324Anchor_conserved_le_prod_keyBrackets (n : ℕ) (k : ℕ → Z4) :
   set P : ℝ := ∏ j ∈ Finset.range n, (1 + paperModeNormSq (k j)) with hP
   have hP1 : (1 : ℝ) ≤ P := by
     rw [hP]
-    have h := Finset.prod_le_prod (s := Finset.range n)
+    have h := Finset.prod_le_prod₀ (s := Finset.range n)
       (f := fun _ : ℕ => (1 : ℝ))
       (g := fun j => 1 + paperModeNormSq (k j))
       (fun _ _ => zero_le_one)

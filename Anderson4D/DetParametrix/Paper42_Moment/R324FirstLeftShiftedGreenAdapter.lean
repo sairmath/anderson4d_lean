@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftAnalyticReorder
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftAnalyticReorder
+
+@[expose] public section
 
 /-!
 # Shifted Green-chain adapter for the genuine first-left R-324 fibre
@@ -261,8 +265,8 @@ theorem renormalizedGreenSkeleton_eq_firstLeftTouching_mul_exterior
   intro edge _hedge
   by_cases hout :
       R324FirstLeftChainEdgeOutside e₀ hleft edge
-  · simp only [hout, if_true, one_mul]
-  · simp only [hout, if_false, mul_one]
+  · simp only [hout, ite_true, one_mul]
+  · simp only [hout, ite_false, mul_one]
 
 /-- Specialization to the actual reconstructed member of the original
 first-left moment fibre.  In particular the left side is the same

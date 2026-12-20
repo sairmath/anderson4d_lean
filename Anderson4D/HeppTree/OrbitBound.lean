@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.AutomorphismGeometry
-import Anderson4D.HeppTree.Incidence
+module
+
+public import Anderson4D.HeppTree.AutomorphismGeometry
+public import Anderson4D.HeppTree.Incidence
+
+@[expose] public section
 
 /-!
 # Orbit lower bound for the fixed-tree incidence denominator
@@ -33,7 +37,7 @@ theorem postcomp_equiv_mem_validWords
         Finset.univ.filter fun j => w j = e.symm b := by
     ext j
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-    exact e.apply_eq_iff_eq_symm_apply
+    exact e.eq_symm_apply.symm
   rw [hfilter]
   exact hw.2 (e.symm b)
 

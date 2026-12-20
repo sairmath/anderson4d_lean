@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TailLedgerClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TailLedgerClosure
+
+@[expose] public section
 
 /-!
 # The last chain slot: splitting the tail external point off the headless integrand
@@ -190,7 +194,7 @@ theorem r324DetTailless_congr
           xt' (e.succ : Fin (m + 1)).succ)) := by
     intro e
     by_cases hlast : e.val + 1 = m
-    · rw [if_pos hlast, if_pos hlast]
+    · rw [ite_eq_left hlast, ite_eq_left hlast]
     have he := e.isLt
     have ha : xt (e.succ : Fin (m + 1)).castSucc =
         xt' (e.succ : Fin (m + 1)).castSucc :=
@@ -250,7 +254,7 @@ theorem r324DetHeadless_eq_tail_mul_tailless
               assemble x y v (e.succ : Fin (m + 1)).succ)) := by
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (r324TailLastIdx hm)),
       ← Finset.mul_prod_erase (Finset.univ : Finset (Fin m)) _
-        (Finset.mem_univ (r324TailLastIdx hm)), if_pos hlast, one_mul]
+        (Finset.mem_univ (r324TailLastIdx hm)), ite_eq_left hlast, one_mul]
     congr 1
     · rw [r324Tail_succ_val hm, r324Tail_castSucc_eq hm, r324Tail_succ_eq hm,
         assemble_varIdx, assemble_last]
@@ -258,7 +262,7 @@ theorem r324DetHeadless_eq_tail_mul_tailless
       have hne : e ≠ r324TailLastIdx hm := (Finset.mem_erase.1 he).1
       have hval : e.val + 1 ≠ m := fun h =>
         hne (Fin.ext (by simp [r324TailLastIdx]; omega))
-      rw [if_neg hval]
+      rw [ite_eq_right hval]
   have hdiff :
       ((extract κ).map (diffFactor (assemble x y v))).prod =
         ((r324TailPairs κ).map (diffFactor (assemble x y v))).prod *
@@ -274,11 +278,11 @@ theorem r324DetHeadless_eq_tail_mul_tailless
         ((r324TailPairs κ).map (diffFactor (assemble x y v))).prod =
       r324BetaTailKernel hm κ v y := by
     rcases r324TailPairs_eq κ with hnil | ⟨p, hp⟩
-    · rw [if_neg (by rw [r324Tail_mem_excluded_iff]; simp [hnil]), hnil]
+    · rw [ite_eq_right (by rw [r324Tail_mem_excluded_iff]; simp [hnil]), hnil]
       unfold r324BetaTailKernel r324TailAnchor
       rw [hnil]
       simp
-    · rw [if_pos (by rw [r324Tail_mem_excluded_iff, hp]; simp), hp, one_mul]
+    · rw [ite_eq_left (by rw [r324Tail_mem_excluded_iff, hp]; simp), hp, one_mul]
       have hmem := r324TailPairs_mem (κ := κ) (p := p) (by rw [hp]; simp)
       unfold r324BetaTailKernel r324TailAnchor
       rw [hp]

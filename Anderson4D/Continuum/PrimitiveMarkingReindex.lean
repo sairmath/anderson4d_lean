@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveAssembly
+module
+
+public import Anderson4D.Continuum.PrimitiveAssembly
+
+@[expose] public section
 
 /-!
 # Reindexing the increasing Hepp markings in (5.17)
@@ -36,7 +40,7 @@ coordinate and one coordinate for every non-root branch. -/
 abbrev PrimitiveMarkingCode (t : PlaneTree) (bound : ℕ) :=
   Fin (bound + 1) × (NonrootBranch t → Fin (bound + 1))
 
-private theorem pmr_branch_of_nonroot
+theorem pmr_branch_of_nonroot
     {t : PlaneTree} (v : NonrootBranch t) :
     v.1 ∈ BranchNodes t :=
   (Finset.mem_erase.mp v.2).2
@@ -115,7 +119,7 @@ theorem primitiveMarkingCode_injective
         u.1.1.length = k → (N.1 u).1 = (N'.1 u).1 := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
         intro u hdepth
         by_cases hur : u.1 = rootV t
         · have hu : u = ⟨rootV t, hroot⟩ := Subtype.ext hur

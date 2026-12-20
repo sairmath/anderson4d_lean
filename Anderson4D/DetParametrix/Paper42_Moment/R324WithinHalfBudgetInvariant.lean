@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfQuantitativeStep
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfQuantitativeStep
+
+@[expose] public section
 
 /-!
 # Complete edge-budget invariant for the R-324 within-half schedule
@@ -35,14 +39,6 @@ variable
     (hremaining : res.remaining = head :: tail)
 
 include tail hremaining
-
-private abbrev ctx :
-    R324WithinHalfStepContext pairing :=
-  res.headContext head tail hremaining
-
-private abbrev post :
-    R324WithinHalfResidualPrefix ρ lam ε pairing :=
-  res.afterHead head tail hremaining
 
 /-- All active edge slots deleted with the literal head: its standard
 internal slots and its outgoing right-endpoint slot. -/

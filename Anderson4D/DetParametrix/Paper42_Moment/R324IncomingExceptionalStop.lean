@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingBoundaryGeometry
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfPredecessorTransport
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingBoundaryGeometry
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfPredecessorTransport
+
+@[expose] public section
 
 /-!
 # The genuine stop before an exceptional incoming-boundary collapse

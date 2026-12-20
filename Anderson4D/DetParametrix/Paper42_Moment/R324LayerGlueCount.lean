@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324GradeCoincidence
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GradeCoincidence
+
+@[expose] public section
 
 /-!
 # The coincidence gluing count
@@ -49,13 +53,13 @@ theorem r324LayerPos_eq_gradePos {m : ℕ} (τ : Equiv.Perm (Fin m)) (i : ℕ) :
 
 theorem r324LayerPos_lt {m : ℕ} (π : Equiv.Perm (Fin m)) {i : ℕ}
     (h : i < m) : r324LayerPos π i < m := by
-  rw [r324LayerPos, dif_pos h]
+  rw [r324LayerPos, dite_eq_left h]
   exact (π ⟨i, h⟩).isLt
 
 theorem r324LayerPos_inj {m : ℕ} (π : Equiv.Perm (Fin m)) {i j : ℕ}
     (hi : i < m) (hj : j < m) (h : r324LayerPos π i = r324LayerPos π j) :
     i = j := by
-  rw [r324LayerPos, dif_pos hi, r324LayerPos, dif_pos hj] at h
+  rw [r324LayerPos, dite_eq_left hi, r324LayerPos, dite_eq_left hj] at h
   have : (⟨i, hi⟩ : Fin m) = ⟨j, hj⟩ := π.injective (Fin.val_injective h)
   exact congrArg Fin.val this
 
@@ -64,7 +68,7 @@ theorem r324LayerPos_ext {m : ℕ} {π σ : Equiv.Perm (Fin m)}
     (h : ∀ i < m, r324LayerPos π i = r324LayerPos σ i) : π = σ := by
   refine Equiv.ext fun a => Fin.ext ?_
   have := h a a.isLt
-  rwa [r324LayerPos, dif_pos a.isLt, r324LayerPos, dif_pos a.isLt] at this
+  rwa [r324LayerPos, dite_eq_left a.isLt, r324LayerPos, dite_eq_left a.isLt] at this
 
 /-! ## The glued sets -/
 
@@ -259,7 +263,7 @@ theorem r324LayerContract_pos {m : ℕ} {π : Equiv.Perm (Fin m)} {i₀ : ℕ}
       r324LayerKap (r324LayerBase π i₀)
         (r324LayerPos π (r324LayerHat i₀ j)) := by
   have hinj := r324LayerContractFun_injective hi₀ hadj
-  rw [r324LayerPos, dif_pos hj, r324LayerContract, dif_pos hinj]
+  rw [r324LayerPos, dite_eq_left hj, r324LayerContract, dite_eq_left hinj]
   simpa using r324LayerContractFun_val hi₀ hadj ⟨j, hj⟩
 
 /-! ## Coincidences survive the contraction -/
@@ -552,13 +556,13 @@ theorem r324LayerSplit_one (m : ℕ) :
     and_iff_left_iff_imp]
   intro _ i hi
   have him : i < m := lt_of_lt_of_le hi (Nat.le_of_lt_succ (Nat.lt_succ_of_lt j.isLt))
-  rw [r324LayerPos, dif_pos him]
+  rw [r324LayerPos, dite_eq_left him]
   simpa using hi
 
 /-- **The identity carries the full window power `m-1`.** -/
 theorem r324LayerSplitGrade_one {m : ℕ} (hm : 2 ≤ m) :
     r324LayerSplitGrade (1 : Equiv.Perm (Fin m)) = m - 1 := by
-  haveI : NeZero m := ⟨by omega⟩
+  have : NeZero m := ⟨by omega⟩
   have hcard : (r324LayerSplit (1 : Equiv.Perm (Fin m))).card = m - 1 := by
     rw [r324LayerSplit_one]
     have hset : (Finset.univ.filter fun j : Fin m => 1 ≤ (j : ℕ)) =
@@ -709,16 +713,16 @@ def r324LayerTailPerm {m : ℕ} (τ : Equiv.Perm (Fin m)) (j : ℕ) :
 theorem r324LayerHeadPerm_pos {m : ℕ} {τ : Equiv.Perm (Fin m)} {j : ℕ}
     (hjm : j < m) (hsplit : ∀ i < j, r324LayerPos τ i < j) {i : ℕ} (hi : i < j) :
     r324LayerPos (r324LayerHeadPerm τ j) i = r324LayerPos τ i := by
-  rw [r324LayerPos, dif_pos hi, r324LayerHeadPerm,
-    dif_pos (r324LayerHead_injective hjm hsplit)]
+  rw [r324LayerPos, dite_eq_left hi, r324LayerHeadPerm,
+    dite_eq_left (r324LayerHead_injective hjm hsplit)]
   simpa using r324LayerHead_val hsplit ⟨i, hi⟩
 
 theorem r324LayerTailPerm_pos {m : ℕ} {τ : Equiv.Perm (Fin m)} {j : ℕ}
     (hjm : j < m) (hsplit : ∀ i < j, r324LayerPos τ i < j) {i : ℕ}
     (hi : i < m - j) :
     r324LayerPos (r324LayerTailPerm τ j) i = r324LayerPos τ (j + i) - j := by
-  rw [r324LayerPos, dif_pos hi, r324LayerTailPerm,
-    dif_pos (r324LayerTail_injective hjm hsplit)]
+  rw [r324LayerPos, dite_eq_left hi, r324LayerTailPerm,
+    dite_eq_left (r324LayerTail_injective hjm hsplit)]
   simpa using r324LayerTail_val hjm hsplit ⟨i, hi⟩
 
 /-- **The split count.**  At most `(m-|T|)!` bijections have all the

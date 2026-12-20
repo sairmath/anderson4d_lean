@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseAlphabet
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.PermSum.CollapseAlphabet
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Renaming invariance of the Proposition 5.9 summand
@@ -174,14 +178,14 @@ invariant under alphabet renaming. -/
         NoProperLeafBlock (wordRenameEquiv e m w) ∧
           NoAdjacentEqual (wordRenameEquiv e m w) :=
       ⟨hp.mpr hw.1, ha.mpr hw.2⟩
-    rw [if_pos hrenamed, if_pos hw,
+    rw [ite_eq_left hrenamed, ite_eq_left hw,
       alphabetChainWeight_wordRename]
   · have hrenamed :
         ¬(NoProperLeafBlock (wordRenameEquiv e m w) ∧
           NoAdjacentEqual (wordRenameEquiv e m w)) := by
       intro h
       exact hw ⟨hp.mp h.1, ha.mp h.2⟩
-    rw [if_neg hrenamed, if_neg hw]
+    rw [ite_eq_right hrenamed, ite_eq_right hw]
 
 /-- Direct Hepp-leaf form of invariance for the complete P-5.9 summand. -/
 @[simp] theorem primitiveSeparatedChainWeight_wordRename

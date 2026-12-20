@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperWeightedMajorantNumerics
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorRetainingSlotRegroup
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperWeightedMajorantNumerics
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorRetainingSlotRegroup
+
+@[expose] public section
 
 /-!
 # Numerical closure of paper Step 4(B) at one fixed operator slot

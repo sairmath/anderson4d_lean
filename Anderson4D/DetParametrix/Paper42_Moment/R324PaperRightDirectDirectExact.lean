@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactPackage
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactPackage
+
+@[expose] public section
 
 /-!
 # Right direct/direct endpoint handoff

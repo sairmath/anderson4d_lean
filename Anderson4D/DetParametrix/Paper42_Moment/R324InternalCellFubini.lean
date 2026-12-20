@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellDecomposition
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierTermClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellDecomposition
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierTermClosure
+
+@[expose] public section
 
 /-!
 # Internal-cell Fubini bridge for R-324
@@ -79,7 +83,7 @@ theorem r324_setIntegral_internal_eq_internal_first
           (r324InternalCoordinate ⁻¹' S).indicator
             (r324Flatten f) p
       simp only [Set.indicator]
-      rw [if_neg hp, if_neg]
+      rw [ite_eq_right hp, ite_eq_right]
       exact hp
   have hg :
       Integrable (r324Flatten g)

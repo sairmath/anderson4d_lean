@@ -1,7 +1,11 @@
-import Anderson4D.PermSum.SingleScaleCopyGlue
-import Anderson4D.PermSum.SingleScaleFactorial
-import Anderson4D.PermSum.SingleScaleInnerAssembly
-import Anderson4D.PermSum.SingleScaleKernelSchedule
+module
+
+public import Anderson4D.PermSum.SingleScaleCopyGlue
+public import Anderson4D.PermSum.SingleScaleFactorial
+public import Anderson4D.PermSum.SingleScaleInnerAssembly
+public import Anderson4D.PermSum.SingleScaleKernelSchedule
+
+@[expose] public section
 
 /-!
 # The occurrence ledger in the single-scale estimate

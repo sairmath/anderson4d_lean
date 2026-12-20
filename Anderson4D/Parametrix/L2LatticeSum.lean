@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.L2Bounds
-import Mathlib.Analysis.PSeries
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+module
+
+public import Anderson4D.Parametrix.L2Bounds
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+
+@[expose] public section
 
 /-!
 # The lattice summation behind the `L²` parametrix bound
@@ -119,7 +123,7 @@ theorem l2LatticeRadialWeightRpow_le_product (k : Z4) :
       (∏ i, a i) ≤ R ^ dim := by
     calc
       (∏ i, a i) ≤ ∏ _i : Fin dim, R := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i _
           exact (ha i).le
         · intro i _
@@ -1126,7 +1130,7 @@ theorem ae_summable_parametrixOrder_weightedCoeff
           (∫⁻ ω, ENNReal.ofReal (f p ω)
             ∂(volume : Measure M.Ω))) < ∞ := by
     exact lt_of_le_of_lt
-      (ENNReal.tsum_le_tsum hterm)
+      (tsum_le_tsum (Pi.le_def.mpr hterm))
       hBsum.tsum_ofReal_lt_top
   have hlintegral :
       (∫⁻ ω,

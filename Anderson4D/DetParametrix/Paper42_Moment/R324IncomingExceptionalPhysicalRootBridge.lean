@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalRootJointIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalRootJointIntegrability
+
+@[expose] public section
 
 /-!
 # Physical refined roots at an exceptional incoming stop

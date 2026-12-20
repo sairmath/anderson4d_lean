@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullRefinedFiberFactorization
-import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullRefinedFiberFactorization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+
+@[expose] public section
 
 /-!
 # The full/full half-integrability seam, discharged

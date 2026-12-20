@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.PeriodizedCovariance
-import Anderson4D.Continuum.PrimitiveBase
+module
+
+public import Anderson4D.Continuum.PeriodizedCovariance
+public import Anderson4D.Continuum.PrimitiveBase
+
+@[expose] public section
 
 /-!
 # Analytic bounds at the first primitive order

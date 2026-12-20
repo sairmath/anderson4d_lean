@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.GreenTaylor
-import Anderson4D.DetParametrix.Core.ReductionSymmetry
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import Anderson4D.Continuum.GreenTaylor
+public import Anderson4D.DetParametrix.Core.ReductionSymmetry
+public import Mathlib.Algebra.Order.Chebyshev
+
+@[expose] public section
 
 /-!
 # The Taylor-cancellation input for R-322
@@ -1465,11 +1469,11 @@ theorem torusCoordinateCorner_succ
       intro h
       exact hji (Fin.ext h)
     by_cases hlt : j.val < i.val
-    · rw [if_pos hlt] at hcoeCorner
-      rw [if_pos (by omega)]
+    · rw [ite_eq_left hlt] at hcoeCorner
+      rw [ite_eq_left (by omega)]
       exact hcoeCorner.symm
-    · rw [if_neg hlt] at hcoeCorner
-      rw [if_neg (by omega)]
+    · rw [ite_eq_right hlt] at hcoeCorner
+      rw [ite_eq_right (by omega)]
       exact hcoeCorner.symm
 
 /-- Canonical real lifts of consecutive torus corners are exactly the
@@ -1611,7 +1615,7 @@ theorem torusCoordinateCorner_prefix_telescope
         f (torusCoordinateCorner q u i.castSucc))
   fin_cases k <;>
     rw [Finset.sum_filter] <;>
-    simp [Fin.sum_univ_succ]
+    simp [Fin.sum_univ_succ, dim]
   ring
 
 /-- The `ℓ¹` length of the canonical torus displacement. -/

@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.L2Fredholm
-import Anderson4D.Parametrix.L2Realization
-import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
+module
+
+public import Anderson4D.Parametrix.L2Fredholm
+public import Anderson4D.Parametrix.L2Realization
+public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
+
+@[expose] public section
 
 /-!
 # Compactness of the torus Green multiplier
@@ -182,7 +186,7 @@ theorem greenL2TailSymbol_norm_le
   classical
   by_cases hk : k ∈ z4Cube N
   · simp [greenL2TailSymbol, hk, greenL2TailBound_nonneg]
-  · rw [greenL2TailSymbol, if_neg hk]
+  · rw [greenL2TailSymbol, ite_eq_right hk]
     obtain ⟨i, hi⟩ :=
       exists_coord_abs_gt_of_not_mem_z4Cube N k hk
     have hiR : (N : ℝ) < |(k i : ℝ)| := by

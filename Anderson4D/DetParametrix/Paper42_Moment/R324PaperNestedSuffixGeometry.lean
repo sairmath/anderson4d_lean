@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTraceExteriorParts
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossResidualState
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTraceExteriorParts
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossResidualState
+
+@[expose] public section
 
 /-!
 # Geometry of a nested residual suffix

@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Constant absorption for the collapse induction
@@ -49,7 +53,7 @@ theorem collapseDLocalFactor_le_one
     pow_le_pow_right₀ (by linarith : 1 ≤ C0) (by omega)
   have hexp :
       Real.exp (C0 ^ (4 : ℕ)) ≤ D ^ (4 : ℕ) := by
-    rw [hD, ← Real.exp_nat_mul]
+    rw [hD, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     have hten : 0 ≤ C0 ^ (10 : ℕ) := by positivity
     norm_num

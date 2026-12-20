@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleGeometry
-import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleGeometry
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+
+@[expose] public section
 
 /-!
 # Terminal schedule for the R-324 outgoing-shortcut branch

@@ -1,7 +1,11 @@
-import Anderson4D.PermSum.CollapseApplications
-import Anderson4D.PermSum.CollapseInduction
-import Anderson4D.PermSum.CollapseRHS
-import Anderson4D.PermSum.WeightFilters
+module
+
+public import Anderson4D.PermSum.CollapseApplications
+public import Anderson4D.PermSum.CollapseInduction
+public import Anderson4D.PermSum.CollapseRHS
+public import Anderson4D.PermSum.WeightFilters
+
+@[expose] public section
 
 /-!
 # Product of the two analytic collapse calls

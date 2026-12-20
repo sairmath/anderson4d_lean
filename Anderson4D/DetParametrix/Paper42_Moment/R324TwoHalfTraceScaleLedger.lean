@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfCompleteScaleAbsorption
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfCompleteScaleAbsorption
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+
+@[expose] public section
 
 /-!
 # Closing the two certified within-half scale ledgers

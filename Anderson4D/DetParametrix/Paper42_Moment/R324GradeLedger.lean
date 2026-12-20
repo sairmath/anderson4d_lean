@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CollapseEntity
-import Anderson4D.DetParametrix.Paper42_Moment.R324GradeCount
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CollapseEntity
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GradeCount
+
+@[expose] public section
 
 /-!
 # Clause A from a σ-graded lattice budget

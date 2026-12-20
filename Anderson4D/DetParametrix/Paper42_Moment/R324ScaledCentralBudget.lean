@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324AnchorLedgerAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyBracket
-import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencySymbol
-import Anderson4D.DetParametrix.Paper42_Moment.R324CountableConfigurations
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324AnchorLedgerAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyBracket
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencySymbol
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CountableConfigurations
+
+@[expose] public section
 
 /-!
 # The correctly scaled central bracket, and where it comes from
@@ -141,7 +145,7 @@ theorem r324Scaled_halfSym_le_bracket (ρ : SmoothCutoff) {C : ℝ} (hC : 0 ≤ 
   have hstep1 : r324ScaledHalfSym ρ ε q ≤
       C ^ m * ∏ i : Fin m,
         eighthOrderFrequencyDecay (ε * ‖z4EuclideanFrequency (q i)‖) := by
-    have h := Finset.prod_le_prod
+    have h := Finset.prod_le_prod₀
       (s := (Finset.univ : Finset (Fin m)))
       (f := fun i => ‖ρ.symbol ε (q i)‖)
       (g := fun i => C * eighthOrderFrequencyDecay
@@ -234,7 +238,7 @@ theorem r324Scaled_anchorLatWeight_le_half (ρ : SmoothCutoff) (ε : ℝ)
     (mul_nonneg (r324AnchorLatProp_nonneg _ _ _ _)
       (r324AnchorLatProp_nonneg _ _ _ _))
   unfold r324ColLatSym r324ScaledHalfSym
-  refine Finset.prod_le_prod (fun i _ => by positivity) fun i _ => ?_
+  refine Finset.prod_le_prod₀ (fun i _ => by positivity) fun i _ => ?_
   have h := ρ.norm_symbol_le_one ε (q i)
   nlinarith [norm_nonneg (ρ.symbol ε (q i))]
 

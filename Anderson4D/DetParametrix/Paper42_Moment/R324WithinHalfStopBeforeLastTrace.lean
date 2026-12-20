@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+
+@[expose] public section
 
 /-!
 # Certified within-half traces stopping before the last block

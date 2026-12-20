@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.L2OneSidedGoodEvent
-import Anderson4D.Parametrix.P35bClosure
-import Anderson4D.DetParametrix.Core.FinalBound
+module
+
+public import Anderson4D.Parametrix.L2OneSidedGoodEvent
+public import Anderson4D.Parametrix.P35bClosure
+public import Anderson4D.DetParametrix.Core.FinalBound
+
+@[expose] public section
 
 /-!
 # First-moment bound for the one-sided parametrix boundary
@@ -90,7 +94,7 @@ theorem gradedParametrixL2FactorOrder_mul_green_eq_physical
   · subst m
     rw [gradedParametrixL2FactorOrder_zero, one_mul]
     simp [canonicalPhysicalParametrixOrderL2Operator]
-  · rw [canonicalPhysicalParametrixOrderL2Operator, if_neg hm0]
+  · rw [canonicalPhysicalParametrixOrderL2Operator, ite_eq_right hm0]
     exact
       gradedParametrixL2FactorOrder_mul_green_eq_canonical
         M ρ lam ε A m ω hξ hm hagree
@@ -179,7 +183,9 @@ theorem gradedCountertermL2Factor_eq_measurable
         continuousMultiplicationLM
           (ContinuousMap.const T4
             (renormC2q ρ lam ε q : ℂ))
-  rw [map_neg, mul_neg, neg_neg]
+  -- `mul_neg` does not unify with the `Neg` instance on `TorusL2 →L[ℂ] TorusL2`
+  rw [map_neg]
+  exact (congrArg Neg.neg (ContinuousLinearMap.comp_neg _ _)).trans (neg_neg _)
 
 /-! ## The measurable physical boundary -/
 
@@ -283,7 +289,7 @@ theorem ae_canonicalPerrLeftBoundary_eq_measurable
       hagree, hcanonical] with
       ω hξ hsum hagreeω hcanonicalω
   unfold canonicalPerrLeftBoundary
-  rw [dif_pos hξ]
+  rw [dite_eq_left hξ]
   exact gradedPerrLeftBoundary_eq_measurable
     M ρ lam ε A ω hξ hsum hagreeω hcanonicalω
 
@@ -424,14 +430,14 @@ theorem
   · subst m
     simp only [canonicalPhysicalParametrixOrderL2Operator,
       canonicalPhysicalParametrixOrderL2SecondMomentBudget,
-      if_pos]
+      ite_eq_left]
     rw [integral_const]
     norm_num
     nlinarith [norm_greenL2Op_le_one,
       norm_nonneg greenL2Op]
   · simp only [canonicalPhysicalParametrixOrderL2Operator,
       canonicalPhysicalParametrixOrderL2SecondMomentBudget,
-      hm0, if_false]
+      hm0, ite_false]
     exact
       integral_normSq_canonicalParametrixOrderL2Operator_le
         (hfubini m (Nat.one_le_iff_ne_zero.mpr hm0) hm)

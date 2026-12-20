@@ -1,4 +1,8 @@
-import Anderson4D.Combinatorics.PrimitiveWord
+module
+
+public import Anderson4D.Combinatorics.PrimitiveWord
+
+@[expose] public section
 
 /-!
 # Closing one open covariance edge
@@ -61,6 +65,22 @@ def openEdgeAugmentedSumPairing
     · simp [f]
     · simp [f, Ne.symm hab]
 
+@[simp]
+theorem openEdgeAugmentedSumPairing_inl
+    {m : ℕ} (κ : PartialPairing (Fin m))
+    (a b : Fin m) (hκab : κ a = b) (hab : a ≠ b) (i : Fin m) :
+    openEdgeAugmentedSumPairing κ a b hκab hab (Sum.inl i) =
+      if i = a then Sum.inr 0
+      else if i = b then Sum.inr 1
+      else Sum.inl (κ i) := rfl
+
+@[simp]
+theorem openEdgeAugmentedSumPairing_inr
+    {m : ℕ} (κ : PartialPairing (Fin m))
+    (a b : Fin m) (hκab : κ a = b) (hab : a ≠ b) (j : Fin 2) :
+    openEdgeAugmentedSumPairing κ a b hκab hab (Sum.inr j) =
+      if j = 0 then Sum.inl a else Sum.inl b := rfl
+
 /-- The same augmented pairing on the ordered carrier `Fin (m + 2)`. -/
 def openEdgeAugmentedPairing
     {m : ℕ} (κ : PartialPairing (Fin m))
@@ -92,8 +112,7 @@ theorem openEdgeAugmentedPairing_old_left
     openEdgeAugmentedPairing κ a b hκab hab
         (Fin.castAdd 2 a) =
       openEdgeFirstNew m := by
-  simp [openEdgeAugmentedPairing,
-    openEdgeAugmentedSumPairing, openEdgeFirstNew]
+  simp [openEdgeAugmentedPairing, openEdgeFirstNew]
 
 @[simp]
 theorem openEdgeAugmentedPairing_old_right
@@ -102,8 +121,7 @@ theorem openEdgeAugmentedPairing_old_right
     openEdgeAugmentedPairing κ a b hκab hab
         (Fin.castAdd 2 b) =
       openEdgeSecondNew m := by
-  simp [openEdgeAugmentedPairing,
-    openEdgeAugmentedSumPairing, openEdgeSecondNew,
+  simp [openEdgeAugmentedPairing, openEdgeSecondNew,
     Ne.symm hab]
 
 @[simp]
@@ -113,8 +131,7 @@ theorem openEdgeAugmentedPairing_firstNew
     openEdgeAugmentedPairing κ a b hκab hab
         (openEdgeFirstNew m) =
       Fin.castAdd 2 a := by
-  simp [openEdgeAugmentedPairing,
-    openEdgeAugmentedSumPairing, openEdgeFirstNew]
+  simp [openEdgeAugmentedPairing, openEdgeFirstNew]
 
 @[simp]
 theorem openEdgeAugmentedPairing_secondNew
@@ -123,8 +140,7 @@ theorem openEdgeAugmentedPairing_secondNew
     openEdgeAugmentedPairing κ a b hκab hab
         (openEdgeSecondNew m) =
       Fin.castAdd 2 b := by
-  simp [openEdgeAugmentedPairing,
-    openEdgeAugmentedSumPairing, openEdgeSecondNew]
+  simp [openEdgeAugmentedPairing, openEdgeSecondNew]
 
 @[simp]
 theorem openEdgeAugmentedPairing_old_other
@@ -135,8 +151,7 @@ theorem openEdgeAugmentedPairing_old_other
         hab
         (Fin.castAdd 2 i) =
       Fin.castAdd 2 (κ i) := by
-  simp [openEdgeAugmentedPairing,
-    openEdgeAugmentedSumPairing, hia, hib]
+  simp [openEdgeAugmentedPairing, hia, hib]
 
 /-! ## The corresponding word -/
 
@@ -199,22 +214,18 @@ theorem openEdgeAugmentedPairing_respectsWord
   · by_cases hia : i = a
     · subst i
       simp [openEdgeAugmentedPairing,
-        openEdgeAugmentedSumPairing,
-        openEdgeAugmentedWord, openEdgeAugmentedSumWord]
+                openEdgeAugmentedWord, openEdgeAugmentedSumWord]
     · by_cases hib : i = b
       · subst i
         simp [openEdgeAugmentedPairing,
-          openEdgeAugmentedSumPairing,
-          openEdgeAugmentedWord, openEdgeAugmentedSumWord,
+                    openEdgeAugmentedWord, openEdgeAugmentedSumWord,
           hia]
       · simpa [openEdgeAugmentedPairing,
-          openEdgeAugmentedSumPairing,
-          openEdgeAugmentedWord, openEdgeAugmentedSumWord,
+                    openEdgeAugmentedWord, openEdgeAugmentedSumWord,
           hia, hib] using hrespect i hia hib
   · fin_cases j <;>
       simp [openEdgeAugmentedPairing,
-        openEdgeAugmentedSumPairing,
-        openEdgeAugmentedWord, openEdgeAugmentedSumWord]
+                openEdgeAugmentedWord, openEdgeAugmentedSumWord]
 
 /-- Closing the marked edge preserves fullness. -/
 theorem openEdgeAugmentedPairing_isFull

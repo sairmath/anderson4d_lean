@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityHeadNoPrefix
+module
+
+public import Anderson4D.Parametrix.IdentityHeadNoPrefix
+
+@[expose] public section
 
 /-!
 # The left noise source in the parametrix identity

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalResidualSumJointIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalResidualSumJointIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+
+@[expose] public section
 
 /-!
 # Certified terminal endpoint Fubini for R-324

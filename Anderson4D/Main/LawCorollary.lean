@@ -1,6 +1,10 @@
-import Anderson4D.Main.GaussianPSD
-import Anderson4D.Main.Theorem
-import Mathlib.MeasureTheory.Measure.LevyConvergence
+module
+
+public import Anderson4D.Main.GaussianPSD
+public import Anderson4D.Main.Theorem
+public import Mathlib.MeasureTheory.Measure.LevyConvergence
+
+@[expose] public section
 
 /-!
 # Finite-mode convergence in law
@@ -62,7 +66,7 @@ theorem measurable_measurableFredholmFiniteModeVector
       (measurableFredholmFiniteModeVector
         M ρ lam ε s modes) := by
   apply (WithLp.measurable_toLp 2 _).comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   rintro ⟨j, b⟩
   cases b
   · exact Complex.measurable_re.comp
@@ -164,8 +168,7 @@ def measurableFredholmFiniteModeLaw
   MeasureTheory.ProbabilityMeasure.map
     (⟨(volume : Measure M.Ω), inferInstance⟩ :
       ProbabilityMeasure M.Ω)
-    (measurable_measurableFredholmFiniteModeVector
-      M ρ lam ε s modes).aemeasurable
+    (measurableFredholmFiniteModeVector M ρ lam ε s modes)
 
 /-- At every positive scale the law used in `MainLawStatement` is
 literally the push-forward law of the samplewise Fredholm vector. -/

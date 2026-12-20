@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedResidualBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedResidualBridge
+
+@[expose] public section
 
 /-!
 # Global endpoint/internal Fubini bridge for R-324

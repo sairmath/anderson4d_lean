@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadProjectedCompositionProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324NonzeroRoutedDensity
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadProjectedCompositionProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NonzeroRoutedDensity
+
+@[expose] public section
 
 /-!
 # Exact covariance-factor reassembly of one refined quad harvest

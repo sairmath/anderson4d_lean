@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.Kernels
-import Anderson4D.Probability.Noise
+module
+
+public import Anderson4D.DetParametrix.Core.Kernels
+public import Anderson4D.Probability.Noise
+
+@[expose] public section
 
 /-!
 # Random parametrix layer (blueprint nodes D-Im / D-para, coefficient route)

@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.AnchoredEmbeddings
-import Anderson4D.HeppTree.ClusterNetwork
-import Anderson4D.HeppTree.LinkParent
+module
+
+public import Anderson4D.HeppTree.AnchoredEmbeddings
+public import Anderson4D.HeppTree.ClusterNetwork
+public import Anderson4D.HeppTree.LinkParent
+
+@[expose] public section
 
 /-!
 # Finite restrictions of admissible embeddings to Hepp-tree clusters
@@ -228,7 +232,7 @@ theorem actualClusterCover_spec
 
 /-! ## Child partition of a non-leaf cluster -/
 
-private theorem cr_isPos_append_singleton
+theorem cr_isPos_append_singleton
     {t : PlaneTree} {p : Pos} (hp : IsPos t p)
     {i : ℕ} (hi : i < childCount t p) :
     IsPos t (p ++ [i]) := by
@@ -240,7 +244,7 @@ private theorem cr_isPos_append_singleton
   | cons a p ih =>
       obtain ⟨cs⟩ := t
       obtain ⟨ha, hp'⟩ := isPos_cons_iff.mp hp
-      rw [childCount, dif_pos ha] at hi
+      rw [childCount, dite_eq_left ha] at hi
       rw [List.cons_append, isPos_cons_iff]
       exact ⟨ha, ih hp' hi⟩
 
@@ -258,8 +262,7 @@ private theorem cr_lt_childCount_of_isPos_append
       obtain ⟨ha, hp'⟩ := isPos_cons_iff.mp hp
       have hi' : IsPos cs[a] (p ++ [i]) := by
         convert (isPos_cons_iff.mp hi).2 using 1
-        simp
-      rw [childCount, dif_pos ha]
+      rw [childCount, dite_eq_left ha]
       exact ih hp' hi'
 
 /-- Child number `i` of `v`, represented as a vertex position. -/

@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.CellChainComplete
-import Anderson4D.Continuum.PrimitiveSymmetry
-import Anderson4D.Continuum.PrimitiveFinalAssembly
+module
+
+public import Anderson4D.Continuum.CellChainComplete
+public import Anderson4D.Continuum.PrimitiveSymmetry
+public import Anderson4D.Continuum.PrimitiveFinalAssembly
+
+@[expose] public section
 
 /-!
 # Primitive §5.1 assembly on period-compatible cells
@@ -106,7 +110,7 @@ theorem exists_primitiveCovarianceProduct_uniform_bound
   calc
     (∏ i ∈ s, ρ.etaEpsT4 ε (x i - x (κ i))) ≤
         ∏ _i ∈ s, (ε⁻¹ ^ (dim : ℕ) * C) := by
-      refine Finset.prod_le_prod
+      refine Finset.prod_le_prod₀
         (fun i _hi => SmoothCutoff.etaEpsT4_nonneg
           ρ ε (x i - x (κ i)))
         (fun i _hi => hη hε hε1 (x i - x (κ i)))
@@ -138,7 +142,7 @@ theorem latticeBracketSq_le_primitiveTupleDiameterBracketSq
     {m : ℕ} (hm : 0 < m) (y : Fin m → Z4) (i j : Fin m) :
     latticeBracketSq (y i) (y j) ≤
       primitiveTupleDiameterBracketSq hm y := by
-  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   unfold primitiveTupleDiameterBracketSq
   exact
     (Finset.le_sup'
@@ -315,7 +319,7 @@ theorem abs_primitiveChainProduct_le_singular
       primitiveSingularChainProduct n hn x := by
   unfold primitiveChainProduct primitiveSingularChainProduct
   rw [Finset.abs_prod]
-  refine Finset.prod_le_prod
+  refine Finset.prod_le_prod₀
     (fun j _hj => abs_nonneg
       (G j (x (primitiveEdgeLeft n hn j) -
         x (primitiveEdgeRight n hn j))))
@@ -401,7 +405,7 @@ theorem measurable_primitiveAssemble
     (n : ℕ) (hn : 1 ≤ n) (z w : T4) :
     Measurable fun v : Fin (2 * n - 2) → T4 =>
       primitiveAssemble n hn z w v := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   let j' : Fin ((2 * n - 2) + 2) :=
     Fin.cast (by omega) j
@@ -768,12 +772,12 @@ theorem primitiveInsertedFactor_le_unwrappedCellMaximum
     (y : Fin (2 * n) → Z4) (x : Fin (2 * n) → T4)
     (hx : ∀ i, x i ∈
       latticeCellNeighborhood (compatibleMeshSize ε) R (y i)) :
-    letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+    let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
     ε ^ 2 + torusTupleDiameterSq x ≤
       (12 + 32 * R ^ 2) * compatibleMeshSize ε ^ 2 *
         primitiveTupleDiameterBracketSq (by omega)
           (primitiveUnwrappedCellTuple ε n hn y) := by
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   exact primitiveInsertedFactor_le_cellMaximum
     (by omega) hε hε1 hR
     (primitiveUnwrappedCellTuple ε n hn y) x
@@ -964,7 +968,7 @@ theorem primitiveInsertedTerminalCellLIntegral_exhaustive_order :
         (y : Fin (2 * n) → Z4) (x : Fin (2 * n) → T4),
         (∀ i, x i ∈
           latticeCellNeighborhood (compatibleMeshSize ε) R (y i)) →
-        letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+        let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
         let δ := compatibleMeshSize ε
         let u := primitiveUnwrappedCellTuple ε n (by omega) y
         let D := primitiveTupleDiameterBracketSq (by omega) u
@@ -989,7 +993,7 @@ theorem primitiveInsertedTerminalCellLIntegral_exhaustive_order :
     primitiveTerminalCellLIntegral_exhaustive_order
   refine ⟨C, hC, ?_⟩
   intro n hn ε hε hε1 R hR y x hx
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let hn1 : 1 ≤ n := by omega
   let δ := compatibleMeshSize ε
   let u := primitiveUnwrappedCellTuple ε n hn1 y
@@ -1191,7 +1195,7 @@ theorem primitiveCovarianceSupportedInsertedCellChain :
         (_hκ : κ ∈ primitiveFullPairings n)
         (x : Fin (2 * n) → T4),
         primitiveCovarianceProduct ρ ε n κ x ≠ 0 →
-        letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+        let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
         let δ := compatibleMeshSize ε
         let R := 1 + 4 * ρ.radius
         let y := pairedCellAssignment κ δ x
@@ -1218,7 +1222,7 @@ theorem primitiveCovarianceSupportedInsertedCellChain :
     primitiveInsertedTerminalCellLIntegral_exhaustive_order
   refine ⟨C, hC, ?_⟩
   intro ρ n hn ε hε hε1 κ hκ x hcov
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let δ := compatibleMeshSize ε
   let R := 1 + 4 * ρ.radius
   let y := pairedCellAssignment κ δ x
@@ -1287,15 +1291,13 @@ theorem measurable_terminalSingularProduct_ofFn (m : ℕ) (z : T4) :
           have hmap : Measurable fun p : T4 × (Fin (m + 1) → T4) =>
               (p.2 0, fun i : Fin m => p.2 i.succ) :=
             ((measurable_pi_apply 0).comp measurable_snd).prodMk
-              (measurable_pi_lambda _ fun (i : Fin m) =>
+              (Measurable.of_eval fun (i : Fin m) =>
                 (measurable_pi_apply i.succ).comp measurable_snd)
           convert ih.comp hmap using 1
           ext p
           rfl
       simp only [List.ofFn_succ, terminalSingularProduct]
       convert hhead.mul htail using 1
-      ext p
-      rfl
 
 /-- Integrating the exact chain density against the product of the restricted
 cell measures is definitionally the recursive `terminalCellLIntegral`.
@@ -1542,7 +1544,7 @@ theorem exists_primitiveInsertedIntegrand_fiber_bound
               (primitiveAssemble n hn z w v) = y →
           primitiveCovarianceProduct ρ ε n κ
               (primitiveAssemble n hn z w v) ≠ 0 →
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let u := primitiveUnwrappedCellTuple ε n hn y
@@ -1558,7 +1560,7 @@ theorem exists_primitiveInsertedIntegrand_fiber_bound
     exists_abs_primitiveIntegrand_uniform_bound ρ
   refine ⟨C, hC, ?_⟩
   intro n hn G hG κ hfull ε hε hε1 z w y v hfiber hcov
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let x := primitiveAssemble n hn z w v
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε
@@ -1650,7 +1652,7 @@ theorem exists_primitiveInsertedIntegrand_fiber_lintegral_bound
         ∀ (κ : PartialPairing (Fin (2 * n))), κ.IsFull →
         ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 →
         ∀ (z w : T4) (y : Fin (2 * n) → Z4),
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let u := primitiveUnwrappedCellTuple ε n hn y
@@ -1673,7 +1675,7 @@ theorem exists_primitiveInsertedIntegrand_fiber_lintegral_bound
     exists_primitiveInsertedIntegrand_fiber_bound ρ
   refine ⟨C, hC, ?_⟩
   intro n hn G hG κ hfull ε hε hε1 z w y
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε
   let u := primitiveUnwrappedCellTuple ε n hn y
@@ -1901,7 +1903,7 @@ theorem primitiveInsertedIntegrand_fiber_exhaustive_order
           κ ∈ primitiveFullPairings n →
         ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 →
         ∀ (z w : T4) (y : Fin (2 * n) → Z4),
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let u := primitiveUnwrappedCellTuple ε n (by omega) y
@@ -1934,7 +1936,7 @@ theorem primitiveInsertedIntegrand_fiber_exhaustive_order
     primitiveCellMaximumTerminalLIntegral_exhaustive_order
   refine ⟨Ccov, Ccell, hCcov, hCcell, ?_⟩
   intro n hn G hG κ hκ ε hε hε1 z w y
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let hn1 : 1 ≤ n := by omega
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε

@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitivePeriodReindex
+module
+
+public import Anderson4D.Continuum.PrimitivePeriodReindex
+
+@[expose] public section
 
 /-!
 # Winding-sector normalization for the primitive reduction
@@ -166,7 +170,7 @@ theorem reductionWeight_le_windingBoxBase
   have hedge :
       (∏ j : AdjacentIndex (q + 1),
         latticeEdgeWeight (y j.1) (y (adjacentSucc j))) ≤ 1 := by
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro j hj
       exact latticeEdgeWeight_nonneg _ _
     · intro j hj
@@ -195,7 +199,7 @@ theorem windingBoxEdgeFloor_le_reductionWeight
       (∏ _j : AdjacentIndex (q + 1), (windingBoxBase M)⁻¹) ≤
         ∏ j : AdjacentIndex (q + 1),
           latticeEdgeWeight (y j.1) (y (adjacentSucc j)) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro j hj
       exact inv_nonneg.mpr (windingBoxBase_pos M).le
     · intro j hj

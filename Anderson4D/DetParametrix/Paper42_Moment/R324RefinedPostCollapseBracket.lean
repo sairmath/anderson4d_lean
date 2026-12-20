@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PhaseAOrderLedgerBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324CappedMixedReduction
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PhaseAOrderLedgerBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CappedMixedReduction
+
+@[expose] public section
 
 /-!
 # Post-collapse bracket interface for R-324

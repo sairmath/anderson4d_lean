@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingIntegratedTerminal
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingIntegratedTerminal
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+
+@[expose] public section
 
 /-!
 # Exact grouped-half bridge to the full-pairing terminal block

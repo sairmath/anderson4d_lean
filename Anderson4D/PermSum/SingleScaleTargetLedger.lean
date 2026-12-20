@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScalePosition
+module
+
+public import Anderson4D.PermSum.SingleScalePosition
+
+@[expose] public section
 
 /-!
 # Occurrence-level target ledger for the one-parity estimate

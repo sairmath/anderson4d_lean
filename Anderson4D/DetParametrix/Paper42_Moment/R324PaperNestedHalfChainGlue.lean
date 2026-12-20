@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfChainPartition
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteNestedCrossIteration
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumNestedHeadBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfChainPartition
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteNestedCrossIteration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumNestedHeadBridge
+
+@[expose] public section
 
 /-!
 # Gluing the terminal half chains to a nested cross step

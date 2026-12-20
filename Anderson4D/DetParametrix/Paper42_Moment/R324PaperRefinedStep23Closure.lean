@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialResidualSignedCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullStep1NormalizedClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedBranchDichotomy
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedBlockProductClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBracketMainConditional
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialResidualSignedCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullStep1NormalizedClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedBranchDichotomy
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedBlockProductClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBracketMainConditional
+
+@[expose] public section
 
 /-!
 # Closing paper Steps 2--3 on every residual-refined fibre

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPhysicalRouting
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveCarrierGeometry
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPhysicalRouting
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveCarrierGeometry
+
+@[expose] public section
 
 /-!
 # Moving the genuine first-left selector block into analytic position

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfQuantitativeStep
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfQuantitativeStep
+
+@[expose] public section
 
 /-!
 # Integrability carried through an R-324 within-half residual trace

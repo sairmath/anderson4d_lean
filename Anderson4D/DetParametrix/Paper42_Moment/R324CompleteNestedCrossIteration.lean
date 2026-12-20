@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualCompletePrimitiveHead
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossIterationClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324ProperInsertedConvolution
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualCompletePrimitiveHead
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossIterationClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ProperInsertedConvolution
+
+@[expose] public section
 
 /-!
 # Complete primitive heads in the nested R-324 iteration

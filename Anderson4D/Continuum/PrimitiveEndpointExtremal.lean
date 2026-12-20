@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveEndpointAssembly
+module
+
+public import Anderson4D.Continuum.PrimitiveEndpointAssembly
+
+@[expose] public section
 
 /-!
 # Extremal endpoint assembly for the primitive lattice estimate

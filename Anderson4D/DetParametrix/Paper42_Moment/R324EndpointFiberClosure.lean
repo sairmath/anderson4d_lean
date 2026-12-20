@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiber
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiber
+
+@[expose] public section
 
 /-!
 # Endpoint-first factorization of refined R-324 fibres
@@ -32,7 +36,7 @@ private theorem assemble_eq_zeroEndpoints_of_internal
     (j : Fin (m + 2))
     (hj0 : j.val ≠ 0) (hjlast : j.val ≠ m + 1) :
     assemble x y v j = assemble 0 0 v j := by
-  simp only [assemble, dif_neg hj0, dif_neg hjlast]
+  simp only [assemble, dite_eq_right hj0, dite_eq_right hjlast]
 
 theorem zero_not_mem_extractedRightEdges
     {m : ℕ} (κ : PartialPairing (Fin m)) :
@@ -194,7 +198,7 @@ theorem expandedGreenDifferenceFactor_zero
   unfold originalGreenEdge
     extractedShortcutGreenEdge
     r324IncomingEndpointKernel
-  rw [dif_neg (zero_not_mem_extractedRightEdges κ),
+  rw [dite_eq_right (zero_not_mem_extractedRightEdges κ),
     hparent, hchild]
   simp
 
@@ -236,21 +240,21 @@ theorem expandedGreenDifferenceFactor_last
                 (Fin.last m) hlast)) =
           r324OutgoingShortcutAnchor κ v := by
       unfold r324OutgoingShortcutAnchor
-      rw [dif_pos hlast]
+      rw [dite_eq_left hlast]
       exact assemble_eq_zeroEndpoints_of_internal
         x y v _ hp.1 hp.2
     unfold originalGreenEdge
       extractedShortcutGreenEdge
       r324OutgoingEndpointKernel
       r324OutgoingIsShortcut
-    rw [dif_pos hlast, if_pos (by
+    rw [dite_eq_left hlast, ite_eq_left (by
       simpa only [decide_eq_true_eq] using hlast),
       hparent, hchild, hshortcut]
   · unfold originalGreenEdge
       extractedShortcutGreenEdge
       r324OutgoingEndpointKernel
       r324OutgoingIsShortcut
-    rw [dif_neg hlast, if_neg (by
+    rw [dite_eq_right hlast, ite_eq_right (by
       simpa only [decide_eq_true_eq] using hlast),
       hparent, hchild]
 

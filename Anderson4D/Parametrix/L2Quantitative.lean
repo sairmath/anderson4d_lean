@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.L2CoefficientOperator
-import Anderson4D.Parametrix.L2ParametrixInverse
+module
+
+public import Anderson4D.Parametrix.L2CoefficientOperator
+public import Anderson4D.Parametrix.L2ParametrixInverse
+
+@[expose] public section
 
 /-!
 # Quantitative closure of the `L²` parametrix step
@@ -718,7 +722,7 @@ theorem measureReal_compl_quantitativeL2ParametrixGoodEvent_le
           add_nonneg (norm_nonneg _) (norm_nonneg _))
         hintR (ε ^ 28)
     rw [le_div_iff₀ hrR]
-    simpa only [badR, Set.mem_setOf_eq, mul_comm] using
+    simpa only [badR, Set.mem_ofPred_eq, mul_comm] using
       hmark.trans hfirstR
   have hinvalid : μ.real invalid = 0 := by
     have hnull : μ invalid = 0 := by
@@ -1052,7 +1056,7 @@ theorem norm_inverseGreen_sub_canonicalParametrix_on_goodEvent
       canonicalPhysicalTruncatedParametrixL2Operator
         M ρ lam ε A ω‖ ≤
       ε ^ 12 := by
-  letI : Nontrivial TorusL2 :=
+  let : Nontrivial TorusL2 :=
     nontrivial_of_ne (torusFourierBasis (0 : Z4)) 0
       (torusFourierBasis.orthonormal.ne_zero 0)
   have hωcopy := hω

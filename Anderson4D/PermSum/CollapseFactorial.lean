@@ -1,4 +1,8 @@
-import Anderson4D.Combinatorics.FactorialBounds
+module
+
+public import Anderson4D.Combinatorics.FactorialBounds
+
+@[expose] public section
 
 /-!
 # Factorial bookkeeping for the collapse induction
@@ -72,7 +76,7 @@ theorem collapse_factorial_sq_bound
           (n - 1) ^ 3 ≤ n ^ 3 := Nat.pow_le_pow_left (by omega) 3
           _ ≤ n ^ 4 := Nat.pow_le_pow_right (by omega) (by omega)
   · have hs2 : 2 ≤ s := by omega
-    simp only [if_neg hs1]
+    simp only [ite_eq_right hs1]
     have hk : 1 ≤ n - s := by omega
     have hbase :=
       factorial_mul_factorial_le_pow_mul_factorial_add_sub

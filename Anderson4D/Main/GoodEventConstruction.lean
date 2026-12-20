@@ -1,7 +1,11 @@
-import Anderson4D.Main.ConditionalAssembly
-import Anderson4D.Main.FredholmErrorAsymptotics
-import Anderson4D.Parametrix.L2GoodEventClosure
-import Anderson4D.Continuum.LogAsymptotics
+module
+
+public import Anderson4D.Main.ConditionalAssembly
+public import Anderson4D.Main.FredholmErrorAsymptotics
+public import Anderson4D.Parametrix.L2GoodEventClosure
+public import Anderson4D.Continuum.LogAsymptotics
+
+@[expose] public section
 
 /-!
 # Constructing the measurable resolvent good event
@@ -251,14 +255,14 @@ theorem norm_fullParametrixReal_sub_fullResolventReal_le_on_good
             ∑ n ∈ Finset.range (truncOrder ε),
               pmCoeff M ρ lam ε (n + 1)
                 (modes j).1 (modes j).2 ω := by
-    simpa only [coefficientFailure, Set.mem_setOf_eq,
+    simpa only [coefficientFailure, Set.mem_ofPred_eq,
       not_not] using
       good_avoids_coefficientFailure
         M ρ lam ε s modes c hω
   have hfred :
       measurableFredholmFiniteModeReal M ρ lam ε s modes c ω =
         fredholmFiniteModeReal M ρ lam ε s modes c ω := by
-    simpa only [fredholmFailure, Set.mem_setOf_eq,
+    simpa only [fredholmFailure, Set.mem_ofPred_eq,
       not_not] using
       good_avoids_fredholmFailure
         M ρ lam ε s modes c hω

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCompositionBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedMarkedPhysicalBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCompositionBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedMarkedPhysicalBridge
+
+@[expose] public section
 
 /-!
 # The actual lattice-mode producer boundary for the refined quad composition

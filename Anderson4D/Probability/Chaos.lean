@@ -1,4 +1,8 @@
-import Anderson4D.ForMathlib.WickRecursion
+module
+
+public import Anderson4D.ForMathlib.WickRecursion
+
+@[expose] public section
 
 /-!
 # Recursive Gaussian Wick polynomials

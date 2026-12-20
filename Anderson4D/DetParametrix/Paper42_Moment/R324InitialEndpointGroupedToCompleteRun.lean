@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedGroupedMajorant
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCompleteNestedRun
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedGroupedMajorant
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCompleteNestedRun
+
+@[expose] public section
 
 /-!
 # Initial endpoint-grouped majorant to the complete nested run

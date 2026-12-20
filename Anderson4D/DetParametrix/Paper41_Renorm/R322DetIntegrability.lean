@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322FiberTail
-import Anderson4D.DetParametrix.Paper42_Moment.R324TreeIntegrability
-import Anderson4D.DetParametrix.Core.ReductionBase
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322FiberTail
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TreeIntegrability
+public import Anderson4D.DetParametrix.Core.ReductionBase
+
+@[expose] public section
 
 /-!
 # All-order integrability of the R-322 `J` kernels
@@ -255,7 +259,7 @@ private theorem expandedJGreenTreeParentVertex_original
   apply Fin.ext
   unfold increasingTreeParentVertex
     expandedJGreenTreeParent
-  rw [if_pos he]
+  rw [ite_eq_left he]
   rfl
 
 private theorem expandedJGreenTreeParentVertex_shortcut
@@ -270,7 +274,7 @@ private theorem expandedJGreenTreeParentVertex_shortcut
   apply Fin.ext
   unfold increasingTreeParentVertex
     expandedJGreenTreeParent
-  rw [if_neg he, dif_pos hextract]
+  rw [ite_eq_right he, dite_eq_left hextract]
 
 /-- A branch that only chooses existing shortcuts is exactly an increasing
 Green tree. -/
@@ -294,16 +298,16 @@ theorem expandedJGreenBranch_eq_tree
           else jExtractedShortcutGreenEdge σ x e := by
     intro e
     by_cases he : e ∈ original
-    · rw [if_pos he,
+    · rw [ite_eq_left he,
         expandedJGreenTreeParentVertex_original
           σ original e he]
       rfl
     · have hextract := hshortcut e he
-      rw [if_neg he,
+      rw [ite_eq_right he,
         expandedJGreenTreeParentVertex_shortcut
           σ original e he hextract]
       simp only [jExtractedShortcutGreenEdge,
-        dif_pos hextract]
+        dite_eq_left hextract]
   unfold expandedJGreenBranch increasingTreeGreenProduct
   rw [show
       (∏ e : Fin n,
@@ -352,7 +356,7 @@ theorem integrable_expandedJGreenBranch
       intro x
       apply Finset.prod_eq_zero heCompl
       unfold jExtractedShortcutGreenEdge
-      rw [dif_neg hnotExtracted]
+      rw [dite_eq_right hnotExtracted]
     have hfun :
         expandedJGreenBranch σ original =
           fun _ : Fin n.succ → T4 => 0 := by
@@ -505,7 +509,7 @@ theorem jExtractedShortcutGreenEdge_at_pair
     exact jExtractedPairOfRightEdge_eq
       σ p hp hvalid
   unfold jExtractedShortcutGreenEdge
-  rw [dif_pos he]
+  rw [dite_eq_left he]
   have hleft :
       Fin.castLE (by omega)
           (jExtractedShortcutParent σ e he) =
@@ -550,7 +554,7 @@ theorem jReplacementList_green_entry_eq_difference
       σ p hp hvalid x]
   rw [hvalue']
   unfold jOriginalGreenEdge diffFactorJ
-  rw [dif_pos hvalid]
+  rw [dite_eq_left hvalid]
   rw [Complex.ofReal_sub]
   congr 2
 
@@ -673,8 +677,8 @@ theorem renormalizedJGreenSkeleton_eq_differenceProduct
           exact fun hv =>
             hextract
               ((mem_jExtractedRightEdges σ e).2 hv)
-        simp only [hextract, hv, if_false,
-          dif_pos hedge, jOriginalGreenEdge]
+        simp only [hextract, hv, ite_false,
+          dite_eq_left hedge, jOriginalGreenEdge]
         congr 2
     change
       Complex.ofRealHom
@@ -703,7 +707,7 @@ theorem renormalizedJGreenSkeleton_eq_differenceProduct
       (Finset.mem_sdiff.mp he).2
     unfold F
     unfold jExtractedShortcutGreenEdge
-    rw [dif_neg heE, sub_zero]
+    rw [dite_eq_right heE, sub_zero]
   have hextracted :
       (∏ e ∈ E, F e) =
         (((extract σ).map fun p =>
@@ -766,7 +770,7 @@ theorem measurable_jExtractedShortcutGreenEdge
       (fun x : Fin n.succ → T4 =>
         jExtractedShortcutGreenEdge σ x e) := by
   by_cases he : e ∈ jExtractedRightEdges σ
-  · simp only [jExtractedShortcutGreenEdge, dif_pos he]
+  · simp only [jExtractedShortcutGreenEdge, dite_eq_left he]
     exact
       (measurable_greenFn.comp
         ((measurable_pi_apply
@@ -794,7 +798,7 @@ theorem norm_expandedJGreenDifferenceProduct_le
   unfold expandedJGreenDifferenceProduct
     expandedJGreenMajorant
   rw [norm_prod, norm_prod]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro e _he
     exact norm_nonneg _
   intro e _he
@@ -811,7 +815,7 @@ theorem norm_expandedJGreenDifferenceProduct_le
         jExtractedShortcutGreenEdge σ x e =
           (b : ℂ) := by
       unfold jExtractedShortcutGreenEdge
-      rw [dif_pos he]
+      rw [dite_eq_left he]
     rw [haeq, hbeq]
     have ha : 0 ≤ a := greenFn_nonneg _
     have hb : 0 ≤ b := greenFn_nonneg _
@@ -919,7 +923,7 @@ theorem exists_norm_detJCovarianceFactor_le
         ∏ _i ∈ (Finset.univ : Finset (Fin n)).filter
           (fun i => i < σ i),
           (1 + A) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _hi
         exact ρ.etaEpsT4_nonneg ε
           (x i - x (σ i))
@@ -1231,8 +1235,6 @@ theorem integrable_detJintegrand_flat_r322
           detJintegrand ρ ε (q + 1) σ x)
         μ := by
     convert hsourceComplex.re using 1
-    funext x
-    exact Complex.ofReal_re _
   have htarget :
       Integrable
         (fun p :
@@ -1355,7 +1357,7 @@ theorem exists_integrable_detJintegrand_endpoint_section
         0 < (2 * Real.pi) ^ (dim : ℕ) := by
       positivity
     linarith
-  letI : NeZero paperMeasure := ⟨hpaper⟩
+  let : NeZero paperMeasure := ⟨hpaper⟩
   exact Filter.Eventually.exists hae
 
 /-- Integrability of one raw endpoint section descends through the

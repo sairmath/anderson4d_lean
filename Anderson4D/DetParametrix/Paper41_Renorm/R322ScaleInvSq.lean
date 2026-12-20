@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322Profile
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322Profile
+
+@[expose] public section
 
 /-!
 # A scale-local inverse-square approximate identity

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullStep1NormalizedClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullStep1NormalizedClosure
+
+@[expose] public section
 
 /-!
 # The inserted Step-1 budget for later incoming exceptional heads
@@ -126,7 +130,7 @@ theorem paperDecay_mul_norm_incomingExceptionalPrimitiveDefect_le_scaled_inserte
       (residualBlockOrder ctx.step.2) ctx.one_le_blockOrder
       ctx.internalEdges
       (fun j => certificate.measurable (ctx.internalSlot j))
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   have hJint : Integrable J paperMeasure := by
     refine (hM.const_mul Jscale).mono hJmeas.aestronglyMeasurable ?_

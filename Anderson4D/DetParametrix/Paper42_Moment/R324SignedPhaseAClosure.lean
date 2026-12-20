@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedFiberStabilization
-import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockKernelClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedFiberStabilization
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockKernelClosure
+
+@[expose] public section
 
 /-!
 # Signed within-half collapse for R-324

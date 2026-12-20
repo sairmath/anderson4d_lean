@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TreeIntegrability
-import Anderson4D.Continuum.CovariancePoissonDeterministic
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TreeIntegrability
+public import Anderson4D.Continuum.CovariancePoissonDeterministic
+
+@[expose] public section
 
 /-!
 # Joint integrability of the R-324 deterministic contractions
@@ -176,14 +180,14 @@ theorem expandedGreenBranch_eq_tree
           else extractedShortcutGreenEdge κ x i := by
     intro i
     by_cases hi : i ∈ original
-    · rw [if_pos hi,
+    · rw [ite_eq_left hi,
         expandedGreenTreeParentVertex_original κ original i hi]
       rfl
     · have hextract := hshortcut i hi
-      rw [if_neg hi,
+      rw [ite_eq_right hi,
         expandedGreenTreeParentVertex_shortcut
           κ original i hi hextract]
-      simp only [extractedShortcutGreenEdge, dif_pos hextract]
+      simp only [extractedShortcutGreenEdge, dite_eq_left hextract]
   unfold expandedGreenBranch increasingTreeGreenProduct
   rw [show
       (∏ i : Fin (m + 1),
@@ -373,7 +377,7 @@ theorem extractedShortcutGreenEdge_extractedRightEdge
   let hedge :=
     extractedRightEdge_mem_extractedRightEdges κ p hp
   unfold extractedShortcutGreenEdge
-  rw [dif_pos hedge]
+  rw [dite_eq_left hedge]
   congr 2
   congr 1
   apply congrArg x
@@ -473,7 +477,7 @@ theorem measurable_extractedShortcutGreenEdge
       (fun x : Fin (m + 2) → T4 =>
         extractedShortcutGreenEdge κ x i) := by
   by_cases hi : i ∈ extractedRightEdges κ
-  · simp only [extractedShortcutGreenEdge, dif_pos hi]
+  · simp only [extractedShortcutGreenEdge, dite_eq_left hi]
     exact
       (measurable_greenFn.comp
         ((measurable_pi_apply
@@ -500,7 +504,7 @@ theorem norm_expandedGreenDifferenceProduct_le
       ‖expandedGreenMajorant κ x‖ := by
   unfold expandedGreenDifferenceProduct expandedGreenMajorant
   rw [norm_prod, norm_prod]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro i _hi
     exact norm_nonneg _
   intro i _hi
@@ -516,7 +520,7 @@ theorem norm_expandedGreenDifferenceProduct_le
     have hbeq :
         extractedShortcutGreenEdge κ x i = (b : ℂ) := by
       unfold extractedShortcutGreenEdge
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
     rw [haeq, hbeq]
     have ha : 0 ≤ a := greenFn_nonneg _
     have hb : 0 ≤ b := greenFn_nonneg _
@@ -601,7 +605,7 @@ theorem exists_norm_detCovarianceFactor_le
           (x (varIdx i) - x (varIdx (κ i)))) ≤
         ∏ _i ∈ κ.pairSupport.filter (fun i => i < κ i),
           (1 + A) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _hi
         exact ρ.etaEpsT4_nonneg ε
           (x (varIdx i) - x (varIdx (κ i)))
@@ -1200,7 +1204,7 @@ theorem exists_norm_momentCrossCovarianceProduct_le
           (v (leftMomentIndex i.val) -
             v (rightMomentIndex (π i).val))) ≤
         ∏ _i : ↥κp.singles, (1 + A) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _hi
         exact ρ.etaEpsT4_nonneg ε
           (v (leftMomentIndex i.val) -

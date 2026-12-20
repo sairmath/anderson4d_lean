@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftAnalyticPredecessorLast
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftAnalyticPredecessorLast
+
+@[expose] public section
 
 /-! # Post-prefix state at the R-324 first-left block
 

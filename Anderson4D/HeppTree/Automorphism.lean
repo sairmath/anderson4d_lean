@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.Admissible
-import Anderson4D.HeppTree.RestrictedData
+module
+
+public import Anderson4D.HeppTree.Admissible
+public import Anderson4D.HeppTree.RestrictedData
+
+@[expose] public section
 
 /-!
 # Automorphisms on Hepp-tree data

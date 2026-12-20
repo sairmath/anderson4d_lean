@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapsePrimitivity
-import Anderson4D.PermSum.CollapseRename
-import Anderson4D.PermSum.MergeWeights
+module
+
+public import Anderson4D.PermSum.CollapsePrimitivity
+public import Anderson4D.PermSum.CollapseRename
+public import Anderson4D.PermSum.MergeWeights
+
+@[expose] public section
 
 /-!
 # Tree-facing exact reindexing for the Proposition 5.9 collapse
@@ -140,7 +144,7 @@ theorem paperSum_primitiveSeparated_eq_sum_collapseData
   intro d _
   by_cases hspec :
       CollapseMultiplicitySpec (splitLeafMultiplicity mu r) d.1
-  · simp only [hspec, if_true]
+  · simp only [hspec, ite_true]
     rw [primitiveSeparatedAlphabetChainWeight_collapse_symm]
   · simp [hspec]
 

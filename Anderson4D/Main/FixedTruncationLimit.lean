@@ -1,13 +1,17 @@
-import Anderson4D.Continuum.LogAsymptotics
-import Anderson4D.Continuum.PrimitiveR51Assembly
-import Anderson4D.Main.FixedTruncationMoments
+module
+
+public import Anderson4D.Continuum.LogAsymptotics
+public import Anderson4D.Continuum.PrimitiveR51Assembly
+public import Anderson4D.Main.FixedTruncationMoments
+
+@[expose] public section
 
 /-!
 # Fixed-truncation limits from Proposition 3.6
 
-This file carries out the analytic normalization used in paper
-(3.36)--(3.37).  The factor `λ_ε^r` in Proposition 3.6 is cancelled only
-on the positive side of zero, where `λ_ε > 0`.
+The corrected input gives a normalized Wick remainder tending to zero
+and one covariance limit for each fixed pair of modes. Finite products
+and sums give (3.36)–(3.37) without any rate uniform in the modes.
 -/
 
 set_option warningAsError true
@@ -70,44 +74,39 @@ structure Prop36FullData
       (∀ ε : ℝ, Integrable
         (fun ω => ∏ j, pmCoeff M ρ lam ε (modes j).2
           (modes j).1.1 (modes j).1.2 ω)) ∧
-      ∃ C' : ℝ, 0 < C' ∧
-        ∀ᶠ ε in nhdsWithin 0 (Ioi (0 : ℝ)),
-          (‖(∫ ω, ∏ j, pmCoeff M ρ lam ε (modes j).2
-                (modes j).1.1 (modes j).1.2 ω) -
-              ∑ κ ∈ Finset.univ.filter
-                  (fun κ : PartialPairing (Fin r) => κ.IsFull),
-                ∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-                  (∫ ω, pmCoeff M ρ lam ε (modes i).2
-                      (modes i).1.1 (modes i).1.2 ω *
-                    pmCoeff M ρ lam ε (modes (κ i)).2
-                      (modes (κ i)).1.1 (modes (κ i)).1.2 ω)‖
-            ≤ C' * lamEps lam ε ^ r / |Real.log ε|) ∧
-          ∀ m₁ m₂ : ℕ, 1 ≤ m₁ → m₁ ≤ B →
-            1 ≤ m₂ → m₂ ≤ B → ∀ α₁ β₁ α₂ β₂ : Z4,
-            ‖(∫ ω, pmCoeff M ρ lam ε m₁ α₁ β₁ ω *
-                pmCoeff M ρ lam ε m₂ α₂ β₂ ω) -
-              (lamEps lam ε ^ 2 * coeff m₁ m₂ : ℝ) •
-                fourPointHCoeff α₁ β₁ α₂ β₂‖
-              ≤ C' * lamEps lam ε ^ 2 / |Real.log ε|
+      Tendsto
+        (fun ε => (lamEps lam ε : ℂ)⁻¹ ^ r *
+          ((∫ ω, ∏ j, pmCoeff M ρ lam ε (modes j).2
+              (modes j).1.1 (modes j).1.2 ω) -
+            prop36WickSum M ρ lam ε modes))
+        (𝓝[>] 0) (𝓝 0)
+  covariance :
+    ∀ m₁ m₂ : ℕ, 1 ≤ m₁ → m₁ ≤ B →
+      1 ≤ m₂ → m₂ ≤ B → ∀ α₁ β₁ α₂ β₂ : Z4,
+      Tendsto
+        (fun ε => (lamEps lam ε : ℂ)⁻¹ ^ 2 *
+          ∫ ω, pmCoeff M ρ lam ε m₁ α₁ β₁ ω * pmCoeff M ρ lam ε m₂ α₂ β₂ ω)
+        (𝓝[>] 0) (𝓝 ((coeff m₁ m₂ : ℂ) * fourPointHCoeff α₁ β₁ α₂ β₂))
 
 namespace Prop36
 
-/-- Canonical full Proposition 3.6 data at `(B,r)`.  Both the
-coefficient table and the uniform geometric constant are selected by
-the shared external-input choice functions. -/
+/-- Restrict the global coefficient table and corrected limits to `(B,r)`. -/
 def fullData
     {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ}
     (hP36 : Prop36 M ρ lam) (B r : ℕ) :
     Prop36FullData M ρ lam B r where
     coeff := hP36.coefficientTable B r
-    constant := hP36.boundConstant
-    constant_pos := hP36.boundConstant_pos
-    coeff_bound := (hP36.coefficientTable_spec B r).1
-    sum_identity := by
-      intro m hm
-      simpa only [positiveAntidiagonalSum, prop36MomentBase] using
-        (hP36.coefficientTable_spec B r).2.1 m hm
-    family_clause := (hP36.coefficientTable_spec B r).2.2
+    constant := 1
+    constant_pos := zero_lt_one
+    coeff_bound := hP36.corrected.coeff_bound_one
+    sum_identity := hP36.corrected.sum_identity
+    family_clause := by
+      intro modes h
+      have hpos := fun j => (h j).1
+      exact ⟨fun ε j => hP36.corrected.measurable ε _ (hpos j) _ _,
+        fun ε => hP36.corrected.integrable ε modes hpos,
+        hP36.corrected.wick modes hpos⟩
+    covariance := fun m n hm _ hn _ => hP36.corrected.covariance m n hm hn
 
 /-- Proposition 3.6 supplies full data at every `(B,r)`. -/
 theorem nonempty_fullData
@@ -255,51 +254,27 @@ theorem two_mul_card_fullPairingRepresentatives
 /-- Every normalized pair covariance in a fixed Proposition 3.6 family
 converges to the covariance prescribed by its coefficient table. -/
 theorem tendsto_normalized_prop36PairMoment
-    (M : NoiseModel) (ρ : SmoothCutoff)
-    {lam C : ℝ} (hlam : 0 < lam)
-    {B r : ℕ} (𝔛 : ℕ → ℕ → ℝ)
+    {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ} {B r : ℕ}
+    (data : Prop36FullData M ρ lam B r)
     (family : Fin r → (Z4 × Z4) × ℕ)
     (hvalid : ∀ i, 1 ≤ (family i).2 ∧ (family i).2 ≤ B)
-    (hcov :
-      ∀ᶠ ε in nhdsWithin 0 (Ioi 0),
-        ∀ m₁ m₂ : ℕ, 1 ≤ m₁ → m₁ ≤ B →
-          1 ≤ m₂ → m₂ ≤ B → ∀ α₁ β₁ α₂ β₂ : Z4,
-          ‖(∫ ω, pmCoeff M ρ lam ε m₁ α₁ β₁ ω *
-                pmCoeff M ρ lam ε m₂ α₂ β₂ ω) -
-              (lamEps lam ε ^ 2 * 𝔛 m₁ m₂ : ℝ) •
-                fourPointHCoeff α₁ β₁ α₂ β₂‖
-            ≤ C * lamEps lam ε ^ 2 / |Real.log ε|)
     (i j : Fin r) :
     Tendsto
       (fun ε => (lamEps lam ε : ℂ)⁻¹ ^ 2 *
         prop36PairMoment M ρ lam ε family i j)
       (nhdsWithin 0 (Ioi 0))
-      (𝓝 (prop36PairLimit 𝔛 family i j)) := by
-  apply tendsto_normalized_pmCoeff_pair M ρ hlam
-  filter_upwards [hcov] with ε hε
-  exact hε (family i).2 (family j).2
-    (hvalid i).1 (hvalid i).2
-    (hvalid j).1 (hvalid j).2
-    (family i).1.1 (family i).1.2
-    (family j).1.1 (family j).1.2
+      (𝓝 (prop36PairLimit data.coeff family i j)) :=
+  data.covariance (family i).2 (family j).2
+    (hvalid i).1 (hvalid i).2 (hvalid j).1 (hvalid j).2
+    (family i).1.1 (family i).1.2 (family j).1.1 (family j).1.2
 
 /-- Termwise full-pairing limit after the exact `λ_ε^r`
 normalization ledger. -/
 theorem tendsto_normalized_fullPairingProduct
-    (M : NoiseModel) (ρ : SmoothCutoff)
-    {lam C : ℝ} (hlam : 0 < lam)
-    {B r : ℕ} (𝔛 : ℕ → ℕ → ℝ)
+    {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ} {B r : ℕ}
+    (data : Prop36FullData M ρ lam B r)
     (family : Fin r → (Z4 × Z4) × ℕ)
     (hvalid : ∀ i, 1 ≤ (family i).2 ∧ (family i).2 ≤ B)
-    (hcov :
-      ∀ᶠ ε in nhdsWithin 0 (Ioi 0),
-        ∀ m₁ m₂ : ℕ, 1 ≤ m₁ → m₁ ≤ B →
-          1 ≤ m₂ → m₂ ≤ B → ∀ α₁ β₁ α₂ β₂ : Z4,
-          ‖(∫ ω, pmCoeff M ρ lam ε m₁ α₁ β₁ ω *
-                pmCoeff M ρ lam ε m₂ α₂ β₂ ω) -
-              (lamEps lam ε ^ 2 * 𝔛 m₁ m₂ : ℝ) •
-                fourPointHCoeff α₁ β₁ α₂ β₂‖
-            ≤ C * lamEps lam ε ^ 2 / |Real.log ε|)
     (κ : PartialPairing (Fin r)) (hκ : κ.IsFull) :
     Tendsto
       (fun ε =>
@@ -308,7 +283,7 @@ theorem tendsto_normalized_fullPairingProduct
             prop36PairMoment M ρ lam ε family i (κ i))
       (nhdsWithin 0 (Ioi 0))
       (𝓝 (∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-        prop36PairLimit 𝔛 family i (κ i))) := by
+        prop36PairLimit data.coeff family i (κ i))) := by
   let edges := κ.pairSupport.filter (fun i => i < κ i)
   have hprod :
       Tendsto
@@ -318,11 +293,11 @@ theorem tendsto_normalized_fullPairingProduct
               prop36PairMoment M ρ lam ε family i (κ i)))
         (nhdsWithin 0 (Ioi 0))
         (𝓝 (∏ i ∈ edges,
-          prop36PairLimit 𝔛 family i (κ i))) := by
+          prop36PairLimit data.coeff family i (κ i))) := by
     apply tendsto_finsetProd
     intro i hi
     exact tendsto_normalized_prop36PairMoment
-      M ρ hlam 𝔛 family hvalid hcov i (κ i)
+      data family hvalid i (κ i)
   refine hprod.congr' (Eventually.of_forall fun ε => ?_)
   have hcard :
       2 * (κ.pairSupport.filter (fun i => i < κ i)).card = r :=
@@ -335,20 +310,10 @@ theorem tendsto_normalized_fullPairingProduct
 
 /-- Finite sum of all normalized full-pairing products. -/
 theorem tendsto_normalized_fullPairingSum
-    (M : NoiseModel) (ρ : SmoothCutoff)
-    {lam C : ℝ} (hlam : 0 < lam)
-    {B r : ℕ} (𝔛 : ℕ → ℕ → ℝ)
+    {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ} {B r : ℕ}
+    (data : Prop36FullData M ρ lam B r)
     (family : Fin r → (Z4 × Z4) × ℕ)
-    (hvalid : ∀ i, 1 ≤ (family i).2 ∧ (family i).2 ≤ B)
-    (hcov :
-      ∀ᶠ ε in nhdsWithin 0 (Ioi 0),
-        ∀ m₁ m₂ : ℕ, 1 ≤ m₁ → m₁ ≤ B →
-          1 ≤ m₂ → m₂ ≤ B → ∀ α₁ β₁ α₂ β₂ : Z4,
-          ‖(∫ ω, pmCoeff M ρ lam ε m₁ α₁ β₁ ω *
-                pmCoeff M ρ lam ε m₂ α₂ β₂ ω) -
-              (lamEps lam ε ^ 2 * 𝔛 m₁ m₂ : ℝ) •
-                fourPointHCoeff α₁ β₁ α₂ β₂‖
-            ≤ C * lamEps lam ε ^ 2 / |Real.log ε|) :
+    (hvalid : ∀ i, 1 ≤ (family i).2 ∧ (family i).2 ≤ B) :
     Tendsto
       (fun ε =>
         (lamEps lam ε : ℂ)⁻¹ ^ r *
@@ -360,7 +325,7 @@ theorem tendsto_normalized_fullPairingSum
       (𝓝 (∑ κ ∈ Finset.univ.filter
           (fun κ : PartialPairing (Fin r) => κ.IsFull),
         ∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-          prop36PairLimit 𝔛 family i (κ i))) := by
+          prop36PairLimit data.coeff family i (κ i))) := by
   let fulls :=
     Finset.univ.filter
       (fun κ : PartialPairing (Fin r) => κ.IsFull)
@@ -374,11 +339,11 @@ theorem tendsto_normalized_fullPairingSum
         (nhdsWithin 0 (Ioi 0))
         (𝓝 (∑ κ ∈ fulls,
           ∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-            prop36PairLimit 𝔛 family i (κ i))) := by
+            prop36PairLimit data.coeff family i (κ i))) := by
     apply tendsto_finsetSum
     intro κ hκ
     exact tendsto_normalized_fullPairingProduct
-      M ρ hlam 𝔛 family hvalid hcov κ
+      data family hvalid κ
         (Finset.mem_filter.mp hκ).2
   refine hsum.congr' (Eventually.of_forall fun ε => ?_)
   dsimp only [fulls]
@@ -388,29 +353,10 @@ theorem tendsto_normalized_fullPairingSum
 (3.27): a normalized joint product converges to the full-pairing sum of
 the prescribed limiting covariances. -/
 theorem tendsto_normalized_prop36Product
-    (M : NoiseModel) (ρ : SmoothCutoff)
-    {lam C : ℝ} (hlam : 0 < lam)
-    {B r : ℕ} (𝔛 : ℕ → ℕ → ℝ)
+    {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ} {B r : ℕ}
+    (data : Prop36FullData M ρ lam B r)
     (family : Fin r → (Z4 × Z4) × ℕ)
-    (hvalid : ∀ i, 1 ≤ (family i).2 ∧ (family i).2 ≤ B)
-    (hfactor :
-      ∀ᶠ ε in nhdsWithin 0 (Ioi 0),
-        ‖(∫ ω, ∏ j, pmCoeff M ρ lam ε
-              (family j).2 (family j).1.1 (family j).1.2 ω) -
-            ∑ κ ∈ Finset.univ.filter
-                (fun κ : PartialPairing (Fin r) => κ.IsFull),
-              ∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-                prop36PairMoment M ρ lam ε family i (κ i)‖
-          ≤ C * lamEps lam ε ^ r / |Real.log ε|)
-    (hcov :
-      ∀ᶠ ε in nhdsWithin 0 (Ioi 0),
-        ∀ m₁ m₂ : ℕ, 1 ≤ m₁ → m₁ ≤ B →
-          1 ≤ m₂ → m₂ ≤ B → ∀ α₁ β₁ α₂ β₂ : Z4,
-          ‖(∫ ω, pmCoeff M ρ lam ε m₁ α₁ β₁ ω *
-                pmCoeff M ρ lam ε m₂ α₂ β₂ ω) -
-              (lamEps lam ε ^ 2 * 𝔛 m₁ m₂ : ℝ) •
-                fourPointHCoeff α₁ β₁ α₂ β₂‖
-            ≤ C * lamEps lam ε ^ 2 / |Real.log ε|) :
+    (hvalid : ∀ i, 1 ≤ (family i).2 ∧ (family i).2 ≤ B) :
     Tendsto
       (fun ε =>
         (lamEps lam ε : ℂ)⁻¹ ^ r *
@@ -420,37 +366,20 @@ theorem tendsto_normalized_prop36Product
       (𝓝 (∑ κ ∈ Finset.univ.filter
           (fun κ : PartialPairing (Fin r) => κ.IsFull),
         ∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-          prop36PairLimit 𝔛 family i (κ i))) := by
-  let joint : ℝ → ℂ := fun ε =>
-    ∫ ω, ∏ j, pmCoeff M ρ lam ε
-      (family j).2 (family j).1.1 (family j).1.2 ω
-  let pairingSum : ℝ → ℂ := fun ε =>
-    ∑ κ ∈ Finset.univ.filter
-        (fun κ : PartialPairing (Fin r) => κ.IsFull),
-      ∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-        prop36PairMoment M ρ lam ε family i (κ i)
-  have herr :
-      Tendsto
-        (fun ε => (lamEps lam ε : ℂ)⁻¹ ^ r *
-          (joint ε - pairingSum ε))
-        (nhdsWithin 0 (Ioi 0)) (𝓝 0) := by
-    apply tendsto_inv_lamEps_pow_mul_sub_of_norm_sub_le hlam
-    simpa only [joint, pairingSum] using hfactor
-  have hpairs :=
-    tendsto_normalized_fullPairingSum
-      M ρ hlam 𝔛 family hvalid hcov
-  have hadd := herr.add hpairs
-  convert hadd using 1
-  · funext ε
-    dsimp only [joint, pairingSum]
-    ring
-  · simp
+          prop36PairLimit data.coeff family i (κ i))) := by
+  have herr := (data.family_clause family hvalid).2.2
+  have hpairs := tendsto_normalized_fullPairingSum data family hvalid
+  have h := herr.add hpairs
+  rw [zero_add] at h
+  refine h.congr' (Eventually.of_forall fun ε => ?_)
+  dsimp only [prop36WickSum, prop36PairMoment]
+  rw [mul_sub, sub_add_cancel]
 
 /-- Direct assignment-level API from one coherent Proposition 3.6 data
 table. -/
 theorem Prop36FullData.tendsto_assignmentProduct
     {M : NoiseModel} {ρ : SmoothCutoff}
-    {lam : ℝ} (hlam : 0 < lam)
+    {lam : ℝ} (_hlam : 0 < lam)
     {B' r : ℕ} (data : Prop36FullData M ρ lam B' r)
     {B s : ℕ} (hBB' : B ≤ B')
     (modes : Fin s → Z4 × Z4)
@@ -474,33 +403,7 @@ theorem Prop36FullData.tendsto_assignmentProduct
   have hvalid :
       ∀ i, 1 ≤ (family i).2 ∧ (family i).2 ≤ B' :=
     fixedTruncationAssignmentModes_valid hBB' modes assignment
-  obtain ⟨_hmeasurable, _hintegrable, C', _hC', hevent⟩ :=
-    data.family_clause family hvalid
-  have hfactor :
-      ∀ᶠ ε in nhdsWithin 0 (Ioi 0),
-        ‖(∫ ω, ∏ j, pmCoeff M ρ lam ε
-              (family j).2 (family j).1.1 (family j).1.2 ω) -
-            ∑ κ ∈ Finset.univ.filter
-                (fun κ : PartialPairing (Fin r) => κ.IsFull),
-              ∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-                prop36PairMoment M ρ lam ε family i (κ i)‖
-          ≤ C' * lamEps lam ε ^ r / |Real.log ε| :=
-    hevent.mono fun ε hε => by
-      simpa only [prop36PairMoment] using hε.1
-  have hcov :
-      ∀ᶠ ε in nhdsWithin 0 (Ioi 0),
-        ∀ m₁ m₂ : ℕ, 1 ≤ m₁ → m₁ ≤ B' →
-          1 ≤ m₂ → m₂ ≤ B' → ∀ α₁ β₁ α₂ β₂ : Z4,
-          ‖(∫ ω, pmCoeff M ρ lam ε m₁ α₁ β₁ ω *
-                pmCoeff M ρ lam ε m₂ α₂ β₂ ω) -
-              (lamEps lam ε ^ 2 * data.coeff m₁ m₂ : ℝ) •
-                fourPointHCoeff α₁ β₁ α₂ β₂‖
-            ≤ C' * lamEps lam ε ^ 2 / |Real.log ε| :=
-    hevent.mono fun ε hε => hε.2
-  simpa only [family, fixedTruncationAssignmentModes,
-    FixedTruncationAtom.prop36Mode] using
-    tendsto_normalized_prop36Product
-      M ρ hlam data.coeff family hvalid hfactor hcov
+  exact tendsto_normalized_prop36Product data family hvalid
 
 /-- Complex presentation of the limiting `r`-th moment of a real
 fixed-truncation functional. -/

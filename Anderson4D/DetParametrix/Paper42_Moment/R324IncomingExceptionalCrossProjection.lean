@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepProjection
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepProjection
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+
+@[expose] public section
 
 /-!
 # Cross-factor projection at an exceptional incoming stop

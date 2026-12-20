@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.PairingRecursion
-import Anderson4D.Probability.Chaos
+module
+
+public import Anderson4D.Combinatorics.PairingRecursion
+public import Anderson4D.Probability.Chaos
+
+@[expose] public section
 
 /-!
 # Explicit partial-pairing expansion of Wick polynomials
@@ -67,11 +71,13 @@ theorem representatives_optionFixed
   ext o
   cases o with
   | none =>
-      simp [representatives, representativesBy, optionHeadLT,
-        PartialPairing.pairSupport]
+      simp only [representatives, representativesBy, PartialPairing.pairSupport,
+        Finset.mem_filter, Finset.mem_image]
+      simp [optionHeadLT]
   | some i =>
-      simp [representatives, representativesBy, optionHeadLT,
-        PartialPairing.pairSupport]
+      simp only [representatives, representativesBy, PartialPairing.pairSupport,
+        Finset.mem_filter, Finset.mem_image]
+      simp [optionHeadLT]
 
 theorem singles_optionFixed
     {α : Type*} [Fintype α] [DecidableEq α]
@@ -92,15 +98,16 @@ theorem representatives_optionPaired
   ext o
   cases o with
   | none =>
-      simp [representatives, representativesBy, optionHeadLT,
-        PartialPairing.pairSupport]
+      simp only [representatives, representativesBy, PartialPairing.pairSupport,
+        Finset.mem_filter, Finset.mem_insert, Finset.mem_image]
+      simp [optionHeadLT]
   | some i =>
+      simp only [representatives, representativesBy, PartialPairing.pairSupport,
+        Finset.mem_filter, Finset.mem_insert, Finset.mem_image]
       by_cases hi : i = j
       · subst i
-        simp [representatives, representativesBy, optionHeadLT,
-          PartialPairing.pairSupport]
-      · simp [representatives, representativesBy, optionHeadLT,
-          PartialPairing.pairSupport, hi, Subtype.ext_iff]
+        simp [optionHeadLT]
+      · simp [optionHeadLT, hi, Subtype.ext_iff]
         intro _
         rfl
 
@@ -187,10 +194,10 @@ theorem get_eraseIdxOrderIso {ι : Type*} (xs : List ι)
       unfold Fin.succAbove
       split_ifs with h
       · have hi : (i : ℕ) < (p : ℕ) := h
-        rw [dif_pos hi]
+        rw [dite_eq_left hi]
         rfl
       · have hi : ¬(i : ℕ) < (p : ℕ) := h
-        rw [dif_neg hi]
+        rw [dite_eq_right hi]
         rfl
 
 theorem finSuccEquiv_symm_lt_iff (n : ℕ)
@@ -378,7 +385,7 @@ theorem explicitPartialPairingWickList_nil
     {ι Ω : Type*} (C : ι → ι → ℝ) (X : ι → Ω → ℝ)
     (ω : Ω) :
     explicitPartialPairingWickList C X [] ω = 1 := by
-  letI : Unique (PartialPairing (Fin 0)) :=
+  let : Unique (PartialPairing (Fin 0)) :=
     { default := PartialPairing.id
       uniq := fun κ => by
         apply PartialPairing.ext

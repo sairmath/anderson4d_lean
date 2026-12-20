@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectDirectExact
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightExceptionalDirectExact
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectExceptionalExact
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightExceptionalExceptionalExact
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectDirectExact
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightExceptionalDirectExact
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectExceptionalExact
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightExceptionalExceptionalExact
+
+@[expose] public section
 
 /-!
 # The completed right endpoint half, in all four literal cases

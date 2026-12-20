@@ -1,6 +1,10 @@
-import Anderson4D.Main.MomentAssembly
-import Anderson4D.ForMathlib.GaussianMomentMethod
-import Anderson4D.Continuum.TorusFourier
+module
+
+public import Anderson4D.Main.MomentAssembly
+public import Anderson4D.ForMathlib.GaussianMomentMethod
+public import Anderson4D.Continuum.TorusFourier
+
+@[expose] public section
 
 /-!
 # Fixed-truncation moment assembly

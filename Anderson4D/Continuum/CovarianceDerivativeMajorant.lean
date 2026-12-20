@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.CovarianceDilationPositivity
+module
+
+public import Anderson4D.Continuum.CovarianceDilationPositivity
+
+@[expose] public section
 
 /-!
 # Euclidean cutoff-covariance derivative majorant

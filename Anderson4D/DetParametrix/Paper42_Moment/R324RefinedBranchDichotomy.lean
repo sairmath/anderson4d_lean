@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointFiber
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedResidualBridge
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointFiber
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTwoHalfPhysicalCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedResidualBridge
+
+@[expose] public section
 
 /-!
 # The refined full/full versus residual branch dichotomy for R-324

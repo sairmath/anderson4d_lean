@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324UncappedCrossObstruction
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324UncappedCrossObstruction
+
+@[expose] public section
 
 /-!
 # Necessity of the order cap in the R-324 re-base

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticSchedule
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticSchedule
+
+@[expose] public section
 
 /-!
 # Geometry of the R-322 analytic schedule

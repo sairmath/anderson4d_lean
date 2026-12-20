@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalBoundaryLegFourier
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalBoundaryLegFourier
+
+@[expose] public section
 
 /-!
 # Direct two-leg Fourier coefficients at a completed R-324 half
@@ -62,15 +66,15 @@ theorem leftBoundaryModeCoefficient_eq_translatedGreenModes_of_direct
           terminal.left.incomingBoundaryFactor x 0 v := by
       unfold R324WithinHalfResidualPrefix.incomingBoundaryFactor
         R324WithinHalfResidualPrefix.residualChainEdgeFactor
-      rw [if_pos terminal.left.zero_mem_activeEdgeSlots,
-        if_pos terminal.left.zero_mem_activeEdgeSlots]
+      rw [ite_eq_left terminal.left.zero_mem_activeEdgeSlots,
+        ite_eq_left terminal.left.zero_mem_activeEdgeSlots]
       have hreserved :
           (0 : Fin (m + 1)) ∉
             terminal.left.remainingOutgoingSlots := by
         unfold R324WithinHalfResidualPrefix.remainingOutgoingSlots
         rw [terminal.left_remaining]
         simp
-      rw [if_neg hreserved, if_neg hreserved]
+      rw [ite_eq_right hreserved, ite_eq_right hreserved]
       unfold R324WithinHalfResidualPrefix.edgeDisplacement
       have hzeroCast :
           (0 : Fin (m + 1)).castSucc =
@@ -155,15 +159,15 @@ theorem rightBoundaryModeCoefficient_eq_translatedGreenModes_of_direct
           terminal.right.incomingBoundaryFactor z 0 v := by
       unfold R324WithinHalfResidualPrefix.incomingBoundaryFactor
         R324WithinHalfResidualPrefix.residualChainEdgeFactor
-      rw [if_pos terminal.right.zero_mem_activeEdgeSlots,
-        if_pos terminal.right.zero_mem_activeEdgeSlots]
+      rw [ite_eq_left terminal.right.zero_mem_activeEdgeSlots,
+        ite_eq_left terminal.right.zero_mem_activeEdgeSlots]
       have hreserved :
           (0 : Fin (m + 1)) ∉
             terminal.right.remainingOutgoingSlots := by
         unfold R324WithinHalfResidualPrefix.remainingOutgoingSlots
         rw [terminal.right_remaining]
         simp
-      rw [if_neg hreserved, if_neg hreserved]
+      rw [ite_eq_right hreserved, ite_eq_right hreserved]
       unfold R324WithinHalfResidualPrefix.edgeDisplacement
       have hzeroCast :
           (0 : Fin (m + 1)).castSucc =

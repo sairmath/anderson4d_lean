@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseOffMarker
-import Anderson4D.PermSum.MergeFactorial
-import Anderson4D.PermSum.MergeInductiveInput
+module
+
+public import Anderson4D.PermSum.CollapseOffMarker
+public import Anderson4D.PermSum.MergeFactorial
+public import Anderson4D.PermSum.MergeInductiveInput
+
+@[expose] public section
 
 /-!
 # Tree-facing factorial comparison after run compression
@@ -30,7 +34,7 @@ theorem mergedMultiplicity_le_leafMultiplicity_of_valid
     (hvalid : w ∈ validWords (leafMultiplicity mu))
     (l : HeppLeaf t) :
     mergedMultiplicity w l ≤ leafMultiplicity mu l := by
-  letI : BEq (HeppLeaf t) := instBEqOfDecidableEq
+  let : BEq (HeppLeaf t) := instBEqOfDecidableEq
   have hcount :
       (Finset.univ.filter fun i => w i = l).card =
         leafMultiplicity mu l :=

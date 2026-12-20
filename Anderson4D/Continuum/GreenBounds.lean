@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.SingularConv
+module
+
+public import Anderson4D.Continuum.SingularConv
+
+@[expose] public section
 
 /-!
 # Heat-kernel and Green's function estimates (blueprint node I-green)
@@ -88,13 +92,13 @@ private lemma summable_exp_neg_mul_int_sq {c : ℝ} (hc : 0 < c) :
       (by rw [← exp_zero]; exact exp_lt_exp.mpr (by linarith))
   refine Summable.of_nat_of_neg_add_one ?_ ?_
   · refine hgeo.of_nonneg_of_le (fun n => (exp_pos _).le) fun n => ?_
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply exp_le_exp.mpr
     have h1 : (n : ℝ) ≤ (n : ℝ) ^ 2 := by exact_mod_cast Nat.le_self_pow two_ne_zero n
     push_cast
     nlinarith [h1, hc]
   · refine hgeo.of_nonneg_of_le (fun n => (exp_pos _).le) fun n => ?_
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply exp_le_exp.mpr
     push_cast
     nlinarith [hc, sq_nonneg ((n : ℝ)), Nat.cast_nonneg (α := ℝ) n]
@@ -272,7 +276,7 @@ private lemma gauss_sum_le {c : ℝ} (hc : 0 < c) :
   have key : ∀ (n : ℕ) (m : ℤ), (n : ℝ) ≤ (m : ℝ) ^ 2 → f m ≤ exp (-c) ^ n := by
     intro n m hnm
     simp only [hf]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply exp_le_exp.mpr
     nlinarith [hc, hnm]
   have hb1 : ∀ n : ℕ, f ((n : ℤ)) ≤ exp (-c) ^ n := by
@@ -360,7 +364,7 @@ private lemma exp_neg_mul_quartic_le {t : ℝ} (ht : 0 ≤ t) :
   have h2 : (1 + t) ^ 4 ≤ (4 * exp (t / 4)) ^ 4 :=
     pow_le_pow_left₀ (by linarith) h1 4
   have h3 : (4 * exp (t / 4)) ^ 4 = 256 * exp t := by
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     have h4 : ((4 : ℕ) : ℝ) * (t / 4) = t := by push_cast; ring
     rw [h4]
     norm_num

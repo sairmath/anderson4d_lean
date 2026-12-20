@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.Discretization
+module
+
+public import Anderson4D.Continuum.Discretization
+
+@[expose] public section
 
 /-!
 # Singular-chain bounds on individual cells

@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleSetup
-import Anderson4D.PermSum.SingleScaleMixed
+module
+
+public import Anderson4D.PermSum.SingleScaleSetup
+public import Anderson4D.PermSum.SingleScaleMixed
+
+@[expose] public section
 
 /-!
 # Orientation identities for single-scale kernels
@@ -40,12 +44,12 @@ theorem strongLambda_le_leftLambda
   | true =>
       simp [strongLambda, lambda]
   | false =>
-      simp only [strongLambda, lambda, Bool.false_eq_true, if_false]
+      simp only [strongLambda, lambda, Bool.false_eq_true, ite_false]
       by_cases hstrong : max a.N b.N ≤ znorm (x - y)
       · have hleft : a.N ≤ znorm (x - y) :=
           (le_max_left a.N b.N).trans hstrong
         simp [hstrong, hleft]
-      · rw [if_neg hstrong]
+      · rw [ite_eq_right hstrong]
         split_ifs <;> positivity
 
 /-- Forgetting the left endpoint scale weakens the strong cutoff. -/
@@ -57,12 +61,12 @@ theorem strongLambda_le_rightLambda
   | true =>
       simp [strongLambda, lambda]
   | false =>
-      simp only [strongLambda, lambda, Bool.false_eq_true, if_false]
+      simp only [strongLambda, lambda, Bool.false_eq_true, ite_false]
       by_cases hstrong : max a.N b.N ≤ znorm (x - y)
       · have hright : b.N ≤ znorm (x - y) :=
           (le_max_right a.N b.N).trans hstrong
         simp [hstrong, hright]
-      · rw [if_neg hstrong]
+      · rw [ite_eq_right hstrong]
         split_ifs <;> positivity
 
 /-- Right-endpoint relaxation in the reversed point orientation. -/

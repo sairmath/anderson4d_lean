@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.GreenBounds
+module
+
+public import Anderson4D.Continuum.GreenBounds
+
+@[expose] public section
 
 /-!
 # Fourier coefficients of the torus heat and Green kernels
@@ -44,12 +48,12 @@ private theorem Integrable.hasSum_intervalIntegral_comp_add_zsmul
   · linarith
 
 /-- Pointwise periodization of a function on `ℝ` with period `p`. -/
-private def periodize (p : ℝ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
+def periodize (p : ℝ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
   ∑' n : ℤ, f (x + n • p)
 
 /-- Pointwise periodization is periodic.  This statement is valid even on
 the junk branch where the defining series is not summable. -/
-private theorem periodize_periodic (p : ℝ) (f : ℝ → ℂ) :
+theorem periodize_periodic (p : ℝ) (f : ℝ → ℂ) :
     Function.Periodic (periodize p f) p := by
   intro x
   unfold periodize
@@ -66,7 +70,7 @@ private theorem periodize_periodic (p : ℝ) (f : ℝ → ℂ) :
             ((Equiv.addRight (1 : ℤ)).tsum_eq fun n : ℤ => f (x + n • p))
 
 /-- Periodization descended to the additive circle. -/
-private def circlePeriodize (p : ℝ) (f : ℝ → ℂ) : AddCircle p → ℂ :=
+def circlePeriodize (p : ℝ) (f : ℝ → ℂ) : AddCircle p → ℂ :=
   (periodize_periodic p f).lift
 
 @[simp] private theorem circlePeriodize_coe (p : ℝ) (f : ℝ → ℂ) (x : ℝ) :
@@ -78,9 +82,9 @@ character.  The circle carries its volume measure here, so there is no
 normalizing factor. -/
 private theorem integral_fourier_mul_circlePeriodize
     {p : ℝ} [Fact (0 < p)] (f : ℝ → ℂ) (hf : Integrable f) (m : ℤ) :
-    ∫ z : AddCircle p, fourier m z * circlePeriodize p f z =
-      ∫ x : ℝ, fourier m (x : AddCircle p) * f x := by
-  let e : ℝ → ℂ := fun x => fourier m (x : AddCircle p)
+    ∫ z : AddCircle p, AddCircle.fourier m z * circlePeriodize p f z =
+      ∫ x : ℝ, AddCircle.fourier m (x : AddCircle p) * f x := by
+  let e : ℝ → ℂ := fun x => AddCircle.fourier m (x : AddCircle p)
   let F : ℤ → ℝ → ℂ := fun n x => e x * f (x + n • p)
   have he_cont : Continuous e := by
     dsimp [e]
@@ -91,8 +95,8 @@ private theorem integral_fourier_mul_circlePeriodize
   have he_periodic : Function.Periodic e p := by
     intro x
     dsimp [e]
-    change fourier m ((x + p : ℝ) : AddCircle p) =
-      fourier m (x : AddCircle p)
+    change AddCircle.fourier m ((x + p : ℝ) : AddCircle p) =
+      AddCircle.fourier m (x : AddCircle p)
     rw [show ((x + p : ℝ) : AddCircle p) = (x : AddCircle p) by
       exact AddCircle.coe_add_period p x]
   have hf_shift : ∀ n : ℤ, Integrable (fun x => f (x + n • p)) := by
@@ -156,7 +160,7 @@ private theorem integral_fourier_mul_circlePeriodize
 
 /-! ## The one-dimensional Gaussian coefficient -/
 
-private def gaussian1C (t : ℝ) (x : ℝ) : ℂ :=
+def gaussian1C (t : ℝ) (x : ℝ) : ℂ :=
   Complex.exp (-(x : ℂ) ^ 2 / (4 * t))
 
 private def gaussian1R (t : ℝ) (x : ℝ) : ℝ :=
@@ -187,7 +191,7 @@ private theorem integrable_gaussian1C {t : ℝ} (ht : 0 < t) :
 private theorem integral_fourier_mul_periodizedGaussian_raw
     {t : ℝ} (ht : 0 < t) (m : ℤ) :
     ∫ z : AddCircle (2 * Real.pi),
-        fourier m z * circlePeriodize (2 * Real.pi) (gaussian1C t) z =
+        AddCircle.fourier m z * circlePeriodize (2 * Real.pi) (gaussian1C t) z =
       (Real.pi / ((1 / (4 * t) : ℝ) : ℂ)) ^ (1 / 2 : ℂ) *
         Complex.exp (-(m : ℂ) ^ 2 / (4 * ((1 / (4 * t) : ℝ) : ℂ))) := by
   rw [integral_fourier_mul_circlePeriodize
@@ -199,7 +203,7 @@ private theorem integral_fourier_mul_periodizedGaussian_raw
   convert h using 1
   · apply integral_congr_ae
     filter_upwards with x
-    rw [fourier_coe_apply]
+    rw [AddCircle.fourier_coe_apply]
     simp only [gaussian1C]
     congr 1
     · congr 1
@@ -232,7 +236,7 @@ private theorem gaussian_exponent (t : ℝ) (m : ℤ) :
 private theorem integral_fourier_mul_periodizedGaussian
     {t : ℝ} (ht : 0 < t) (m : ℤ) :
     ∫ z : AddCircle (2 * Real.pi),
-        fourier m z * circlePeriodize (2 * Real.pi) (gaussian1C t) z =
+        AddCircle.fourier m z * circlePeriodize (2 * Real.pi) (gaussian1C t) z =
       (Real.sqrt (4 * Real.pi * t) : ℝ) *
         Complex.exp (-t * (m : ℝ) ^ 2) := by
   rw [integral_fourier_mul_periodizedGaussian_raw ht m,
@@ -247,14 +251,14 @@ private theorem summable_exp_neg_mul_int_sq_fourier {c : ℝ} (hc : 0 < c) :
       (by rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by linarith))
   refine Summable.of_nat_of_neg_add_one ?_ ?_
   · refine hgeo.of_nonneg_of_le (fun n => (Real.exp_pos _).le) fun n => ?_
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     have h1 : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
       exact_mod_cast Nat.le_self_pow two_ne_zero n
     push_cast
     nlinarith [h1, hc]
   · refine hgeo.of_nonneg_of_le (fun n => (Real.exp_pos _).le) fun n => ?_
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast
     nlinarith [hc, sq_nonneg (n : ℝ), Nat.cast_nonneg (α := ℝ) n]
@@ -438,7 +442,7 @@ theorem paperFourierCoeff_heatKernelT4
   have hpoint : ∀ z : T4,
       charT4 k z * (heatKernelT4 t z : ℂ) =
         (((4 * Real.pi * t) ^ (-2 : ℤ) : ℝ) : ℂ) *
-          ∏ i, (fourier (k i) (z i) *
+          ∏ i, (AddCircle.fourier (k i) (z i) *
             circlePeriodize (2 * Real.pi) (gaussian1C t) (z i)) := by
     intro z
     rw [heatKernelT4_eq_periodizedGaussian_prod ht z]
@@ -448,14 +452,14 @@ theorem paperFourierCoeff_heatKernelT4
   rw [integral_congr_ae (Filter.Eventually.of_forall hpoint),
     integral_const_mul]
   change (((4 * Real.pi * t) ^ (-2 : ℤ) : ℝ) : ℂ) *
-      (∫ z : T4, ∏ i, (fourier (k i) (z i) *
+      (∫ z : T4, ∏ i, (AddCircle.fourier (k i) (z i) *
         circlePeriodize (2 * Real.pi) (gaussian1C t) (z i))
         ∂(Measure.pi fun _ : Fin dim =>
           (volume : Measure (AddCircle (2 * Real.pi))))) =
     Complex.exp ((-t * ∑ i, (k i : ℝ) ^ 2 : ℝ) : ℂ)
   rw [MeasureTheory.integral_fintype_prod_eq_prod
     (μ := fun _ : Fin dim => (volume : Measure (AddCircle (2 * Real.pi))))
-    (fun i z => fourier (k i) z *
+    (fun i z => AddCircle.fourier (k i) z *
       circlePeriodize (2 * Real.pi) (gaussian1C t) z)]
   simp_rw [integral_fourier_mul_periodizedGaussian ht]
   rw [Finset.prod_mul_distrib, Finset.prod_const]
@@ -487,7 +491,7 @@ theorem paperFourierCoeff_heatKernelT4
 private theorem measurable_torusLift_coord (i : Fin dim) :
     Measurable fun z : T4 => torusLift z i := by
   unfold torusLift
-  exact measurable_subtype_coe.comp
+  exact measurable_subtypeVal.comp
     ((AddCircle.measurableEquivIco (2 * Real.pi) (-Real.pi)).measurable.comp
       (measurable_pi_apply i))
 

@@ -1,5 +1,9 @@
-import Anderson4D.Probability.CrossWickEquiv
-import Anderson4D.Parametrix.WickAtBridge
+module
+
+public import Anderson4D.Probability.CrossWickEquiv
+public import Anderson4D.Parametrix.WickAtBridge
+
+@[expose] public section
 
 /-!
 # Cross contractions for `wickAt`

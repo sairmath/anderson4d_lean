@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.LocalRefined
+module
+
+public import Anderson4D.PermSum.LocalRefined
+
+@[expose] public section
 
 /-! Carrier-free analytic core of paper §5.4.3, (5.90)--(5.92). -/
 namespace Anderson4D
@@ -30,7 +34,7 @@ private theorem lambda_le (c : XYCluster) (R : ℝ) (skipped : Bool)
     c.lambda R skipped u x ≤ if skipped then R⁻¹ ^ 2 else c.N⁻¹ ^ 2 := by
   cases skipped with
   | false =>
-      simp only [lambda, Bool.false_eq_true, if_false]
+      simp only [lambda, Bool.false_eq_true, ite_false]
       split_ifs with h
       · have hN : 0 < c.N := lt_of_lt_of_le one_pos c.one_le_N
         have hd : 0 < znorm (u - x) := lt_of_lt_of_le hN h
@@ -138,7 +142,7 @@ theorem innerPi_parity_assembly {ι : Type*} [DecidableEq ι]
   calc
     (∏ i ∈ blocks, term i) ≤
         ∏ i ∈ blocks, base i * if i ∈ skipped then 1 else gain i := by
-      exact Finset.prod_le_prod hlocal0 hlocal
+      exact Finset.prod_le_prod₀ hlocal0 hlocal
     _ = _ := Finset.prod_mul_distrib
 end XYCluster
 end

@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.IdentityLeftCaseThree
-import Anderson4D.Parametrix.IdentityRightSymmetry
-import Anderson4D.Continuum.CellSingular
+module
+
+public import Anderson4D.Parametrix.IdentityLeftCaseThree
+public import Anderson4D.Parametrix.IdentityRightSymmetry
+public import Anderson4D.Continuum.CellSingular
+
+@[expose] public section
 
 /-!
 # Orderwise symmetry of the random parametrix
@@ -178,16 +182,16 @@ theorem assemble_renormWordReverseVariablesEquiv
       simpa only [List.length_reverse] using hrev.trans
         (by omega)
     simp only [assemble]
-    rw [dif_neg (by omega), dif_pos hrevLast,
-      dif_pos hzero]
+    rw [dite_eq_right (by omega), dite_eq_left hrevLast,
+      dite_eq_left hzero]
   · by_cases hlast : i.val = word.length + 1
     · have hrevZero :
           (renormWordReverseFullIndexEquiv word i).val =
             0 := by
         omega
       simp only [assemble]
-      rw [dif_pos hrevZero, dif_neg hzero,
-        dif_pos hlast]
+      rw [dite_eq_left hrevZero, dite_eq_right hzero,
+        dite_eq_left hlast]
     · have hrevZero :
           (renormWordReverseFullIndexEquiv word i).val ≠
             0 := by
@@ -204,8 +208,8 @@ theorem assemble_renormWordReverseVariablesEquiv
       let k : Fin word.length :=
         ⟨i.val - 1, hklt⟩
       simp only [assemble]
-      rw [dif_neg hrevZero, dif_neg hrevLast,
-        dif_neg hzero, dif_neg hlast]
+      rw [dite_eq_right hrevZero, dite_eq_right hrevLast,
+        dite_eq_right hzero, dite_eq_right hlast]
       have htarget :
           (⟨(renormWordReverseFullIndexEquiv
                 word i).val - 1,
@@ -572,8 +576,8 @@ theorem assemble_cons_succ
     · simp [assemble]
     · simp only [assemble, Fin.val_succ,
         Fin.val_castSucc]
-      rw [dif_neg (by omega), dif_neg (by omega),
-        dif_neg (by omega), dif_neg (by omega)]
+      rw [dite_eq_right (by omega), dite_eq_right (by omega),
+        dite_eq_right (by omega), dite_eq_right (by omega)]
       have hleft :
           (⟨k.val + 1 + 1 - 1, by omega⟩ :
             Fin (word.length + 1)) =
@@ -1150,14 +1154,14 @@ theorem gradedParametrix_succ_eq_noise_sub_counterterms
               exact hk
             subst k
             simp only [Fin.val_zero, zero_add,
-              if_pos, Nat.sub_zero]
+              ite_eq_left, Nat.sub_zero]
             unfold A
             unfold gradedParametrixNoiseSource
             unfold renormWordWeight
-            simp only [if_pos]
-          · rw [if_neg hk]
+            simp only [ite_eq_left]
+          · rw [ite_eq_right hk]
             by_cases heven : Even (k.val + 1)
-            · rw [if_pos heven]
+            · rw [ite_eq_left heven]
               have hnotone : k.val + 1 ≠ 1 := by
                 omega
               obtain ⟨q, hq⟩ := heven
@@ -1179,8 +1183,8 @@ theorem gradedParametrix_succ_eq_noise_sub_counterterms
               unfold B
               unfold gradedCountertermBlock
               unfold renormWordWeight
-              simp only [if_neg hnotone,
-                if_pos (show Even (k.val + 1) from
+              simp only [ite_eq_right hnotone,
+                ite_eq_left (show Even (k.val + 1) from
                   ⟨q, hq⟩)]
               rw [htail]
               calc
@@ -1207,12 +1211,12 @@ theorem gradedParametrix_succ_eq_noise_sub_counterterms
                           filter_upwards with z
                           ring
                 _ = _ := by ring
-            · rw [if_neg heven]
+            · rw [ite_eq_right heven]
               have hnotone : k.val + 1 ≠ 1 := by
                 omega
               unfold renormWordWeight
-              simp only [if_neg hnotone,
-                if_neg heven, mul_zero, zero_mul,
+              simp only [ite_eq_right hnotone,
+                ite_eq_right heven, mul_zero, zero_mul,
                 integral_zero]
     _ = A - ∑ q ∈ Finset.Icc 1 ((n + 1) / 2),
         B q :=

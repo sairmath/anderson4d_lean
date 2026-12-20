@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseAIndependence
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseAIndependence
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+
+@[expose] public section
 
 /-!
 # Endpoint-integrated residual bridge for R-324

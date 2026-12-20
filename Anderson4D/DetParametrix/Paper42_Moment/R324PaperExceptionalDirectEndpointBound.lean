@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEEEEWeightedMajorant
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEEEEWeightedMajorant
+
+@[expose] public section
 
 /-!
 # The exceptional/direct half after both endpoint operations

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.PrimitiveBlockPartition
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveBlockLedger
+module
+
+public import Anderson4D.DetParametrix.Core.PrimitiveBlockPartition
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveBlockLedger
+
+@[expose] public section
 
 /-!
 # The R-324 schedule as a complete primitive partition

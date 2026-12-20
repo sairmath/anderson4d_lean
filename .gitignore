@@ -1,54 +1,58 @@
-# Lean and Lake build products
+# Lean and Lake
 /.lake/
-/lake-packages/
+/lakebuild/
 *.olean
+*.olean.*
 *.ilean
+*.ir
+*.ir.sig
 *.trace
 
-# Generated documentation and publication artifacts
+# Generated documentation and local environments
+/site/
 /blueprint/web/
 /blueprint/print/
-/site/
-/docbuild/
-/.docgen-action/
-*.aux
-*.fdb_latexmk
-*.fls
-*.log
-*.out
+/blueprint/lean_decls
 *.paux
+*.aux
 *.synctex.gz
+*.fls
+*.fdb_latexmk
 *.toc
-
-# Local and temporary files
-Scratch*.lean
-/tmp/
-*.bak
-*.tmp
-*.orig
-*.rej
-*.prof
-*.swp
-*.swo
-*~
-
-# Editor, operating-system, and Python caches
-.DS_Store
-Thumbs.db
-/.idea/
-/.vscode/
-/.direnv/
-/.cache/
-/.pytest_cache/
-/.mypy_cache/
-/.ruff_cache/
-/.coverage
-/coverage/
-/.venv/
+*.out
 __pycache__/
 *.py[cod]
+.venv/
 
-# Local environment files
-/.env
-/.env.*
-!/.env.example
+# Local notes and agent state
+/tmp/
+/ASTRA/
+/.agents/
+/.claude/
+/.codex/
+/AGENTS.md
+/CLAUDE.md
+*.log
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Credentials and local configuration
+.env
+.env.*
+.aws/
+.ssh/
+.netrc
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets.*

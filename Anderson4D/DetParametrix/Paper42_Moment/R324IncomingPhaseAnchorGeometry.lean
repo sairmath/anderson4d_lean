@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalPhysicalFubini
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalPhysicalFubini
+
+@[expose] public section
 
 /-!
 # Slot-zero phase anchors for the incoming R-324 Fourier branch

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ShiftedWindow
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ShiftedWindow
+
+@[expose] public section
 
 /-!
 # The routed window values at low order
@@ -202,8 +206,8 @@ theorem r324RoutedWindow_marked_window_le (ρ : SmoothCutoff) :
     intro k
     simp only [hgdef]
     by_cases hk : k ∈ z4Cube N
-    · rw [if_pos hk]; positivity
-    · rw [if_neg hk]
+    · rw [ite_eq_left hk]; positivity
+    · rw [ite_eq_right hk]
   have hh0 : ∀ k, 0 ≤ h k := fun k =>
     mul_nonneg (by positivity) (z4EighthRadialTail_nonneg _ _)
   have hN2ε : (N : ℝ) ≤ 2 * ε⁻¹ := by
@@ -219,7 +223,7 @@ theorem r324RoutedWindow_marked_window_le (ρ : SmoothCutoff) :
     by_cases hk : k ∈ z4Cube N
     · refine le_trans ?_ (le_add_of_nonneg_right (hh0 k))
       simp only [hfdef, hgdef]
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
       have hsN : s ≤ (N : ℝ) := by
         rw [mem_z4Cube_iff_z4SupRadius_le] at hk
         rw [hsdef]
@@ -246,7 +250,7 @@ theorem r324RoutedWindow_marked_window_le (ρ : SmoothCutoff) :
       have htail : z4EighthRadialTail (N + 1) k =
           ((1 + s) ^ 8)⁻¹ := by
         unfold z4EighthRadialTail
-        rw [if_pos hrad, l2LatticeRadialWeight_eq_z4SupRadius,
+        rw [ite_eq_left hrad, l2LatticeRadialWeight_eq_z4SupRadius,
           ← hsdef]
       have hsq :=
         r324RoutedWindow_symbol_sq_le_of_decay_six ρ hdecay hε hε1 k
@@ -282,7 +286,7 @@ theorem r324RoutedWindow_marked_window_le (ρ : SmoothCutoff) :
     apply summable_of_ne_finset_zero (s := z4Cube N)
     intro k hk
     simp only [hgdef]
-    exact if_neg hk
+    exact ite_eq_right hk
   have hhsummable : Summable h := by
     simp only [hhdef]
     exact (summable_z4EighthRadialTail (N + 1)).mul_left _
@@ -295,10 +299,10 @@ theorem r324RoutedWindow_marked_window_le (ρ : SmoothCutoff) :
         ∑ k ∈ z4Cube N, (1 + 4 * (N : ℝ) ^ 2) ^ 2 := by
       rw [tsum_eq_sum (s := z4Cube N) ?_]
       · exact Finset.sum_congr rfl fun k hk => by
-          simp only [hgdef]; exact if_pos hk
+          simp only [hgdef]; exact ite_eq_left hk
       · intro k hk
         simp only [hgdef]
-        exact if_neg hk
+        exact ite_eq_right hk
     rw [hgeq, Finset.sum_const, card_z4Cube, nsmul_eq_mul]
     have hcount : (((2 * N + 1) ^ 4 : ℕ) : ℝ) ≤ 1296 * ε⁻¹ ^ 4 := by
       have hside : ((2 * N + 1 : ℕ) : ℝ) ≤ 6 * ε⁻¹ := by

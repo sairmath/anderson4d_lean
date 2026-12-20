@@ -1,7 +1,11 @@
-import Anderson4D.PermSum.SingleScaleCommonProduct
-import Anderson4D.PermSum.SingleScaleOccurrenceLedger
-import Anderson4D.PermSum.SingleScalePayoffLedger
-import Anderson4D.PermSum.SingleScalePowerReverse
+module
+
+public import Anderson4D.PermSum.SingleScaleCommonProduct
+public import Anderson4D.PermSum.SingleScaleOccurrenceLedger
+public import Anderson4D.PermSum.SingleScalePayoffLedger
+public import Anderson4D.PermSum.SingleScalePowerReverse
+
+@[expose] public section
 
 set_option warningAsError true
 set_option autoImplicit false
@@ -306,7 +310,7 @@ theorem wordBaseFactorialOuterPayoff_mul_anchorScale_sq_eq_leafPower
   rw [hparent]
   ac_rfl
 
-/-- Every valid active word admits an original anchor leaf realizing the
+/-- Every valid active word has an original anchor leaf realizing the
 exact completed payoff ledger. -/
 theorem exists_anchorLeaf_wordBaseFactorialOuterPayoff_eq_leafPower
     {t : PlaneTree} {m : ℕ}

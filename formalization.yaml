@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Gaussian fluctuations of the four-dimensional Anderson resolvent"
+  description: >-
+    For the elliptic Anderson model with spatial white noise on the four-dimensional
+    torus, we prove joint convergence in law of every finite family of Fourier
+    coefficients of the centered, rescaled resolvent. The weak coupling is
+    λ/√|log ε| with λ sufficiently small. The proof constructs the logarithmically
+    truncated counterterm, controls the random parametrix and identifies the
+    limiting Gaussian covariance by summing the leading pairing diagrams.
+  # Palomar reserves `authors` and `responsible_maintainers` for humans. The
+  # Lean code was written by AI agents under human direction (see `automation`
+  # and the README); the paper's authors are credited under `sources`.
+  authors: ["Peter Liang"]
+  responsible_maintainers: ["Peter Liang"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60H15", "60F05"]
+
+sources:
+  - title: "The four-dimensional Anderson model: a case study for critical SPDEs"
+    authors: ["Yu Deng", "Hao Shen"]
+    type: paper
+    id: "arXiv:2607.10105v1"
+    location: "https://arxiv.org/abs/2607.10105v1"
+    relationship: formalizes
+    note: "The finite Fourier-mode conclusion of Theorem 1.1, with the counterterm of (3.10)–(3.12)."
+  - title: "Fluctuations in the weakly coupled 4D Anderson Hamiltonian"
+    authors: ["Simon Gabriel", "Tommaso Rosati"]
+    type: paper
+    id: "arXiv:2602.22509v1"
+    location: "https://arxiv.org/abs/2602.22509v1"
+    relationship: adapts
+    note: >-
+      The diagram analysis behind the moment limits quoted in Deng–Shen,
+      adapted to the regularization and subtraction used there.
+
+status:
+  scope: >-
+    For each noise model M and cutoff ρ there is a positive threshold such that
+    every smaller positive λ works for all finite lists of modes, including
+    repetitions. The conclusion is weak convergence of their joint real and
+    imaginary coordinates. The limit covariance is obtained from the four-point
+    kernel (3.25) with prefactor 2π²/(2π²−λ²). The proof includes the moment
+    limits and requires no additional estimates as hypotheses. Distribution-space
+    tightness, parabolic equations and a sharp coupling threshold are outside scope.
+  # Counts exclude the single deliberate placeholder in the standalone Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Astra (OpenAI gpt-6.3-astra)"
+        - "Earlier OpenAI GPT models through the Codex CLI (exact versions not recorded)"
+        - "Claude Opus 5.5 (Anthropic)"
+      framework: "OpenAI Codex CLI and Claude"
+      tool_setup: >-
+        Earlier GPT models worked on the conditional formalization. Astra
+        wrote most of the new Lean code through the Codex CLI, including the
+        moment proofs and their integration with Theorem 1.1. Claude Opus 5.5
+        wrote the initial Proposition 3.6 files and fixes for the Lean and
+        Mathlib v4.37.0 port. Agents used Lake builds, Lean diagnostics,
+        axiom reports and kernel replay to check their work.
+      cost:
+        wall_time: "The moment proof and port took place in December 2026. Total elapsed time was not recorded."
+        spend_usd: "not tracked"
+        hardware: "Local Lean builds on Apple silicon running macOS"
+      prompting_notes: >-
+        Peter Liang set the mathematical goal, rules and priorities and
+        decided disputed questions. The agents designed the proof and
+        divided the work, with the goal of removing the moment hypothesis
+        while preserving the finite-mode statement and the standard axioms.
+    - method: "agent"
+      models:
+        - "Astra (OpenAI gpt-6.3-astra)"
+        - "Claude Opus 5.5 (Anthropic)"
+        - "Gemini 4 Neon (Google), through Antigravity"
+      framework: "OpenAI Codex CLI, Claude and Antigravity"
+      tool_setup: >-
+        Astra and Gemini reviewed the source and proof plans, including
+        the odd-moment rate and the scope of Theorem 1.1. Gemini's role
+        was read-only. Claude Opus 5.5 audited milestones, including the
+        statement dependencies and the independent Challenge comparison.
+      prompting_notes: >-
+        Reviewers compared the proposed statements and estimates to the
+        papers and checked the hypotheses used in the proof.
+  spend_usd: "not tracked"
+  notes: >-
+    AI agents wrote the Lean code. Peter Liang directed the work but did
+    not write or review the proofs line by line. Formal correctness rests
+    on Lean's kernel. Comparator checks the proof against Challenge.lean
+    with only propext, Quot.sound and Classical.choice permitted. Faithfulness
+    to the paper rests on the definitions and theorem in Challenge.lean
+    and their audit against the source by AI models. See the README for
+    the scope of these checks.
+
+fidelity:
+  divergences: >-
+    Theorem 1.1 is formalized for finite families of Fourier modes. Convergence
+    in the topology of distributions (S′) and the tightness step are omitted.
+    The quantifiers are ∀ M ρ, ∃ λ₀ > 0, allowing the threshold to depend on
+    the model and cutoff. The paper writes ρ on the torus. To make the
+    dilation in (1.1) precise, Lean scales a compactly supported mollifier
+    on ℝ⁴ and periodizes it, using the corresponding Fourier multiplier.
+    Theorem 1.1 asks for a choice of counterterms. The proof uses the
+    explicit choice in (3.10)–(3.12). For Definition 3.1 it selects the
+    shortest fully paired interval in the surviving order, breaking ties
+    by the left endpoint. Such an interval is minimal under inclusion.
+    The registered statement sets the recentered Fredholm operator to zero
+    when 1 − K is singular. Equation (1.2) sets the inverse itself to zero,
+    giving −G after recentering. The library proves both limits using a
+    bound of 2ε² on the probability of the exceptional set for small ε.
+    The limit law is set to the point mass at
+    zero outside λ² < 2π², and the proof restricts the threshold to stay inside.
+    The corrected Proposition 3.6 uses a normalized o(1) Wick error at fixed
+    orders and modes in place of the printed O(1/|log ε|) in (3.26), which
+    fails for odd families. Likewise (3.27) is used as a normalized limit.
+    One explicit coefficient table works at every truncation with bound
+    constant one. These limits are proved directly for Deng–Shen's mollified
+    noise, Green edges and interval subtractions. No identification of their
+    regularization with Gabriel–Rosati's is assumed.
+    The four local conventions in docs/PAPER_NOTES.md concern (5.3)
+    (periodic lifts for each occurrence), (5.43) (at most 2(s+1) intermediate
+    boundaries), (5.69) (constant two for the inclusive ancestor sum) and
+    (5.83) (the simple-leaf exponent 2(m−2)). In §4.2 Step 4(B), Lean
+    retains the signed family through eight periodic integrations by parts
+    to obtain the same total-frequency decay.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Astra (OpenAI gpt-6.3-astra)"
+    - "Claude Opus 5.5 (Anthropic)"
+    - "Gemini 4 Neon (Google)"
+  notes: >-
+    The source reviews covered the quantifiers, the counterterm and the
+    distinction between finite-mode and distribution-valued convergence.
+    Separate milestone checks covered the unconditional theorem, its axiom
+    dependencies and the local replay of the Solution proof over Challenge.
+    These reviews were automated. No human peer review is claimed.
+
+alignment:
+  namespace: Anderson4D
+  statements:
+    - source: "Deng–Shen Theorem 1.1, finite-mode conclusion"
+      lean: Anderson4D.theorem11
+      module: Solution
+      status: proved
+      note: "Solution proves equality with the library statement, including the pairing counterterm."
+    - source: "Deng–Shen Theorem 1.1 and (3.34)"
+      lean: Anderson4D.main_law
+      module: Anderson4D.Main.Final
+      status: proved
+      note: "Joint weak convergence in the finite-mode formulation specified above."
+    - source: "Deng–Shen Theorem 1.1 with the convention of (1.2)"
+      lean: Anderson4D.main_law_paper_convention
+      module: Anderson4D.Main.SingularConvention
+      status: proved
+      note: "The same finite-mode limit with the inverse set to zero before recentering."
+    - source: "Deng–Shen Proposition 3.6, (3.26)–(3.28)"
+      lean: Anderson4D.Prop36.Extract.prop36CorrectedFamily
+      module: Anderson4D.Prop36.Extract.Complete
+      status: adapted
+      note: "Proved with normalized moment limits and exact antidiagonal sums."
+    - source: "Deng–Shen Proposition 4.1"
+      lean: Anderson4D.proposition41
+      module: Anderson4D.Continuum.PrimitiveProposition41
+      status: proved
+      note: "Primitive continuum estimate used in bounding renormalized blocks."
+
+acknowledgements: "Built with Lean 4 and Mathlib. See CITATION.cff for software citation information."

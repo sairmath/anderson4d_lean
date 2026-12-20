@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScalePosition
+module
+
+public import Anderson4D.PermSum.SingleScalePosition
+
+@[expose] public section
 
 /-!
 # Assembly glue for anchored bidirectional sequence gains
@@ -53,7 +57,7 @@ theorem anchoredOrientedCodeEdgeGain_of_le (θ : ℝ) {n ν : ℕ}
     (w : Fin (n + 1) → Fin ν) (j : Fin n) (hj : a.1 ≤ j.1) :
     anchoredOrientedCodeEdgeGain θ e a w j =
       anchoredCodeEdgeGain θ e w j := by
-  rw [anchoredOrientedCodeEdgeGain, if_neg (by omega)]
+  rw [anchoredOrientedCodeEdgeGain, ite_eq_right (by omega)]
 
 /--
 The original-edge form consumed by finite-Fubini: use one exception set on

@@ -1,4 +1,9 @@
-import Mathlib.Analysis.Fourier.AddCircle
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Fourier.AddCircle
+
+@[expose] public section
 
 /-!
 # Periodic one-dimensional Fourier integration by parts
@@ -30,13 +35,13 @@ theorem fourierCoeffOn_negPi_pi_eq_inv_I_mul_deriv
         HasDerivAt f (f' x) x)
     (hf' : IntervalIntegrable f' volume (-Real.pi) Real.pi)
     (hperiod : f Real.pi = f (-Real.pi)) :
-    fourierCoeffOn
+    AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos) f n =
       (Complex.I * (n : ℂ))⁻¹ *
-        fourierCoeffOn
+        AddCircle.fourierCoeffOn
           (neg_lt_self Real.pi_pos) f' n := by
   rw [
-    fourierCoeffOn_of_hasDerivAt
+    AddCircle.fourierCoeffOn_of_hasDerivAt
       (neg_lt_self Real.pi_pos)
       hn hf hf',
     hperiod, sub_self, mul_zero, zero_sub]
@@ -57,10 +62,10 @@ theorem norm_fourierCoeffOn_negPi_pi_le_inv_abs_mul_deriv
         HasDerivAt f (f' x) x)
     (hf' : IntervalIntegrable f' volume (-Real.pi) Real.pi)
     (hperiod : f Real.pi = f (-Real.pi)) :
-    ‖fourierCoeffOn
+    ‖AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos) f n‖ ≤
       |(n : ℝ)|⁻¹ *
-        ‖fourierCoeffOn
+        ‖AddCircle.fourierCoeffOn
           (neg_lt_self Real.pi_pos) f' n‖ := by
   rw [
     fourierCoeffOn_negPi_pi_eq_inv_I_mul_deriv

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep3Absorb
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep3Absorb
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Step 3(c): the per-step domination

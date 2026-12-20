@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseLeafExistence
-import Anderson4D.PermSum.CollapsePredicates
+module
+
+public import Anderson4D.PermSum.CollapseLeafExistence
+public import Anderson4D.PermSum.CollapsePredicates
+
+@[expose] public section
 
 /-!
 # Primitivity transport through the Proposition 5.9 collapse
@@ -67,7 +71,8 @@ theorem inl_mem_liftCollapsedAlphabet
     (S : Finset (Unit ⊕ B)) (a : A) :
     (Sum.inl a : A ⊕ B) ∈ liftCollapsedAlphabet S ↔
       (Sum.inl () : Unit ⊕ B) ∈ S := by
-  simp [liftCollapsedAlphabet, collapseAlphabetMap]
+  rw [liftCollapsedAlphabet, Finset.mem_filter]
+  simp [collapseAlphabetMap]
 
 @[simp]
 theorem inr_mem_liftCollapsedAlphabet
@@ -75,7 +80,8 @@ theorem inr_mem_liftCollapsedAlphabet
     (S : Finset (Unit ⊕ B)) (b : B) :
     (Sum.inr b : A ⊕ B) ∈ liftCollapsedAlphabet S ↔
       (Sum.inr b : Unit ⊕ B) ∈ S := by
-  simp [liftCollapsedAlphabet, collapseAlphabetMap]
+  rw [liftCollapsedAlphabet, Finset.mem_filter]
+  simp [collapseAlphabetMap]
 
 theorem liftCollapsedAlphabet_nonempty
     [Fintype A] [Fintype B] [Nonempty A]
@@ -143,7 +149,7 @@ theorem expand_append_of_markerCount
               simp [markerCount] at hcount
           | cons blk bs₁ =>
               have htail : markerCount s₁ = bs₁.length := by
-                simpa [markerCount] using hcount
+                simpa [markerCount, List.countP_cons] using hcount
               simp only [List.cons_append, expand, ih bs₁ htail,
                 List.append_assoc]
 
@@ -510,8 +516,8 @@ theorem letterPositions_insideAlphabet_eq_Icc_of_blocks_length_one
   · ext i
     rw [mem_letterPositions]
     change d.expandWord.get i ∈ insideAlphabet ↔ i ∈ Finset.Icc a b
-    rw [get_mem_insideAlphabet_iff_middle_range
-      d.expandWord pre blk post hdecomp]
+    refine (get_mem_insideAlphabet_iff_middle_range
+      d.expandWord pre blk post hdecomp i).trans ?_
     simp only [Finset.mem_Icc]
     change
       (pre.length ≤ i.1 ∧ i.1 < pre.length + blk.length) ↔

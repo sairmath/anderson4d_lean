@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointJointIntegrabilityAdapter
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualPrimitiveCoordinateExpansion
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointJointIntegrabilityAdapter
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualPrimitiveCoordinateExpansion
+
+@[expose] public section
 
 /-!
 # Terminal joint-integrability producer for R-324
@@ -280,9 +284,9 @@ private theorem r324TerminalJI_edgeSlot_mem
     res.r324TerminalJI_edgeSlot i ∈
       res.activeEdgeSlots := by
   by_cases hi : i.val = 0
-  · rw [r324TerminalJI_edgeSlot, dif_pos hi]
+  · rw [r324TerminalJI_edgeSlot, dite_eq_left hi]
     exact res.zero_mem_activeEdgeSlots
-  · rw [r324TerminalJI_edgeSlot, dif_neg hi]
+  · rw [r324TerminalJI_edgeSlot, dite_eq_right hi]
     exact
       res.internalVertexEdgeSlot_mem_activeEdgeSlots
         (r324TerminalJI_activeOrder res
@@ -300,7 +304,7 @@ private theorem r324TerminalJI_edgeSlot_strictMono :
   by_cases hi0 : i.val = 0
   · have hj0 : j.val ≠ 0 := by omega
     simp only [r324TerminalJI_edgeSlot,
-      hi0, hj0, dif_pos]
+      hi0, hj0, dite_eq_left]
     change
       (0 : Fin (m + 1)) <
         r324InternalVertexEdgeSlot
@@ -361,7 +365,7 @@ private theorem r324TerminalJI_edgeSlot_surjective :
       dsimp only [i]
       omega
     change res.r324TerminalJI_edgeSlot i = edge.1
-    rw [r324TerminalJI_edgeSlot, dif_neg hi0]
+    rw [r324TerminalJI_edgeSlot, dite_eq_right hi0]
     have hindex :
         (⟨i.val - 1, by
             have hilt := i.isLt
@@ -420,7 +424,7 @@ private theorem r324TerminalJI_edgeSlot_lt_target
         (r324TerminalJI_activeOrder res
           ⟨i.val, hi⟩).1).val := by
   by_cases hi0 : i.val = 0
-  · rw [r324TerminalJI_edgeSlot, dif_pos hi0]
+  · rw [r324TerminalJI_edgeSlot, dite_eq_left hi0]
     change
       0 <
         (r324TerminalJI_activeOrder res
@@ -437,7 +441,7 @@ private theorem r324TerminalJI_edgeSlot_lt_target
     have horder :=
       ((r324TerminalJI_activeOrder res).lt_iff_lt).mpr
         hjlt
-    rw [r324TerminalJI_edgeSlot, dif_neg hi0]
+    rw [r324TerminalJI_edgeSlot, dite_eq_right hi0]
     change
       (r324TerminalJI_activeOrder res
           ⟨i.val - 1, by
@@ -465,7 +469,7 @@ private theorem r324TerminalJI_index_le_of_edgeSlot_lt_varIdx
       ⟨i.val - 1, by
         have hilt := i.isLt
         omega⟩
-    rw [r324TerminalJI_edgeSlot, dif_neg hi0] at h
+    rw [r324TerminalJI_edgeSlot, dite_eq_right hi0] at h
     change
       (r324TerminalJI_activeOrder res j).1.val + 1 <
         a.1.val + 1 at h
@@ -480,7 +484,7 @@ private theorem r324TerminalJI_index_le_of_edgeSlot_lt_varIdx
           (r324TerminalJI_activeOrder res).symm a := by
       apply
         ((r324TerminalJI_activeOrder res).lt_iff_lt).mp
-      rw [(r324TerminalJI_activeOrder res).apply_symm_apply]
+      erw [(r324TerminalJI_activeOrder res).apply_symm_apply]
       exact hactive
     have hiVal : i.val = j.val + 1 := by
       dsimp only [j]
@@ -503,7 +507,7 @@ private theorem r324TerminalJI_edgeSuccessor
   unfold edgeSuccessor
   rw [Finset.min'_eq_iff]
   by_cases hi : i.val < res.state.active.card
-  · rw [dif_pos hi]
+  · rw [dite_eq_left hi]
     constructor
     · rw [edgeSuccessorCandidates]
       apply Finset.mem_union_right
@@ -548,7 +552,7 @@ private theorem r324TerminalJI_edgeSuccessor
         rw [← hacandidate]
         exact Fin.mk_le_mk.mpr
           (Nat.succ_le_succ hmono)
-  · rw [dif_neg hi]
+  · rw [dite_eq_right hi]
     constructor
     · rw [edgeSuccessorCandidates]
       exact Finset.mem_union_left _ (by simp)
@@ -598,7 +602,7 @@ private theorem r324TerminalJI_edgeSource
           varIdx
             (r324TerminalJI_activeOrder res j).1 := by
       apply Fin.ext
-      rw [r324TerminalJI_edgeSlot, dif_neg hi0]
+      rw [r324TerminalJI_edgeSlot, dite_eq_right hi0]
       rfl
     have hposition :
         i.castSucc =
@@ -624,7 +628,7 @@ private theorem r324TerminalJI_edgeTarget
         i.succ := by
   rw [res.r324TerminalJI_edgeSuccessor i]
   by_cases hi : i.val < res.state.active.card
-  · rw [dif_pos hi]
+  · rw [dite_eq_left hi]
     let j : Fin res.state.active.card :=
       ⟨i.val, hi⟩
     have hposition :
@@ -636,7 +640,7 @@ private theorem r324TerminalJI_edgeTarget
     rw [assemble_varIdx, assemble_varIdx]
     exact res.reconstruct_surviving v
       (r324TerminalJI_activeOrder res j)
-  · rw [dif_neg hi]
+  · rw [dite_eq_right hi]
     have hiLast :
         i.succ =
           Fin.last (res.state.active.card + 1) := by
@@ -689,7 +693,7 @@ private theorem r324TerminalJI_residualChainProduct_eq_path
       apply Finset.prod_subset (Finset.subset_univ _)
       intro edge _hedgeUniv hedge
       unfold residualChainEdgeFactor
-      rw [if_neg hedge]
+      rw [ite_eq_right hedge]
     _ =
         ∏ edge ∈ res.activeEdgeSlots,
           res.state.edges edge
@@ -698,11 +702,11 @@ private theorem r324TerminalJI_residualChainProduct_eq_path
       apply Finset.prod_congr rfl
       intro edge hedge
       unfold residualChainEdgeFactor
-      rw [if_pos hedge]
+      rw [ite_eq_left hedge]
       have hout :
           edge ∉ res.remainingOutgoingSlots := by
         simp [remainingOutgoingSlots, hremaining]
-      rw [if_neg hout]
+      rw [ite_eq_right hout]
     _ =
         ∏ edge :
             {edge : Fin (m + 1) //
@@ -919,7 +923,7 @@ private theorem r324TerminalJI_measurable_primitivePartitionBlockSum
     exact
       (measurable_primitiveCovarianceProduct ρ ε
         (residualBlockOrder B) σ.1).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           measurable_pi_apply
             ((residualPrimitiveBlockOrderIso
               (momentCombinedPairing κp κm π) B
@@ -1047,7 +1051,7 @@ theorem exists_norm_r324ResidualPrimitiveSumProduct_le
       κp κm π)]
   rw [Real.norm_eq_abs, Finset.abs_prod]
   exact
-    Finset.prod_le_prod
+    Finset.prod_le_prod₀
       (fun B _ => abs_nonneg _)
       (fun B _ => by
         simpa only [Real.norm_eq_abs] using

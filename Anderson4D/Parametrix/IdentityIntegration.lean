@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityExtraction
+module
+
+public import Anderson4D.Parametrix.IdentityExtraction
+
+@[expose] public section
 
 set_option warningAsError true
 set_option autoImplicit false

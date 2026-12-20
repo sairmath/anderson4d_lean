@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep3Pointwise
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCollapseBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep3Pointwise
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCollapseBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperClosure
+
+@[expose] public section
 
 /-!
 # The conditional main theorem along the paper's own §4.2

@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityCombinatorics
+module
+
+public import Anderson4D.Parametrix.IdentityCombinatorics
+
+@[expose] public section
 
 /-!
 Extraction compatibility for consecutive pairing blocks.
@@ -826,7 +830,7 @@ theorem extractAux_appendPairingTo_perm_state
           (extractAux τ fb (eaSuffixActive ha active)).map
             (eaSuffixPair ha)) := by
   induction fuel using Nat.strong_induction_on with
-  | h fuel ih =>
+  | ind fuel ih =>
       intro fa fb active hsum hfa hfb
       subst fuel
       let K := appendPairingTo ha σ τ
@@ -1220,7 +1224,7 @@ theorem diffFactor_eaPrefixPair
     diffFactor xt (eaPrefixPair ha p) =
       diffFactorJ (ambientPrefixTuple ha xt) p := by
   unfold diffFactorJ
-  rw [dif_pos hp]
+  rw [dite_eq_left hp]
   unfold diffFactor eaPrefixPair
   simp only [ambientPrefixTuple_apply]
   apply congrArg₂ (· - ·)
@@ -1314,7 +1318,7 @@ theorem diffFactorJ_wholePrefixPair
           (xt (wholePrefixPair ha0).1 -
             xt ⟨a - 1 + 1, h⟩)
     else 1) = 1
-  rw [dif_neg]
+  rw [dite_eq_right]
   omega
 
 /-- If the whole prefix is the final extraction, its ambient difference
@@ -1397,7 +1401,7 @@ theorem detIntegrand_eq_first_mul_afterFirst
     intro h
     obtain ⟨p, -, hp⟩ := List.mem_map.mp h
     omega
-  simp only [Fin.val_zero, if_neg hzero]
+  simp only [Fin.val_zero, hzero, ↓reduceIte]
   change
     (greenFn (xt 0 - xt 1) * _) * _ * _ =
       greenFn (xt 0 - xt 1) * (_ * _ * _)
@@ -2383,9 +2387,6 @@ theorem extract_nonSplit_succ_headDeletion_exact
     · simpa [Nat.mul_add, Nat.add_assoc] using hpRange
     · simpa [Nat.mul_add, Nat.add_assoc] using hpProper
     · convert hpFull using 1
-      · simp [Nat.mul_add, Nat.add_assoc]
-      · ext i
-        simp
   exact extract_headDeletion_exact
     (n := 2 * q + 1) σ (hσ.1 0) hns
 
@@ -2541,7 +2542,7 @@ theorem chainProduct_appendPairingTo
         if e.val ∈ rvK then 1
         else greenFn (xt e.castSucc - xt e.succ)) = _
   rw [Fin.prod_univ_succ]
-  simp only [Fin.val_zero, if_neg hzero]
+  simp only [Fin.val_zero, hzero, ↓reduceIte]
   rw [prod_prefix_suffix ha]
   have hsize : a - 1 + 1 = a := by omega
   rw [← Fin.prod_congr'
@@ -2572,7 +2573,7 @@ theorem chainProduct_appendPairingTo
     apply List.mem_append_left
     dsimp only [rvσ]
     exact hwhole
-  rw [if_pos hlastMem]
+  rw [ite_eq_left hlastMem]
   have hprefix (e : Fin (a - 1)) :
       (Fin.castLE ha (e.castSucc.cast hsize)).succ.val
           ∈ rvK ↔
@@ -2652,15 +2653,15 @@ theorem chainProduct_appendPairingTo
     · have hlocal :
           e.val ∈ (extract σ).map (fun p => p.2.val) :=
         (hprefix e).mp hamb
-      rw [if_pos hamb, if_pos hlocal]
+      rw [ite_eq_left hamb, ite_eq_left hlocal]
     · have hlocal :
           e.val ∉ (extract σ).map (fun p => p.2.val) :=
         fun h => hamb ((hprefix e).mpr h)
-      rw [if_neg hamb, if_neg hlocal]
+      rw [ite_eq_right hamb, ite_eq_right hlocal]
       have heNext : e.val + 1 < a := by
         have := e.isLt
         omega
-      rw [dif_pos heNext]
+      rw [dite_eq_left heNext]
       apply congrArg greenFn
       apply congrArg₂ (· - ·)
       · apply congrArg xt
@@ -2689,12 +2690,12 @@ theorem chainProduct_appendPairingTo
           e.succ.val ∈
             (extract τ).map (fun p => p.2.val + 1) :=
         (hsuffix e).mp hamb
-      rw [if_pos hamb, if_pos hlocal]
+      rw [ite_eq_left hamb, ite_eq_left hlocal]
     · have hlocal :
           e.succ.val ∉
             (extract τ).map (fun p => p.2.val + 1) :=
         fun h => hamb ((hsuffix e).mpr h)
-      rw [if_neg hamb, if_neg hlocal]
+      rw [ite_eq_right hamb, ite_eq_right hlocal]
       apply congrArg greenFn
       apply congrArg₂ (· - ·)
       · apply congrArg xt

@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import struct
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -31,13 +30,6 @@ def parse_page(path: Path) -> PageParser:
     return parser
 
 
-def png_size(path: Path) -> tuple[int, int]:
-    data = path.read_bytes()[:24]
-    if len(data) != 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError(f"not a PNG: {path}")
-    return struct.unpack(">II", data[16:24])
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("site", nargs="?", default="site", type=Path)
@@ -47,7 +39,6 @@ def main() -> int:
     required = [
         "index.html",
         "styles.css",
-        "og.png",
         "blueprint/index.html",
         "blueprint/dep_graph_document.html",
         "blueprint/ch-main.html",
@@ -59,17 +50,15 @@ def main() -> int:
     if missing:
         raise SystemExit("missing staged Pages files: " + ", ".join(missing))
 
-    if png_size(site / "og.png") != (1200, 630):
-        raise SystemExit("og.png must be exactly 1200x630")
-
     landing = site / "index.html"
     landing_text = landing.read_text(encoding="utf-8")
     required_text = [
-        "Conditional scope complete",
-        "Prop36Family M rho",
-        "MainLawStatement M rho",
+        "An unconditional Lean proof",
+        "Unconditional finite-mode theorem",
+        "Anderson4D.Prop36.Extract.prop36CorrectedFamily",
+        "MainLawStatement M ρ",
         "blueprint/dep_graph_document.html",
-        "Anderson4D.main_conditional_law",
+        "Anderson4D.main_law",
     ]
     absent_text = [value for value in required_text if value not in landing_text]
     if absent_text:

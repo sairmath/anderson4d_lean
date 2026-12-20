@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.VolumeEstimate
+module
+
+public import Anderson4D.HeppTree.VolumeEstimate
+
+@[expose] public section
 
 /-!
 # Sup-norm to Euclidean-norm bridge on the four-dimensional lattice

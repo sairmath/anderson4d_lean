@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactPackage
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactPackage
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+
+@[expose] public section
 
 /-!
 # Right direct/exceptional endpoint handoff
@@ -265,7 +269,8 @@ theorem exists_of_directExceptional
       assocStop.measurableEmbedding).mp ?_
     dsimp only [Stop, muStop,
       R324PaperHalfDirectExceptionalRoute.geometry]
-    convert hstopAssoc using 1 <;> rfl
+    convert hstopAssoc using 1
+    rfl
   have hint : forall (gap first : T4)
       (kappaB :
         {kappaB : PartialPairing
@@ -324,7 +329,8 @@ theorem exists_of_directExceptional
         dsimp only [Left, Stop, muLeft, muStop, coefficient,
           R324WithinHalfEndpointTerminalGeometry.paperOutgoingTerminal,
           R324PaperHalfDirectExceptionalRoute.geometry]
-        convert hstop using 1 <;> rfl)
+        convert hstop using 1
+        rfl)
       hint
   have htargetGeometry' : Integrable
       (fun q : Left ×
@@ -371,7 +377,8 @@ theorem exists_of_directExceptional
       (by
         dsimp only [Left, Stop, muLeft, muStop, coefficient,
           R324PaperHalfDirectExceptionalRoute.geometry]
-        convert hstop using 1 <;> rfl)
+        convert hstop using 1
+        rfl)
       hint
   refine ⟨{
     bound := right

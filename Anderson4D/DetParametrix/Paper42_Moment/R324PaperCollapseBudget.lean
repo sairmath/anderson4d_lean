@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324GroupedRouteWeightClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GroupedRouteWeightClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+
+@[expose] public section
 
 /-!
 # Step 4(B)'s collapse budget, narrowed to its quantitative field

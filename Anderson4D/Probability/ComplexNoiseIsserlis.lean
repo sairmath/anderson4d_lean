@@ -1,4 +1,8 @@
-import Anderson4D.Probability.NoiseIsserlis
+module
+
+public import Anderson4D.Probability.NoiseIsserlis
+
+@[expose] public section
 
 /-!
 # Complex Isserlis formulas for Fourier noise
@@ -119,7 +123,7 @@ theorem integrable_g_product {n : ℕ} (k : Fin n → Z4) :
   · subst n
     simp
   · have hprod :=
-      MemLp.prod'
+      MeasureTheory.MemLp.fun_prod
         (s := (Finset.univ : Finset (Fin n)))
         (p := fun _ : Fin n => (n : ℝ≥0∞))
         (f := fun i ω => M.g (k i) ω)
@@ -330,7 +334,7 @@ theorem integrable_finiteNoiseCombination_product {n : ℕ}
   · subst n
     simp
   · have hprod :=
-      MemLp.prod'
+      MeasureTheory.MemLp.fun_prod
         (s := (Finset.univ : Finset (Fin n)))
         (p := fun _ : Fin n => (n : ℝ≥0∞))
         (f := fun i ω => M.finiteNoiseCombination s (a i) ω)

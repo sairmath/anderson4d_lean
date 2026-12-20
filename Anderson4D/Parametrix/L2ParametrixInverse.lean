@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.GoodEvent
+module
+
+public import Anderson4D.Parametrix.GoodEvent
+
+@[expose] public section
 
 /-!
 # Two-sided parametrix inversion in the bounded-operator algebra

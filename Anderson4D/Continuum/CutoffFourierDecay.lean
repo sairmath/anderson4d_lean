@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.CutoffFourier
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+module
+
+public import Anderson4D.Continuum.CutoffFourier
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+
+@[expose] public section
 
 /-!
 # Rapid Fourier decay of the deterministic cutoff

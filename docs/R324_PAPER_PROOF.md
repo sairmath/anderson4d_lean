@@ -78,7 +78,7 @@ Assume `κ` is a full pairing.
    ```
 
 Lean packages this route in
-[`exists_r324Step1_deterministic_bound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep1.lean#L493).
+[`exists_r324Step1_deterministic_bound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep1.lean#L497).
 
 ## Step 2: second moment and interval removal
 
@@ -97,12 +97,12 @@ Lean packages this route in
    replacement inputs are then bounded by `|z|⁻²`, producing (4.19).
 
 The positional count is
-[`card_intervalConfigs_two_mul_le`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep23.lean#L203),
+[`card_intervalConfigs_two_mul_le`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep23.lean#L205),
 and the per-configuration conclusion is
-[`exists_r324Step23_config_bound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperClosure.lean#L362).
+[`exists_r324Step23_config_bound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperClosure.lean#L366).
 The bridge from the deterministic second-moment sum to the initial two-half
 physical integral is
-[`momentRefinedDeterministicTermSum_eq_initialTwoHalfRoot`](../Anderson4D/DetParametrix/Paper42_Moment/R324CertifiedNonemptyRootEndpointBridge.lean#L340).
+[`momentRefinedDeterministicTermSum_eq_initialTwoHalfRoot`](../Anderson4D/DetParametrix/Paper42_Moment/R324CertifiedNonemptyRootEndpointBridge.lean#L344).
 
 ## Step 3: nested cross blocks
 
@@ -132,13 +132,13 @@ last application of (4.4) closes the residual primitive pairing. The result is
 ```
 
 Lean represents the nested reduction by the two-half-to-nested identity
-[`twoHalf_lamEps_pow_integral_eq_initialNested`](../Anderson4D/DetParametrix/Paper42_Moment/R324CertifiedTwoHalfPhysicalCollapse.lean#L348),
+[`twoHalf_lamEps_pow_integral_eq_initialNested`](../Anderson4D/DetParametrix/Paper42_Moment/R324CertifiedTwoHalfPhysicalCollapse.lean#L352),
 the primitive-head provider
-[`exists_r324ProperHeadSharpProvider`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperProperHeadProvider.lean#L118),
+[`exists_r324ProperHeadSharpProvider`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperProperHeadProvider.lean#L122),
 and the physical nested-chain estimate
-[`exists_terminalPayload_physicalIntegral_le`](../Anderson4D/DetParametrix/Paper42_Moment/R324NestedCrossBudgetIteration.lean#L980).
+[`exists_terminalPayload_physicalIntegral_le`](../Anderson4D/DetParametrix/Paper42_Moment/R324NestedCrossBudgetIteration.lean#L984).
 The assembled Step 3 inputs are exposed by
-[`exists_r324Step3_handoff_inputs`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep3Capstone.lean#L75).
+[`exists_r324Step3_handoff_inputs`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep3Capstone.lean#L77).
 
 <a id="integrability-recipe"></a>
 ## Fixed-scale integrability recipe
@@ -149,22 +149,22 @@ scale `ε > 0` on the genuine finite product space. The recurring argument is:
 1. **Bound the covariance factors.** At fixed scale, every mollified
    covariance factor is bounded; hence any finite marked covariance product
    is bounded. The relevant uniform statement is
-   [`exists_norm_r324MarkedPairingCovarianceProductOn_le`](../Anderson4D/DetParametrix/Paper42_Moment/R324InitialTwoHalfRootIntegrability.lean#L649).
+   [`exists_norm_r324MarkedPairingCovarianceProductOn_le`](../Anderson4D/DetParametrix/Paper42_Moment/R324InitialTwoHalfRootIntegrability.lean#L653).
 2. **Integrate the Green chains jointly.** Each residual half is a finite
    chain of Green or `|z|⁻²`-majorized factors on the torus. Joint
    integrability is propagated through one removal by
-   [`integrable_residualIntegrand_afterHead`](../Anderson4D/DetParametrix/Paper42_Moment/R324WithinHalfResidualIntegrability.lean#L633)
+   [`integrable_residualIntegrand_afterHead`](../Anderson4D/DetParametrix/Paper42_Moment/R324WithinHalfResidualIntegrability.lean#L637)
    and along a certified trace by
-   [`eventually_weightedIntegrableAlong_const_initial`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperTraceIntegrable.lean#L137).
+   [`eventually_weightedIntegrableAlong_const_initial`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperTraceIntegrable.lean#L140).
 3. **Multiply bounded and integrable factors.** The bounded covariance
    product times the two integrable residual halves is integrable; this gives
-   [`integrable_terminalMarkedPhysicalCore`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperNestedIntegrable.lean#L42).
+   [`integrable_terminalMarkedPhysicalCore`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperNestedIntegrable.lean#L46).
 4. **Transport integrability through reindexing.** Coordinate regroupings are
    implemented by measurable equivalences that preserve the product measure,
    notably
-   [`measurePreserving_terminalProductPiMeasurableEquivNested`](../Anderson4D/DetParametrix/Paper42_Moment/R324TwoHalfToNestedCrossBridge.lean#L299).
+   [`measurePreserving_terminalProductPiMeasurableEquivNested`](../Anderson4D/DetParametrix/Paper42_Moment/R324TwoHalfToNestedCrossBridge.lean#L303).
    After transport, the nested physical core is integrable by
-   [`integrable_initialNestedMarkedPhysicalCore`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperNestedIntegrable.lean#L96).
+   [`integrable_initialNestedMarkedPhysicalCore`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperNestedIntegrable.lean#L100).
 
 This fixed-scale argument supplies the hypotheses required before applying
 Fubini; it does not rely on pointwise integrability of exceptional fixed
@@ -186,9 +186,9 @@ four endpoints gives
 ```
 
 The residual and full-half endpoint cases are realized by
-[`exists_r324PaperResidualEndpointWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperResidualEndpointPatternProducer.lean#L175)
+[`exists_r324PaperResidualEndpointWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperResidualEndpointPatternProducer.lean#L179)
 and
-[`exists_r324PaperFullEndpointZeroShiftWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperFullFullZeroShiftProducer.lean#L478).
+[`exists_r324PaperFullEndpointZeroShiftWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperFullFullZeroShiftProducer.lean#L482).
 
 ### Step 4(B): total frequency
 
@@ -203,9 +203,9 @@ cross-covariance family. It translates the common surviving left half,
 identifies the whole-series Fourier coefficient, chooses a nonzero coordinate
 of the external frequency, and applies eight periodic integrations by parts
 before taking the norm. The central Fourier estimate is
-[`norm_fourierCoeffOn_r324MomentCrossCommonLeftCoordLineC_le`](../Anderson4D/DetParametrix/Paper42_Moment/R324ResidualCommonLeftFourier.lean#L208),
+[`norm_fourierCoeffOn_r324MomentCrossCommonLeftCoordLineC_le`](../Anderson4D/DetParametrix/Paper42_Moment/R324ResidualCommonLeftFourier.lean#L212),
 and the resulting whole-series bound is
-[`exists_r324PaperHighWholeSeriesWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperWholeSeriesHighProducer.lean#L3140).
+[`exists_r324PaperHighWholeSeriesWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperWholeSeriesHighProducer.lean#L3143).
 
 Thus both proof organizations yield the required factor
 `⟨ε²(α+β)⟩⁻⁸`; the Lean organization keeps the cancellation in the signed
@@ -215,12 +215,12 @@ family until Fourier extraction.
 
 | Paper component | Checked Lean endpoint |
 |---|---|
-| Step 1, deterministic full pairings | [`exists_r324Step1_deterministic_bound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep1.lean#L493) |
-| Steps 2–3, unweighted second moment | [`exists_r324Step23_config_bound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperClosure.lean#L362), [`exists_r324Step3_handoff_inputs`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep3Capstone.lean#L75) |
-| Step 4(A), endpoint decay | [`exists_r324PaperResidualEndpointWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperResidualEndpointPatternProducer.lean#L175), [`exists_r324PaperFullEndpointZeroShiftWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperFullFullZeroShiftProducer.lean#L478) |
-| Step 4(B), total-frequency decay | [`exists_r324PaperHighWholeSeriesWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperWholeSeriesHighProducer.lean#L3140) |
-| Deterministic bound underlying (3.24) | [`Anderson4D.deterministic_second_moment_bound`](../Anderson4D/Main/Final.lean#L28) |
-| Conditional Theorem 1.1 | [`Anderson4D.main_conditional`](../Anderson4D/Main/Final.lean#L48), [`Anderson4D.main_conditional_law`](../Anderson4D/Main/Final.lean#L60) |
+| Step 1, deterministic full pairings | [`exists_r324Step1_deterministic_bound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep1.lean#L497) |
+| Steps 2–3, unweighted second moment | [`exists_r324Step23_config_bound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperClosure.lean#L366), [`exists_r324Step3_handoff_inputs`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperStep3Capstone.lean#L77) |
+| Step 4(A), endpoint decay | [`exists_r324PaperResidualEndpointWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperResidualEndpointPatternProducer.lean#L179), [`exists_r324PaperFullEndpointZeroShiftWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperFullFullZeroShiftProducer.lean#L482) |
+| Step 4(B), total-frequency decay | [`exists_r324PaperHighWholeSeriesWeightedMajorantBound`](../Anderson4D/DetParametrix/Paper42_Moment/R324PaperWholeSeriesHighProducer.lean#L3143) |
+| Deterministic bound underlying (3.24) | [`Anderson4D.deterministic_second_moment_bound`](../Anderson4D/Main/Final.lean#L27) |
+| Theorem 1.1, finite families | [Anderson4D.main_law](../Anderson4D/Main/Final.lean#L71) |
 
 For the complete paper-number-to-declaration index, see
 [PAPER_TO_LEAN](PAPER_TO_LEAN.md).

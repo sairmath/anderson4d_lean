@@ -1,6 +1,10 @@
-import Anderson4D.Combinatorics.OpenEdgeAugmentation
-import Anderson4D.PermSum.CollapsePredicates
-import Anderson4D.PermSum.WeightFilters
+module
+
+public import Anderson4D.Combinatorics.OpenEdgeAugmentation
+public import Anderson4D.PermSum.CollapsePredicates
+public import Anderson4D.PermSum.WeightFilters
+
+@[expose] public section
 
 /-!
 # Chain-weight ledger for one opened edge

@@ -1,7 +1,11 @@
-import Anderson4D.Parametrix.GradedIntegrability
-import Anderson4D.Parametrix.IdentityGradedComparison
-import Anderson4D.Parametrix.L2NeumannActionAll
-import Anderson4D.Parametrix.L2Quantitative
+module
+
+public import Anderson4D.Parametrix.GradedIntegrability
+public import Anderson4D.Parametrix.IdentityGradedComparison
+public import Anderson4D.Parametrix.L2NeumannActionAll
+public import Anderson4D.Parametrix.L2Quantitative
+
+@[expose] public section
 
 /-!
 # The physical/operator bridge for the finite parametrix
@@ -54,13 +58,13 @@ def renormWordWeightContinuousMap
     apply Complex.continuous_ofReal.comp
     unfold renormWordWeight
     by_cases hd : d = 1
-    · simp only [hd, if_true]
+    · simp only [hd, ite_true]
       exact continuous_const.mul hξ
-    · simp only [hd, if_false]
+    · simp only [hd, ite_false]
       by_cases heven : Even d
-      · rw [if_pos heven]
+      · rw [ite_eq_left heven]
         exact continuous_const
-      · rw [if_neg heven]
+      · rw [ite_eq_right heven]
         exact continuous_const
 
 @[simp]
@@ -269,7 +273,7 @@ theorem renormWordContinuousAction_eq_weightedGreenPath_ae
         (word.length + 1) _ hpath]
       apply integral_congr_ae
       filter_upwards [ih] with z hz
-      simp only [ContinuousMap.mul_apply]
+      simp only [mul_apply]
       rw [hz]
       calc
         (greenFn (x - z) : ℂ) *
@@ -910,7 +914,8 @@ theorem canonicalPerrLeftRemainder_mul_green_eq_physical
             mollifiedPotentialL2Op
               M ρ lam ε ω *
             greenL2Op -
-          greenL2Op := by noncomm_ring
+          greenL2Op := by
+            simp only [sub_mul, mul_sub, mul_one, one_mul, mul_assoc]
     _ =
         canonicalPhysicalTruncatedParametrixL2Operator
               M ρ lam ε A ω -
@@ -927,7 +932,8 @@ theorem canonicalPerrLeftRemainder_mul_green_eq_physical
               mollifiedPotentialL2Op
                   M ρ lam ε ω *
                 greenL2Op) -
-          greenL2Op := by noncomm_ring
+          greenL2Op := by
+            simp only [mul_sub, mul_one, mul_assoc]
 
 /-- The two factorized P-err identities hold for the canonical
 construction at every sample.  This theorem contains no norm estimate:
@@ -947,9 +953,9 @@ theorem canonicalPerr_andersonParametrixData
         M ρ lam ε A ω) := by
   constructor
   · unfold canonicalPerrRightRemainder
-    noncomm_ring
+    abel
   · unfold canonicalPerrLeftRemainder
-    noncomm_ring
+    abel
 
 /-- P-3.5b supplies the canonical positive-order coefficient identities
 simultaneously through every finite truncation order. -/
@@ -1032,7 +1038,7 @@ theorem ae_canonicalGradedTruncatedParametrixL2Factor_mul_green_eq
       hagree, hcanonical] with
       ω hξ hagreeω hcanonicalω
   unfold canonicalGradedTruncatedParametrixL2Factor
-  rw [dif_pos hξ]
+  rw [dite_eq_left hξ]
   exact
     gradedTruncatedParametrixL2Factor_mul_green_eq_canonical
       M ρ lam ε A ω hξ hagreeω hcanonicalω

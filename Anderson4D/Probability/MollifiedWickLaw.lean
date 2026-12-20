@@ -1,6 +1,10 @@
-import Anderson4D.Probability.GaussianPolynomialMoments
-import Anderson4D.Probability.MollifiedGaussian
-import Anderson4D.Probability.CovariancePoisson
+module
+
+public import Anderson4D.Probability.GaussianPolynomialMoments
+public import Anderson4D.Probability.MollifiedGaussian
+public import Anderson4D.Probability.CovariancePoisson
+
+@[expose] public section
 
 /-!
 # Wick orthogonality for the mollified noise
@@ -50,7 +54,7 @@ theorem integrable_xiEpsProduct {r : ℕ}
     simp
   · have hrpos : 0 < r := Nat.pos_of_ne_zero hr
     have hprod :=
-      MemLp.prod'
+      MemLp.fun_prod
         (s := (Finset.univ : Finset (Fin r)))
         (p := fun _ : Fin r => (r : ℝ≥0∞))
         (f := fun i ω => M.xiEps ρ ε ω (z i))
@@ -97,7 +101,7 @@ theorem integral_xiEpsProduct_even_eq_wickPairingSum
   let μE : Measure (EuclideanSpace ℝ (Fin (2 * q))) :=
     Measure.map (M.xiEpsEuclideanVector ρ ε z)
       (volume : Measure M.Ω)
-  letI : IsGaussian μE :=
+  let : IsGaussian μE :=
     M.isGaussian_map_xiEpsEuclideanVector ρ hε z
   let b : Fin (2 * q) → EuclideanSpace ℝ (Fin (2 * q)) :=
     fun i => (EuclideanSpace.basisFun (Fin (2 * q)) ℝ) i
@@ -166,7 +170,7 @@ theorem integral_xiEpsProduct_odd_eq_zero
   let μE : Measure (EuclideanSpace ℝ (Fin (2 * q + 1))) :=
     Measure.map (M.xiEpsEuclideanVector ρ ε z)
       (volume : Measure M.Ω)
-  letI : IsGaussian μE :=
+  let : IsGaussian μE :=
     M.isGaussian_map_xiEpsEuclideanVector ρ hε z
   let b : Fin (2 * q + 1) →
       EuclideanSpace ℝ (Fin (2 * q + 1)) :=

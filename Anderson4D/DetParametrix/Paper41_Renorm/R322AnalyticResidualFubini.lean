@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProcessedIntegrandBridge
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProcessedIntegrandBridge
+
+@[expose] public section
 
 /-! # Ambient residual coordinates for the R-322 proper-step induction
 
@@ -573,7 +577,7 @@ theorem processedResidualOuterIntegral_eq_updated
               (2 * residualBlockOrder ctx.step.2) * a)
       apply integral_congr_ae
       filter_upwards with t
-      rw [ctx.ambientLocalIntegrand_reconstructRelativeBlockTuple]
+      erw [ctx.ambientLocalIntegrand_reconstructRelativeBlockTuple]
     _ = _ := hstep
 
 end R322AnalyticProperStepContext

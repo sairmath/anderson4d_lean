@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedSlotClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324CrossSlotFrequencyConservation
-import Anderson4D.DetParametrix.Paper42_Moment.R324CovarianceBlocks
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SingleProjectedSlotClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CrossSlotFrequencyConservation
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CovarianceBlocks
+
+@[expose] public section
 
 /-!
 # Marker-preserving residual collapse for R-324
@@ -320,7 +324,7 @@ theorem SmoothCutoff.r324MarkedResidualBlockProduct_eq
         r324ResidualMarkedUpperEndpoint π selected :=
     momentCombinedPairing_r324ResidualMarkedLowerEndpoint
       κp κm π selected
-  simp only [f, if_pos, hκmarked]
+  simp only [f, ite_eq_left, hκmarked]
   congr 1
   apply Finset.prod_congr rfl
   intro i hi

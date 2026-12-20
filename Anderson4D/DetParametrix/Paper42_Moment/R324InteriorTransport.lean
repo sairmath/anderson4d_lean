@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorLogBudgetProof
-import Anderson4D.DetParametrix.Core.ReductionBase
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorLogBudgetProof
+public import Anderson4D.DetParametrix.Core.ReductionBase
+
+@[expose] public section
 
 /-!
 # The interior transport at order two: the exact mass and its `ε`-divergence
@@ -640,7 +644,7 @@ theorem momentRefinedContractionFiber_twoBlock :
       {twoBlockContraction} := by
   unfold momentRefinedContractionFiber
   rw [momentContractionFiber_twoBlock, Finset.filter_singleton,
-    if_pos rfl]
+    ite_eq_left rfl]
 
 /-- The swap skeleton keeps exactly the raw middle chain edge: the
 extracted difference factor sits on the erased last edge. -/
@@ -657,7 +661,7 @@ theorem r324RenormalizedInteriorCore_pairingFinTwo
       extractedShortcutGreenEdge pairingFinTwo (assemble 0 0 w) 1 =
         0 := by
     unfold extractedShortcutGreenEdge
-    rw [dif_neg (by decide)]
+    rw [dite_eq_right (by decide)]
   rw [hshort, sub_zero]
   unfold originalGreenEdge
   have h1 : ((1 : Fin (2 + 1)).castSucc) = varIdx (0 : Fin 2) := rfl

@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.PrimitiveBaseSymmetry
-import Anderson4D.DetParametrix.Core.ReductionSymmetry
+module
+
+public import Anderson4D.Continuum.PrimitiveBaseSymmetry
+public import Anderson4D.DetParametrix.Core.ReductionSymmetry
+
+@[expose] public section
 
 /-!
 # Hyperoctahedral symmetry of primitive kernels at every order
@@ -361,7 +365,7 @@ theorem primitiveInsertedIntegrand_permute
     primitiveInsertedIntegrand ρ ε n hn G κ
         (permuteT4Tuple σ x) =
       primitiveInsertedIntegrand ρ ε n hn G κ x := by
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   unfold primitiveInsertedIntegrand
   rw [torusTupleDiameterSq_permute,
     primitiveIntegrand_permute ρ ε n hn G hG]
@@ -375,7 +379,7 @@ theorem primitiveInsertedIntegrand_coordinateFlip
     primitiveInsertedIntegrand ρ ε n hn G κ
         (coordinateFlipT4Tuple i x) =
       primitiveInsertedIntegrand ρ ε n hn G κ x := by
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   unfold primitiveInsertedIntegrand
   rw [torusTupleDiameterSq_coordinateFlip,
     primitiveIntegrand_coordinateFlip ρ ε n hn G hG]

@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Core.FinalBound
-import Anderson4D.Continuum.PrimitiveBase
-import Anderson4D.Continuum.GreenFourier
-import Anderson4D.Continuum.PeriodizedCovariance
-import Mathlib.Analysis.Fourier.Convolution
+module
+
+public import Anderson4D.DetParametrix.Core.FinalBound
+public import Anderson4D.Continuum.PrimitiveBase
+public import Anderson4D.Continuum.GreenFourier
+public import Anderson4D.Continuum.PeriodizedCovariance
+public import Mathlib.Analysis.Fourier.Convolution
+
+@[expose] public section
 
 /-!
 # Base case of the deterministic interval reduction
@@ -108,7 +112,7 @@ theorem groupedDetJAbsSum_one
   unfold endpointFiberDetJSum
   rw [nonSplitPairings_one_eq]
   simp only [Finset.filter_singleton]
-  simp only [if_true, Finset.sum_singleton]
+  simp only [ite_true, Finset.sum_singleton]
   rw [detJ_one_eq_primitiveKernel]
 
 theorem renormC2q_one
@@ -139,7 +143,7 @@ theorem SmoothCutoff.measurable_etaPeriodTerm
   unfold SmoothCutoff.etaPeriodTerm
   apply Measurable.const_mul
   exact hcontinuous.measurable.comp
-    (measurable_pi_lambda _ fun i =>
+    (Measurable.of_eval fun i =>
       measurable_const.mul
         (((measurable_pi_apply i).comp measurable_torusLift).add
           measurable_const))

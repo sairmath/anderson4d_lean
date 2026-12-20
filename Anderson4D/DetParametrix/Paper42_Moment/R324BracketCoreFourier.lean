@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CappedMixedReduction
-import Anderson4D.Parametrix.L2KernelBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CappedMixedReduction
+public import Anderson4D.Parametrix.L2KernelBridge
+
+@[expose] public section
 
 /-!
 # Clause B as a Fourier coefficient of the real flat core

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedResidualCore
-import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedResidualCore
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
+
+@[expose] public section
 
 /-!
 # Direct incoming Fourier evaluation at the initial R-324 root
@@ -36,7 +40,7 @@ private theorem assemble_eq_of_incoming_endpoint
     {m : ℕ} (x x' y : T4) (v : Fin m → T4)
     (j : Fin (m + 2)) (hj : j.val ≠ 0) :
     assemble x y v j = assemble x' y v j := by
-  simp only [assemble, dif_neg hj]
+  simp only [assemble, dite_eq_right hj]
 
 /-- The slot-zero-erased residual core is independent of the incoming
 external endpoint. -/
@@ -172,8 +176,8 @@ theorem integral_charT4_mul_initialResidual_mul_const_eq_incomingPhased
           x y (initial.reconstruct v) 0 =
         greenFn (anchor - x) := by
     unfold residualChainEdgeFactor
-    rw [if_pos initial.zero_mem_activeEdgeSlots,
-      if_neg hnotReserved]
+    rw [ite_eq_left initial.zero_mem_activeEdgeSlots,
+      ite_eq_right hnotReserved]
     change
       greenFn (initial.edgeDisplacement
         x y (initial.reconstruct v) 0) =

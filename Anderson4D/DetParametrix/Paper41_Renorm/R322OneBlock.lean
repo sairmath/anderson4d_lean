@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322RegionThreeProfile
-import Anderson4D.Continuum.FourPointFourier
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322RegionThreeProfile
+public import Anderson4D.Continuum.FourPointFourier
+
+@[expose] public section
 
 /-!
 # The analytic one-block estimate in R-322
@@ -177,7 +181,7 @@ theorem abs_r322CrudeSectionIntegrand_le
     |r322CrudeSectionIntegrand J q u| ≤
       r322CrudeSectionMajorant greenConstant P q u := by
   by_cases hregionOne : 2 * ‖u‖ ≤ ‖q‖
-  · rw [r322CrudeSectionIntegrand, if_pos hregionOne,
+  · rw [r322CrudeSectionIntegrand, ite_eq_left hregionOne,
       abs_zero]
     unfold r322CrudeSectionMajorant
     exact add_nonneg
@@ -231,10 +235,10 @@ theorem abs_r322CrudeSectionIntegrand_le
           greenConstant * invSqKer q :=
         add_le_add hsubGreen hqGreen
   by_cases hregionThree : 2 * ‖q - u‖ ≤ ‖u‖
-  · rw [r322CrudeSectionIntegrand, if_neg hregionOne,
+  · rw [r322CrudeSectionIntegrand, ite_eq_right hregionOne,
       r322CrudeSectionMajorant]
-    rw [reductionRegionTwoKernel, if_pos hregionTwo,
-      reductionRegionThreeKernel, if_pos hregionThree]
+    rw [reductionRegionTwoKernel, ite_eq_left hregionTwo,
+      reductionRegionThreeKernel, ite_eq_left hregionThree]
     rw [abs_mul]
     calc
       |J u| * |greenFn (q - u) - greenFn q| ≤
@@ -249,10 +253,10 @@ theorem abs_r322CrudeSectionIntegrand_le
             (invSqKer_nonneg (q - u))]
   · have hinv :=
       invSqKer_sub_le_thirtySix_mul hq huq hregionThree
-    rw [r322CrudeSectionIntegrand, if_neg hregionOne,
+    rw [r322CrudeSectionIntegrand, ite_eq_right hregionOne,
       r322CrudeSectionMajorant]
-    rw [reductionRegionTwoKernel, if_pos hregionTwo,
-      reductionRegionThreeKernel, if_neg hregionThree]
+    rw [reductionRegionTwoKernel, ite_eq_left hregionTwo,
+      reductionRegionThreeKernel, ite_eq_right hregionThree]
     simp only [mul_zero, add_zero]
     rw [abs_mul]
     calc

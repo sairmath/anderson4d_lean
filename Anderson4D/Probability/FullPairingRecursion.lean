@@ -1,5 +1,9 @@
-import Anderson4D.Probability.ComplexWickRegroup
-import Anderson4D.Probability.PartialPairingWick
+module
+
+public import Anderson4D.Probability.ComplexWickRegroup
+public import Anderson4D.Probability.PartialPairingWick
+
+@[expose] public section
 
 /-!
 # Full partial pairings and the recursive Wick sum
@@ -229,7 +233,7 @@ theorem fullCovarianceSum_fin_zero
     {ι R : Type*} [CommSemiring R]
     (C : ι → ι → R) (v : Fin 0 → ι) :
     fullCovarianceSum C v = 1 := by
-  letI : Unique (PartialPairing (Fin 0)) :=
+  let : Unique (PartialPairing (Fin 0)) :=
     { default := PartialPairing.id
       uniq := fun κ => by
         apply PartialPairing.ext

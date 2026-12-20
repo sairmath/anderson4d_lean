@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierTermClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierTermClosure
+
+@[expose] public section
 
 /-!
 # Exact integrated expansion of residual-refined Fourier groups

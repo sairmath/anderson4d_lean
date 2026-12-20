@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.MergeMultiplicityFamily
-import Anderson4D.PermSum.MergeWeightBridge
+module
+
+public import Anderson4D.PermSum.MergeMultiplicityFamily
+public import Anderson4D.PermSum.MergeWeightBridge
+
+@[expose] public section
 
 /-!
 # Exact run-compression regrouping by profile
@@ -359,7 +363,7 @@ theorem mergeProfileOutcome_length_eq_total
       rfl
 
 /-- Transport a list word to a prescribed, propositionally equal length. -/
-private def castListWord {β : Type*} (l : List β) {N : ℕ}
+def castListWord {β : Type*} (l : List β) {N : ℕ}
     (h : l.length = N) : Fin N → β :=
   h ▸ listWord l
 
@@ -534,7 +538,7 @@ theorem primitiveSeparatedChainWeight_profileFiberWord
   have hrestrictions :=
     primitiveProfileFiberWord_restrictions ml p q
   unfold primitiveSeparatedChainWeight
-  rw [if_pos ⟨hrestrictions.2, hrestrictions.1⟩]
+  rw [ite_eq_left ⟨hrestrictions.2, hrestrictions.1⟩]
   unfold primitiveProfileFiberWord
   exact heppChainWeight_castListWord z q.1.2 _
 

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324AlternatingDriver
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324AlternatingDriver
+
+@[expose] public section
 
 /-!
 # Phased within-half transport stopping before a named terminal step

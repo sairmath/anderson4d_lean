@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointTwoHalfSplice
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointTwoHalfSplice
+
+@[expose] public section
 
 /-!
 # Signed integrability after a retained outgoing terminal
@@ -294,9 +298,8 @@ theorem integrable_parameter_outgoingEndpointDefectDensity
             filter_upwards with internal
             apply integral_congr_ae
             filter_upwards with y
-            simp only [raw, primitive,
-              r324PrimitiveHeadFirstOutgoingGapMeasurableEquiv_symm_apply,
-              n, Internal]
+            simp only [raw, primitive, n, Internal]
+            erw [r324PrimitiveHeadFirstOutgoingGapMeasurableEquiv_symm_apply]
             rw [data.incomingPhasedResidualDensity_terminal_split_eq_rawLocal_mul_outer
               hpred hactive (coefficient q.1) incomingMode (x q.1) y]
       _ = data.outgoingEndpointDefectDensity

@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.IdentityAECoefficientClosure
-import Anderson4D.Parametrix.L2NumericalBudget
+module
+
+public import Anderson4D.Parametrix.IdentityAECoefficientClosure
+public import Anderson4D.Parametrix.L2NumericalBudget
+
+@[expose] public section
 
 /-!
 # Closed one-sided good-event estimate

@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.FourierCovariance
+module
+
+public import Anderson4D.Continuum.FourierCovariance
+
+@[expose] public section
 
 /-!
 # The white-noise model (blueprint node I-noise, interface part)

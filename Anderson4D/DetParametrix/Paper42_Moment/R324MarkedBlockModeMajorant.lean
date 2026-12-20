@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+
+@[expose] public section
 
 /-!
 # Per-mode majorant for the marked R-324 residual block

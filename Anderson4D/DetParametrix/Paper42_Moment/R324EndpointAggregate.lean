@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324TreeIntegrability
-import Anderson4D.Continuum.FourPointFourier
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TreeIntegrability
+public import Anderson4D.Continuum.FourPointFourier
+
+@[expose] public section
 
 /-!
 # Aggregate endpoint Fourier loss for R-324

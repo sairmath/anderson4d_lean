@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlockCollapse
-import Anderson4D.DetParametrix.Core.MeasurableAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlockCollapse
+public import Anderson4D.DetParametrix.Core.MeasurableAssembly
+
+@[expose] public section
 
 /-!
 # Successive integrated primitive collapses for R-324
@@ -73,7 +77,7 @@ theorem measurable_primitiveIntegrand_assemble_zero
       (measurable_assemble_prod (2 * n - 2)).comp
         (measurable_fst.prodMk
           (measurable_const.prodMk measurable_snd))
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     exact
       (measurable_pi_apply

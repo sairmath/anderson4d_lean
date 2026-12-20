@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointParameterizedEE
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointParameterizedEE
+
+@[expose] public section
 
 /-!
 # Completed one-half endpoint routes for paper Step 4(A)
@@ -383,7 +387,7 @@ theorem firstExceptionalScale_le_afterHeadBudgetScale
   have hinternalLe : internalScale <= budgetInternalScale := by
     dsimp only [internalScale, budgetInternalScale,
       r324WithinHalfInternalEdgeScaleProduct, stopCtx]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro j _hj
       exact pack.data.trace.stopCertificate.scale_pos
         (pack.data.stopContext.internalSlot j) |>.le

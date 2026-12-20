@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324GeneralPeelClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GeneralPeelClosure
+
+@[expose] public section
 
 /-!
 # Case split of the residual general peel ledger (orders `m ≥ 3`)

@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseData
+module
+
+public import Anderson4D.PermSum.CollapseData
+
+@[expose] public section
 
 /-!
 # Nonempty leaf carriers in the subtree-collapse step

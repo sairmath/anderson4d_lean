@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEndpointTerminalGeometry
-import Anderson4D.DetParametrix.Paper42_Moment.R324OutgoingExceptionalTerminalBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertificateScaledPrimitiveDefect
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalBoundaryLegFourier
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEndpointTerminalGeometry
+public import Anderson4D.DetParametrix.Paper42_Moment.R324OutgoingExceptionalTerminalBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertificateScaledPrimitiveDefect
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalBoundaryLegFourier
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+
+@[expose] public section
 
 /-!
 # Paper Step 4: the two endpoint operations of one half-chain

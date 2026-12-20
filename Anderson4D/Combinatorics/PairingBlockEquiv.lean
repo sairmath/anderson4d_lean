@@ -1,4 +1,8 @@
-import Anderson4D.Combinatorics.PairingHeadCases
+module
+
+public import Anderson4D.Combinatorics.PairingHeadCases
+
+@[expose] public section
 
 /-!
 # Splitting a pairing along a closed finite block

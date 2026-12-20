@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.SingleScaleFiberPostprocess
-import Anderson4D.PermSum.SingleScaleReferenceWord
-import Anderson4D.PermSum.SingleScaleConstants
+module
+
+public import Anderson4D.PermSum.SingleScaleFiberPostprocess
+public import Anderson4D.PermSum.SingleScaleReferenceWord
+public import Anderson4D.PermSum.SingleScaleConstants
+
+@[expose] public section
 
 /-!
 # The single-scale permutation estimate

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfUniformMajorant
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEEEEWeightedMajorant
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfUniformMajorant
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEEEEWeightedMajorant
+
+@[expose] public section
 
 /-!
 # Common weighted exit for the actual two-half endpoint table

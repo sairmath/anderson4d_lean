@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveEdgeLedger
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticOutgoingGreen
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveEdgeLedger
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticOutgoingGreen
+
+@[expose] public section
 
 /-!
 # Future-edge invariance of the R-322 budget scales

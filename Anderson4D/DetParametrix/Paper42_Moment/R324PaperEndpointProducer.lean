@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperResidualEndpointPatternProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullZeroShiftProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCaseAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperResidualEndpointPatternProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullZeroShiftProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCaseAssembly
+
+@[expose] public section
 
 /-!
 # Complete paper Step 4(A) endpoint producer

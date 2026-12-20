@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.ReductionSelectorRigidity
-import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointProductClosure
+module
+
+public import Anderson4D.DetParametrix.Core.ReductionSelectorRigidity
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointProductClosure
+
+@[expose] public section
 
 /-!
 # Selector and Fubini routing for R-322

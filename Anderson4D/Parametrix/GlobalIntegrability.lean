@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.L2NeumannActionAll
+module
+
+public import Anderson4D.Parametrix.L2NeumannActionAll
+
+@[expose] public section
 
 /-!
 # Global Green-chain integrability

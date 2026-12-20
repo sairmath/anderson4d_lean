@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepProjection
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPreCollapseFourier
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepProjection
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPreCollapseFourier
+
+@[expose] public section
 
 /-!
 # Physical Fubini at an exceptional incoming R-324 stop

@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.PeriodicQuotient
-import Anderson4D.Continuum.PrimitiveEndpointFinal
+module
+
+public import Anderson4D.Continuum.PeriodicQuotient
+public import Anderson4D.Continuum.PrimitiveEndpointFinal
+
+@[expose] public section
 
 /-!
 # Endpoint-preserving periodic reduction
@@ -225,7 +229,7 @@ theorem sum_primitiveAcross_cutLift_le_supportedGrid
       _ =
           primitiveEndpointSupportedStatistic hn A δ R z w
             (fun j => r51CutLift q c (y j)) := by
-        rw [primitiveEndpointSupportedStatistic, if_pos hslift,
+        rw [primitiveEndpointSupportedStatistic, ite_eq_left hslift,
           r51LatticeReductionWeight_eq_primitiveDirect hn]
   · have hslift :
         ¬primitiveEndpointSupport hn δ R z w
@@ -1674,7 +1678,7 @@ theorem ofReal_abs_primitiveKernelInserted_le_lintegralSum
                 (primitiveAssemble n hn z w v)
             ∂MeasureTheory.Measure.pi
               fun _ : Fin (2 * n - 2) => paperMeasure‖ₑ := by
-        rw [Real.enorm_eq_ofReal_abs]
+        rw [Real.eNorm_eq_ofReal_abs]
     _ ≤
         ∑ κ ∈ primitiveFullPairings n,
           ‖∫ v : Fin (2 * n - 2) → T4,
@@ -1683,7 +1687,7 @@ theorem ofReal_abs_primitiveKernelInserted_le_lintegralSum
                   (primitiveAssemble n hn z w v)
               ∂MeasureTheory.Measure.pi
                 fun _ : Fin (2 * n - 2) => paperMeasure‖ₑ :=
-      enorm_sum_le _ _
+      eNorm_sum_le _ _
     _ ≤
         ∑ κ ∈ primitiveFullPairings n,
           ∫⁻ v,
@@ -1696,14 +1700,14 @@ theorem ofReal_abs_primitiveKernelInserted_le_lintegralSum
       apply Finset.sum_le_sum
       intro κ hκ
       have hnorm :=
-        MeasureTheory.enorm_integral_le_lintegral_enorm
+        MeasureTheory.eNorm_integral_le_lintegral_eNorm
           (μ := MeasureTheory.Measure.pi
             fun _ : Fin (2 * n - 2) => paperMeasure)
           (fun v =>
             primitiveInsertedIntegrand
               ρ ε n hn G κ
                 (primitiveAssemble n hn z w v))
-      simpa only [Real.enorm_eq_ofReal_abs] using hnorm
+      simpa only [Real.eNorm_eq_ofReal_abs] using hnorm
 
 /-- Explicit all-factor inserted-kernel estimate obtained by composing the
 Bochner norm inequality with the completed endpoint-preserving R-51
@@ -1805,7 +1809,7 @@ theorem endpointFactor_mul_abs_primitiveIntegrand_le_inserted
       |primitiveInsertedIntegrand ρ ε n hn G κ
         (primitiveAssemble n hn z w v)| := by
   let x := primitiveAssemble n hn z w v
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   have hdiam :
       torusDistSq (z - w) ≤ torusTupleDiameterSq x := by
     simpa only [x, primitiveAssemble_zero,
@@ -1955,7 +1959,7 @@ theorem ofReal_abs_primitiveKernel_le_lintegralSum
                 (primitiveAssemble n hn z w v)
             ∂MeasureTheory.Measure.pi
               fun _ : Fin (2 * n - 2) => paperMeasure‖ₑ := by
-        rw [Real.enorm_eq_ofReal_abs]
+        rw [Real.eNorm_eq_ofReal_abs]
     _ ≤
         ∑ κ ∈ primitiveFullPairings n,
           ‖∫ v : Fin (2 * n - 2) → T4,
@@ -1964,7 +1968,7 @@ theorem ofReal_abs_primitiveKernel_le_lintegralSum
                   (primitiveAssemble n hn z w v)
               ∂MeasureTheory.Measure.pi
                 fun _ : Fin (2 * n - 2) => paperMeasure‖ₑ :=
-      enorm_sum_le _ _
+      eNorm_sum_le _ _
     _ ≤
         ∑ κ ∈ primitiveFullPairings n,
           ∫⁻ v,
@@ -1977,14 +1981,14 @@ theorem ofReal_abs_primitiveKernel_le_lintegralSum
       apply Finset.sum_le_sum
       intro κ hκ
       have hnorm :=
-        MeasureTheory.enorm_integral_le_lintegral_enorm
+        MeasureTheory.eNorm_integral_le_lintegral_eNorm
           (μ := MeasureTheory.Measure.pi
             fun _ : Fin (2 * n - 2) => paperMeasure)
           (fun v =>
             primitiveIntegrand
               ρ ε n hn G κ
                 (primitiveAssemble n hn z w v))
-      simpa only [Real.enorm_eq_ofReal_abs] using hnorm
+      simpa only [Real.eNorm_eq_ofReal_abs] using hnorm
 
 /-- The ordinary kernel is reduced to the inserted Tonelli sum after
 multiplication by its endpoint factor. -/

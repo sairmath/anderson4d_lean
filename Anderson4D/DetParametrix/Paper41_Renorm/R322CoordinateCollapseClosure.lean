@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointProductClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322EndpointProductClosure
+
+@[expose] public section
 
 /-!
 # Coordinate form of the R-322 endpoint-fibre integrand

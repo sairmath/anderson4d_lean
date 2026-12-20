@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPhysicalProcessedBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPhysicalProcessedBridge
+
+@[expose] public section
 
 /-!
 # The actual first-left physical integral at the empty analytic prefix

@@ -1,4 +1,9 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import Mathlib
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 /-!
 # Two-scale limits

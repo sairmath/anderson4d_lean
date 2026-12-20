@@ -1,7 +1,11 @@
-import Anderson4D.ForMathlib.WickRecursion
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
-import Mathlib.Probability.Distributions.Gaussian.CharFun
-import Mathlib.Probability.Distributions.Gaussian.Fernique
+module
+
+public import Anderson4D.ForMathlib.WickRecursion
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+public import Mathlib.Probability.Distributions.Gaussian.CharFun
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
+
+@[expose] public section
 
 /-!
 # Isserlis' theorem: analytic reduction

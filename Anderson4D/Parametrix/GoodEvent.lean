@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.OperatorBounds
+module
+
+public import Anderson4D.Parametrix.OperatorBounds
+
+@[expose] public section
 
 /-!
 # Second-moment good events for bounded random resolvents
@@ -42,7 +46,7 @@ theorem sq_mul_measureReal_operatorBadEvent_le
   have hevent :
       {ω | r ^ 2 ≤ ‖K ω‖ ^ 2} = operatorBadEvent K r := by
     ext ω
-    simp only [Set.mem_setOf_eq, operatorBadEvent]
+    simp only [Set.mem_ofPred_eq, operatorBadEvent]
     constructor
     · intro h
       nlinarith [norm_nonneg (K ω)]
@@ -84,7 +88,7 @@ theorem lopInvertible_on_resolventGoodEvent
     {ω : Ω} (hω : ω ∈ resolventGoodEvent G M) :
     LopInvertible G (M ω) := by
   apply lopInvertible_of_norm_Kop_lt_one
-  exact hω.trans (by norm_num)
+  exact (show ‖Kop G (M ω)‖ < 1 / 2 from hω).trans (by norm_num)
 
 /-- The recentered inverse obeys the uniform half-ball estimate on the
 good event. -/
@@ -94,7 +98,7 @@ theorem norm_inverseGreen_sub_G_on_resolventGoodEvent
     {ω : Ω} (hω : ω ∈ resolventGoodEvent G M) :
     ‖inverseGreen G (M ω)
         (lopInvertible_of_norm_Kop_lt_one G (M ω)
-          (hω.trans (by norm_num))) - G‖ ≤
+          ((show ‖Kop G (M ω)‖ < 1 / 2 from hω).trans (by norm_num))) - G‖ ≤
       2 * (‖G‖ * ‖M ω‖ * ‖G‖) := by
   exact norm_inverseGreen_sub_G_le_two G (M ω) hω.le
 

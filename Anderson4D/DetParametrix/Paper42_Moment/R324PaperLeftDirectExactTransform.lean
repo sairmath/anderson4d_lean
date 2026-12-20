@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperActualEndpointCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransform
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperActualEndpointCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransform
+
+@[expose] public section
 
 /-!
 # The two direct-incoming left endpoint transforms

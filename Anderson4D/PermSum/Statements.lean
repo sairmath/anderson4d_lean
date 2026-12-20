@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.PrimitiveWord
-import Anderson4D.HeppTree.Leaves
+module
+
+public import Anderson4D.Combinatorics.PrimitiveWord
+public import Anderson4D.HeppTree.Leaves
+
+@[expose] public section
 
 /-!
 # Paper-facing permutation-sum statements

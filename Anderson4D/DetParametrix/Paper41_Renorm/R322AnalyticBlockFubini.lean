@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322ActualFirstBlockClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticSchedule
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322ActualFirstBlockClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticSchedule
+
+@[expose] public section
 
 /-!
 # Spatial Fubini for an arbitrary analytic R-322 block

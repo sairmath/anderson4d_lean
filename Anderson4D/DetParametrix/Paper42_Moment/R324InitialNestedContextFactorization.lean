@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossIterationClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossIterationClosure
+
+@[expose] public section
 
 /-!
 # Honest physical-to-canonical boundary for the initial R-324 cross suffix

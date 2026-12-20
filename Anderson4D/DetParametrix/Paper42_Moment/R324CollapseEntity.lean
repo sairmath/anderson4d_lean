@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CollapsePi
-import Anderson4D.DetParametrix.Paper42_Moment.R324CappedCrossLedgerProof
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CollapsePi
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CappedCrossLedgerProof
+
+@[expose] public section
 
 /-!
 # The general-order entity lattice pattern and its AM–GM grade

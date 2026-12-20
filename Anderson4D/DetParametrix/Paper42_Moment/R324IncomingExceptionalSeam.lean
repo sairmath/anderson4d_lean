@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedOrdinaryStep
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStep4HeadBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalPhysicalRootBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedOrdinaryStep
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStep4HeadBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalPhysicalRootBridge
+
+@[expose] public section
 
 /-!
 # Integral seam after the exceptional incoming head

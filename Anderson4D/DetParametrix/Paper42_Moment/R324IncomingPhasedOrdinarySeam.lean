@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedOrdinaryStep
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedOrdinaryStep
+
+@[expose] public section
 
 /-!
 # Integrability seam after one ordinary phased head

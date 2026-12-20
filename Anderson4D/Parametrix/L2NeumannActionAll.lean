@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.ChainIntegrability
-import Anderson4D.Parametrix.L2NeumannAction
+module
+
+public import Anderson4D.Parametrix.ChainIntegrability
+public import Anderson4D.Parametrix.L2NeumannAction
+
+@[expose] public section
 
 /-!
 # All-order flat realization of the physical Neumann action
@@ -195,8 +199,8 @@ theorem assemble_cons_succ_path
     · simp [assemble]
     · simp only [assemble, Fin.val_succ,
         Fin.val_castSucc]
-      rw [dif_neg (by omega), dif_neg (by omega),
-        dif_neg (by omega), dif_neg (by omega)]
+      rw [dite_eq_right (by omega), dite_eq_right (by omega),
+        dite_eq_right (by omega), dite_eq_right (by omega)]
       have hleft :
           (⟨k.val + 1 + 1 - 1, by omega⟩ :
             Fin (n + 1)) =

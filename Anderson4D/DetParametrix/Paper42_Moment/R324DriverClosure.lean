@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DriverScalarBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324PhaseAOrderLedgerBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DriverScalarBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PhaseAOrderLedgerBridge
+
+@[expose] public section
 
 /-!
 # Driver closure for the R-324 endgame

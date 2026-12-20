@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Core.ReductionIteration
-import Anderson4D.DetParametrix.Core.Estimates
-import Mathlib.Combinatorics.Enumerative.DyckWord
+module
+
+public import Anderson4D.DetParametrix.Core.ReductionIteration
+public import Anderson4D.DetParametrix.Core.Estimates
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+
+@[expose] public section
 
 /-!
 # Endpoint geometry of the R-322 extraction loop

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactPackage
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactPackage
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+
+@[expose] public section
 
 /-!
 # Right exceptional/exceptional endpoint handoff

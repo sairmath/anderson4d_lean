@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectIncomingSourceBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperActualEndpointCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectIncomingSourceBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperActualEndpointCollapse
+
+@[expose] public section
 
 /-!
 # Completed-left handoff to a direct right incoming endpoint

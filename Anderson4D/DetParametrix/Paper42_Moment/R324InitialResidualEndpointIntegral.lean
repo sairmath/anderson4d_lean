@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialEndpointGroupedToCompleteRun
-import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfTraceScaleLedger
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialEndpointGroupedToCompleteRun
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfTraceScaleLedger
+
+@[expose] public section
 
 /-!
 # The initial residual endpoint integral after the complete nested run

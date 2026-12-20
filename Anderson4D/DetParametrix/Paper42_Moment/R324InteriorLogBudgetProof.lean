@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreProof
-import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencyProof
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreProof
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencyProof
+
+@[expose] public section
 
 /-!
 # The interior-core logarithmic budget at the base order (`m = 1`)
@@ -35,7 +39,7 @@ theorem paperMeasure_univ :
     paperMeasure (Set.univ : Set T4) =
       ENNReal.ofReal ((2 * Real.pi) ^ (dim : ℕ)) := by
   unfold paperMeasure haarT4
-  rw [Measure.smul_apply, Measure.pi_univ]
+  rw [smul_apply, Measure.pi_univ]
   simp [measure_univ]
 
 /-- The Lebesgue/probability-Haar normalization identity
@@ -121,7 +125,7 @@ theorem integral_etaEpsT4_paper_le_one
       rw [integral_const_mul, integral_charT4_paper]
     rw [tsum_congr hterm]
     exact tsum_eq_single 0 fun k hk => by
-      rw [if_neg hk, mul_zero]
+      rw [ite_eq_right hk, mul_zero]
   have hmass :
       ((∫ z, ρ.etaEpsT4 ε z ∂paperMeasure : ℝ) : ℂ) =
       ((NoiseModel.whiteNoiseFourierScale ^ 2 *

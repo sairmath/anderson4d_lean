@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedBlockOpenWord
-import Anderson4D.Continuum.OpenEdgeOccupiedLabels
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedBlockOpenWord
+public import Anderson4D.Continuum.OpenEdgeOccupiedLabels
+
+@[expose] public section
 
 /-!
 # Occupied-label realization of the marked R-324 block

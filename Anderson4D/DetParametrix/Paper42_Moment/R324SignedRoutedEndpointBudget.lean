@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324GroupedCovarianceBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualComplementBudget
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GroupedCovarianceBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualComplementBudget
+
+@[expose] public section
 
 /-!
 # Signed slot budgets for the routed R-324 endpoint series
@@ -200,7 +204,7 @@ theorem r324EndpointPrimitiveSacrificeProduct_le
     (∏ j : Fin 4,
         r324EndpointPrimitiveSacrifice ε (cases j)) ≤
         ∏ _j : Fin 4, ε⁻¹ ^ (2 : ℕ) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro j _hj
         exact r324EndpointPrimitiveSacrifice_nonneg ε (cases j)
       · intro j _hj
@@ -228,7 +232,7 @@ theorem one_le_r324EndpointPrimitiveSacrificeProduct
     (cases : Fin 4 → R324EndpointReductionCase) :
     1 ≤ r324EndpointPrimitiveSacrificeProduct ε cases := by
   unfold r324EndpointPrimitiveSacrificeProduct
-  exact Finset.one_le_prod fun j _ =>
+  exact Finset.one_le_prod₀ fun j _ =>
     one_le_r324EndpointPrimitiveSacrifice hε hε1 (cases j)
 
 /-- Endpoint coefficient budget before the two cases are uniformized.
@@ -478,14 +482,14 @@ theorem integrable_norm_r324KeyGroupedRefinedEndpointCore
           r324RenormalizedInteriorCore e₀.1
             (fun i => v (leftMomentIndex i)) :=
       (measurable_r324RenormalizedInteriorCore e₀.1).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           measurable_pi_apply (leftMomentIndex i))
     have hright :
         Measurable fun v : Fin (2 * m) → T4 =>
           r324RenormalizedInteriorCore e₀.2.1
             (fun i => v (rightMomentIndex i)) :=
       (measurable_r324RenormalizedInteriorCore e₀.2.1).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           measurable_pi_apply (rightMomentIndex i))
     have hraw :
         ∀ a : S,

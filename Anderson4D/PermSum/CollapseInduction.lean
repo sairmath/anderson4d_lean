@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseBase
+module
+
+public import Anderson4D.PermSum.CollapseBase
+
+@[expose] public section
 
 /-!
 # Strong-induction shell for Proposition 5.9
@@ -66,7 +70,7 @@ theorem inductiveEstimate_of_singleScale_of_eligibleStep
         InductiveConclusion C0 D t := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro t htSize m Nm mu compound z
         ht hroot hcompound htotal hsep hdiam
       by_cases hempty : eligibleBranches Nm mu = ∅
@@ -75,7 +79,7 @@ theorem inductiveEstimate_of_singleScale_of_eligibleStep
           htotal hsep hempty
       · have hnonempty :
             (eligibleBranches Nm mu).Nonempty :=
-          Finset.nonempty_iff_ne_empty.mpr hempty
+          Finset.nonempty_of_ne_empty hempty
         obtain ⟨r, hr⟩ :=
           exists_lowestCollapseEligible Nm mu hnonempty
         exact hstep t

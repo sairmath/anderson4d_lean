@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualCoordinates
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualCoordinates
+
+@[expose] public section
 
 /-!
 # Complete surviving integrand of one R-324 within-half prefix
@@ -877,9 +881,9 @@ theorem residualChainEdgeFactor_predecessor
           (r324WithinHalfPredecessorSlot
             res.state head)) := by
   unfold residualChainEdgeFactor
-  rw [if_pos
+  rw [ite_eq_left
       (res.predecessorSlot_mem_activeEdgeSlots head),
-    if_neg
+    ite_eq_right
       (res.predecessorSlot_not_mem_remainingOutgoingSlots
         head tail hremaining)]
 
@@ -897,10 +901,10 @@ theorem residualChainEdgeFactor_internal
           ((res.headContext
             head tail hremaining).internalSlot j)) := by
   unfold residualChainEdgeFactor
-  rw [if_pos
+  rw [ite_eq_left
       (res.internalSlot_mem_activeEdgeSlots
         head tail hremaining j),
-    if_neg
+    ite_eq_right
       (res.internalSlot_not_mem_remainingOutgoingSlots
         head tail hremaining j)]
 
@@ -912,10 +916,10 @@ theorem residualChainEdgeFactor_outgoing
           head tail hremaining).outgoingSlot =
       1 := by
   unfold residualChainEdgeFactor
-  rw [if_pos
+  rw [ite_eq_left
       (res.outgoingSlot_mem_activeEdgeSlots
         head tail hremaining),
-    if_pos
+    ite_eq_left
       (res.outgoingSlot_mem_remainingOutgoingSlots
         head tail hremaining)]
 
@@ -1168,7 +1172,7 @@ theorem residualChainEdgeFactor_predecessor_split
             omega⟩).1 :=
     ctx.blockOrderIso_zero.symm
   rw [hleft, assemble_varIdx]
-  rw [res.reconstruct_split_symm_block
+  erw [res.reconstruct_split_symm_block
     head tail hremaining]
   congr 2
 
@@ -1356,7 +1360,7 @@ theorem residualStepDifference_head_split
             omega⟩).1 :=
     ctx.blockOrderIso_zero.symm
   rw [hright, hleft, assemble_varIdx, assemble_varIdx]
-  rw [res.reconstruct_split_symm_block
+  erw [res.reconstruct_split_symm_block
       head tail hremaining,
     res.reconstruct_split_symm_block
       head tail hremaining]
@@ -1480,7 +1484,7 @@ theorem headLocalFactor_reconstruct_split
       head tail hremaining,
     res.extractionBlockPrimitiveSum_reconstruct_split
       head tail hremaining]
-  rw [ctx.rawLocalIntegrand_translated]
+  erw [ctx.rawLocalIntegrand_translated]
   rfl
 
 @[simp]

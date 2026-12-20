@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullZeroShiftProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRoutes
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullZeroShiftProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointRoutes
+
+@[expose] public section
 
 /-!
 # Uniform paper endpoint-route providers

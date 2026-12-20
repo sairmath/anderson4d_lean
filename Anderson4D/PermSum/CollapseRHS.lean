@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseBranchPower
-import Anderson4D.PermSum.CollapseLeafLedger
-import Anderson4D.PermSum.CollapseRatioLedger
+module
+
+public import Anderson4D.PermSum.CollapseBranchPower
+public import Anderson4D.PermSum.CollapseLeafLedger
+public import Anderson4D.PermSum.CollapseRatioLedger
+
+@[expose] public section
 
 /-!
 # Factored right-hand sides for the Proposition 5.9 collapse

@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.MultiplicityCount
-import Anderson4D.Continuum.PrimitiveAssembly
+module
+
+public import Anderson4D.Combinatorics.MultiplicityCount
+public import Anderson4D.Continuum.PrimitiveAssembly
+
+@[expose] public section
 
 /-!
 # Fixed-incidence reindexing by realized sets and induced words
@@ -12,7 +16,7 @@ For one fixed paired realization datum, a realized lattice tuple is sent to
 
 The tuple is recovered by forgetting the subtype proofs in that word.
 Consequently the map is injective, its finite image gives an exact
-reindexing of arbitrary real-valued sums, and the result admits a second
+reindexing of arbitrary real-valued sums, and the result has a second
 exact Fubini decomposition by the induced multiplicity profile on `Z`.
 
 No estimate or target-shaped hypothesis occurs in this construction.
@@ -775,7 +779,7 @@ theorem wordSumFiltered_le_paperSumFiltered_of_nonneg
     exact Finset.sum_nonneg fun w _ => hF w
   have hfactor :
       (1 : ℝ) ≤ ∏ a : α, ((mult a).factorial : ℝ) := by
-    apply Finset.one_le_prod
+    apply Finset.one_le_prod₀
     intro a ha
     exact_mod_cast
       (Nat.succ_le_iff.mpr (Nat.factorial_pos (mult a)))

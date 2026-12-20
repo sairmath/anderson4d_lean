@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBlockIndependence
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticGreenSkeleton
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleGeometry
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBlockIndependence
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticGreenSkeleton
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleGeometry
+
+@[expose] public section
 
 /-!
 # Factoring the first analytic R-322 block
@@ -130,9 +134,9 @@ theorem r322AnalyticSkeletonWith_green_eq
           ((r322AnalyticSchedule κ).map
             (fun s => s.1.2.val))
     · simp only [r322AnalyticChainEdgeFactorWith,
-        hm, if_true]
+        hm, ite_true]
     · simp only [r322AnalyticChainEdgeFactorWith,
-        hm, if_false, hguard]
+        hm, ite_false, hguard]
       unfold jChainEdgeWith
       rfl
   have hdiff :
@@ -191,7 +195,7 @@ theorem r322AnalyticUnreplacedChainEdgeFactor_eq
     r322AnalyticChainEdgeFactorWith G κ x e =
       r322AnalyticChainEdgeFactorWith G κ y e := by
   simp only [r322AnalyticChainEdgeFactorWith,
-    hunreplaced, if_false]
+    hunreplaced, ite_false]
   exact
     jChainEdgeWith_eq_of_eq_outside_analyticHeadBlock
       G x y s e he hxy
@@ -276,8 +280,8 @@ theorem r322AnalyticChainProductWith_eq_local_mul_outer
   apply Finset.prod_congr rfl
   intro e _he
   by_cases hout : R322ChainEdgeOutside s.2 e
-  · simp only [hout, if_true, one_mul]
-  · simp only [hout, if_false, mul_one]
+  · simp only [hout, ite_true, one_mul]
+  · simp only [hout, ite_false, mul_one]
 
 /-- The exterior chain product is independent of all head-block
 coordinates, whether an exterior edge is replaced or unreplaced. -/
@@ -293,14 +297,14 @@ theorem r322AnalyticHeadOuterChainProductWith_eq
   apply Finset.prod_congr rfl
   intro e _he
   by_cases hout : R322ChainEdgeOutside s.2 e
-  · simp only [hout, if_true]
+  · simp only [hout, ite_true]
     unfold r322AnalyticChainEdgeFactorWith
     split
     · rfl
     · exact
         jChainEdgeWith_eq_of_eq_outside_analyticHeadBlock
           G x y s e hout hxy
-  · simp only [hout, if_false]
+  · simp only [hout, ite_false]
 
 /-! ## The explicit head difference -/
 

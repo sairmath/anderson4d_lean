@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CovarianceFourierExpansion
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CovarianceFourierExpansion
+
+@[expose] public section
 
 /-!
 # Integrating the R-324 Fourier configuration series

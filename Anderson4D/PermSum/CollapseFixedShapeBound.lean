@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseRegroup
-import Anderson4D.PermSum.CollapseAnalyticProduct
+module
+
+public import Anderson4D.PermSum.CollapseRegroup
+public import Anderson4D.PermSum.CollapseAnalyticProduct
+
+@[expose] public section
 
 /-!
 # Analytic bound for one collapse-shape fiber

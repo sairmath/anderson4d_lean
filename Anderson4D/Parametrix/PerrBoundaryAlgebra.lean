@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.PerrPhysicalBridge
+module
+
+public import Anderson4D.Parametrix.PerrPhysicalBridge
+
+@[expose] public section
 
 /-!
 # Explicit boundary algebra for the parametrix error
@@ -148,7 +152,7 @@ theorem mollifiedPotentialContinuousMap_eq_gradedWeights
     have hhalf : 2 * q / 2 = q := by omega
     simp [renormWordWeightContinuousMap,
       renormWordWeight, hne, heven, hhalf]
-  simp only [ContinuousMap.add_apply]
+  simp only [add_apply]
   rw [continuousMap_finsetSum_apply]
   rw [Finset.sum_congr rfl hweight]
   unfold mollifiedPotentialContinuousMap
@@ -167,7 +171,7 @@ theorem mollifiedPotentialL2Op_eq_gradedBlocks
         ∑ q ∈ Finset.Icc 1 (truncOrder ε),
           gradedCountertermL2Factor
             M ρ lam ε ω hξ q := by
-  rw [mollifiedPotentialL2Op, dif_pos hξ]
+  rw [mollifiedPotentialL2Op, dite_eq_left hξ]
   change
     greenL2Op *
         continuousMultiplicationOp
@@ -469,13 +473,13 @@ theorem gradedParametrixL2FactorOrder_succ_eq_noise_sub_counterterms
           apply Fintype.sum_congr
           intro k
           by_cases hk : k.val = 0
-          · rw [if_pos hk]
+          · rw [ite_eq_left hk]
             have hkfin : k = 0 := Fin.ext hk
             subst k
             rfl
-          · rw [if_neg hk]
+          · rw [ite_eq_right hk]
             by_cases heven : Even (k.val + 1)
-            · rw [if_pos heven]
+            · rw [ite_eq_left heven]
               have htwice :
                   2 * ((k.val + 1) / 2) =
                     k.val + 1 := by
@@ -489,8 +493,8 @@ theorem gradedParametrixL2FactorOrder_succ_eq_noise_sub_counterterms
                 omega
               rw [gradedBlockL2Factor_even
                 M ρ lam ε ω hξ heven, htail]
-              rw [neg_mul]
-            · rw [if_neg heven,
+              exact ContinuousLinearMap.neg_comp _ _
+            · rw [ite_eq_right heven,
                 gradedBlockL2Factor_eq_zero
                   M ρ lam ε ω hξ (by omega) heven,
                 zero_mul]
@@ -540,13 +544,13 @@ theorem gradedParametrixL2FactorOrder_succ_eq_noise_sub_counterterms_right
           apply Fintype.sum_congr
           intro k
           by_cases hk : k.val = 0
-          · rw [if_pos hk]
+          · rw [ite_eq_left hk]
             have hkfin : k = 0 := Fin.ext hk
             subst k
             rfl
-          · rw [if_neg hk]
+          · rw [ite_eq_right hk]
             by_cases heven : Even (k.val + 1)
-            · rw [if_pos heven]
+            · rw [ite_eq_left heven]
               have htwice :
                   2 * ((k.val + 1) / 2) =
                     k.val + 1 := by
@@ -560,8 +564,8 @@ theorem gradedParametrixL2FactorOrder_succ_eq_noise_sub_counterterms_right
                 omega
               rw [gradedBlockL2Factor_even
                 M ρ lam ε ω hξ heven, htail]
-              rw [mul_neg]
-            · rw [if_neg heven,
+              exact ContinuousLinearMap.comp_neg _ _
+            · rw [ite_eq_right heven,
                 gradedBlockL2Factor_eq_zero
                   M ρ lam ε ω hξ (by omega) heven,
                 mul_zero]
@@ -711,7 +715,9 @@ theorem gradedPerrRightResidual_eq_boundary
               gradedCountertermL2Factor
                 M ρ lam ε ω hξ q) *
               (∑ m ∈ Finset.range (A + 1), P m)) -
-          1 := by noncomm_ring
+          1 := by
+            simp only [sub_mul, one_mul]
+            abel
     _ = _ := by
       rw [htelescope]
       abel
@@ -818,7 +824,9 @@ theorem gradedPerrLeftResidual_eq_boundary
             (∑ q ∈ Finset.Icc 1 A,
               gradedCountertermL2Factor
                 M ρ lam ε ω hξ q)) -
-        1 := by noncomm_ring
+        1 := by
+          simp only [mul_sub, mul_one]
+          abel
     _ = _ := by
       rw [htelescope]
       abel
@@ -857,7 +865,7 @@ theorem canonicalPerrRightRemainder_eq_boundary_of_continuous
   unfold canonicalPerrRightRemainder
   unfold canonicalGradedTruncatedParametrixL2Factor
   unfold canonicalPerrRightBoundary
-  rw [dif_pos hξ, dif_pos hξ]
+  rw [dite_eq_left hξ, dite_eq_left hξ]
   exact gradedPerrRightResidual_eq_boundary
     M ρ lam ε ω hξ A hA
 
@@ -871,7 +879,7 @@ theorem canonicalPerrLeftRemainder_eq_boundary_of_continuous
   unfold canonicalPerrLeftRemainder
   unfold canonicalGradedTruncatedParametrixL2Factor
   unfold canonicalPerrLeftBoundary
-  rw [dif_pos hξ, dif_pos hξ]
+  rw [dite_eq_left hξ, dite_eq_left hξ]
   exact gradedPerrLeftResidual_eq_boundary
     M ρ lam ε ω hξ A hA
 

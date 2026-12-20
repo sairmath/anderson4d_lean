@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.Incidence
-import Anderson4D.HeppTree.OrbitBound
-import Anderson4D.Combinatorics.PrimitiveWord
+module
+
+public import Anderson4D.HeppTree.Incidence
+public import Anderson4D.HeppTree.OrbitBound
+public import Anderson4D.Combinatorics.PrimitiveWord
+
+@[expose] public section
 
 /-!
 # Even-multiplicity incidence for the paper's paired decomposition

@@ -1,5 +1,9 @@
-import Anderson4D.Probability.NoiseMoments
-import Mathlib.Probability.Distributions.Gaussian.Basic
+module
+
+public import Anderson4D.Probability.NoiseMoments
+public import Mathlib.Probability.Distributions.Gaussian.Basic
+
+@[expose] public section
 
 /-!
 # Finite Gaussian vectors extracted from the noise model
@@ -33,7 +37,7 @@ def coordinateVector {n : ℕ} (k : Fin n → Z4) (ω : M.Ω) :
 
 theorem measurable_coordinateVector {n : ℕ} (k : Fin n → Z4) :
     Measurable (M.coordinateVector k) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro p
   have hg : Measurable (M.g (k p.1)) := M.measurable_g (k p.1)
   unfold coordinateVector
@@ -109,7 +113,7 @@ theorem apply_coordinateVector_eq_linearCombination {n : ℕ}
   classical
   rw [Fintype.sum_prod_type]
   simp_rw [Fintype.sum_bool]
-  simp only [if_true, Bool.false_eq_true, if_false]
+  simp only [ite_true, Bool.false_eq_true, ite_false]
   rw [Finset.sum_add_distrib]
   rw [Finset.sum_add_distrib (s := Finset.univ.image k)]
   rw [sum_aggregatedWeight_mul, sum_aggregatedWeight_mul]
@@ -184,7 +188,7 @@ theorem integral_id_map_coordinateVector {n : ℕ} (k : Fin n → Z4) :
     ∫ x, x ∂Measure.map (M.coordinateVector k) (volume : Measure M.Ω) = 0 := by
   let μv : Measure (Fin n × Bool → ℝ) :=
     Measure.map (M.coordinateVector k) (volume : Measure M.Ω)
-  letI : IsGaussian μv := M.isGaussian_map_coordinateVector k
+  let : IsGaussian μv := M.isGaussian_map_coordinateVector k
   apply funext
   intro p
   let L : (Fin n × Bool → ℝ) →L[ℝ] ℝ :=

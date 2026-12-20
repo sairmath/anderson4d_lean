@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep1
-import Anderson4D.DetParametrix.Paper42_Moment.R324Step4CosineLoss
-import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyFinal
-import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyBracket
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep1
+public import Anderson4D.DetParametrix.Paper42_Moment.R324Step4CosineLoss
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyFinal
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyBracket
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyRoutingClosure
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Step 4: the decay factors

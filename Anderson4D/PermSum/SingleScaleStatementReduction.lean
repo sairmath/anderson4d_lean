@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleAnchorChoice
-import Anderson4D.PermSum.SingleScaleWeightBridge
+module
+
+public import Anderson4D.PermSum.SingleScaleAnchorChoice
+public import Anderson4D.PermSum.SingleScaleWeightBridge
+
+@[expose] public section
 
 /-!
 # Statement-boundary reduction to fixed class-word kernel sums
@@ -70,13 +74,13 @@ theorem paperSum_singleScaleChainWeight_le_kernelFubini
   unfold singleScaleChainWeight
   by_cases hno :
       NoAdjacentOutside O (inducedWord (leafMultiplicity mu) σ)
-  · rw [if_pos hno]
+  · rw [ite_eq_left hno]
     exact heppChainWeightExcept_le_nxClassEdgeKernelProduct
       ht hroot Nm mu z hz (R : ℝ)
       (by exact_mod_cast hR.ne') O (strongEdges x) x
       (inducedWord (leafMultiplicity mu) σ)
       (arrangementNXWord_class_eq Nm mu x σ hσ) hno
-  · rw [if_neg hno]
+  · rw [ite_eq_right hno]
     exact mul_nonneg (by positivity)
       (Finset.prod_nonneg fun j _ =>
         nxClassEdgeKernel_nonneg ht hroot Nm mu z hz

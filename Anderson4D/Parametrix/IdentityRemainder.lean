@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.RemainderAlgebra
+module
+
+public import Anderson4D.Parametrix.RemainderAlgebra
+
+@[expose] public section
 
 /-!
 # The left preconditioned parametrix remainder

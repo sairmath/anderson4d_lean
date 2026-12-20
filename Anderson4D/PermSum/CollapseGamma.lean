@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseEmbedding
-import Anderson4D.HeppTree.ClusterDiameter
+module
+
+public import Anderson4D.PermSum.CollapseEmbedding
+public import Anderson4D.HeppTree.ClusterDiameter
+
+@[expose] public section
 
 /-!
 # Gamma and accumulated-scale transport through subtree collapse
@@ -30,6 +34,10 @@ def collapseContractVertexEmbedding {t : PlaneTree} (r : VPos t) :
     apply Subtype.ext
     exact congrArg (fun x : VPos t => x.1) h
 
+@[simp] theorem collapseContractVertexEmbedding_apply {t : PlaneTree} (r : VPos t)
+    (v : VPos (contractAt t r.1)) :
+    collapseContractVertexEmbedding r v = contractVertex r.2 v := rfl
+
 /-- At a retained vertex distinct from the marker, the child finset maps
 exactly to the original child finset.  The proof uses preservation of child
 counts to obtain surjectivity from the evident inclusion. -/
@@ -41,7 +49,7 @@ theorem map_childrenOf_contractVertex_of_ne {t : PlaneTree} (r : VPos t)
   · intro w hw
     rw [Finset.mem_map] at hw
     obtain ⟨u, hu, rfl⟩ := hw
-    simpa [collapseContractVertexEmbedding] using hu
+    simpa using hu
   · rw [Finset.card_map, card_childrenOf, card_childrenOf]
     have hcount :=
       childCount_contractAt_eq_of_ne r.2 v.2 hv
@@ -346,7 +354,7 @@ theorem sum_leafChildren_contractParent {t : PlaneTree}
     exact (not_mem_Leaves_of_mem_BranchNodes r hrBranch)
       (Finset.mem_inter.mp hr).2
   rw [Finset.sum_insert hrNot]
-  simp only [if_pos]
+  simp only [ite_eq_left]
   congr 1
   apply Finset.sum_congr rfl
   intro l hl
@@ -374,7 +382,7 @@ theorem sum_compoundChildren_contractParent {t : PlaneTree}
     exact (not_mem_Leaves_of_mem_BranchNodes r hrBranch)
       (Finset.mem_inter.mp (Finset.mem_inter.mp hr).2).1
   rw [Finset.sum_insert hrNot]
-  simp only [if_pos]
+  simp only [ite_eq_left]
   congr 1
   apply Finset.sum_congr rfl
   intro l hl

@@ -2,7 +2,7 @@
 
 **[Live project site](https://sairmath.github.io/anderson4d_lean/)** ·
 **[Typeset web blueprint](https://sairmath.github.io/anderson4d_lean/blueprint/)** ·
-**[Interactive 53-node DAG](https://sairmath.github.io/anderson4d_lean/blueprint/dep_graph_document.html)** ·
+**[Interactive 59-node DAG](https://sairmath.github.io/anderson4d_lean/blueprint/dep_graph_document.html)** ·
 **[Generated Lean API](https://sairmath.github.io/anderson4d_lean/docs/)**
 
 This is the GitHub-native entry point for the formalization blueprint.  It is
@@ -16,18 +16,17 @@ one-click links to the blueprint statement and a primary checked Lean
 declaration.  The exact paper-number crosswalk is
 [PAPER_TO_LEAN](docs/PAPER_TO_LEAN.md).
 
-> **Scope.** The repository proves the conditional finite-mode form of
-> Deng--Shen Theorem 1.1.  Paper Proposition 3.6 is represented by the explicit
-> hypothesis family
-> [Anderson4D.Prop36Family](Anderson4D/Main/External.lean#L155); it is not an
-> added Lean axiom.  The final convergence-in-distribution theorem is
-> [Anderson4D.main_conditional_law](Anderson4D/Main/Final.lean#L59).
+> **Scope.** The unconditional theorem
+> [Anderson4D.main_law](Anderson4D/Main/Final.lean#L71)
+> proves convergence in law for finite families of Fourier modes.
+> [Anderson4D.Prop36.Extract.prop36CorrectedFamily](Anderson4D/Prop36/Extract/Complete.lean#L72)
+> supplies the normalized moment limits and exact coefficient sums.
 
 ## Quick navigation
 
 | I want to… | Open |
 |---|---|
-| see the proof spine or the full dependency graph | [Proof at a glance](#proof-at-a-glance) · [complete 53-node DAG](#complete-dag) |
+| see the proof spine or the full dependency graph | [Proof at a glance](#proof-at-a-glance) · [complete 59-node DAG](#complete-dag) |
 | jump to the load-bearing paper theorems and their checked Lean proofs | [Highlighted theorem crosswalk](README.md#key-results) |
 | look up an exact paper formula, definition, lemma, or proposition | [Paper → Lean exact index](docs/PAPER_TO_LEAN.md) |
 | inspect all stable node IDs and direct dependencies | [PAPER_MAP](docs/PAPER_MAP.md) |
@@ -47,8 +46,8 @@ flowchart LR
   RP["L4–L5 · Wick law and random parametrix"]
   RED["§3.4 Steps 1–2 · good event and reduction"]
   MOM["§3.4 Step 3 · Gaussian moments"]
-  EXT["EXTERNAL INPUT · P-3.6"]
-  MAIN["FINAL · T-1.1 · conditional theorem in law"]
+  DIAG["P-3.6 · diagram limits"]
+  MAIN["FINAL · T-1.1 · convergence in law"]
 
   C --> P41
   P41 --> R322
@@ -58,23 +57,25 @@ flowchart LR
   R324 --> RP
   RP --> RED
   RP --> MOM
-  EXT -.-> MOM
+  RP --> DIAG
+  P41 --> DIAG
+  DIAG --> MOM
   RED --> MAIN
   MOM --> MAIN
-  EXT -.-> MAIN
+  DIAG --> MAIN
 
   classDef core fill:#fff8c5,stroke:#9a6700,stroke-width:2px,color:#24292f
   classDef final fill:#dafbe1,stroke:#1a7f37,stroke-width:3px,color:#24292f
-  classDef external fill:#ddf4ff,stroke:#0969da,stroke-width:2px,color:#24292f
+  classDef moment fill:#ddf4ff,stroke:#0969da,stroke-width:2px,color:#24292f
   class P41,R322,R324,RED,MOM core
   class MAIN final
-  class EXT external
+  class DIAG moment
 ```
 
 > **Start at Theorem 1.1:**
-> [formal law statement](Anderson4D/Main/LawCorollary.lean#L189)
-> → [checked conditional proof](Anderson4D/Main/Final.lean#L60)
-> ← [explicit external Proposition 3.6 input](Anderson4D/Main/External.lean#L155).
+> [formal law statement](Anderson4D/Main/LawCorollary.lean#L192)
+> → [checked proof](Anderson4D/Main/Final.lean#L71)
+> ← [moment limits](Anderson4D/Prop36/Extract/Complete.lean#L72).
 > Follow the arrows backwards for the proof architecture, or use the
 > [paper-number index](docs/PAPER_TO_LEAN.md) for an exact lookup.
 
@@ -92,12 +93,12 @@ flowchart LR
   L2 --> L4["L4 · probability primitives"]
   L3 --> L5["L5 · random parametrix"]
   L4 --> L5
-  L5 --> L6["L6 · conditional assembly"]
-  EXT["Prop. 3.6 external input"] -.-> L6
+  L5 --> L6["L6 · assembly"]
+  L5 --> P36["Prop. 3.6 moment limits"] --> L6
 ```
 
 <a id="complete-dag"></a>
-### Complete 53-node / 103-edge dependency DAG
+### Complete 59-node / 123-edge dependency DAG
 
 <details>
 <summary><strong>Expand the complete blueprint DAG</strong></summary>
@@ -172,11 +173,17 @@ flowchart TB
     I_l2op["I-l2op"]
   end
   subgraph L6["L6 · assembly"]
+    D_36_diagram["D-36-diagram"]
+    P_36_moment["P-36-moment"]
+    P_36_table["P-36-table"]
+    P_36_admissible["P-36-admissible"]
+    P_36_extract["P-36-extract"]
     P_3_6["P-3.6"]
     D_limit["D-limit"]
     P_red["P-red"]
     P_mom["P-mom"]
     T_1_1["T-1.1"]
+    I_36_paper["I-36-paper"]
   end
 
   D_pair --> D_int
@@ -268,8 +275,23 @@ flowchart TB
   I_l2op --> P_L2
   D_para --> P_L2
   I_torus --> I_l2op
-  D_para --> P_3_6
-  I_torus --> P_3_6
+  D_pair --> D_36_diagram
+  D_para --> D_36_diagram
+  D_36_diagram --> P_36_moment
+  P_wick --> P_36_moment
+  D_36_diagram --> P_36_table
+  D_36_diagram --> P_36_admissible
+  I_green --> P_36_admissible
+  I_torus --> P_36_admissible
+  D_limit --> P_36_admissible
+  D_36_diagram --> P_36_extract
+  P_4_1 --> P_36_extract
+  R_322 --> P_36_extract
+  P_36_admissible --> P_36_extract
+  P_36_moment --> P_3_6
+  P_36_table --> P_3_6
+  P_36_admissible --> P_3_6
+  P_36_extract --> P_3_6
   D_limit --> P_3_6
   I_green --> D_limit
   I_torus --> D_limit
@@ -282,6 +304,11 @@ flowchart TB
   P_red --> T_1_1
   P_mom --> T_1_1
   P_3_6 --> T_1_1
+  I_weakconv --> T_1_1
+  D_para --> I_36_paper
+  P_L2 --> I_36_paper
+  T_1_1 --> I_36_paper
+  I_weakconv --> I_36_paper
 ```
 
 </details>
@@ -296,94 +323,100 @@ node in [PAPER_TO_LEAN](docs/PAPER_TO_LEAN.md) for the complete exact list.
 
 | Node | Mathematical statement | Primary Lean declaration |
 |---|---|---|
-| [D-pair](blueprint/src/chapter/combinatorics.tex#L7) | Partial pairings; paper Definition 2.2 | [Anderson4D.PartialPairing](Anderson4D/Combinatorics/Pairing.lean#L44) |
-| [D-int](blueprint/src/chapter/combinatorics.tex#L17) | Fully paired intervals and primitivity; paper Definition 2.3 | [Anderson4D.IsPrimitive](Anderson4D/Combinatorics/Pairing.lean#L399) |
-| [L-5.2](blueprint/src/chapter/combinatorics.tex#L31) | Exponential tree count; paper Lemma 5.2 | [Anderson4D.PlaneTree.card_validTreesAtMost_le](Anderson4D/Combinatorics/TreeCountReal.lean#L237) |
-| [D-5.11](blueprint/src/chapter/combinatorics.tex#L48) | Lacunary families; paper Definition 5.11 | [Anderson4D.Lacunary](Anderson4D/Combinatorics/BinomialBounds.lean#L82) |
-| [L-5.12](blueprint/src/chapter/combinatorics.tex#L54) | Binomial and multinomial bounds; paper Lemma 5.12 | [Anderson4D.multinomial_le_pow_of_lacunary](Anderson4D/Combinatorics/BinomialBounds.lean#L419) |
-| [L-5.13](blueprint/src/chapter/combinatorics.tex#L69) | Sequence counting; paper Lemma 5.13 | [Anderson4D.sum_min_ratio_pow_le](Anderson4D/Combinatorics/SequenceCount.lean#L581) |
+| [D-pair](blueprint/src/chapter/combinatorics.tex#L7) | Partial pairings; paper Definition 2.2 | [Anderson4D.PartialPairing](Anderson4D/Combinatorics/Pairing.lean#L48) |
+| [D-int](blueprint/src/chapter/combinatorics.tex#L17) | Fully paired intervals and primitivity; paper Definition 2.3 | [Anderson4D.IsPrimitive](Anderson4D/Combinatorics/Pairing.lean#L415) |
+| [L-5.2](blueprint/src/chapter/combinatorics.tex#L31) | Exponential tree count; paper Lemma 5.2 | [Anderson4D.PlaneTree.card_validTreesAtMost_le](Anderson4D/Combinatorics/TreeCountReal.lean#L241) |
+| [D-5.11](blueprint/src/chapter/combinatorics.tex#L46) | Lacunary families; paper Definition 5.11 | [Anderson4D.Lacunary](Anderson4D/Combinatorics/BinomialBounds.lean#L86) |
+| [L-5.12](blueprint/src/chapter/combinatorics.tex#L52) | Binomial and multinomial bounds; paper Lemma 5.12 | [Anderson4D.multinomial_le_pow_of_lacunary](Anderson4D/Combinatorics/BinomialBounds.lean#L423) |
+| [L-5.13](blueprint/src/chapter/combinatorics.tex#L67) | Sequence counting; paper Lemma 5.13 | [Anderson4D.sum_min_ratio_pow_le](Anderson4D/Combinatorics/SequenceCount.lean#L585) |
 
 ### L1a — Hepp trees
 
 | Node | Mathematical statement | Primary Lean declaration |
 |---|---|---|
-| [D-hepp](blueprint/src/chapter/hepp.tex#L8) | Hepp trees, markings, multiplicities; paper Definitions 5.1 and 5.3 | [Anderson4D.PlaneTree](Anderson4D/HeppTree/Basic.lean#L33) |
-| [D-adm](blueprint/src/chapter/hepp.tex#L27) | Admissible embeddings; paper Definition 5.4 | [Anderson4D.IsAdmissible](Anderson4D/HeppTree/Admissible.lean#L158) |
-| [L-5.5](blueprint/src/chapter/hepp.tex#L39) | Existence of realizing trees; paper Lemma 5.5 | [Anderson4D.exists_realizing_tree](Anderson4D/HeppTree/Decomposition.lean#L1046) |
-| [R-decomp](blueprint/src/chapter/hepp.tex#L50) | Sum decomposition; paper (5.6)–(5.11) | [Anderson4D.sum_eq_sum_paired_tree_incidence_div](Anderson4D/HeppTree/PairedIncidence.lean#L202) |
-| [I-cayley](blueprint/src/chapter/hepp.tex#L66) | Parent-function bound used at paper (5.24) | [Anderson4D.weightedCayley_le_of_parent_injection](Anderson4D/ForMathlib/WeightedCayley.lean#L141) |
-| [P-5.6](blueprint/src/chapter/hepp.tex#L80) | Volume estimate; paper Proposition 5.6 | [Anderson4D.volume_estimate](Anderson4D/HeppTree/VolumeEstimate.lean#L3502) |
+| [D-hepp](blueprint/src/chapter/hepp.tex#L8) | Hepp trees, markings, multiplicities; paper Definitions 5.1 and 5.3 | [Anderson4D.PlaneTree](Anderson4D/HeppTree/Basic.lean#L34) |
+| [D-adm](blueprint/src/chapter/hepp.tex#L27) | Admissible embeddings; paper Definition 5.4 | [Anderson4D.IsAdmissible](Anderson4D/HeppTree/Admissible.lean#L163) |
+| [L-5.5](blueprint/src/chapter/hepp.tex#L39) | Existence of realizing trees; paper Lemma 5.5 | [Anderson4D.exists_realizing_tree](Anderson4D/HeppTree/Decomposition.lean#L1050) |
+| [R-decomp](blueprint/src/chapter/hepp.tex#L50) | Sum decomposition; paper (5.6)–(5.11) | [Anderson4D.sum_eq_sum_paired_tree_incidence_div](Anderson4D/HeppTree/PairedIncidence.lean#L206) |
+| [I-cayley](blueprint/src/chapter/hepp.tex#L66) | Parent-function bound used at paper (5.24) | [Anderson4D.weightedCayley_le_of_parent_injection](Anderson4D/ForMathlib/WeightedCayley.lean#L145) |
+| [P-5.6](blueprint/src/chapter/hepp.tex#L79) | Volume estimate; paper Proposition 5.6 | [Anderson4D.volume_estimate](Anderson4D/HeppTree/VolumeEstimate.lean#L3510) |
 
 ### L1b — permutation sums
 
 | Node | Mathematical statement | Primary Lean declaration |
 |---|---|---|
-| [D-ledger](blueprint/src/chapter/permsum.tex#L7) | Words and factorial ledger | [Anderson4D.paperSum](Anderson4D/PermSum/Words.lean#L487) |
-| [T-toy](blueprint/src/chapter/permsum.tex#L25) | Warm-up estimate; paper (1.14)–(1.15) | [Anderson4D.toy_permSum_bound](Anderson4D/PermSum/Toy.lean#L623) |
-| [L-5.14](blueprint/src/chapter/permsum.tex#L39) | Bilinear cluster bound; paper Lemma 5.14 | [Anderson4D.bilinear_cluster_bound](Anderson4D/PermSum/LocalRefined.lean#L1349) |
-| [D-leaf](blueprint/src/chapter/permsum.tex#L55) | Simple/compound leaves and gamma invariants; paper Definition 5.8 | [Anderson4D.gamma2](Anderson4D/HeppTree/Leaves.lean#L19) |
-| [P-5.10](blueprint/src/chapter/permsum.tex#L65) | Single-scale estimate; paper Proposition 5.10 | [Anderson4D.singleScale_estimate](Anderson4D/PermSum/SingleScale.lean#L542) |
-| [P-5.9](blueprint/src/chapter/permsum.tex#L80) | Inductive estimate; paper Proposition 5.9 | [Anderson4D.inductive_estimate](Anderson4D/PermSum/Inductive.lean#L162) |
-| [P-5.7](blueprint/src/chapter/permsum.tex#L93) | Permutation-sum estimate; paper Proposition 5.7 | [Anderson4D.permSum_estimate](Anderson4D/PermSum/Main.lean#L314) |
-| [R-4.1pf](blueprint/src/chapter/permsum.tex#L106) | Lattice assembly of Proposition 4.1; paper (5.16)–(5.17) | [Anderson4D.primitive_lattice_estimate](Anderson4D/Continuum/PrimitiveFinalAssembly.lean#L1721) |
+| [D-ledger](blueprint/src/chapter/permsum.tex#L7) | Words and factorial ledger | [Anderson4D.paperSum](Anderson4D/PermSum/Words.lean#L491) |
+| [T-toy](blueprint/src/chapter/permsum.tex#L25) | Warm-up estimate; paper (1.14)–(1.15) | [Anderson4D.toy_permSum_bound](Anderson4D/PermSum/Toy.lean#L627) |
+| [L-5.14](blueprint/src/chapter/permsum.tex#L39) | Bilinear cluster bound; paper Lemma 5.14 | [Anderson4D.bilinear_cluster_bound](Anderson4D/PermSum/LocalRefined.lean#L1353) |
+| [D-leaf](blueprint/src/chapter/permsum.tex#L55) | Simple/compound leaves and gamma invariants; paper Definition 5.8 | [Anderson4D.gamma2](Anderson4D/HeppTree/Leaves.lean#L23) |
+| [P-5.10](blueprint/src/chapter/permsum.tex#L65) | Single-scale estimate; paper Proposition 5.10 | [Anderson4D.singleScale_estimate](Anderson4D/PermSum/SingleScale.lean#L546) |
+| [P-5.9](blueprint/src/chapter/permsum.tex#L80) | Inductive estimate; paper Proposition 5.9 | [Anderson4D.inductive_estimate](Anderson4D/PermSum/Inductive.lean#L166) |
+| [P-5.7](blueprint/src/chapter/permsum.tex#L93) | Permutation-sum estimate; paper Proposition 5.7 | [Anderson4D.permSum_estimate](Anderson4D/PermSum/Main.lean#L318) |
+| [R-4.1pf](blueprint/src/chapter/permsum.tex#L106) | Lattice assembly of Proposition 4.1; paper (5.16)–(5.17) | [Anderson4D.primitive_lattice_estimate](Anderson4D/Continuum/PrimitiveFinalAssembly.lean#L1725) |
 
 ### L2 — continuum estimates
 
 | Node | Mathematical statement | Primary Lean declaration |
 |---|---|---|
-| [D-E](blueprint/src/chapter/continuum.tex#L6) | Symmetry class E; paper Definition 2.1 | [Anderson4D.MemEClassR4](Anderson4D/Continuum/Basic.lean#L72) |
-| [I-torus](blueprint/src/chapter/continuum.tex#L15) | Paper-normalized torus Fourier core | [Anderson4D.paperKernelCoeff_eq_volume_sq_smul_normalized](Anderson4D/Continuum/TorusFourier.lean#L631) |
-| [I-green](blueprint/src/chapter/continuum.tex#L27) | Green kernel and Fourier multiplier; paper (4.1) | [Anderson4D.paperFourierCoeff_greenFn](Anderson4D/Continuum/GreenFourier.lean#L651) |
-| [I-singconv](blueprint/src/chapter/continuum.tex#L47) | Singular convolution toolkit | [Anderson4D.triple_conv_invSqKer_le](Anderson4D/Continuum/SingularConv.lean#L1679) |
-| [R-51](blueprint/src/chapter/continuum.tex#L59) | Discretization; paper §5.1, (5.1)–(5.5) | [Anderson4D.sum_primitiveInsertedIntegrand_lintegral_le_r51GlobalDecayBound](Anderson4D/Continuum/PrimitiveEndpointPeriodic.lean#L1528) |
-| [P-4.1](blueprint/src/chapter/continuum.tex#L70) | Primitive pairing estimate; paper Proposition 4.1 | [Anderson4D.proposition41](Anderson4D/Continuum/PrimitiveProposition41.lean#L204) |
+| [D-E](blueprint/src/chapter/continuum.tex#L6) | Symmetry class E; paper Definition 2.1 | [Anderson4D.MemEClassR4](Anderson4D/Continuum/Basic.lean#L76) |
+| [I-torus](blueprint/src/chapter/continuum.tex#L14) | Paper-normalized torus Fourier core | [Anderson4D.paperKernelCoeff_eq_volume_sq_smul_normalized](Anderson4D/Continuum/TorusFourier.lean#L634) |
+| [I-green](blueprint/src/chapter/continuum.tex#L26) | Green kernel and Fourier multiplier; paper (4.1) | [Anderson4D.paperFourierCoeff_greenFn](Anderson4D/Continuum/GreenFourier.lean#L655) |
+| [I-singconv](blueprint/src/chapter/continuum.tex#L46) | Singular convolution toolkit | [Anderson4D.triple_conv_invSqKer_le](Anderson4D/Continuum/SingularConv.lean#L1683) |
+| [R-51](blueprint/src/chapter/continuum.tex#L58) | Discretization; paper §5.1, (5.1)–(5.5) | [Anderson4D.sum_primitiveInsertedIntegrand_lintegral_le_r51GlobalDecayBound](Anderson4D/Continuum/PrimitiveEndpointPeriodic.lean#L1532) |
+| [P-4.1](blueprint/src/chapter/continuum.tex#L69) | Primitive pairing estimate; paper Proposition 4.1 | [Anderson4D.proposition41](Anderson4D/Continuum/PrimitiveProposition41.lean#L208) |
 
 ### L3 — deterministic parametrix
 
 | Node | Mathematical statement | Primary Lean declaration |
 |---|---|---|
-| [D-Kdet](blueprint/src/chapter/detparametrix.tex#L7) | Deterministic profile kernels; paper (3.1)–(3.2) | [Anderson4D.detIntegrand](Anderson4D/DetParametrix/Core/Kernels.lean#L106) |
-| [D-RI](blueprint/src/chapter/detparametrix.tex#L18) | Renormalization induction; paper Definition 3.1 | [Anderson4D.detRIkernel](Anderson4D/DetParametrix/Core/Renormalized.lean#L243) |
-| [P-3.2](blueprint/src/chapter/detparametrix.tex#L27) | Closed difference-factor formula; paper Proposition 3.2 | [Anderson4D.detRIkernel_eq_prod](Anderson4D/DetParametrix/Core/Renormalized.lean#L303) |
-| [D-C2q](blueprint/src/chapter/detparametrix.tex#L38) | Renormalization constants; paper (3.8)–(3.11) | [Anderson4D.renormCEps](Anderson4D/DetParametrix/Core/Kernels.lean#L219) |
-| [P-3.3](blueprint/src/chapter/detparametrix.tex#L48) | Closed formula for the constant integrand; paper Proposition 3.3 | [Anderson4D.renormJ_eq_prod](Anderson4D/DetParametrix/Core/Constants.lean#L213) |
-| [P-3.5a](blueprint/src/chapter/detparametrix.tex#L54) | Renormalization-constant bound; paper (3.22) | [Anderson4D.R322AnalyticResidualPrefix.exists_r322_renormC2q_bound](Anderson4D/DetParametrix/Paper41_Renorm/R322AnalyticResidualIteration.lean#L2684) |
-| [R-322](blueprint/src/chapter/detparametrix.tex#L61) | Reduction machine for (3.22); paper §4.1 | [Anderson4D.R322AnalyticResidualPrefix.exists_r322RenormFiberReductionOutputAE](Anderson4D/DetParametrix/Paper41_Renorm/R322AnalyticResidualIteration.lean#L2468) |
+| [D-Kdet](blueprint/src/chapter/detparametrix.tex#L7) | Deterministic profile kernels; paper (3.1)–(3.2) | [Anderson4D.detIntegrand](Anderson4D/DetParametrix/Core/Kernels.lean#L110) |
+| [D-RI](blueprint/src/chapter/detparametrix.tex#L18) | Renormalization induction; paper Definition 3.1 | [Anderson4D.detRIkernel](Anderson4D/DetParametrix/Core/Renormalized.lean#L247) |
+| [P-3.2](blueprint/src/chapter/detparametrix.tex#L27) | Closed difference-factor formula; paper Proposition 3.2 | [Anderson4D.detRIkernel_eq_prod](Anderson4D/DetParametrix/Core/Renormalized.lean#L307) |
+| [D-C2q](blueprint/src/chapter/detparametrix.tex#L38) | Renormalization constants; paper (3.8)–(3.11) | [Anderson4D.renormCEps](Anderson4D/DetParametrix/Core/Kernels.lean#L223) |
+| [P-3.3](blueprint/src/chapter/detparametrix.tex#L48) | Closed formula for the constant integrand; paper Proposition 3.3 | [Anderson4D.renormJ_eq_prod](Anderson4D/DetParametrix/Core/Constants.lean#L217) |
+| [P-3.5a](blueprint/src/chapter/detparametrix.tex#L54) | Renormalization-constant bound; paper (3.22) | [Anderson4D.R322AnalyticResidualPrefix.exists_r322_renormC2q_bound](Anderson4D/DetParametrix/Paper41_Renorm/R322AnalyticResidualIteration.lean#L2686) |
+| [R-322](blueprint/src/chapter/detparametrix.tex#L61) | Reduction machine for (3.22); paper §4.1 | [Anderson4D.R322AnalyticResidualPrefix.exists_r322RenormFiberReductionOutputAE](Anderson4D/DetParametrix/Paper41_Renorm/R322AnalyticResidualIteration.lean#L2470) |
 | [P-3.5b-det](blueprint/src/chapter/detparametrix.tex#L71) | Deterministic pairing-sum bound underlying (3.24) | [Anderson4D.deterministic_second_moment_bound](Anderson4D/Main/Final.lean#L27) |
-| [R-324](blueprint/src/chapter/detparametrix.tex#L80) | Reduction machine for (3.24); paper §4.2 | [Anderson4D.SmoothCutoff.exists_r324PaperHighWholeSeriesWeightedMajorantBound](Anderson4D/DetParametrix/Paper42_Moment/R324PaperWholeSeriesHighProducer.lean#L3139) |
+| [R-324](blueprint/src/chapter/detparametrix.tex#L80) | Reduction machine for (3.24); paper §4.2 | [Anderson4D.SmoothCutoff.exists_r324PaperHighWholeSeriesWeightedMajorantBound](Anderson4D/DetParametrix/Paper42_Moment/R324PaperWholeSeriesHighProducer.lean#L3143) |
 
 ### L4 — probability primitives
 
 | Node | Mathematical statement | Primary Lean declaration |
 |---|---|---|
-| [I-noise](blueprint/src/chapter/probability.tex#L6) | Fourier white noise and its mollification | [Anderson4D.NoiseModel.xiEps](Anderson4D/Probability/Noise.lean#L68) |
-| [I-isserlis](blueprint/src/chapter/probability.tex#L26) | Isserlis/Wick theorem | [Anderson4D.NoiseModel.integral_coordinateProduct_eq_wickPairingSum](Anderson4D/Probability/NoiseIsserlis.lean#L300) |
-| [I-chaos](blueprint/src/chapter/probability.tex#L40) | Chaos projections | [Anderson4D.partialPairingChaosWeight_eq_pairProduct_mul_wickPolynomial](Anderson4D/Probability/ChaosDecomposition.lean#L55) |
-| [P-wick](blueprint/src/chapter/probability.tex#L49) | Mollified-noise Wick law; paper (2.3)–(2.4) | [Anderson4D.NoiseModel.integral_xiEpsProduct_eq_wickPairingSum](Anderson4D/Probability/MollifiedWickLaw.lean#L192) |
-| [I-gaussmm](blueprint/src/chapter/probability.tex#L64) | Gaussian moment method | [Anderson4D.Prop36.tendsto_fixedTruncationRealMoment](Anderson4D/Main/FixedTruncationGaussian.lean#L480) |
-| [I-weakconv](blueprint/src/chapter/probability.tex#L78) | Convergence-in-distribution glue | [Anderson4D.TendstoInDistribution.tendsto_charFun_integral](Anderson4D/Probability/WeakConvGlue.lean#L61) |
+| [I-noise](blueprint/src/chapter/probability.tex#L6) | Fourier white noise and its mollification | [Anderson4D.NoiseModel.xiEps](Anderson4D/Probability/Noise.lean#L72) |
+| [I-isserlis](blueprint/src/chapter/probability.tex#L26) | Isserlis/Wick theorem | [Anderson4D.NoiseModel.integral_coordinateProduct_eq_wickPairingSum](Anderson4D/Probability/NoiseIsserlis.lean#L304) |
+| [I-chaos](blueprint/src/chapter/probability.tex#L40) | Chaos projections | [Anderson4D.partialPairingChaosWeight_eq_pairProduct_mul_wickPolynomial](Anderson4D/Probability/ChaosDecomposition.lean#L59) |
+| [P-wick](blueprint/src/chapter/probability.tex#L49) | Mollified-noise Wick law; paper (2.3)–(2.4) | [Anderson4D.NoiseModel.integral_xiEpsProduct_eq_wickPairingSum](Anderson4D/Probability/MollifiedWickLaw.lean#L196) |
+| [I-gaussmm](blueprint/src/chapter/probability.tex#L64) | Gaussian moment method | [Anderson4D.Prop36.tendsto_fixedTruncationRealMoment](Anderson4D/Main/FixedTruncationGaussian.lean#L447) |
+| [I-weakconv](blueprint/src/chapter/probability.tex#L78) | Convergence-in-distribution glue | [Anderson4D.TendstoInDistribution.tendsto_charFun_integral](Anderson4D/Probability/WeakConvGlue.lean#L65) |
 
 ### L5 — random parametrix
 
 | Node | Mathematical statement | Primary Lean declaration |
 |---|---|---|
-| [D-Im](blueprint/src/chapter/parametrix.tex#L7) | Random chaos-expansion kernels; paper (3.1)–(3.2) | [Anderson4D.wickAt](Anderson4D/Parametrix/Random.lean#L38) |
-| [D-para](blueprint/src/chapter/parametrix.tex#L17) | Parametrix and operator realization; paper (3.13)–(3.15) | [Anderson4D.parametrixP](Anderson4D/Parametrix/Random.lean#L66) |
-| [P-3.4](blueprint/src/chapter/parametrix.tex#L36) | Graded parametrix identity; paper Proposition 3.4 | [Anderson4D.PartialPairing.xi_comp_parametrix](Anderson4D/Parametrix/IdentityGradedComparison.lean#L262) |
-| [P-err](blueprint/src/chapter/parametrix.tex#L55) | Left/right error identities; paper (3.20)–(3.21) | [Anderson4D.PartialPairing.leftPreconditionedParametrixAction_eq_green_add_remainder_of_ledger](Anderson4D/Parametrix/IdentityGradedComparison.lean#L288) |
-| [P-3.5b](blueprint/src/chapter/parametrix.tex#L69) | Random/Wick half of paper (3.24) | [Anderson4D.parametrix_coeff_bound](Anderson4D/Parametrix/MomentBounds.lean#L509) |
-| [P-L2](blueprint/src/chapter/parametrix.tex#L81) | Operator bounds and the good event; paper §3.4 Step 1 | [Anderson4D.MainGoodEvent.nonempty_fixedModeGoodEventData_of_deterministic_bounds](Anderson4D/Main/GoodEventConstruction.lean#L298) |
-| [I-l2op](blueprint/src/chapter/parametrix.tex#L93) | Kernel-to-operator bridge | [Anderson4D.paperKernelCoeff_eq_volume_mul_inner_of_action](Anderson4D/Parametrix/L2KernelBridge.lean#L48) |
+| [D-Im](blueprint/src/chapter/parametrix.tex#L7) | Random chaos-expansion kernels; paper (3.1)–(3.2) | [Anderson4D.wickAt](Anderson4D/Parametrix/Random.lean#L42) |
+| [D-para](blueprint/src/chapter/parametrix.tex#L17) | Parametrix and operator realization; paper (3.13)–(3.15) | [Anderson4D.parametrixP](Anderson4D/Parametrix/Random.lean#L70) |
+| [P-3.4](blueprint/src/chapter/parametrix.tex#L39) | Graded parametrix identity; paper Proposition 3.4 | [Anderson4D.PartialPairing.xi_comp_parametrix](Anderson4D/Parametrix/IdentityGradedComparison.lean#L266) |
+| [P-err](blueprint/src/chapter/parametrix.tex#L58) | Left/right error identities; paper (3.20)–(3.21) | [Anderson4D.PartialPairing.leftPreconditionedParametrixAction_eq_green_add_remainder_of_ledger](Anderson4D/Parametrix/IdentityGradedComparison.lean#L292) |
+| [P-3.5b](blueprint/src/chapter/parametrix.tex#L72) | Random/Wick half of paper (3.24) | [Anderson4D.parametrix_coeff_bound](Anderson4D/Parametrix/MomentBounds.lean#L513) |
+| [P-L2](blueprint/src/chapter/parametrix.tex#L84) | Operator bounds and the good event; paper §3.4 Step 1 | [Anderson4D.MainGoodEvent.nonempty_fixedModeGoodEventData_of_deterministic_bounds](Anderson4D/Main/GoodEventConstruction.lean#L302) |
+| [I-l2op](blueprint/src/chapter/parametrix.tex#L97) | Kernel-to-operator bridge | [Anderson4D.paperKernelCoeff_eq_volume_mul_inner_of_action](Anderson4D/Parametrix/L2KernelBridge.lean#L52) |
 
-### L6 — conditional assembly
+### L6 — assembly
 
 | Node | Mathematical statement | Primary Lean declaration |
 |---|---|---|
-| [P-3.6](blueprint/src/chapter/main.tex#L7) | External moment-factorization input; paper Proposition 3.6 | [Anderson4D.Prop36Family](Anderson4D/Main/External.lean#L155) |
-| [D-limit](blueprint/src/chapter/main.tex#L28) | Explicit finite-mode Gaussian limit; paper (1.3), (3.25), (3.28) | [Anderson4D.limitVar](Anderson4D/Main/GaussianLimit.lean#L72) |
-| [P-red](blueprint/src/chapter/main.tex#L45) | Full-resolvent to parametrix reduction; paper §3.4 Step 2 | [Anderson4D.Prop36.tendsto_fullResolventChar_of_second_moment_and_goodEvent](Anderson4D/Main/GoodEventCharacteristic.lean#L201) |
-| [P-mom](blueprint/src/chapter/main.tex#L61) | Gaussian moments and truncation removal; paper §3.4 Step 3 | [Anderson4D.Prop36.tendsto_fullParametrixChar_of_geometric_second_moment_bound](Anderson4D/Main/GeometricTruncation.lean#L231) |
-| [T-1.1](blueprint/src/chapter/main.tex#L84) | Conditional finite-vector convergence in distribution; paper Theorem 1.1 | [Anderson4D.main_conditional_law](Anderson4D/Main/Final.lean#L59) |
+| [D-36-diagram](blueprint/src/chapter/prop36.tex#L9) | Chain diagrams, admissibility and ranked histories | [Anderson4D.Prop36.ChainDiagram](Anderson4D/Prop36/Diagram.lean#L47) |
+| [P-36-moment](blueprint/src/chapter/prop36.tex#L30) | Finite product expansion and coefficient regularity | [Anderson4D.Prop36.integral_prod_pmCoeff](Anderson4D/Prop36/Moment.lean#L56) |
+| [P-36-table](blueprint/src/chapter/prop36.tex#L51) | History count and antidiagonal sums | [Anderson4D.Prop36.sum_twoChainHistorySum](Anderson4D/Prop36/HistoryCount.lean#L323) |
+| [P-36-admissible](blueprint/src/chapter/prop36.tex#L81) | Admissible pairs and decay for larger connected components | [Anderson4D.Prop36.pairLimits](Anderson4D/Prop36/Asymp/PairLimits.lean#L156) |
+| [P-36-extract](blueprint/src/chapter/prop36.tex#L120) | Decay for connected diagrams with extracted intervals | [Anderson4D.Prop36.Extract.extractionLimits](Anderson4D/Prop36/Extract/Complete.lean#L69) |
+| [P-3.6](blueprint/src/chapter/main.tex#L5) | Corrected moment limits for Proposition 3.6 | [Anderson4D.Prop36.Extract.prop36CorrectedFamily](Anderson4D/Prop36/Extract/Complete.lean#L72) |
+| [D-limit](blueprint/src/chapter/main.tex#L40) | Explicit finite-mode Gaussian limit; paper (1.3), (3.25), (3.28) | [Anderson4D.limitVar](Anderson4D/Main/GaussianLimit.lean#L76) |
+| [P-red](blueprint/src/chapter/main.tex#L57) | Full-resolvent to parametrix reduction; paper §3.4 Step 2 | [Anderson4D.Prop36.tendsto_fullResolventChar_of_second_moment_and_goodEvent](Anderson4D/Main/GoodEventCharacteristic.lean#L205) |
+| [P-mom](blueprint/src/chapter/main.tex#L73) | Gaussian moments and truncation removal; paper §3.4 Step 3 | [Anderson4D.Prop36.tendsto_fullParametrixChar_of_geometric_second_moment_bound](Anderson4D/Main/GeometricTruncation.lean#L235) |
+| [T-1.1](blueprint/src/chapter/main.tex#L95) | Joint finite-vector convergence in distribution; paper Theorem 1.1 | [Anderson4D.main_law](Anderson4D/Main/Final.lean#L71) |
+| [I-36-paper](blueprint/src/chapter/main.tex#L114) | Finite-mode law with zero inverse on singular samples | [Anderson4D.main_law_paper_convention](Anderson4D/Main/SingularConvention.lean#L116) |
 
 ## §4.2 Step 4(B) translation note
 
@@ -394,19 +427,19 @@ integrations by parts before the first norm.  This is a proof-organization
 difference, not a change to the formalized estimate.  See the
 [paper–Lean proof correspondence](docs/R324_PAPER_PROOF.md#step-4b-total-frequency)
 and the checked endpoint
-[Anderson4D.SmoothCutoff.exists_r324PaperHighWholeSeriesWeightedMajorantBound](Anderson4D/DetParametrix/Paper42_Moment/R324PaperWholeSeriesHighProducer.lean#L3139).
+[Anderson4D.SmoothCutoff.exists_r324PaperHighWholeSeriesWeightedMajorantBound](Anderson4D/DetParametrix/Paper42_Moment/R324PaperWholeSeriesHighProducer.lean#L3143).
 
 ## Maintaining the page
 
-The blueprint contains 53 nodes and 103 tracked dependency edges;
-its `\lean{…}` annotations register 167 declarations.  All links on this page
+The blueprint contains 59 nodes and 123 tracked dependency edges.
+Its `\lean{…}` annotations register 202 distinct declarations.  All links on this page
 are repository-relative, so GitHub rewrites them for the branch or commit being
 viewed.  Validate the navigation layer with:
 
 ```sh
 python3 scripts/check_doc_links.py
 python3 scripts/paper_index.py --check
-lake exe checkdecls blueprint/lean_decls
+python3 scripts/check_blueprint.py
 ```
 
 The full release gate is `bash scripts/release_gate.sh`.

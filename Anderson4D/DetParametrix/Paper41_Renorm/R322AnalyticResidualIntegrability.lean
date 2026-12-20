@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualPrefixInvariant
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticResidualPrefixInvariant
+
+@[expose] public section
 
 /-!
 # Integrability propagated by one exact R-322 residual collapse
@@ -204,7 +208,7 @@ theorem integrable_residualIntegrand_afterProper
       _ = _ := by
         apply integral_congr_ae
         filter_upwards with t
-        rw [
+        erw [
           ctx.ambientLocalIntegrand_reconstructRelativeBlockTuple]
   have hcollapse :=
     ctx.rawLocalSpatialIntegral_mul_outer_eq_nextState
@@ -264,7 +268,7 @@ theorem initial_residualChainEdgeFactor_eq
       res edge hright
   unfold residualChainEdgeFactor
     r322AnalyticChainEdgeFactorWith
-  rw [if_pos hactive]
+  rw [ite_eq_left hactive]
   change
     (if edge.val ∈
         (r322AnalyticSchedule κ).map
@@ -286,8 +290,8 @@ theorem initial_residualChainEdgeFactor_eq
       edge.val ∈
         (r322AnalyticSchedule κ).map
           (fun step => step.1.2.val)
-  · simp only [hrightValue, if_true]
-  · simp only [hrightValue, if_false]
+  · simp only [hrightValue, ite_true]
+  · simp only [hrightValue, ite_false]
     rw [hsuccessor]
     rfl
 
@@ -345,9 +349,9 @@ theorem initial_residualStepDifference_eq
         edgeSuccessor_eq_adjacent_of_right_mem_active
           res edge hright
     unfold residualStepDifference
-    rw [dif_pos hguard]
+    rw [dite_eq_left hguard]
     unfold diffFactorJWith
-    rw [dif_pos hguard']
+    rw [dite_eq_left hguard']
     change
       res.state.edges edge
           (x step.1.2 -
@@ -370,9 +374,9 @@ theorem initial_residualStepDifference_eq
         ¬step.1.2.val + 1 < 2 * q := by
       omega
     unfold residualStepDifference
-    rw [dif_neg hguard]
+    rw [dite_eq_right hguard]
     unfold diffFactorJWith
-    rw [dif_neg hguard']
+    rw [dite_eq_right hguard']
 
 /-- The complete initial signed-difference product is the analytic schedule
 difference product. -/
@@ -405,7 +409,7 @@ theorem initial_remainingBlockIndex_eq_analyticBlockEquiv
     (initial ρ lam ε hq κ hκ).remainingBlockIndex j =
       r322AnalyticBlockEquiv κ j := by
   apply Subtype.ext
-  rw [
+  erw [
     (initial ρ lam ε hq κ hκ).remainingBlockIndex_val,
     r322AnalyticBlockEquiv_apply_val]
   rfl
@@ -431,7 +435,7 @@ theorem initial_residualPrimitiveProduct_eq
         ((initial ρ lam ε hq κ hκ).remainingBlockIndex j) x =
       r322ExtractionBlockPrimitiveSum ρ ε κ
         (r322AnalyticBlockEquiv κ j) x
-  rw [initial_remainingBlockIndex_eq_analyticBlockEquiv]
+  erw [initial_remainingBlockIndex_eq_analyticBlockEquiv]
 
 /-- The complete initial residual integrand is exactly the existing
 endpoint-fibre integrand, expressed in the head-local/outer coordinates. -/

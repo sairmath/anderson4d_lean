@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseSum
+module
+
+public import Anderson4D.PermSum.CollapseSum
+
+@[expose] public section
 
 /-!
 # Finite Fubini bounds for collapse coordinates

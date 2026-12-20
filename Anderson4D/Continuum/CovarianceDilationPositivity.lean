@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.CovarianceDilation
+module
+
+public import Anderson4D.Continuum.CovarianceDilation
+
+@[expose] public section
 
 /-!
 # Positive auxiliary cutoff covariance
@@ -93,7 +97,7 @@ theorem eta_zero_pos :
     have hneg := ρ.memE.neg_invariant x
     simpa [hneg] using mul_ne_zero hx hx
   change 0 < ∫ y : R4, ρ y * ρ (0 - y)
-  exact integral_pos_of_integrable_nonneg_nonzero
+  exact MeasureTheory.integral_pos_of_integrable_nonneg_ne_zero
     hcontinuous (ρ.integrable_eta_integrand 0) hnonneg hnonzero
 
 /-- The cutoff covariance is strictly positive on a ball about zero. -/

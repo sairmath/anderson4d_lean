@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectOutgoingBoundaryGeometry
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectOutgoingBoundaryGeometry
+
+@[expose] public section
 
 /-!
 # Direct incoming boundary geometry for R-324

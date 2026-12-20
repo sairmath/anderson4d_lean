@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.CrossCutIntervals
+module
+
+public import Anderson4D.DetParametrix.Core.CrossCutIntervals
+
+@[expose] public section
 
 /-!
 # The residual interval chain in the doubled moment reduction

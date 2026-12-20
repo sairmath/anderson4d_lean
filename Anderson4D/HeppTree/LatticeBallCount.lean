@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Local
+module
+
+public import Anderson4D.PermSum.Local
+
+@[expose] public section
 
 /-!
 # Absolute lattice-ball counts for the Hepp-tree volume estimate

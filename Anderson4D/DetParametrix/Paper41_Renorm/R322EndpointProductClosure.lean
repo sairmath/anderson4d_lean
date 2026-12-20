@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322FiberIterationClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322FiberIterationClosure
+
+@[expose] public section
 
 /-!
 # Endpoint-signature recovery from primitive block coordinates

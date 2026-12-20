@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.FinalBound
-import Anderson4D.Continuum.PrimitiveProposition41
+module
+
+public import Anderson4D.DetParametrix.Core.FinalBound
+public import Anderson4D.Continuum.PrimitiveProposition41
+
+@[expose] public section
 
 /-!
 # The terminal primitive block in the R-322 reduction
@@ -211,20 +215,20 @@ theorem detJintegrand_eq_primitiveIntegrand_of_full_of_primitive
     simp only [List.mem_singleton] at he
     have := e.isLt
     omega
-  simp only [hnotmem, if_false]
+  simp only [hnotmem, ite_false]
   have hguard :
       ∀ e : Fin (2 * q - 1), e.val + 1 < 2 * q := by
     intro e
     have := e.isLt
     omega
-  simp only [hguard, dif_pos]
+  simp only [hguard, dite_eq_left]
   have hterminal :
       diffFactorJ x
           ((⟨0, by omega⟩ : Fin (2 * q)),
             (⟨2 * q - 1, by omega⟩ : Fin (2 * q))) = 1 := by
     unfold diffFactorJ
     simp only
-    rw [dif_neg (by omega)]
+    rw [dite_eq_right (by omega)]
   rw [hterminal, mul_one]
   apply congrArg₂ (· * ·)
   · apply Finset.prod_congr rfl

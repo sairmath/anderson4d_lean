@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.OpenEdgeArbitraryMultiplicity
-import Anderson4D.PermSum.OpenEdgeWeight
+module
+
+public import Anderson4D.PermSum.OpenEdgeArbitraryMultiplicity
+public import Anderson4D.PermSum.OpenEdgeWeight
+
+@[expose] public section
 
 /-!
 # Raw-count fixed-endpoint fibres for one open edge
@@ -169,7 +173,7 @@ theorem openEdgeArbitraryMultiplicities_eq_of_rawProfile_endpoints
   rw [Multiplicities.mk.injEq]
   funext v
   by_cases hv : v ∈ Leaves t
-  · simp only [hv, dif_pos]
+  · simp only [hv, dite_eq_left]
     exact
       wordFiberCount_openEdgeAugmentedWord_eq_of_rawProfile_endpoints
         reference w a b hcount ha hb ⟨v, hv⟩
@@ -199,7 +203,7 @@ theorem rawWordSum_le_paperSum_of_nonneg
     exact Finset.sum_nonneg fun u _hu => hF u
   have hledger :
       1 ≤ ∏ x : α, ((mult x).factorial : ℝ) := by
-    apply Finset.one_le_prod
+    apply Finset.one_le_prod₀
     intro x _hx
     exact_mod_cast Nat.factorial_pos (mult x)
   unfold paperSum
@@ -321,7 +325,7 @@ theorem rawCountFixedEndpointFiberSum_le_boxPenalty_mul_permSumRHS
         apply Finset.sum_congr rfl
         intro w hwS
         rw [primitiveChainWeight]
-        rw [if_pos
+        rw [ite_eq_left
           (himagePrimitive (f w)
             (Finset.mem_image_of_mem f hwS))]
       _ =

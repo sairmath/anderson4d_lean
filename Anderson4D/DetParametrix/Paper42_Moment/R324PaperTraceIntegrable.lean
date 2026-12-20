@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrability
+
+@[expose] public section
 
 /-!
 # The weighted trace integrability, discharged at the unit outer factor

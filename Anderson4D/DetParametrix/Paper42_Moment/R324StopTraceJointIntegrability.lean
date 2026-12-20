@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepTrace
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualJointIntegrabilityStep
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepTrace
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualJointIntegrabilityStep
+
+@[expose] public section
 
 /-!
 # Joint integrability through a stopped R-324 trace

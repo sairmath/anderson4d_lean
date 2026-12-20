@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CappedCrossCalibration
-import Anderson4D.DetParametrix.Paper42_Moment.R324ShiftedWindow
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CappedCrossCalibration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ShiftedWindow
+
+@[expose] public section
 
 /-!
 # Capped cross ledger, part 2: the order-three calibration

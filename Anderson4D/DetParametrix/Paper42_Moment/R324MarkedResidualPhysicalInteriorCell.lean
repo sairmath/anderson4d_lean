@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualBlockProductClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedBlockModeMajorant
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedInteriorCellLedger
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualBlockProductClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedBlockModeMajorant
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedInteriorCellLedger
+
+@[expose] public section
 
 /-!
 # A marked residual physical interior object before Fourier expansion

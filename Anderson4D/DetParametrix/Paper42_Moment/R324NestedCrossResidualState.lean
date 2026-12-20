@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfBudgetInvariant
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveBlockLedger
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfBudgetInvariant
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveBlockLedger
+
+@[expose] public section
 
 /-!
 # The canonical nested cross-residual state for R-324

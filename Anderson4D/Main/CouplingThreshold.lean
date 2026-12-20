@@ -1,5 +1,9 @@
-import Anderson4D.Main.External
-import Anderson4D.Parametrix.L2NumericalBudget
+module
+
+public import Anderson4D.Main.External
+public import Anderson4D.Parametrix.L2NumericalBudget
+
+@[expose] public section
 
 /-!
 # A common small-coupling threshold

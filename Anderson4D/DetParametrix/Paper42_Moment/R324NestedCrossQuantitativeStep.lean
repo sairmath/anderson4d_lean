@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossResidualState
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossResidualState
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
+
+@[expose] public section
 
 /-!
 # Exact and quantitative nested cross steps for R-324
@@ -375,7 +379,7 @@ theorem reconstruct_surviving
     (i : ctx.SurvivingCoordinate) :
     ctx.reconstruct v i.1 = v i := by
   unfold reconstruct
-  rw [dif_pos i.2]
+  rw [dite_eq_left i.2]
   congr
 
 @[simp]
@@ -544,7 +548,7 @@ theorem crossGapPrimitiveIntegrand_le_inserted
   have hcard : 0 < 2 * ctx.order := by
     have horder := ctx.one_le_order
     omega
-  letI : Nonempty (Fin (2 * ctx.order)) :=
+  let : Nonempty (Fin (2 * ctx.order)) :=
     ⟨⟨0, hcard⟩⟩
   have hgap :
       torusDistSq
@@ -663,7 +667,7 @@ theorem integrable_primitiveInsertedIntegrand_blockAssemble
   have hcard : 0 < 2 * ctx.order := by
     have horder := ctx.one_le_order
     omega
-  letI : Nonempty (Fin (2 * ctx.order)) :=
+  let : Nonempty (Fin (2 * ctx.order)) :=
     ⟨⟨0, hcard⟩⟩
   let assemble :=
     fun v : Fin (2 * ctx.order - 2) → T4 =>

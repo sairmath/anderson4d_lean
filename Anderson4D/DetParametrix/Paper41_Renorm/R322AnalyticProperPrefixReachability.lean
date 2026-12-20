@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProcessedIntegrandBridge
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalStepCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProcessedIntegrandBridge
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalStepCollapse
+
+@[expose] public section
 
 /-!
 # Reachability along the genuine R-322 proper prefix

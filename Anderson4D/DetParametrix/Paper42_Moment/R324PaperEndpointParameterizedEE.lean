@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointTwoHalfSplice
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointTwoHalfSplice
+
+@[expose] public section
 
 /-!
 # Parameterized exceptional/exceptional endpoint splice

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointMajorantClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiber
-import Anderson4D.Continuum.PrimitiveMajorantIntegral
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointMajorantClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiber
+public import Anderson4D.Continuum.PrimitiveMajorantIntegral
+
+@[expose] public section
 
 /-!
 # Integrated primitive-iteration boundary for R-324

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualStep
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossResidualState
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualStep
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossResidualState
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+
+@[expose] public section
 
 /-!
 # Exact bridge from the two within-half terminal carriers to the nested cross carrier
@@ -369,7 +373,7 @@ theorem nestedReconstruct_surviving
     (i : terminal.NestedCoordinate π) :
     terminal.nestedReconstruct π v i.1 = v i := by
   unfold nestedReconstruct
-  rw [dif_pos i.2]
+  rw [dite_eq_left i.2]
 
 /-- The abstract measure reindexing reconstructs exactly the same ambient
 doubled tuple as the two concrete terminal within-half reconstructions. -/
@@ -408,7 +412,7 @@ theorem terminalDoubledReconstruct_eq_nestedReconstruct
                 terminal.left_processed]
           exact hi
         unfold nestedReconstruct
-        rw [dif_pos hnested]
+        rw [dite_eq_left hnested]
         change
           terminal.left.reconstruct p.1 i =
             terminal.terminalProductPiMeasurableEquivNested π p
@@ -450,7 +454,7 @@ theorem terminalDoubledReconstruct_eq_nestedReconstruct
               terminal.terminalProductPiMeasurableEquivNested π p
                 ⟨leftMomentIndex i, hk⟩
             else 0
-        rw [dif_neg hi, dif_neg hnested]
+        rw [dite_eq_right hi, dite_eq_right hnested]
   | inr j =>
       have hk :
           k = rightMomentIndex j := by
@@ -474,7 +478,7 @@ theorem terminalDoubledReconstruct_eq_nestedReconstruct
                 terminal.right_processed]
           exact hj
         unfold nestedReconstruct
-        rw [dif_pos hnested]
+        rw [dite_eq_left hnested]
         change
           terminal.right.reconstruct p.2 j =
             terminal.terminalProductPiMeasurableEquivNested π p
@@ -516,7 +520,7 @@ theorem terminalDoubledReconstruct_eq_nestedReconstruct
               terminal.terminalProductPiMeasurableEquivNested π p
                 ⟨rightMomentIndex j, hk⟩
             else 0
-        rw [dif_neg hj, dif_neg hnested]
+        rw [dite_eq_right hj, dite_eq_right hnested]
 
 /-- At an actually completed suffix, no unprocessed difference or primitive
 factor remains hidden in the within-half residual integrand. -/
@@ -525,7 +529,7 @@ theorem left_residualIntegrand_eq_chain
     (v : Fin m → T4) :
     terminal.left.residualIntegrand ρ ε x y v =
       terminal.left.residualChainProduct x y v := by
-  letI : IsEmpty (Fin terminal.left.remaining.length) :=
+  let : IsEmpty (Fin terminal.left.remaining.length) :=
     ⟨fun i => by
       have hi := i.isLt
       have hlen :=
@@ -543,7 +547,7 @@ theorem right_residualIntegrand_eq_chain
     (v : Fin m → T4) :
     terminal.right.residualIntegrand ρ ε z w v =
       terminal.right.residualChainProduct z w v := by
-  letI : IsEmpty (Fin terminal.right.remaining.length) :=
+  let : IsEmpty (Fin terminal.right.remaining.length) :=
     ⟨fun i => by
       have hi := i.isLt
       have hlen :=
@@ -1258,37 +1262,37 @@ theorem integral_terminalMarkedPhysicalCore_eq_iterated
                 leftTrace rightTrace π selected L vl vr)
             ∂Measure.pi fun _ => paperMeasure))
         ∂Measure.pi fun _ => paperMeasure := by
-  letI :
+  let :
       IsFiniteMeasure
         (Measure.pi fun _ :
           leftTrace.terminalPrefix.SurvivingCoordinate =>
             paperMeasure) :=
     Measure.pi.instIsFiniteMeasure _
-  letI :
+  let :
       IsFiniteMeasure
         (Measure.pi fun _ :
           rightTrace.terminalPrefix.SurvivingCoordinate =>
             paperMeasure) :=
     Measure.pi.instIsFiniteMeasure _
-  letI :
+  let :
       SigmaFinite
         (Measure.pi fun _ :
           leftTrace.terminalPrefix.SurvivingCoordinate =>
             paperMeasure) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI :
+  let :
       SigmaFinite
         (Measure.pi fun _ :
           rightTrace.terminalPrefix.SurvivingCoordinate =>
             paperMeasure) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI :
+  let :
       SFinite
         (Measure.pi fun _ :
           leftTrace.terminalPrefix.SurvivingCoordinate =>
             paperMeasure) :=
     inferInstance
-  letI :
+  let :
       SFinite
         (Measure.pi fun _ :
           rightTrace.terminalPrefix.SurvivingCoordinate =>

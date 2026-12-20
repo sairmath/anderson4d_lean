@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.L2OneSidedGoodEvent
+module
+
+public import Anderson4D.Parametrix.L2OneSidedGoodEvent
+
+@[expose] public section
 
 /-!
 # Fourier coefficients of the Fredholm resolvent
@@ -159,7 +163,7 @@ theorem ae_measurableFredholmModeHcoeff_eq_fredholmModeHcoeff
   · have hinvK :
         IsUnit (1 - andersonK M ρ lam ε ω) := by
       simpa [LopInvertible, andersonK] using hinv
-    rw [if_pos hinvK, dif_pos hinv]
+    rw [ite_eq_left hinvK, dite_eq_left hinv]
     unfold inverseGreen
     rw [Ring.inverse_of_isUnit hinvK]
     have hunit : hinvK.unit = hinv.unit := by
@@ -171,7 +175,7 @@ theorem ae_measurableFredholmModeHcoeff_eq_fredholmModeHcoeff
   · have hinvK :
         ¬ IsUnit (1 - andersonK M ρ lam ε ω) := by
       simpa [LopInvertible, andersonK] using hinv
-    rw [if_neg hinvK, dif_neg hinv]
+    rw [ite_eq_right hinvK, dite_eq_right hinv]
     simp
 
 theorem aemeasurable_fredholmModeHcoeff
@@ -286,7 +290,7 @@ theorem fredholmModeHcoeff_eq_inverseGreen
           α β := by
   unfold fredholmModeHcoeff torusOperatorModeCoeffH
     andersonRecenteredInverse torusFourierMatrixCoeff
-  rw [dif_pos hinv]
+  rw [dite_eq_left hinv]
   simp only [coe_torusFourierBasis]
 
 /-- In the norm-small regime, where the Neumann tail is genuinely

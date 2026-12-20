@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveBaseBound
+module
+
+public import Anderson4D.Continuum.PrimitiveBaseBound
+
+@[expose] public section
 
 /-!
 # Uniform constants for the first primitive order

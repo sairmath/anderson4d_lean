@@ -1,9 +1,13 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticHeadSkeletonFactorization
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticHeadPointwiseFactorization
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBlockFubini
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBlockOrder
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAProperBlockUpdate
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseATerminalBlockUpdate
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticHeadSkeletonFactorization
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticHeadPointwiseFactorization
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBlockFubini
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBlockOrder
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAProperBlockUpdate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseATerminalBlockUpdate
+
+@[expose] public section
 
 /-!
 # The actual proper-head collapse for R-322
@@ -600,7 +604,7 @@ theorem r322AnalyticProperHead_residualOrderIso_apply_val
         head.2.orderEmbOfFin hcard :=
     Finset.orderEmbOfFin_unique hcard hfmem hfmono
   change
-    ((head.2.orderIsoOfFin _ j : head.2).1.val =
+    ((head.2.orderIsoOfFin hcard j : head.2).1.val =
       head.1.1.val + j.val)
   rw [Finset.coe_orderIsoOfFin_apply]
   rw [← congrFun henum j]

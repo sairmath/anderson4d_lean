@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseBoundary
-import Anderson4D.PermSum.CollapseData
+module
+
+public import Anderson4D.PermSum.CollapseBoundary
+public import Anderson4D.PermSum.CollapseData
+
+@[expose] public section
 
 /-!
 # Geometric transport through the Proposition 5.9 collapse

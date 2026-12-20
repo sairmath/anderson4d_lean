@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.MomentPairing
+module
+
+public import Anderson4D.DetParametrix.Core.MomentPairing
+
+@[expose] public section
 
 /-!
 # Cross-cut interval geometry for the doubled moment reduction

@@ -15,10 +15,8 @@ Paper references ("§", "Prop", "(x.y)") are to arXiv:2607.10105v1.
 
 ## 1. Scope and goal
 
-**Goal.** Formalize Theorem 1.1 of Deng–Shen conditionally on the statement of
-Proposition 3.6, together with unconditional formalizations of everything the
-paper proves: the renormalized parametrix construction (§3.1–3.3), the main
-estimates Prop 3.5 (§4) and Prop 4.1 (§5), and all supporting theory.
+**Goal.** Prove the joint limit law for every finite family of Fourier
+modes in Deng–Shen Theorem 1.1, including the normalized moment limits.
 
 **In scope, unconditional:** Definitions 2.1–2.3, Wick/chaos identities
 (2.3)–(2.4), Definition 3.1 and Prop 3.2, renormalization constants §3.2 and
@@ -27,11 +25,7 @@ the proof of Theorem 1.1 from Props 3.5 + 3.6 (§3.4), Prop 4.1 and its proof
 (§5 in its entirety), all auxiliary lemmas (5.2, 5.5, 5.12–5.14, Props 5.6,
 5.7, 5.9, 5.10), and all infrastructure listed in PAPER_MAP §I.
 
-**External input (conditional):** the statement of Prop 3.6 ((3.26)–(3.28)),
-whose proof the paper delegates to Gabriel–Rosati (arXiv:2602.22509,
-Props 3.9 and 3.12). See §3 below for the mechanism.
-
-**Outside the formalized scope:** the proof of Prop 3.6, the parabolic
+**Outside the formalized scope.** Quantitative moment error rates, the parabolic
 Anderson model (Remark 1.2), nonlinear models, and a distribution-valued
 strengthening of the finite-mode theorem.
 
@@ -42,10 +36,10 @@ strengthening of the finite-mode theorem.
 The paper proves its random-field statement by tightness followed by
 finite-family Fourier-mode convergence ((3.34)).  Our formal target is the
 finite-family statement itself, so the tightness/Prokhorov detour is not a
-dependency of the target.  The primary Lean form is the Cramér--Wold
-characteristic-function identity for every finite complex linear combination;
-this is exactly the finite-mode content used in the paper and is readable
-directly in Lean.
+dependency of the target.  The proof first establishes the
+Cramér–Wold characteristic-function identity for every finite complex
+linear combination. The theorem `main_law` concludes weak convergence of
+the joint law of the real and imaginary parts.
 
 ### 2.2 Objects entering the statement
 
@@ -54,19 +48,18 @@ All of the following are *defined* (not assumed) in Lean; details in §5:
 - the probability space: a `NoiseModel` satisfying the Fourier-coefficient
   covariance and finite-dimensional Gaussian specifications (§5.1); the
   main assembly is law-invariant and works for every such model;
-- the mollifier class: `ρ : SmoothCutoff` — smooth, compactly supported in the
-  fundamental domain, in the symmetry class $\mathcal{E}$ (Def 2.1), even,
+- the mollifier class: `ρ : SmoothCutoff` — smooth, compactly supported on ℝ⁴, in the symmetry class $\mathcal{E}$ (Def 2.1), even,
   $\int \rho = 1$; the theorem quantifies over all such `ρ`;
 - the mollified noise $\xi_\varepsilon$ as a random smooth function (a.s.
   convergent random Fourier series);
 - $\mathcal{C}_\varepsilon$ by the explicit formula (3.11) — note the theorem
   then *has no existential quantifier over renormalization constants*: we
   prove convergence for the explicit choice, which is stronger and cleaner;
-- $G_\varepsilon(x,y)$ via the parametrix-based inverse where it exists, junk
-  value `0` otherwise (§5.7);
-- $\mathcal{H}_\varepsilon = \lambda_\varepsilon^{-1}(G_\varepsilon - G)$ and its
-  Fourier coefficients $\widehat{\mathcal{H}_\varepsilon}(\alpha,\beta)$
-  ((3.23) normalization);
+- the Fredholm inverse $G_\varepsilon=(1-K_\varepsilon)^{-1}G$ on the
+  invertibility event, and the Fourier coefficients of the rescaled
+  difference $\mathcal{H}_\varepsilon=\lambda_\varepsilon^{-1}(G_\varepsilon-G)$
+  in the normalization of (3.23). Section 5.7 describes both conventions
+  for the difference on singular samples.
 - the limit quadratic form `limitVar` (node D-limit), computed from the
   four-point kernel $H$ ((3.25)) and the factor
   $\frac{2\pi^2}{2\pi^2-\lambda^2}$.  It is proved nonnegative from the
@@ -111,7 +104,8 @@ Statement-level details:
   the definition layer.  The production representative applies the Borel
   totalized inverse `Ring.inverse` to the measurable bounded operator
   $1-K_\varepsilon$ and is zero off its open unit locus.  At every positive
-  scale it agrees almost surely with the samplewise Fredholm inverse.  The
+  scale it agrees almost surely with the samplewise coefficient defined
+  using the same convention. The
   separately retained `modeHcoeff` is the perturbative Neumann tail and is
   identified with the resolvent only under an explicit hypothesis that the
   Neumann expansion converges (§5.2, §5.7);
@@ -119,32 +113,30 @@ Statement-level details:
   would be required only for a distribution-valued strengthening, which is
   outside the formalized scope.
 
-## 3. External input policy
+<a id="moment-interface"></a>
+## 3. Moment limits and the proof of the law
 
-- `Anderson4D/Main/External.lean` states Prop 3.6 exactly ((3.26)–(3.28)).
-  `Prop36WithConstant` is the Prop-valued formula; `Prop36` is a
-  Type-valued witness structure carrying the one positive geometric
-  constant together with a proof of that formula.  `Prop36Family` selects
-  one such constant before quantifying the coupling.  This prevents an
-  arbitrary per-coupling `Classical.choose` from destroying the uniform
-  small-coupling threshold.  None of these is an `axiom`.
-- The main theorem takes `hP36 : Prop36Family M ρ` as an explicit hypothesis
-  (`MainConditional`). The public endpoints are `main_conditional` and its
-  finite-vector law corollary `main_conditional_law`; there is no
-  unconditional `main` because the proof of Proposition 3.6 is not part of
-  this formalization.
-- **No `axiom` declarations anywhere in the project, ever.** CI greps for
-  `axiom` (and for `native_decide`) in `Anderson4D/`; `sorry` (= `sorryAx`)
-  is governed by §6.2 and must not appear in the `#print axioms` output of
-  any theorem claimed complete.
-- Rationale: hypotheses keep the logical accounting visible in the statement
-  itself; `#print axioms main_conditional` and
-  `#print axioms main_conditional_law` report only Lean's standard axioms.
+`Prop36CorrectedFamily` gives the normalized Wick and covariance limits
+for each fixed family at every positive coupling. It also gives measurability,
+product integrability, the exact antidiagonal sums and a coefficient bound
+with constant one. The moment method takes only finite sums and products
+before the limit in ε. Uniformity in the truncation level comes from the
+coefficient bound and Proposition 3.5.
+
+- `Prop36/Statement.lean` specifies these conclusions.
+- `Prop36/Asymp/PairLimits.lean` evaluates the leading two-chain
+  contributions. `Prop36/LimitAssembly.lean` shows that larger admissible
+  connected components vanish.
+- `Prop36/Extract/Complete.lean` proves the extraction estimates and
+  assembles `Prop36.Extract.prop36CorrectedFamily`.
+- `Main/Final.lean` applies `main_conditional_law` to this theorem to
+  obtain `main_law`. The printed rate formula `Prop36WithConstant` is
+  retained for reference only. In particular, (3.26) can fail at odd
+  orders, as explained in the [overview](../README.md#how-the-moment-limits-enter).
 
 ## 4. Layered architecture and module map
 
-Seven layers; lower layers never import higher ones. Directories match
-layers one-to-one.
+The seven layers below describe the mathematical dependencies.
 
 | Layer | Directory | Content | Paper | Imports |
 |---|---|---|---|---|
@@ -154,7 +146,7 @@ layers one-to-one.
 | L3 deterministic parametrix | `Anderson4D/DetParametrix/` | deterministic profile kernels of the chaos expansion, renormalization $\mathcal{RI}$ (Def 3.1), $\mathcal{C}_{2q}$, (3.22), deterministic second-moment sum estimates (all of §4) | §3.1–3.2 (deterministic content), §4 | L0, L2 |
 | L4 probability primitives | `Anderson4D/Probability/` | white noise, Isserlis/Wick, chaos projections, (2.3)–(2.4) (deterministic Fourier lives in L2) | §2.2 | mathlib probability, L2 |
 | L5 random parametrix | `Anderson4D/Parametrix/` | random kernels $\mathcal{I}_{m,\kappa}$, parametrix, Prop 3.4, (3.20)–(3.21), (3.24) via Wick reduction, $L^2$ bounds and the inverse on the good event | §3.1–3.3, §3.4 Step 1 | L3, L4 |
-| L6 assembly | `Anderson4D/Main/` | `External.lean` (Prop 3.6), limit law (D-limit), mode reduction (P-red), Theorem 1.1 | §3.4 Steps 2–3, Thm 1.1 | all |
+| L6 assembly | `Anderson4D/Prop36/`, `Anderson4D/Main/` | moment estimates (Prop 3.6), limit law (D-limit), mode reduction (P-red), Theorem 1.1 | §3.4 Steps 2–3, Thm 1.1 | all |
 
 The L3/L5 split keeps the dependency graph acyclic: each §3 object has a
 deterministic profile kernel (L3) and a chaos-integrated random kernel (L5),
@@ -281,41 +273,22 @@ $\delta_y \notin L^2$. Instead:
   $\lambda_\varepsilon\xi_\varepsilon - \mathcal{C}_\varepsilon$ (a.s. $L^\infty$);
 - *invertibility of $\mathcal{L}_\varepsilon$* is **defined** as invertibility
   of $1 - K_\varepsilon$ in $\mathcal{B}(L^2)$;
-- **the primary random objects are the Fourier matrix coefficients**,
-  with the sign convention aligned to (3.23): since
-  $\widehat K(\alpha,\beta)=\iint e^{i(\alpha x+\beta y)}K(x,y)=\langle e_{-\alpha},K e_\beta\rangle$
-  for an inner product
-  conjugate-linear in the first slot,
-  `modeCoeffH α β ω :=`
-  $\big\langle e_{-\alpha},((1-K_\varepsilon)^{-1}\circ G-G)e_\beta\big\rangle$
-  **on the
-  invertibility event, and `0` (junk) off it** — bounded operators applied
-  to smooth characters, so well-defined with no kernel-as-function needed
-  in the main statement.  Its production random-variable representative
-  uses the measurable realization of $K_\varepsilon$ and the Borel
-  totalized `Ring.inverse`; it agrees almost surely with this samplewise
-  object at positive scale. A **rank-one roundtrip
-  test** (compute $\widehat K$ of an explicit rank-one kernel both ways)
-  freezes the sign/normalization. Note $G$ is *not*
-  Hilbert–Schmidt in $d = 4$ ($\sum_k\langle k\rangle^{-4} = \infty$), so
-  "$(1-K_\varepsilon)^{-1}\circ G$ has a kernel" is not automatic and is not
-  claimed;
-- kernel level, where needed: **on the invertibility event** the
-  difference is genuinely Hilbert–Schmidt —
-  $(1-K_\varepsilon)^{-1}\circ G-G=(1-K_\varepsilon)^{-1}\circ G\circ M_\varepsilon\circ G$
-  (this identity and
-  the HS claim are *conditioned on* $1-K_\varepsilon$ being invertible; off
-  the event $G_\varepsilon := 0$ and the difference $-G$ is not HS, which is
-  why the junk branch lives in `modeCoeffH`), and
-  $G\circ M_\varepsilon\circ M := G\circ M_\varepsilon\circ G$ has
-  $\|\cdot\|_{HS}^2\lesssim\sum_\gamma\lvert\widehat m(\gamma)\rvert^2\langle\gamma\rangle^{-4}(1+\log\langle\gamma\rangle)<\infty$
-  (the $1+{}$ keeps the $\gamma = 0$ contribution); the resulting
-  HS-difference lemma is explicitly conditioned on invertibility;
-- this matches the paper, whose §3.4 Step 1 itself constructs
-  $\mathcal{L}_\varepsilon^{-1} = \mathcal{P}_\varepsilon(1+\mathcal{R}_\varepsilon)^{-1}$
-  in $\mathcal{B}(L^2, L^2)$; a blueprint remark records the equivalence of
-  our definition with the paper's reading of (1.2) (both default to $0$
-  when no inverse exists);
+- `measurableFredholmModeHcoeff` applies the recentered inverse to a
+  character. On the invertibility event its value is
+
+  $$
+  \frac{(2\pi)^4}{\lambda_\varepsilon}
+  \big\langle e_{-\alpha}, ((1-K_\varepsilon)^{-1}G-G)e_\beta\big\rangle.
+  $$
+
+  The first slot of the inner product is conjugate-linear, so both
+  Fourier phases have positive sign as in (3.23). The inner product
+  uses probability Haar measure. The volume factor converts it to the
+  paper's Lebesgue convention. The coefficient is zero off the
+  invertibility event. The definition needs only bounded operators on
+  $L^2$, avoiding a kernel representation of the random inverse.
+  In dimension four even the free Green operator fails to be
+  Hilbert–Schmidt since $\sum_k\langle k\rangle^{-4}=\infty$.
 - mathlib provides operator norms, openness of the unit locus, continuity
   of the inverse there, and the compact-operator Fredholm alternative.
   The paper's one-sided residual therefore yields invertibility without a
@@ -442,12 +415,17 @@ The kernel→operator bridge lemmas live in `Parametrix/L2Bounds.lean`.
 
 ### 5.7 Degenerate cases and junk values
 
-- $G_\varepsilon := 0$ when $\mathcal{L}_\varepsilon$ is not invertible (paper
-  convention after (1.2)); invertibility is *derived* on the good event via
-  the compact Fredholm alternative applied to the paper's norm-small
-  one-sided parametrix residual.  A Neumann series is used only for the
-  residual inverse $(1+\mathcal R_\varepsilon)^{-1}$, where its norm
-  hypothesis is actually available.
+- On singular samples `main_law` sets the recentered difference to zero.
+  The paper sets $G_\varepsilon=0$ before subtraction, giving $-G$.
+  [Main/SingularConvention.lean](../Anderson4D/Main/SingularConvention.lean)
+  proves `main_law_paper_convention` with this second choice.
+  For sufficiently small positive coupling and then sufficiently small
+  positive $\varepsilon$, the singular event has probability at most
+  $2\varepsilon^2$. Expectations of any bounded continuous test function
+  $f$ under the two laws differ by at most $4\|f\|_\infty\varepsilon^2$.
+- Invertibility holds on the good event by the compact Fredholm
+  alternative applied to the paper's one-sided parametrix residual.
+  The Neumann series inverts $1+\mathcal R_\varepsilon$ there.
 - All kernels are total functions; integrability is a separate hypothesis
   carried by the estimates (standard mathlib style, junk values elsewhere).
 - Division by $|\log\varepsilon|$, $|z|^{-2}$ at $z=0$, etc.: totalized with
@@ -504,60 +482,33 @@ Fourier coefficients $\widehat{G}(k) = \langle k\rangle^{-2}$ are a *lemma*
 - One blueprint node = one Lean declaration (or one small cluster in one
   file section); no omnibus lemmas.
 
-### 6.2 Proof-completeness policy
+### 6.2 Checking the proof
 
-- Published Lean source contains no `sorry` or `admit`.
-- Project-specific `axiom` declarations and `native_decide` are forbidden.
-- `scripts/sorries.sh` and `scripts/release_gate.sh` enforce these rules; the
-  release gate also audits the axiom dependencies of the public theorem spine.
+Lean and Mathlib are pinned to v4.37.0. Mathlib is the only direct
+dependency. The local release gate checks the Lean entry points, scans
+for incomplete proofs and disallowed declarations, and checks the
+dependencies reported by `#print axioms` against the three permitted
+axioms. See [the build instructions](../README.md#build-and-verify).
 
-### 6.3 Toolchain and dependency policy
+### 6.3 Blueprint
 
-- Lean and mathlib are pinned to **v4.32.1** by `lean-toolchain`,
-  `lakefile.toml`, and `lake-manifest.json`.
-- The proof library's only direct mathematical dependency is mathlib. The
-  tooling additionally pins `checkdecls` to an exact revision. Anything
-  needed from other mathematical Lean repositories is *not* imported —
-  the (small) needed statements are developed in `ForMathlib/` instead.
-  Rationale: we need very little (§5.1's design removes the heavy
-  probability prerequisites), and dependency churn costs more than the
-  handful of lemmas.
-
-### 6.4 Blueprint and CI
-
-- `leanblueprint`-standard layout (`blueprint/src/{content.tex, web.tex,
-  print.tex, macros/, ...}`). Local checks are `leanblueprint web` and
-  `lake exe checkdecls blueprint/lean_decls`; PDF generation is optional.
-- Blueprint chapters mirror the layer structure (L0–L6), each theorem/def
-  environment carrying `\label`, `\uses`, `\lean`, and `\leanok` when its
-  Lean declaration exists. The Proposition 3.6 node is visibly titled and
-  described as an **external input**; its `\leanok` marks the checked Lean
-  hypothesis interface, not a formal proof of the cited Gabriel--Rosati
-  result.
-- `.github/workflows/` builds the Lean project and checks the paper and
-  blueprint indexes. The optional Pages build combines leanblueprint HTML
-  with doc-gen4 API output.
-- Formal-statement fidelity is tracked through `PAPER_TO_LEAN.md` and the
-  blueprint declarations.
+The blueprint uses the leanblueprint layout. Chapters under
+`blueprint/src/chapter` carry the labels, mathematical dependencies and
+Lean names. Run `python3 scripts/check_blueprint.py` after building to
+verify these names directly against the umbrella in Lean. To render HTML,
+install the documentation tools and run `leanblueprint web`.
 
 ## 7. Verification
 
-`lake build` checks the complete umbrella import. The aggregate
-`scripts/release_gate.sh` additionally checks tracked-module coverage, the
-zero-`sorry` and banned-declaration policies, public theorem axioms, paper and
-documentation indexes, and all declarations listed in
-`blueprint/lean_decls`. When the optional blueprint toolchain is installed it
-also renders the blueprint; the Pages build installs that toolchain and
-enforces rendering.
-
-When a literal transcription admits more than one local reading, record the
-precise convention used by Lean in
-[`docs/PAPER_NOTES.md`](PAPER_NOTES.md), together with the checked downstream
-statement. The note records mathematical conventions only.
+`lake build` includes the umbrella, the independent statement and the
+solution. `bash scripts/release_gate.sh` checks the source and
+documentation indexes and runs the local Lean kernel replay. See
+[PAPER_NOTES.md](PAPER_NOTES.md) for the conventions used in interpreting
+the paper and [formalization.yaml](../formalization.yaml) for divergences.
 
 ## 8. Formalized scope boundary
 
-The finite-mode form of Theorem 1.1 and all dependencies listed in
-`PAPER_MAP.md` are formalized. The Gabriel--Rosati proof of Proposition 3.6
-is outside this repository; its statement remains the sole explicit premise
-of the conditional theorem.
+The theorem is unconditional in the finite-mode formulation.
+The proof adapts the diagram arguments to Deng–Shen’s regularization
+directly. It makes no assertion about distribution-space tightness
+or the full Gabriel–Rosati theorem for their different regularization.

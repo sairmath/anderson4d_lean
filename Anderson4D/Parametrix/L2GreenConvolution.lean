@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.L2Realization
-import Anderson4D.Continuum.SingularConv
-import Mathlib.Analysis.Convolution
+module
+
+public import Anderson4D.Parametrix.L2Realization
+public import Anderson4D.Continuum.SingularConv
+public import Mathlib.Analysis.Convolution
+
+@[expose] public section
 
 /-!
 # Physical Green convolution and the Fourier-multiplier realization
@@ -55,7 +59,7 @@ local instance instPaperMeasureIsNegInvariant :
 
 private theorem fourier_arg_add_greenConvolution
     (n : ℤ) (x y : AddCircle (2 * Real.pi)) :
-    fourier n (x + y) = fourier n x * fourier n y := by
+    AddCircle.fourier n (x + y) = AddCircle.fourier n x * AddCircle.fourier n y := by
   change
     (AddCircle.toCircle (n • (x + y)) : ℂ) =
       (AddCircle.toCircle (n • x) : ℂ) *
@@ -71,7 +75,7 @@ theorem charT4_add_apply (k : Z4) (x y : T4) :
   simp_rw [Pi.add_apply, fourier_arg_add_greenConvolution,
     Finset.prod_mul_distrib]
 
-private theorem integrable_greenFn_complex :
+theorem integrable_greenFn_complex :
     Integrable (fun z : T4 => (greenFn z : ℂ)) paperMeasure :=
   integrable_greenFn_paper.ofReal
 

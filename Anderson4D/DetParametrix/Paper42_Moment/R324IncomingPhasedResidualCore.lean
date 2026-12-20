@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhaseAnchorGeometry
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhaseAnchorGeometry
+
+@[expose] public section
 
 /-!
 # Slot-zero-erased residual cores carrying an incoming Fourier phase

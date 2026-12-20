@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.Basic
+module
+
+public import Anderson4D.Continuum.Basic
+
+@[expose] public section
 
 /-!
 # Bounded-operator realization of the resolvent

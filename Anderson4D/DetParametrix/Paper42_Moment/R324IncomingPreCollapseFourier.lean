@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStop
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStop
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+
+@[expose] public section
 
 /-!
 # Incoming Fourier integration before an exceptional R-324 collapse

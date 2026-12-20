@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # L0 combinatorics: partial pairings and fully paired subintervals
@@ -57,6 +61,12 @@ instance : FunLike (PartialPairing ι) ι ι where
 
 @[simp]
 theorem coe_mk (f : ι → ι) (hf : Function.Involutive f) :
+    ⇑(⟨f, hf⟩ : PartialPairing ι) = f := rfl
+
+/-- Variant of `coe_mk` for involutivity proofs whose type is the unfolded statement
+`∀ x, f (f x) = x` (as produced for `involutive i := by ...` fields). -/
+@[simp]
+theorem coe_mk' (f : ι → ι) (hf : ∀ x, f (f x) = x) :
     ⇑(⟨f, hf⟩ : PartialPairing ι) = f := rfl
 
 @[ext]
@@ -122,8 +132,14 @@ manipulations in the proof of Prop 3.4. -/
 def congr {ι' : Type*} (e : ι ≃ ι') : PartialPairing ι ≃ PartialPairing ι' where
   toFun κ := ⟨fun j => e (κ (e.symm j)), fun j => by simp⟩
   invFun κ' := ⟨fun i => e.symm (κ' (e i)), fun i => by simp⟩
-  left_inv κ := by ext i; simp
-  right_inv κ' := by ext j; simp
+  left_inv κ := by
+    ext i
+    show e.symm (e (κ (e.symm (e i)))) = κ i
+    simp
+  right_inv κ' := by
+    ext j
+    show e (e.symm (κ' (e (e.symm j)))) = κ' j
+    simp
 
 @[simp]
 theorem congr_apply_apply {ι' : Type*} (e : ι ≃ ι') (κ : PartialPairing ι)
@@ -277,7 +293,7 @@ end PartialPairing
 #guard (Finset.univ.filter fun κ : PartialPairing (Fin 2) => κ.IsFull).card = 1
 #guard (Finset.univ.filter fun κ : PartialPairing (Fin 4) => κ.IsFull).card = 3
 
--- The same counts, kernel-checked: `decide` reduces (no `native_decide`).
+-- The same counts checked by kernel reduction with `decide`.
 example : Fintype.card (PartialPairing (Fin 2)) = 2 := by decide
 example : Fintype.card (PartialPairing (Fin 4)) = 10 := by decide
 example :
@@ -365,7 +381,7 @@ theorem isFullyPairedOn_Icc_inter_union {κ : PartialPairing (Fin m)}
       IsFullyPairedOn κ (Finset.Icc a b ∪ Finset.Icc c d) :=
   ⟨h₁.inter h₂, h₁.union h₂⟩
 
-/-- `κ` admits a fully paired subinterval, the whole index interval being
+/-- `κ` has a fully paired subinterval, the whole index interval being
 allowed.  This is the hypothesis of the Def 3.1(2) selector
 `leastFullyPairedSubinterval`. -/
 def HasFullyPairedSubinterval (κ : PartialPairing (Fin m)) : Prop :=
@@ -375,7 +391,7 @@ instance (κ : PartialPairing (Fin m)) : Decidable (HasFullyPairedSubinterval κ
   decidable_of_iff (∃ a b : Fin m, a ≤ b ∧ IsFullyPairedOn κ (Finset.Icc a b))
     Iff.rfl
 
-/-- `κ` admits a *proper* fully paired subinterval (one that is not the whole
+/-- `κ` has a *proper* fully paired subinterval (one that is not the whole
 index interval).  Its negation is primitivity, paper Def 2.3. -/
 def HasProperFullyPairedSubinterval (κ : PartialPairing (Fin m)) : Prop :=
   ∃ a b : Fin m, a ≤ b ∧ Finset.Icc a b ≠ Finset.univ ∧

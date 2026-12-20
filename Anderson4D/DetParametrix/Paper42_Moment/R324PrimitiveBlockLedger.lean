@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteBlockFactorization
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteBlockFactorization
+
+@[expose] public section
 
 /-!
 # The complete primitive-block ledger for R-324

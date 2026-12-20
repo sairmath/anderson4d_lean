@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RoutedWindowBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324RoutedWindowLowOrder
-import Anderson4D.DetParametrix.Paper42_Moment.R324VHFMassTotalLedger
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RoutedWindowBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RoutedWindowLowOrder
+public import Anderson4D.DetParametrix.Paper42_Moment.R324VHFMassTotalLedger
+
+@[expose] public section
 
 /-!
 # Discharging the routed window ledgers at low order
@@ -156,8 +160,8 @@ theorem r324RoutedEval_symbol_mass_le (ρ : SmoothCutoff) :
     intro k
     simp only [hgdef]
     by_cases hk : k ∈ z4Cube N
-    · rw [if_pos hk]; norm_num
-    · rw [if_neg hk]
+    · rw [ite_eq_left hk]; norm_num
+    · rw [ite_eq_right hk]
   have hh0 : ∀ k, 0 ≤ h k := fun k =>
     mul_nonneg (by positivity) (z4EighthRadialTail_nonneg _ _)
   have hfg : ∀ k, f k ≤ g k + h k := by
@@ -167,7 +171,7 @@ theorem r324RoutedEval_symbol_mass_le (ρ : SmoothCutoff) :
     by_cases hk : k ∈ z4Cube N
     · refine le_trans ?_ (le_add_of_nonneg_right (hh0 k))
       simp only [hfdef, hgdef]
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
       exact pow_le_one₀ (norm_nonneg _) (ρ.norm_symbol_le_one ε k)
     · refine le_trans ?_ (le_add_of_nonneg_left (hg0 k))
       have hrad : N + 1 ≤ z4SupRadius k := by
@@ -182,7 +186,7 @@ theorem r324RoutedEval_symbol_mass_le (ρ : SmoothCutoff) :
       have htail : z4EighthRadialTail (N + 1) k =
           ((1 + s) ^ 8)⁻¹ := by
         unfold z4EighthRadialTail
-        rw [if_pos hrad, l2LatticeRadialWeight_eq_z4SupRadius,
+        rw [ite_eq_left hrad, l2LatticeRadialWeight_eq_z4SupRadius,
           ← hsdef]
       have hsq :=
         r324RoutedWindow_symbol_sq_le_of_decay_six ρ hdecay hε hε1 k
@@ -213,7 +217,7 @@ theorem r324RoutedEval_symbol_mass_le (ρ : SmoothCutoff) :
     apply summable_of_ne_finset_zero (s := z4Cube N)
     intro k hk
     simp only [hgdef]
-    exact if_neg hk
+    exact ite_eq_right hk
   have hhsummable : Summable h := by
     simp only [hhdef]
     exact (summable_z4EighthRadialTail (N + 1)).mul_left _
@@ -231,10 +235,10 @@ theorem r324RoutedEval_symbol_mass_le (ρ : SmoothCutoff) :
         ∑ k ∈ z4Cube N, (1 : ℝ) := by
       rw [tsum_eq_sum (s := z4Cube N) ?_]
       · exact Finset.sum_congr rfl fun k hk => by
-          simp only [hgdef]; exact if_pos hk
+          simp only [hgdef]; exact ite_eq_left hk
       · intro k hk
         simp only [hgdef]
-        exact if_neg hk
+        exact ite_eq_right hk
     rw [hgeq, Finset.sum_const, card_z4Cube, nsmul_eq_mul,
       mul_one]
     have hside : ((2 * N + 1 : ℕ) : ℝ) ≤ 6 * ε⁻¹ := by
@@ -933,7 +937,7 @@ theorem r324RoutedEval_nonzeroMass_one
           G a.1 := by
       intro a
       simp only [hGdef]
-      rw [if_pos (hkey_forced a.1 a.2)]
+      rw [ite_eq_left (hkey_forced a.1 a.2)]
     calc
       (∑' a :
           ρ.R324RefinedEndpointNonzeroRawConfiguration
@@ -948,7 +952,10 @@ theorem r324RoutedEval_nonzeroMass_one
               {n : ℕ |
                 ρ.r324RefinedRawFullPairingIntegral
                   hm ε α β p n ≠ 0} G n :=
-        tsum_subtype _ G
+        tsum_subtype
+          {n : ℕ |
+            ρ.r324RefinedRawFullPairingIntegral
+              hm ε α β p n ≠ 0} G
       _ ≤ ∑' n : ℕ, G n :=
         (hGsum.indicator _).tsum_le_tsum
           (fun n => Set.indicator_le_self'
@@ -972,7 +979,7 @@ theorem r324RoutedEval_nonzeroMass_one
     intro k hk
     simp only [Finset.mem_insert, Finset.mem_singleton] at hk
     simp only [hHdef]
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hcase
     rcases hcase with h | h
     · exact hk (Or.inl h)

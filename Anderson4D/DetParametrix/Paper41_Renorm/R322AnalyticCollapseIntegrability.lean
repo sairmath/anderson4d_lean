@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
-import Anderson4D.Continuum.CellChainComplete
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
+public import Anderson4D.Continuum.CellChainComplete
+
+@[expose] public section
 
 /-!
 # Fixed-endpoint integrability for production R-322 collapses

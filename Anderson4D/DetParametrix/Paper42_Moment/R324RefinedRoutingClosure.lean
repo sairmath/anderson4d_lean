@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324GroupedRoutingClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointFiberClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GroupedRoutingClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointFiberClosure
+
+@[expose] public section
 
 /-!
 # Residual-refined countable routing for R-324

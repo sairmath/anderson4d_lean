@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveEstimate
+module
+
+public import Anderson4D.Continuum.PrimitiveEstimate
+
+@[expose] public section
 
 /-!
 # The first primitive-pairing order
@@ -55,7 +59,7 @@ private theorem primitiveInsertedIntegrand_one
     primitiveInsertedIntegrand ρ ε 1 (by omega) G pairingFinTwo x =
       (ε ^ 2 + torusDistSq (x 0 - x 1)) *
         (G 0 (x 0 - x 1) * ρ.etaEpsT4 ε (x 0 - x 1)) := by
-  letI : Nonempty (Fin 2) := inferInstance
+  let : Nonempty (Fin 2) := inferInstance
   rw [primitiveInsertedIntegrand, primitiveIntegrand_one]
   congr 2
   apply le_antisymm

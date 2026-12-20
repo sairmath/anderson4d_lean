@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep1
-import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
-import Anderson4D.Continuum.SingularConv
-import Anderson4D.Continuum.SingularChain
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep1
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
+public import Anderson4D.Continuum.SingularConv
+public import Anderson4D.Continuum.SingularChain
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Steps 2 and 3: the second moment

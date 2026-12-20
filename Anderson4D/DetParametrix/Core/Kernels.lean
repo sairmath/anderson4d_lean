@@ -1,8 +1,12 @@
-import Mathlib
-import Anderson4D.Continuum.Basic
-import Anderson4D.Continuum.GreenFunction
-import Anderson4D.Combinatorics.Pairing
-import Anderson4D.Combinatorics.PairingExtract
+module
+
+public import Mathlib
+public import Anderson4D.Continuum.Basic
+public import Anderson4D.Continuum.GreenFunction
+public import Anderson4D.Combinatorics.Pairing
+public import Anderson4D.Combinatorics.PairingExtract
+
+@[expose] public section
 
 /-!
 # Deterministic parametrix: renormalized kernels and constants
@@ -75,8 +79,8 @@ def assemble {m : ℕ} (x y : T4) (v : Fin m → T4) : Fin (m + 2) → T4 :=
 @[simp] theorem assemble_varIdx {m : ℕ} (x y : T4) (v : Fin m → T4)
     (i : Fin m) : assemble x y v (varIdx i) = v i := by
   have hi := i.isLt
-  simp only [assemble, varIdx]
-  rw [dif_neg (by omega), dif_neg (by omega)]
+  unfold assemble
+  rw [dite_eq_right (by simp), dite_eq_right (by simp; omega)]
   exact congrArg v (Fin.ext (by simp))
 
 /-! ## The renormalized integrand (paper (3.6), node D-Kdet) -/

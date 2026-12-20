@@ -1,0 +1,143 @@
+\chapter{Fixed-order parametrix moments}\label{ch:prop36}
+
+Write \(P_j=\widehat{\mathcal P}_{m_j,\varepsilon}(u_j)\) for the
+coefficient of order \(m_j\ge1\) at the pair of modes \(u_j\).
+Throughout this chapter the family is fixed before taking the limit
+\(\varepsilon\to0^+\). Put \(N=\sum_{j=1}^r m_j\) and
+\(L=|\log\varepsilon|\).
+
+\begin{definition}[Chain diagrams]\label{D-36-diagram}
+  \uses{D-pair,D-para}
+  \lean{Anderson4D.Prop36.ChainDiagram,
+    Anderson4D.Prop36.ChainDiagram.Admissible,
+    Anderson4D.Prop36.ChainDiagram.admissible_iff_extract_eq_nil,
+    Anderson4D.Prop36.ChainDiagram.bubbleHistories,
+    Anderson4D.Prop36.diagramValue}\leanok
+  A diagram \(\Gamma\) is a perfect matching of the \(N\) slots of
+  the ordered chains. Each matched pair gives a vertex. Green edges
+  join consecutive slots of a chain. A diagram is connected if every
+  nontrivial partition of the chains into two groups has a matched
+  pair crossing between them. The diagram is admissible if no
+  nonempty interval of one chain is matched entirely within itself.
+  Equivalently, the interval extraction on each chain is empty.
+  Write \(h(\Gamma)\) for the number of sequences of mergers from
+  singleton vertices to one block, each merger joining two blocks
+  with exactly two Green edges between them. Write \(I_\varepsilon(\Gamma)\)
+  for the spatial integral including the mode characters, pairing
+  covariances and the prescribed subtractions on extracted intervals.
+\end{definition}
+
+\begin{lemma}[Finite product expansion]\label{P-36-moment}
+  \uses{D-36-diagram,P-wick}
+  \lean{Anderson4D.Prop36.coefficient_regularity,
+    Anderson4D.Prop36.ChainDiagram.equivInternalCross,
+    Anderson4D.Prop36.integral_prod_wickAt_of_pos,
+    Anderson4D.Prop36.integral_prod_pmCoeff}\leanok
+  Each coefficient is measurable and each finite product is integrable
+  at every real scale. For \(\varepsilon>0\),
+  \[
+    \mathbb E\prod_{j=1}^r P_j
+     =\lambda_\varepsilon^N\sum_\Gamma I_\varepsilon(\Gamma).
+  \]
+\end{lemma}
+\begin{proof}\leanok
+  Integrability of the deterministic kernels and Gaussian moment bounds
+  justify Fubini. For fixed internal partial pairings, the product of
+  Wick factors contracts the unpaired slots across distinct chains.
+  The internal pairs and the matching of these slots recover the
+  original diagram uniquely, even when some modes coincide.
+\end{proof}
+
+\begin{lemma}[History count and coefficient table]\label{P-36-table}
+  \uses{D-36-diagram}
+  \lean{Anderson4D.Prop36.sum_twoChainHistorySum,
+    Anderson4D.Prop36.coeffTable,
+    Anderson4D.Prop36.abs_coeffTable_le',
+    Anderson4D.Prop36.coeffTable_antidiagonal_sum'}\leanok
+  Let \(H_{a,b}\) be the sum of \(h(\Gamma)\) over admissible diagrams
+  on chains of lengths \(a,b\ge1\). For \(a+b=2v\), put
+  \[
+    X_\lambda(a,b)=
+    \frac{(\lambda^2/(8\pi^2))^{v-1}}{(v-1)!}\,H_{a,b}.
+  \]
+  Set \(X_\lambda(a,b)=0\) for odd total order.
+  For \(m\ge2\) and \(\lambda>0\),
+  \[
+    \sum_{\substack{a+b=m\\a,b\ge1}}X_\lambda(a,b)
+    =\begin{cases}
+      (\lambda/(\sqrt{2}\,\pi))^{m-2}&m\text{ even},\\
+      0&m\text{ odd}.
+    \end{cases}
+  \]
+  Each entry is nonnegative, so the same sum bounds its absolute value.
+\end{lemma}
+\begin{proof}\leanok
+  Mark the first merger and contract it. The inverse operation
+  chooses one of \(v\) vertices and one of four expansions when passing
+  from \(2v\) to \(2v+2\) slots. The single diagram on two slots has one
+  empty history. Thus \(\sum_{a+b=2v,\ a,b\ge1} H_{a,b}=4^{v-1}(v-1)!\).
+\end{proof}
+
+\begin{lemma}[Admissible diagrams]\label{P-36-admissible}
+  \uses{D-36-diagram,I-green,I-torus,D-limit}
+  \lean{Anderson4D.Prop36.exists_abs_integral_twoKind_le,
+    Anderson4D.Prop36.ChainDiagram.strict_log_deficit,
+    Anderson4D.Prop36.higher_limit,
+    Anderson4D.Prop36.integral_shell_inv_euclidSq_sq,
+    Anderson4D.Prop36.tendsto_historyMass,
+    Anderson4D.Prop36.tendsto_spatialKernelIntegral,
+    Anderson4D.Prop36.pairLimits}\leanok
+  For an admissible connected diagram on \(r\ge3\) chains,
+  \(L^{-(N-r)/2} I_\varepsilon(\Gamma)\to0\). On two chains
+  with \(N=2v\), an admissible diagram satisfies
+  \[
+    L^{1-v} I_\varepsilon(\Gamma)\longrightarrow
+    \frac{h(\Gamma)}{(8\pi^2)^{v-1}(v-1)!}\,
+      \widehat H(u_1,u_2),
+  \]
+  where \(\widehat H\) is the four-point coefficient of \ref{D-limit}.
+\end{lemma}
+\begin{proof}\leanok
+  There are \(N-r\) Green edges. Multiscale integration bounds the
+  absolute value by a constant times \(L^z\), where \(z\) counts the
+  maximum number of critical scales along a sequence of mergers.
+  Each logarithm requires two Green edges. Connectedness gives the
+  strict inequality \(2z<N-r\) when \(r\ge3\).
+
+  On two chains, sectors with \(v-1\) critical mergers give the
+  histories of \(\Gamma\). After normalization, sectors with a bounded
+  gap between successive scales or at either end contribute zero
+  in the limit. On separated scales the two Green factors at each
+  merger can be compared to the square of the leading pole.
+  In four dimensions the integral of \((4\pi^2|x|^2)^{-2}\) on
+  \(0<a<|x|\le b\) is \(\log(b/a)/(8\pi^2)\). Ordering the \(v-1\)
+  scales gives the reciprocal factorial. The normalized slot measure
+  concentrates on the full diagonal, where the exterior mode factors
+  integrate to \(\widehat H\). For \(v=1\) the covariance alone
+  concentrates the two slots and the empty history has weight one.
+\end{proof}
+
+\begin{lemma}[Extractions]\label{P-36-extract}
+  \uses{D-36-diagram,P-4.1,R-322,P-36-admissible}
+  \lean{Anderson4D.Prop36.Extract.endpointBound,
+    Anderson4D.Prop36.Extract.physical,
+    Anderson4D.Prop36.Extract.full_bound,
+    Anderson4D.Prop36.Extract.survivorReduction,
+    Anderson4D.Prop36.Extract.extractionLimits}\leanok
+  For every connected diagram with at least one extracted interval,
+  \(L^{-(N-r)/2} I_\varepsilon(\Gamma)\to0\).
+\end{lemma}
+\begin{proof}\leanok
+  Integrate primitive intervals in an order that retains the active
+  slots outside the interval. The primitive estimate and cancellation
+  in the signed Green difference bound the resulting kernels by
+  inverse squares times powers of \(L\).
+  For a fully paired single chain the final Fourier multiplier costs
+  at most \(N/2-1\) powers of \(L\). For several connected chains the
+  cross pairs survive. Removing \(p\) pairs leaves an admissible
+  diagram with modified edge and boundary multipliers. Their combined
+  logarithmic exponent is strictly less than \(p\). Fourier comparison
+  with Green chains bounds the remaining integral by a constant times
+  \(L^{(N-2p-r)/2}\), using the admissible power count in
+  \ref{P-36-admissible}. The total exponent is strictly below \((N-r)/2\).
+\end{proof}

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStopTraceAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfBudgetInvariant
-import Anderson4D.DetParametrix.Paper42_Moment.R324OrdinaryAlongDischarge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStopTraceAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfBudgetInvariant
+public import Anderson4D.DetParametrix.Paper42_Moment.R324OrdinaryAlongDischarge
+
+@[expose] public section
 
 /-!
 # Complete budget at the paper's incoming exceptional stop
@@ -157,7 +161,7 @@ theorem analyticUpdate_mono
           r324WithinHalfInternalEdgeScaleProduct
             (res.headContext head tail hremaining) large := by
       unfold r324WithinHalfInternalEdgeScaleProduct
-      exact Finset.prod_le_prod
+      exact Finset.prod_le_prod₀
         (fun j _ =>
           (hsmall.scale_pos
             ((res.headContext head tail hremaining).internalSlot j)).le)

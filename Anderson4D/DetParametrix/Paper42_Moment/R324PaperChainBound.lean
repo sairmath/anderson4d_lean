@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfQuantitativeStep
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCentralGap
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfQuantitativeStep
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCentralGap
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+
+@[expose] public section
 
 /-!
 # The terminal half chain, bounded leg by leg
@@ -44,7 +48,7 @@ theorem residualChainEdgeFactor_terminal
     res.residualChainEdgeFactor x y v edge =
       res.state.edges edge (res.edgeDisplacement x y v edge) := by
   unfold residualChainEdgeFactor
-  rw [if_pos hedge, if_neg]
+  rw [ite_eq_left hedge, ite_eq_right]
   intro hmem
   rw [remainingOutgoingSlots, hterminal] at hmem
   simp at hmem
@@ -63,7 +67,7 @@ theorem residualChainProduct_terminal
   rw [← Finset.prod_subset (Finset.subset_univ res.activeEdgeSlots)
     (fun edge _ hedge => by
       unfold residualChainEdgeFactor
-      rw [if_neg hedge])]
+      rw [ite_eq_right hedge])]
   exact Finset.prod_congr rfl fun edge hedge =>
     res.residualChainEdgeFactor_terminal hterminal x y v hedge
 
@@ -88,7 +92,7 @@ theorem abs_residualChainProduct_le
   classical
   rw [res.residualChainProduct_terminal hterminal x y v, Finset.abs_prod,
     ← Finset.prod_mul_distrib]
-  refine Finset.prod_le_prod (fun edge _ => abs_nonneg _) ?_
+  refine Finset.prod_le_prod₀ (fun edge _ => abs_nonneg _) ?_
   intro edge hedge
   exact cert.bound edge _ (hne edge hedge)
 
@@ -115,7 +119,7 @@ theorem abs_endpointErasedSignedChain_le
   classical
   unfold endpointErasedSignedChain endpointErasedScaleProduct
   rw [Finset.abs_prod, ← Finset.prod_mul_distrib]
-  refine Finset.prod_le_prod (fun edge _ => abs_nonneg _) ?_
+  refine Finset.prod_le_prod₀ (fun edge _ => abs_nonneg _) ?_
   intro edge hedge
   have hedgeActive : edge ∈ res.activeEdgeSlots :=
     (Finset.mem_erase.mp (Finset.mem_erase.mp hedge).2).2

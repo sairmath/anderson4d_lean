@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.ReductionPrimitive
+module
+
+public import Anderson4D.DetParametrix.Core.ReductionPrimitive
+
+@[expose] public section
 
 /-!
 # One concrete proper-block collapse for R-322

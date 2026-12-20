@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialNestedContextFactorization
-import Anderson4D.DetParametrix.Paper42_Moment.R324ProperInsertedConvolution
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialNestedContextFactorization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ProperInsertedConvolution
+
+@[expose] public section
 
 /-!
 # Quantitative proper-prefix iteration for R-324 Step 3

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrand
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrand
+
+@[expose] public section
 
 /-!
 # One-step transport of a complete R-324 within-half residual integrand
@@ -35,14 +39,6 @@ variable
     (hremaining : res.remaining = head :: tail)
 
 include tail hremaining
-
-private abbrev ctx :
-    R324WithinHalfStepContext pairing :=
-  res.headContext head tail hremaining
-
-private abbrev post :
-    R324WithinHalfResidualPrefix ρ lam ε pairing :=
-  res.afterHead head tail hremaining
 
 /-- The post-head active carrier is the literal set difference by the head
 block. -/
@@ -898,7 +894,7 @@ theorem afterHead_residualChainEdgeFactor_internal
         ((ctx res head tail hremaining).internalSlot j) =
       1 := by
   unfold residualChainEdgeFactor
-  rw [if_neg
+  rw [ite_eq_right
     (res.internalSlot_not_mem_afterHead_activeEdgeSlots
       head tail hremaining j)]
 
@@ -1376,7 +1372,7 @@ theorem afterHead_residualChainEdgeFactor_outgoing
         (ctx res head tail hremaining).outgoingSlot =
       1 := by
   unfold residualChainEdgeFactor
-  rw [if_neg
+  rw [ite_eq_right
     (res.outgoingSlot_not_mem_afterHead_activeEdgeSlots
       head tail hremaining)]
 
@@ -1530,17 +1526,17 @@ theorem residualChainEdgeFactor_reconstruct_split_outer
         edge ∈ res.activeEdgeSlots
     · have hpostActive :=
         hpostActiveOfActive hactive
-      rw [if_pos hactive, if_pos hpostActive]
+      rw [ite_eq_left hactive, ite_eq_left hpostActive]
       by_cases hreserved :
           edge ∈ res.remainingOutgoingSlots
-      · rw [if_pos hreserved,
-          if_pos (hremainingIff.mp hreserved)]
+      · rw [ite_eq_left hreserved,
+          ite_eq_left (hremainingIff.mp hreserved)]
       · have hpostReserved :
             edge ∉
               (post res head tail hremaining).remainingOutgoingSlots :=
           fun hmem =>
             hreserved (hremainingIff.mpr hmem)
-        rw [if_neg hreserved, if_neg hpostReserved]
+        rw [ite_eq_right hreserved, ite_eq_right hpostReserved]
         rw [res.afterHead_state
           head tail hremaining]
         rw [
@@ -1558,7 +1554,7 @@ theorem residualChainEdgeFactor_reconstruct_split_outer
           hactive
             (res.afterHead_activeEdgeSlots_subset
               head tail hremaining hmem)
-      rw [if_neg hactive, if_neg hpostInactive]
+      rw [ite_eq_right hactive, ite_eq_right hpostInactive]
 
 /-- Ordinary outer-chain product before the head collapse. -/
 def headOuterChainProductBefore
@@ -1814,10 +1810,10 @@ theorem afterHead_residualChainEdgeFactor_predecessor
           (r324WithinHalfPredecessorSlot
             res.state head)) := by
   unfold residualChainEdgeFactor
-  rw [if_pos
+  rw [ite_eq_left
       (res.predecessorSlot_mem_afterHead_activeEdgeSlots
         head tail hremaining),
-    if_neg
+    ite_eq_right
       (res.predecessorSlot_not_mem_afterHead_remainingOutgoingSlots
         head tail hremaining)]
 

@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.Basic
-import Anderson4D.Combinatorics.TreeCountReal
+module
+
+public import Anderson4D.HeppTree.Basic
+public import Anderson4D.Combinatorics.TreeCountReal
+
+@[expose] public section
 
 /-!
 # Ordering bound for Hepp trees
@@ -218,9 +222,7 @@ theorem decode_realizeLocalOrdering :
       let e : Iso (node cs) (node ds) := graft πd F
       have hreal :
           realizeLocalOrdering (node cs) (π, Os) = ⟨node ds, e⟩ := by
-        unfold realizeLocalOrdering
-        apply Sigma.ext rfl
-        rfl
+        rw [realizeLocalOrdering]
       rw [hreal]
       simp only [decodeLocalOrdering]
       have hs :
@@ -374,7 +376,7 @@ private theorem nat_card_iso_le_autCard (t s : PlaneTree) :
   by_cases h : Nonempty (Iso t s)
   · rw [nat_card_iso_of_nonempty h, Nat.card_congr (isoAutEquiv t),
       Nat.card_eq_fintype_card, card_aut_eq_autCard]
-  · haveI : IsEmpty (Iso t s) := not_nonempty_iff.mp h
+  · have : IsEmpty (Iso t s) := not_nonempty_iff.mp h
     rw [Nat.card_eq_zero.mpr (Or.inl inferInstance)]
     exact Nat.zero_le _
 

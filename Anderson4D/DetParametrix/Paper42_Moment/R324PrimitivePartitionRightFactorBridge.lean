@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitivePartitionThreeWaySplit
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitivePartitionThreeWaySplit
+
+@[expose] public section
 
 /-!
 # Right within-half factors in the unified R-324 partition
@@ -158,7 +162,7 @@ theorem residualPrimitiveBlockOrderIso_image_rightMomentIndex_apply
     Finset.orderEmbOfFin_unique hcard hfmem hfmono
   change
     (((B.1.image rightMomentIndex).orderIsoOfFin
-        _ i :
+        hcard i :
       B.1.image rightMomentIndex).1) =
       rightMomentIndex
         (((B.1.orderIsoOfFin _)

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324VHFRoutedPigeonhole
-import Anderson4D.DetParametrix.Paper42_Moment.R324FinalDeterministicClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324VHFRoutedPigeonhole
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FinalDeterministicClosure
+
+@[expose] public section
 
 /-!
 # The Green-windowed routed budget at the frozen paper amplitude

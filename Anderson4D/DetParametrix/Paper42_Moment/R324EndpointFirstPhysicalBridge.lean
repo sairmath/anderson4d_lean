@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointBudgetClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierTermClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointBudgetClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierTermClosure
+
+@[expose] public section
 
 /-!
 # Endpoint-first physical-integral bridge for R-324

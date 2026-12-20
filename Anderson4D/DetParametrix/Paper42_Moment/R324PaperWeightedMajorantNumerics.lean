@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointZeroShift
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointZeroShift
+
+@[expose] public section
 
 /-!
 # Common numerical exit from the paper's inserted majorant

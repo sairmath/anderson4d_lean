@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CrossSlotFrequencyConservation
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedBranchDichotomy
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CrossSlotFrequencyConservation
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedBranchDichotomy
+
+@[expose] public section
 
 /-!
 # The full/full branch has zero nonconserved external mode

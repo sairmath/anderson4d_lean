@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleOuter
+module
+
+public import Anderson4D.PermSum.SingleScaleOuter
+
+@[expose] public section
 
 /-!
 # Copy-permutation bridge for the single-scale class words

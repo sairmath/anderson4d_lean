@@ -1,5 +1,9 @@
-import Anderson4D.Probability.GaussianClosure
-import Anderson4D.Probability.NoiseRegularity
+module
+
+public import Anderson4D.Probability.GaussianClosure
+public import Anderson4D.Probability.NoiseRegularity
+
+@[expose] public section
 
 /-!
 # Finite-dimensional Gaussianity of the mollified noise
@@ -113,7 +117,7 @@ theorem eLpNorm_xiEpsLinearModeTerm_le {n : ℕ}
         ‖c * M.g k ω‖ₑ := by
     intro ω
     change ‖(c * M.g k ω).re‖ₑ ≤ ‖c * M.g k ω‖ₑ
-    rw [enorm_eq_nnnorm, enorm_eq_nnnorm, ENNReal.coe_le_coe]
+    rw [eNorm_eq_nnNorm, eNorm_eq_nnNorm, ENNReal.coe_le_coe]
     exact_mod_cast (show ‖(c * M.g k ω).re‖ ≤
       ‖c * M.g k ω‖ by
         simpa only [Real.norm_eq_abs] using
@@ -123,7 +127,8 @@ theorem eLpNorm_xiEpsLinearModeTerm_le {n : ℕ}
         (volume : Measure M.Ω) ≤
         eLpNorm (fun ω => c * M.g k ω) 2
           (volume : Measure M.Ω) :=
-      eLpNorm_mono_enorm hpoint
+      MeasureTheory.eLpNorm_mono_eNorm
+        (M.memLp_xiEpsLinearModeTerm ρ ε x a k).aestronglyMeasurable hpoint
     _ = ‖c‖ₑ := M.eLpNorm_mul_g_two c k
 
 /-- One Fourier summand as an element of real `L²`. -/
@@ -144,7 +149,7 @@ theorem norm_xiEpsLinearModeLp_le {n : ℕ}
     (eLpNorm (M.xiEpsLinearModeTerm ρ ε x a k) 2
       (volume : Measure M.Ω)).toReal ≤
         ‖xiEpsLinearModeCoeff ρ ε x a k‖ₑ.toReal :=
-      ENNReal.toReal_mono enorm_ne_top
+      ENNReal.toReal_mono eNorm_ne_top
         (M.eLpNorm_xiEpsLinearModeTerm_le ρ ε x a k)
     _ = ‖xiEpsLinearModeCoeff ρ ε x a k‖ := by simp
 
@@ -189,7 +194,7 @@ theorem hasGaussianLaw_xiEpsLinearCombinationFinite {n : ℕ}
       (M.xiEpsLinearCombinationFinite ρ ε x a N)
       (volume : Measure M.Ω) := by
   rw [M.xiEpsLinearCombinationFinite_eq_linearCombination]
-  refine ⟨?_⟩
+  refine ⟨(M.measurable_linearCombination _ _ _).aemeasurable, ?_⟩
   rw [M.map_linearCombination_eq_gaussianReal]
   infer_instance
 
@@ -294,7 +299,7 @@ theorem ae_coe_tsum_xiEpsLinearModeLp_eq {n : ℕ}
       M.xiEpsLinearCombination ρ ε x a := by
   have henorm :
       ∑' k : Z4, ‖M.xiEpsLinearModeLp ρ ε x a k‖ₑ ≠ ∞ :=
-    tsum_enorm_ne_top_iff_summable_norm.mpr
+    tsum_eNorm_ne_top_iff_summable_norm.mpr
       (M.summable_norm_xiEpsLinearModeLp ρ hε x a)
   have hcoeTerm :
       ∀ᵐ ω ∂(volume : Measure M.Ω), ∀ k : Z4,
@@ -527,7 +532,7 @@ def xiEpsVector {n : ℕ}
 theorem measurable_xiEpsVector {n : ℕ}
     (ρ : SmoothCutoff) (ε : ℝ) (x : Fin n → T4) :
     Measurable (M.xiEpsVector ρ ε x) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact M.measurable_xiEps ρ ε (x i)
 
@@ -600,7 +605,7 @@ theorem isGaussian_map_xiEpsEuclideanVector {n : ℕ}
         (volume : Measure M.Ω)) := by
   let μv : Measure (Fin n → ℝ) :=
     Measure.map (M.xiEpsVector ρ ε x) (volume : Measure M.Ω)
-  letI : IsGaussian μv := M.isGaussian_map_xiEpsVector ρ hε x
+  let : IsGaussian μv := M.isGaussian_map_xiEpsVector ρ hε x
   let L : (Fin n → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)).symm
   change IsGaussian
@@ -625,7 +630,7 @@ theorem integral_id_map_xiEpsVector {n : ℕ}
       (volume : Measure M.Ω) = 0 := by
   let μv : Measure (Fin n → ℝ) :=
     Measure.map (M.xiEpsVector ρ ε x) (volume : Measure M.Ω)
-  letI : IsGaussian μv := M.isGaussian_map_xiEpsVector ρ hε x
+  let : IsGaussian μv := M.isGaussian_map_xiEpsVector ρ hε x
   apply funext
   intro i
   let L : (Fin n → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj i
@@ -648,7 +653,7 @@ theorem integral_id_map_xiEpsEuclideanVector {n : ℕ}
       (volume : Measure M.Ω) = 0 := by
   let μv : Measure (Fin n → ℝ) :=
     Measure.map (M.xiEpsVector ρ ε x) (volume : Measure M.Ω)
-  letI : IsGaussian μv := M.isGaussian_map_xiEpsVector ρ hε x
+  let : IsGaussian μv := M.isGaussian_map_xiEpsVector ρ hε x
   let L : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
     (PiLp.continuousLinearEquiv 2 ℝ
       (fun _ : Fin n => ℝ)).symm.toContinuousLinearMap
@@ -658,7 +663,7 @@ theorem integral_id_map_xiEpsEuclideanVector {n : ℕ}
     (M.measurable_xiEpsVector ρ ε x)]
   calc
     (∫ y, y ∂μv.map L) = L (∫ y, y ∂μv) := by
-      haveI : IsGaussian (μv.map L) := inferInstance
+      have : IsGaussian (μv.map L) := inferInstance
       calc
         _ = ∫ y, L y ∂μv :=
           integral_map (μ := μv) (φ := L) (f := id)

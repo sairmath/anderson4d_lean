@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityHeadSingle
+module
+
+public import Anderson4D.Parametrix.IdentityHeadSingle
+
+@[expose] public section
 
 /-!
 # The paired-head branch of the parametrix identity
@@ -306,13 +310,13 @@ theorem chainProduct_wickHeadEquiv_contraction
         if e.val ∈ rvNew then 1
         else greenFn (xt e.castSucc - xt e.succ)) = _
   rw [Fin.prod_univ_succ]
-  simp only [Fin.val_zero, if_neg hzero]
+  simp only [Fin.val_zero, hzero, ↓reduceIte]
   apply congrArg (greenFn (xt 0 - xt 1) * ·)
   apply Finset.prod_congr rfl
   intro e _he
   by_cases h : e.val ∈ rvOld
-  · rw [if_pos h, if_pos ((hsucc e).mpr h)]
-  · rw [if_neg h, if_neg (fun h' => h ((hsucc e).mp h'))]
+  · rw [ite_eq_left h, ite_eq_left ((hsucc e).mpr h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h ((hsucc e).mp h'))]
     apply congrArg greenFn
     apply congrArg₂ (· - ·)
     · apply congrArg xt
@@ -380,7 +384,7 @@ theorem covarianceProduct_wickHeadEquiv_contraction
     rw [hd_wickHeadEquiv_contraction_zero]
     exact ⟨Fin.succ_ne_zero d.index,
       Fin.pos_iff_ne_zero.mpr (Fin.succ_ne_zero d.index)⟩
-  rw [if_pos hheadMem]
+  rw [ite_eq_left hheadMem]
   have hheadFactor :
       ρ.etaEpsT4 ε
           (xt (varIdx (0 : Fin (n + 1))) -
@@ -468,7 +472,7 @@ theorem covarianceProduct_wickHeadEquiv_contraction
       by_cases h :
           i ∈ d.pairing.pairSupport.filter
             (fun j => j < d.pairing j)
-      · rw [if_pos h, if_pos (hrep.mpr h)]
+      · rw [ite_eq_left h, ite_eq_left (hrep.mpr h)]
         have hid : i ≠ d.index := by
           intro hi
           subst i
@@ -488,8 +492,8 @@ theorem covarianceProduct_wickHeadEquiv_contraction
           apply Fin.ext
           simp only [varIdx_val, Fin.val_succ]
           omega
-      · rw [if_neg h,
-          if_neg (fun h' => h (hrep.mp h'))]
+      · rw [ite_eq_right h,
+          ite_eq_right (fun h' => h (hrep.mp h'))]
     _ = _ := Finset.prod_ite_mem_eq
       (d.pairing.pairSupport.filter
         (fun j => j < d.pairing j))

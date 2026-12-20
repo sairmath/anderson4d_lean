@@ -1,5 +1,9 @@
-import Anderson4D.Main.GoodEventConstruction
-import Anderson4D.Main.CouplingThreshold
+module
+
+public import Anderson4D.Main.GoodEventConstruction
+public import Anderson4D.Main.CouplingThreshold
+
+@[expose] public section
 
 /-!
 # Final assembly from deterministic estimates

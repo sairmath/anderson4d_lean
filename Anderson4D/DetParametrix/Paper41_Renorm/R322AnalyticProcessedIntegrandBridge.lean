@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepFubini
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepFubini
+
+@[expose] public section
 
 /-! # Processed-integrand invariant for R-322
 

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCrossPair
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcretePhaseATraceAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCrossPair
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcretePhaseATraceAssembly
+
+@[expose] public section
 
 /-!
 # The nested context factorization, from the schedule head

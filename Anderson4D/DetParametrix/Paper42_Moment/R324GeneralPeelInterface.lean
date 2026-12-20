@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+
+@[expose] public section
 
 /-!
 # General-order peel interface for the R-324 uniform branch

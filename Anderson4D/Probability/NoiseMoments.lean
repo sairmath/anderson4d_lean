@@ -1,5 +1,9 @@
-import Anderson4D.ForMathlib.GaussianMoments
-import Anderson4D.Probability.Noise
+module
+
+public import Anderson4D.ForMathlib.GaussianMoments
+public import Anderson4D.Probability.Noise
+
+@[expose] public section
 
 /-!
 # Scalar moments of finite white-noise Fourier combinations

@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleOuter
-import Anderson4D.Combinatorics.FactorialBounds
+module
+
+public import Anderson4D.PermSum.SingleScaleOuter
+public import Anderson4D.Combinatorics.FactorialBounds
+
+@[expose] public section
 
 /-!
 # The simple/compound majority split in the outer single-scale sum
@@ -185,7 +189,7 @@ theorem mem_simpleMajorityAtP_iff {t : PlaneTree}
     (compound : Finset (VPos t)) (P : ℕ) (q : NYClass) :
     q ∈ simpleMajorityAtP Nm mu compound P ↔
       q ∈ nyAtP Nm mu P ∧ isSimpleMajorityAtNY Nm mu compound q := by
-  simp only [simpleMajorityAtP, boolFiber, Finset.mem_filter,
+  simp only [simpleMajorityAtP, boolFiber,
     majorityTagAtNY]
   by_cases h : isSimpleMajorityAtNY Nm mu compound q
   · simp [h]
@@ -198,7 +202,7 @@ theorem mem_compoundMajorityAtP_iff {t : PlaneTree}
       q ∈ nyAtP Nm mu P ∧
         (normalizedSimpleMaxFiber Nm mu compound q).card <
           (normalizedCompoundMaxFiber Nm mu compound q).card := by
-  simp only [compoundMajorityAtP, boolFiber, Finset.mem_filter,
+  simp only [compoundMajorityAtP, boolFiber,
     majorityTagAtNY]
   by_cases h : isSimpleMajorityAtNY Nm mu compound q
   · have hnlt :
@@ -794,7 +798,7 @@ theorem fixedP_simpleMajority_multinomial_le_scaleProduct {t : PlaneTree}
         rw [Finset.prod_pow_eq_pow_sum]
       _ ≤ ∏ i : Fin s.card,
           simpleMajorityScaleProduct Nm mu compound (e i).1 := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i hi
           exact pow_nonneg
             (le_of_lt ((by norm_num : (0 : ℝ) < 1).trans
@@ -1058,7 +1062,7 @@ theorem compoundWithinPX_multinomial_product_le :
             (multiplicityNY Nm mu) : ℝ) := by push_cast; rfl
     _ ≤ ∏ X ∈ compoundXCarrierAtP Nm mu compound P,
         C ^ compoundMultiplicityPX Nm mu compound P X := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro X hX
         positivity
       · intro X hX
@@ -1216,7 +1220,7 @@ theorem compoundBlock_multinomial_le_payoff {t : PlaneTree}
         rw [Finset.prod_pow_eq_pow_sum]
       _ ≤ ∏ i : Fin s.card,
           compoundBlockPayoff Nm mu compound P (e i).1 := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i hi
           exact pow_nonneg
             (le_of_lt ((by norm_num : (0 : ℝ) < 1).trans
@@ -1399,7 +1403,7 @@ theorem compound_product_factorial_payoff {t : PlaneTree}
     _ ≤ ∏ l ∈ s,
         (4 ^ leafMultiplicity mu l *
           (leafMultiplicity mu l).factorial) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro l hl
         exact Nat.zero_le _
       · intro l hl
@@ -1683,7 +1687,7 @@ theorem compoundClassPayoff_product_le_quarter {t : PlaneTree}
         ∏ q ∈ s,
           (compoundMajorityRootLoss (multiplicityNY Nm mu q) *
             compoundMajorityQuarterProduct Nm mu compound q) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro q hq
         exact Real.rpow_nonneg (by positivity) _
       · intro q hq
@@ -1697,7 +1701,7 @@ theorem compoundClassPayoff_product_le_quarter {t : PlaneTree}
         ∏ q ∈ s,
           compoundMajorityQuarterProduct Nm mu compound q := by
       apply mul_le_mul_of_nonneg_right
-      · apply Finset.prod_le_prod
+      · apply Finset.prod_le_prod₀
         · intro q hq
           exact compoundMajorityRootLoss_nonneg _
         · intro q hq
@@ -1900,7 +1904,7 @@ theorem normalizedOuterLeafPayoff_le_two_mul_original {t : PlaneTree}
         isNormalizedCompound, hc, hm, simpleScaleExponent]
       exact quarterFactorial_two_le_two
     · simp only [normalizedOuterLeafPayoff, originalOuterLeafPayoff,
-        isNormalizedCompound, hc, hm, or_false, if_false]
+        isNormalizedCompound, hc, hm, or_false, ite_false]
       have hnonneg :
           0 ≤ (scaleN Nm (parentV l.1) : ℝ) ^
             simpleScaleExponent mu l := by positivity
@@ -2044,7 +2048,7 @@ theorem simpleMajorityScaleProduct_product_eq_leafCarrier {t : PlaneTree}
   apply Finset.prod_congr rfl
   intro l hl
   rw [normalizedOuterLeafPayoff]
-  exact (if_neg (Finset.mem_filter.mp hl).2).symm
+  exact (ite_eq_right (Finset.mem_filter.mp hl).2).symm
 
 theorem compoundMajorityQuarterProduct_product_eq_leafCarrier {t : PlaneTree}
     (Nm : HeppMarking t) (mu : Multiplicities t)
@@ -2062,7 +2066,7 @@ theorem compoundMajorityQuarterProduct_product_eq_leafCarrier {t : PlaneTree}
   apply Finset.prod_congr rfl
   intro l hl
   rw [normalizedOuterLeafPayoff, quarterFactorial]
-  exact (if_pos (Finset.mem_filter.mp hl).2).symm
+  exact (ite_eq_left (Finset.mem_filter.mp hl).2).symm
 
 theorem localMajorityPayoff_eq_leafCarrierProduct {t : PlaneTree}
     (Nm : HeppMarking t) (mu : Multiplicities t)
@@ -2134,7 +2138,7 @@ theorem localMajorityPayoff_le_normalizedLeavesAtP {t : PlaneTree}
       ∏ l ∈ leavesAtP Nm mu P,
         normalizedOuterLeafPayoff Nm mu compound l := by
   rw [localMajorityPayoff_eq_leafCarrierProduct]
-  apply Finset.prod_le_prod_of_subset_of_one_le
+  apply Finset.prod_le_prod_of_subset_of_one_le₀
     (majorityLeafCarrier_subset_leavesAtP Nm mu compound P)
   · intro l hl
     exact normalizedOuterLeafPayoff_nonneg Nm mu compound l
@@ -2165,7 +2169,7 @@ theorem normalizedMajorityPayoff_finset_le {t : PlaneTree}
     (∏ l ∈ s, normalizedOuterLeafPayoff Nm mu compound l) ≤
         ∏ l ∈ s,
           (2 * originalOuterLeafPayoff Nm mu compound l) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro l hl
         exact normalizedOuterLeafPayoff_nonneg Nm mu compound l
       · intro l hl
@@ -2279,7 +2283,7 @@ theorem normalizedMajorityPayoff_le {t : PlaneTree}
     (∏ l : HeppLeaf t, normalizedOuterLeafPayoff Nm mu compound l) ≤
         ∏ l : HeppLeaf t,
           (2 * originalOuterLeafPayoff Nm mu compound l) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro l hl
         exact normalizedOuterLeafPayoff_nonneg Nm mu compound l
       · intro l hl

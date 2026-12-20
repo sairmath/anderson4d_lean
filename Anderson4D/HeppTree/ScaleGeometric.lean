@@ -1,6 +1,10 @@
-import Anderson4D.HeppTree.AutomorphismGeometry
-import Anderson4D.HeppTree.ValidParent
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Anderson4D.HeppTree.AutomorphismGeometry
+public import Anderson4D.HeppTree.ValidParent
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-!
 # Geometric summation along marked ancestor chains

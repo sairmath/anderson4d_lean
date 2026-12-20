@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.GlobalIntegrability
-import Anderson4D.Parametrix.IdentityRightKernelSymmetry
+module
+
+public import Anderson4D.Parametrix.GlobalIntegrability
+public import Anderson4D.Parametrix.IdentityRightKernelSymmetry
+
+@[expose] public section
 
 /-!
 # Integrability of graded parametrix words
@@ -30,15 +34,15 @@ theorem measurable_renormWordWeight
       (fun z : T4 =>
         renormWordWeight M ρ lam ε d z ω) := by
   by_cases hd : d = 1
-  · simp only [renormWordWeight, hd, if_true]
+  · simp only [renormWordWeight, hd, ite_true]
     exact measurable_const.mul
       ((M.measurable_xiEps_joint ρ ε).comp
         (measurable_const.prodMk measurable_id))
-  · simp only [renormWordWeight, hd, if_false]
+  · simp only [renormWordWeight, hd, ite_false]
     by_cases heven : Even d
-    · simp only [heven, if_true]
+    · simp only [heven, ite_true]
       exact measurable_const
-    · simp only [heven, if_false]
+    · simp only [heven, ite_false]
       exact measurable_const
 
 theorem continuous_renormWordWeight
@@ -50,13 +54,13 @@ theorem continuous_renormWordWeight
       (fun z : T4 =>
         renormWordWeight M ρ lam ε d z ω) := by
   by_cases hd : d = 1
-  · simp only [renormWordWeight, hd, if_true]
+  · simp only [renormWordWeight, hd, ite_true]
     exact continuous_const.mul hξ
-  · simp only [renormWordWeight, hd, if_false]
+  · simp only [renormWordWeight, hd, ite_false]
     by_cases heven : Even d
-    · simp only [heven, if_true]
+    · simp only [heven, ite_true]
       exact continuous_const
-    · simp only [heven, if_false]
+    · simp only [heven, ite_false]
       exact continuous_const
 
 /-- The finite vertex multiplier of one graded word, packaged as a
@@ -173,8 +177,6 @@ theorem ae_ae_renormWordIntegrable
   unfold RenormWordIntegrable
   have hyRe := hy.re
   convert hyRe using 1
-  funext v
-  exact Complex.ofReal_re _
 
 /-- The graded Proposition 3.4 recurrence therefore holds almost
 everywhere in the two external variables on every continuous noise

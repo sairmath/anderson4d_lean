@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleSetup
-import Anderson4D.PermSum.SingleScaleMixed
+module
+
+public import Anderson4D.PermSum.SingleScaleSetup
+public import Anderson4D.PermSum.SingleScaleMixed
+
+@[expose] public section
 
 /-!
 # Assembly bridge for the single-scale estimate
@@ -210,7 +214,7 @@ theorem nxCopyWeightedChoice_le_two_pow_mul_pointWeightedChoice
     (∏ i : Fin k, nxCopyWeightedSum Nm mu z a (f i)) ≤
         ∏ i : Fin k,
           (2 * ((a.2 : ℝ) * nxPointWeightedSum Nm mu z a (f i))) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _hi
         unfold nxCopyWeightedSum
         apply Finset.sum_nonneg
@@ -796,7 +800,7 @@ private theorem nxClassCluster_skipXi_le_paperDyadicSkipXi
           0 < Real.sqrt ((a.2 : ℝ) * paperDyadicY Nm mu a) :=
         Real.sqrt_pos.2
           (mul_pos hXpos (paperDyadicY_pos Nm mu ha))
-      simp only [skipXi, paperDyadicSkipXi, if_true]
+      simp only [skipXi, paperDyadicSkipXi, ite_true]
       exact inv_anti₀ hden hsqrt
 
 private theorem nxClassCluster_localTarget_le_eight_mul_paperTarget

@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.PairingGlobalIntegrability
-import Anderson4D.Parametrix.IdentityGradedComparison
+module
+
+public import Anderson4D.Parametrix.PairingGlobalIntegrability
+public import Anderson4D.Parametrix.IdentityGradedComparison
+
+@[expose] public section
 
 /-!
 # Global analytic closure for the parametrix identity
@@ -544,7 +548,7 @@ theorem measurable_pairingDropHeadPhysicalMap (r : ℕ) :
   have htail :
       Measurable fun p : PairingHalfPhysicalPoint (r + 1) =>
         Fin.tail p.2.2 := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact (measurable_pi_apply i.succ).comp hu
   exact hu0.prodMk
@@ -777,8 +781,6 @@ theorem ae_ae_integrable_leftRankedContractionWeightedCore
         (Measure.pi fun _ => paperMeasure) := by
     have hre := (hy j).re
     convert hre using 1
-    funext u
-    exact Complex.ofReal_re _
   have hsplit :=
     integrable_headTailVariables n
       (fun u : Fin (n + 1) → T4 =>
@@ -818,8 +820,6 @@ theorem ae_ae_leftPairingSplitIntegrability
     have hre :=
       (hy (wickHeadEquiv n (Sum.inl κ))).re
     convert hre using 1
-    funext u
-    exact Complex.ofReal_re _
   exact
     leftPairingSplitIntegrability_of_joint
       M ρ ε n κ x y ω
@@ -1181,8 +1181,6 @@ theorem ae_ae_caseThreeSummationIntegrability_fixed
         (Measure.pi fun _ => paperMeasure) := by
     have hre := hambientComplex.re
     convert hre using 1
-    funext v
-    exact Complex.ofReal_re _
   have hambientJoint :
       Integrable
         (fun p :

@@ -1,12 +1,16 @@
-import Anderson4D.Continuum.PrimitivePeriodicSum
-import Anderson4D.ForMathlib.ConnectedParent
-import Anderson4D.HeppTree.LatticeNormBridge
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Hasse
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Data.ZMod.ValMinAbs
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import Anderson4D.Continuum.PrimitivePeriodicSum
+public import Anderson4D.ForMathlib.ConnectedParent
+public import Anderson4D.HeppTree.LatticeNormBridge
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Data.ZMod.ValMinAbs
+public import Mathlib.Order.Interval.Finset.Fin
+
+@[expose] public section
 
 /-!
 # Periodic quotient graphs for the primitive permutation sum
@@ -57,7 +61,7 @@ theorem Connected.map_function
     {V W : Type*} {G : SimpleGraph V}
     (hG : G.Connected) (f : V → W) (hf : Function.Surjective f) :
     (G.map f).Connected := by
-  letI : Nonempty W := hG.nonempty.map f
+  let : Nonempty W := hG.nonempty.map f
   refine ⟨?_⟩
   intro a b
   obtain ⟨u, rfl⟩ := hf a
@@ -113,9 +117,9 @@ theorem pairingQuotientGraph_connected
     {m : ℕ} (hm : 0 < m)
     (κ : PartialPairing (Fin m)) (hfull : κ.IsFull) :
     (pairingQuotientGraph κ hfull).Connected := by
-  letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   have hpath : (SimpleGraph.pathGraph m).Connected :=
-    ⟨SimpleGraph.pathGraph_preconnected m⟩
+    ⟨SimpleGraph.preconnected_pathGraph m⟩
   exact Anderson4D.SimpleGraph.Connected.map_function hpath
     (pairingVertex κ hfull) (pairingVertex_surjective κ hfull)
 
@@ -266,7 +270,7 @@ theorem card_quotientTreeWordEdges
   classical
   let T :=
     pairingQuotientTree (m := 2 * n) (by omega) κ hfull
-  letI : Fintype T.edgeSet := Fintype.ofFinite T.edgeSet
+  let : Fintype T.edgeSet := Fintype.ofFinite T.edgeSet
   unfold quotientTreeWordEdges
   rw [Finset.card_image_of_injective _
     (treeEdgeWordRepresentative_injective (by omega) κ hfull)]
@@ -750,15 +754,15 @@ theorem periodicCopiedWordChainWeight_le_quotientTreeLift
         (quotientTreeLiftedWord hm κ hfull q a) := by
   unfold periodicCopiedWordChainWeight
     latticeWordChainWeightExcept
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro j hj
     exact periodicCellEdgeWeight_nonneg _ _ _
   · intro j hj
     by_cases hcycle :
         j ∈ quotientParentCycleEdges hm κ hfull
-    · rw [if_pos hcycle]
+    · rw [ite_eq_left hcycle]
       exact periodicCellEdgeWeight_le_one hδ _ _
-    · rw [if_neg hcycle]
+    · rw [ite_eq_right hcycle]
       apply le_of_eq
       apply periodicCopiedEdge_eq_latticeLifted_of_mem_parentEdges
         hδ hq hm κ hfull a
@@ -1861,7 +1865,7 @@ theorem r51CyclicGap_eq_natAbs_valMinAbs
       have hval :
           (x - y).val = q - (y.val - x.val) := by
         rw [show x - y = -(y - x) by abel,
-          ZMod.neg_val, if_neg hsubne, hvalyx]
+          ZMod.neg_val, ite_eq_right hsubne, hvalyx]
       rw [hval]
       simp only [r51CyclicGap, r51ResidueGap,
         Nat.dist_eq_sub_of_le hxy]
@@ -2404,7 +2408,7 @@ theorem r51_latticeBracketSq_cutLift_le
     have hone :
         1 ≤ ∏ j ∈ (Finset.univ : Finset (Fin 4)).erase i,
           r51CoordinateEdgeRatio c a b j := by
-      apply Finset.one_le_prod
+      apply Finset.one_le_prod₀
       intro j hj
       exact r51CoordinateEdgeRatio_one_le c a b j
     calc
@@ -3374,7 +3378,7 @@ theorem r51_cutLift_cell_sum_le_primitiveAcross
     rw [acrossToPartialPairing_fullPairingToAcross κr hfullr]
       at hiff
     unfold F pairedReductionStatistic
-    rw [if_pos (hiff.mp hreduced)]
+    rw [ite_eq_left (hiff.mp hreduced)]
     exact
       (r51LatticeReductionWeight_eq_reductionWeight
         n hn (fun j => r51CutLift q c (y j))).symm
@@ -3670,7 +3674,7 @@ theorem exists_r51_primitiveInsertedIntegrand_copiedFiber_bound
               (primitiveAssemble n hn z w v) = y →
           primitiveCovarianceProduct ρ ε n κ
               (primitiveAssemble n hn z w v) ≠ 0 →
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let D := r51PeriodicTupleDiameterBracketSq q (by omega) y
@@ -3685,7 +3689,7 @@ theorem exists_r51_primitiveInsertedIntegrand_copiedFiber_bound
     exists_abs_primitiveIntegrand_uniform_bound ρ
   refine ⟨C, hC, ?_⟩
   intro n hn G hG κ hfull ε hε hε1 q instq hq z w y v hfiber hcov
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let x := primitiveAssemble n hn z w v
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε
@@ -3775,7 +3779,7 @@ theorem exists_r51_primitiveInsertedIntegrand_copiedFiber_lintegral_bound
         ∀ {q : ℕ} [NeZero q],
           PeriodCompatibleMesh (compatibleMeshSize ε) (q : ℤ) →
         ∀ (z w : T4) (y : Fin (2 * n) → Z4),
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let D := r51PeriodicTupleDiameterBracketSq q (by omega) y
@@ -3797,7 +3801,7 @@ theorem exists_r51_primitiveInsertedIntegrand_copiedFiber_lintegral_bound
     exists_r51_primitiveInsertedIntegrand_copiedFiber_bound ρ
   refine ⟨C, hC, ?_⟩
   intro n hn G hG κ hfull ε hε hε1 q instq hq z w y
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε
   let D := r51PeriodicTupleDiameterBracketSq q (by omega) y
@@ -4018,7 +4022,7 @@ theorem r51_primitiveInsertedIntegrand_copiedFiber_exhaustive_order
         ∀ {q : ℕ} [NeZero q],
           PeriodCompatibleMesh (compatibleMeshSize ε) (q : ℤ) →
         ∀ (z w : T4) (y : Fin (2 * n) → Z4),
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let D := r51PeriodicTupleDiameterBracketSq q (by omega) y
@@ -4050,7 +4054,7 @@ theorem r51_primitiveInsertedIntegrand_copiedFiber_exhaustive_order
     r51_primitiveCopiedCellMaximumTerminalLIntegral_exhaustive_order
   refine ⟨Ccov, Ccell, hCcov, hCcell, ?_⟩
   intro n hn G hG κ hκ ε hε hε1 q instq hq z w y
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let hn1 : 1 ≤ n := by omega
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε
@@ -4730,7 +4734,7 @@ theorem primitiveInsertedIntegrand_lintegral_le_compatiblePeriodicCutLatticeSum
       rw [hqcast]
       exact compatibleCellCount_pos hε
     exact_mod_cast hqposZ
-  letI : NeZero q := ⟨ne_of_gt hqpos⟩
+  let : NeZero q := ⟨ne_of_gt hqpos⟩
   exact hmain n hn G hG κ hκ hε hε1 hqcast z w
 
 end

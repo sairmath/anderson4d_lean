@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveCarrierGeometry
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveCarrierGeometry
+
+@[expose] public section
 
 /-! # Evolving heterogeneous edges for R-322
 

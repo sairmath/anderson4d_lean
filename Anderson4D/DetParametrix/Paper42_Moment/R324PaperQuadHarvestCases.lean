@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCompositionBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCovarianceReassembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCompositionBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCovarianceReassembly
+
+@[expose] public section
 
 /-!
 # The two external-frequency cases in paper Step 4(B)

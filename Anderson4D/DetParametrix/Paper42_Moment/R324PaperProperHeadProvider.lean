@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossBudgetIteration
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep3Pointwise
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossBudgetIteration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep3Pointwise
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Step 3(c): the proper-head provider, discharged

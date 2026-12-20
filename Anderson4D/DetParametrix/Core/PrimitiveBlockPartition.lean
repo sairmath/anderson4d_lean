@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.ResidualPrimitiveRouting
+module
+
+public import Anderson4D.DetParametrix.Core.ResidualPrimitiveRouting
+
+@[expose] public section
 
 /-!
 # Complete primitive closed partitions

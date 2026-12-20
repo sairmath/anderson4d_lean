@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfToNestedCrossBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfToNestedCrossBridge
+
+@[expose] public section
 
 /-!
 # Certified two-half physical collapse for R-324
@@ -112,37 +116,37 @@ theorem integral_terminalMarkedPhysicalCore_eq_iterated
                 π selected L vl vr)
             ∂Measure.pi fun _ => paperMeasure))
         ∂Measure.pi fun _ => paperMeasure := by
-  letI :
+  let :
       IsFiniteMeasure
         (Measure.pi fun _ :
           terminal.left.SurvivingCoordinate =>
             paperMeasure) :=
     Measure.pi.instIsFiniteMeasure _
-  letI :
+  let :
       IsFiniteMeasure
         (Measure.pi fun _ :
           terminal.right.SurvivingCoordinate =>
             paperMeasure) :=
     Measure.pi.instIsFiniteMeasure _
-  letI :
+  let :
       SigmaFinite
         (Measure.pi fun _ :
           terminal.left.SurvivingCoordinate =>
             paperMeasure) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI :
+  let :
       SigmaFinite
         (Measure.pi fun _ :
           terminal.right.SurvivingCoordinate =>
             paperMeasure) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI :
+  let :
       SFinite
         (Measure.pi fun _ :
           terminal.left.SurvivingCoordinate =>
             paperMeasure) :=
     inferInstance
-  letI :
+  let :
       SFinite
         (Measure.pi fun _ :
           terminal.right.SurvivingCoordinate =>

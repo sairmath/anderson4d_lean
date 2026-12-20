@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialResidualEndpointIntegral
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedNonemptyRootEndpointBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTraceIntegrable
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialResidualEndpointIntegral
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedNonemptyRootEndpointBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTraceIntegrable
+
+@[expose] public section
 
 /-!
 # Exact signed collapse of the grouped initial residual fibre

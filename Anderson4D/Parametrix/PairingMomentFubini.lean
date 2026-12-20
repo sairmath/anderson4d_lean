@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.WickSpatialUniform
-import Anderson4D.Parametrix.Identity
-import Anderson4D.Parametrix.PairingMeasurability
+module
+
+public import Anderson4D.Parametrix.WickSpatialUniform
+public import Anderson4D.Parametrix.Identity
+public import Anderson4D.Parametrix.PairingMeasurability
+
+@[expose] public section
 
 /-!
 # Noise--space Fubini for one doubled parametrix pairing
@@ -259,7 +263,7 @@ theorem measurable_pairingMomentLeftPoint
       Measurable fun p : M.Ω × R324PhysicalPoint m =>
         fun i : Fin m =>
           p.2.2.2.2.2 (leftMomentIndex i) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact (measurable_pi_apply (leftMomentIndex i)).comp hv
   exact
@@ -290,7 +294,7 @@ theorem measurable_pairingMomentRightPoint
       Measurable fun p : M.Ω × R324PhysicalPoint m =>
         fun i : Fin m =>
           p.2.2.2.2.2 (rightMomentIndex i) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact (measurable_pi_apply (rightMomentIndex i)).comp hv
   exact

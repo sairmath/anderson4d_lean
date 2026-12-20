@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellTreeCover
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellTreeCover
+
+@[expose] public section
 
 /-!
 # Norm factorization on one selected R-324 physical cell

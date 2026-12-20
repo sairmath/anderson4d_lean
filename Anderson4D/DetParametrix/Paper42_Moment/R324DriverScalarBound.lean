@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DriverRootInstantiation
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStep4HeadBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DriverRootInstantiation
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStep4HeadBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
+
+@[expose] public section
 
 /-!
 # Scalar norm bound for the alternating-driver endgame
@@ -234,11 +238,11 @@ theorem norm_of_localBlockProvider_multiplier_le
       r324WithinHalfOrdinaryRunLength
           res.state.processed res.remaining =
         res.remaining.length
-  · rw [dif_pos hrun]
+  · rw [dite_eq_left hrun]
     show ‖(1 : ℂ)‖ ≤ B ^ res.remaining.length
     rw [norm_one]
     exact one_le_pow₀ hB1
-  · rw [dif_neg hrun]
+  · rw [dite_eq_right hrun]
     refine le_trans
       (R324WithinHalfNextExceptionalStop.norm_multiplier_alternatingTransport_le
         _ hε hε1 _ k (zero_le_one.trans hB1) ?_ ?_) ?_

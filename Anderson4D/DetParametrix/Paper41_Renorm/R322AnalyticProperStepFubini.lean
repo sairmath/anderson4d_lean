@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepCollapse
+
+@[expose] public section
 
 /-! # Reconstructed outer Fubini for one R-322 proper step
 

@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.CutoffFourierDecay
+module
+
+public import Anderson4D.Continuum.CutoffFourierDecay
+
+@[expose] public section
 
 /-!
 # Summability of the deterministic cutoff multiplier
@@ -129,7 +133,7 @@ theorem exists_symbol_norm_le_latticeSummabilityWeight
     have hsquares :
         ∏ i, (d * ((Int.natAbs (k i) : ℝ) + 1)) ^ 2 ≤
           ∏ _i : Fin dim, (1 + ‖w‖) ^ 2 := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         positivity
       · intro i hi
@@ -231,7 +235,7 @@ theorem exists_latticePolynomialWeight_mul_norm_symbol_le
     have hsquares :
         ∏ i, (d * ((Int.natAbs (k i) : ℝ) + 1)) ^ 2 ≤
           ∏ _i : Fin dim, B ^ 2 := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         positivity
       · intro i hi

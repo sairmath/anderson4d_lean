@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324EmptyResidualStructure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EmptyResidualStructure
+
+@[expose] public section
 
 /-!
 # Exact factorization of the full/full R-324 contraction term

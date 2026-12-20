@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.ResidualIntervalChain
+module
+
+public import Anderson4D.DetParametrix.Core.ResidualIntervalChain
+
+@[expose] public section
 
 /-!
 # Exact block decomposition for the residual R-324 collapse

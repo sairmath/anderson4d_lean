@@ -1,4 +1,9 @@
-import Mathlib.Combinatorics.Enumerative.Composition
+module
+
+public import Mathlib
+public import Mathlib.Combinatorics.Enumerative.Composition
+
+@[expose] public section
 
 /-!
 # Exponential bounds for multiplicity and relabelling choices

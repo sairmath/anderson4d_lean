@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCompleteNestedRun
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCompleteNestedRun
+
+@[expose] public section
 
 /-!
 # Complete nested run with a separate cross-covariance cutoff
@@ -779,7 +783,7 @@ theorem exists_prefix_terminal_integral_completeNestedRunDensityWithCrossCutoff_
                   (post proper.nextRightPostCoordinate)) hpost
           _ = A * ∫ post : step.PostCoordinate → T4, nextDensity post
                 ∂Measure.pi fun _ => paperMeasure := by
-              rw [integral_const_mul]
+              erw [integral_const_mul]
       have hnextOrder' :
           step.next.remainingOrder =
             nextPrefixOrder + terminalOrder := by

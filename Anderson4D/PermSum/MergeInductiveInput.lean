@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.AdmissibleDiameter
-import Anderson4D.PermSum.MergeExpansionCount
+module
+
+public import Anderson4D.PermSum.AdmissibleDiameter
+public import Anderson4D.PermSum.MergeExpansionCount
+
+@[expose] public section
 
 /-!
 # Run-compressed inputs for Proposition 5.9
@@ -128,7 +132,7 @@ def mergedMultiplicities
     else
       0
   two_le v hv := by
-    simp only [dif_pos hv]
+    simp only [dite_eq_left hv]
     exact
       two_le_mergedMultiplicity_of_valid_of_noProperLeafBlock
         hroot mu w hvalid hprimitive ⟨v, hv⟩
@@ -152,7 +156,7 @@ theorem leafMultiplicity_mergedMultiplicities
     else
       0) =
     mergedMultiplicity w l
-  rw [dif_pos l.2]
+  rw [dite_eq_left l.2]
 
 /-- The total multiplicity of the compressed structure is exactly the
 compressed word length. -/

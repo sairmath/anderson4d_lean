@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.Decomposition
+module
+
+public import Anderson4D.HeppTree.Decomposition
+
+@[expose] public section
 
 /-!
 # Uniform scale bounds for realizing Hepp trees
@@ -24,7 +28,7 @@ private theorem eb_isPos_append_singleton {t : PlaneTree} {p : Pos}
   | cons a p ih =>
       obtain ⟨cs⟩ := t
       obtain ⟨ha, hp'⟩ := isPos_cons_iff.mp hp
-      rw [childCount, dif_pos ha] at hi
+      rw [childCount, dite_eq_left ha] at hi
       rw [List.cons_append, isPos_cons_iff]
       exact ⟨ha, ih hp' hi⟩
 

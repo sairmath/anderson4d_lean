@@ -10,15 +10,15 @@ that its scope and paper correspondence can be agreed first.
 
 ## Development setup
 
-Use the Lean and mathlib versions pinned by `lean-toolchain`, `lakefile.toml`,
-and `lake-manifest.json`:
+Lean and Mathlib are pinned to v4.37.0. Mathlib is the only direct Lake
+dependency. The default build covers `Anderson4D`, `Challenge` and `Solution`.
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-Before submitting a pull request, run the complete project gate:
+Run the complete project gate before submitting a pull request.
 
 ```sh
 bash scripts/release_gate.sh
@@ -26,17 +26,19 @@ bash scripts/release_gate.sh
 
 ## Contribution requirements
 
-- Keep the advertised theorem conditional on `Anderson4D.Prop36Family`.
-  The cited Gabriel--Rosati proposition is outside this repository and must
-  remain an explicit premise rather than a project axiom.
-- Do not add `sorry`, `admit`, project-specific axioms, or `native_decide`.
+- Keep `Anderson4D.main_law` unconditional for finite Fourier-mode families.
+  The library proves the five moment conditions used from Proposition 3.6.
+- Keep `Challenge.lean` independent of the library. It imports only Mathlib
+  and contains the sole Palomar placeholder for `Anderson4D.theorem11`.
+  Prove the same statement in `Solution.lean` without importing Challenge.
+- Do not add proof holes, project-specific axioms or `native_decide`.
 - Preserve the normalizations and public interfaces documented in
   `docs/DESIGN.md`.
 - For a result corresponding to the paper, identify its paper number and
-  update `docs/PAPER_TO_LEAN.md`, the blueprint source, and
-  `blueprint/lean_decls` when applicable.
-- Add the new Lean module to `Anderson4D.lean`; the release gate rejects
-  tracked orphan modules.
+  update `docs/PAPER_TO_LEAN.md`, `BLUEPRINT.md` and the TeX sources in
+  `blueprint/src/` when applicable.
+- Start each Lean source with `module`. Add a `public import` for each
+  new library module to `Anderson4D.lean`.
 - Keep generated files such as `.lake/` and `blueprint/web/` out of commits.
 
 Pull requests should explain the mathematical change, list the declarations

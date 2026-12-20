@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.Basic
+module
+
+public import Anderson4D.HeppTree.Basic
+
+@[expose] public section
 
 /-!
 # Restricted Hepp data

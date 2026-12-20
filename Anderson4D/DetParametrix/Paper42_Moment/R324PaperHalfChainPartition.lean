@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperNestedSuffixGeometry
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedGroupedMajorant
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperNestedSuffixGeometry
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedGroupedMajorant
+
+@[expose] public section
 
 /-!
 # Ordered half-chain partitions for the paper's nested Step 3

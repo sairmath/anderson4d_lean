@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.Kernels
+module
+
+public import Anderson4D.DetParametrix.Core.Kernels
+
+@[expose] public section
 
 /-!
 # Deterministic measurability of the parametrix tuple assembler
@@ -17,7 +21,7 @@ namespace Anderson4D
 theorem measurable_assemble_prod (m : ℕ) :
     Measurable fun p : T4 × (T4 × (Fin m → T4)) =>
       assemble p.1 p.2.1 p.2.2 := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   unfold assemble
   by_cases h0 : j.val = 0

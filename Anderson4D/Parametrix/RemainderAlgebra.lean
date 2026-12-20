@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityLeftOperator
+module
+
+public import Anderson4D.Parametrix.IdentityLeftOperator
+
+@[expose] public section
 
 /-!
 # Finite-order algebra for the parametrix remainder

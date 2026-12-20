@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorFiberBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencySlack
-import Anderson4D.PermSum.OpenEdgeWeight
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorFiberBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HighFrequencySlack
+public import Anderson4D.PermSum.OpenEdgeWeight
+
+@[expose] public section
 
 /-!
 # Selected R-324 fibre to the one-open-edge consumer
@@ -53,7 +57,7 @@ theorem r324SelectedHighPairModeFactor_selected_eq_marked
           v (r324ResidualMarkedUpperEndpoint π selected))
         (q (r324CrossSlotPairIndex κp κm π selected)) := by
   unfold r324SelectedHighPairModeFactor
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   dsimp only
   rw [r324PairFinEquiv_r324CrossSlotPairIndex]
   change

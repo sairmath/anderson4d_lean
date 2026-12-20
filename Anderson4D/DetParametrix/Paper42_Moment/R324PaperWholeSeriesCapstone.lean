@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHighSlotCapstone
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHighSlotCapstone
+
+@[expose] public section
 
 /-!
 # Paper Step 4(B) at the complete signed-series boundary

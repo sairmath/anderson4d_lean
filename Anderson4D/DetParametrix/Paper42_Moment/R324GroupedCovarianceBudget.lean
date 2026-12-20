@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324GroupedRouteWeightClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GroupedRouteWeightClosure
+
+@[expose] public section
 
 /-!
 # Summable grouped covariance budgets for R-324

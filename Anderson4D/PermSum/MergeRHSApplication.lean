@@ -1,7 +1,11 @@
-import Anderson4D.PermSum.Inductive
-import Anderson4D.PermSum.MergeFactorialApplication
-import Anderson4D.PermSum.MergeLedger
-import Anderson4D.PermSum.MergeTarget
+module
+
+public import Anderson4D.PermSum.Inductive
+public import Anderson4D.PermSum.MergeFactorialApplication
+public import Anderson4D.PermSum.MergeLedger
+public import Anderson4D.PermSum.MergeTarget
+
+@[expose] public section
 
 /-!
 # Applying the inductive estimate after run compression

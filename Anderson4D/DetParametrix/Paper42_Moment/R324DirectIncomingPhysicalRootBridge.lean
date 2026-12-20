@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingInitialFourier
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalPhysicalRootBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324DriverClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectIncomingInitialFourier
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalPhysicalRootBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DriverClosure
+
+@[expose] public section
 
 /-!
 # The genuine refined root after the direct incoming Fourier operation

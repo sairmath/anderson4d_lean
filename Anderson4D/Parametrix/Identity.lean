@@ -1,7 +1,11 @@
-import Anderson4D.Parametrix.PairingCollapse
-import Anderson4D.DetParametrix.Core.Constants
-import Anderson4D.Continuum.SingularConv
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import Anderson4D.Parametrix.PairingCollapse
+public import Anderson4D.DetParametrix.Core.Constants
+public import Anderson4D.Continuum.SingularConv
+public import Mathlib.MeasureTheory.Integral.Pi
+
+@[expose] public section
 
 /-!
 # Parametrix identities
@@ -932,7 +936,7 @@ theorem parametrixP_zero
     (M : NoiseModel) (ρ : SmoothCutoff) (lam ε : ℝ)
     (x y : T4) (ω : M.Ω) :
     parametrixP M ρ lam ε 0 x y ω = greenFn (x - y) := by
-  letI : Unique (PartialPairing (Fin 0)) :=
+  let : Unique (PartialPairing (Fin 0)) :=
     { default := PartialPairing.id
       uniq := fun κ => by
         apply PartialPairing.ext

@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleInner
+module
+
+public import Anderson4D.PermSum.SingleScaleInner
+
+@[expose] public section
 
 /-!
 # Mixed skipped single-scale bounds
@@ -93,7 +97,7 @@ private theorem max_one_rpow_eighth_le {x r : ℝ}
     _ = r := by
       convert Real.pow_rpow_inv_natCast (zero_le_one.trans hr)
         (by norm_num : (8 : ℕ) ≠ 0) using 1
-      all_goals norm_num
+      norm_num
 
 theorem Y_pos_of_nonempty {c : XYCluster} (hc : c.points.Nonempty) : 0 < c.Y := by
   simp only [Y]
@@ -422,11 +426,11 @@ theorem mixedScaleCertificate_of_dominance_two {R : ℝ} {a b : XYCluster}
   have h593 : Line593 16 R a b := by
     unfold Line593 at h593' ⊢
     convert h593' using 1
-    all_goals ring
+    ring
   have h596four : Line596 4 R a b := by
     unfold Line596 at h596' ⊢
     convert h596' using 1
-    all_goals ring
+    ring
   have h596 : Line596 16 R a b := by
     unfold Line596 at h596four ⊢
     exact h596four.trans (by
@@ -435,7 +439,7 @@ theorem mixedScaleCertificate_of_dominance_two {R : ℝ} {a b : XYCluster}
   have h598four : Line598 4 R a b := by
     unfold Line598 at h598' ⊢
     convert h598' using 1
-    all_goals ring
+    ring
   have h598 : Line598 16 R a b := by
     unfold Line598 at h598four ⊢
     exact h598four.trans (by
@@ -491,13 +495,13 @@ theorem mixedPairInner_le_unskipped :
             ∑ y ∈ b.points.filter (fun y => max a.N b.N ≤ znorm (x - y)),
               (znorm (u - x))⁻¹ ^ 2 * (znorm (x - y))⁻¹ ^ 2) := by
       unfold mixedPairInner strongLambda lambda
-      simp only [Bool.false_eq_true, if_false]
+      simp only [Bool.false_eq_true, ite_false]
       rw [Finset.sum_filter]
       apply congrArg (a.X * b.X * ·)
       apply Finset.sum_congr rfl
       intro x hx
       by_cases hax : a.N ≤ znorm (u - x)
-      · simp only [hax, if_true]
+      · simp only [hax, ite_true]
         rw [Finset.mul_sum]
         rw [Finset.sum_filter]
         apply Finset.sum_congr rfl
@@ -519,7 +523,7 @@ theorem mixedPairInner_bothSkipped (a b : XYCluster) (R : ℝ)
     mixedPairInner a b R true true u =
       a.X * b.X * a.Y * b.Y * R⁻¹ ^ 4 := by
   unfold mixedPairInner strongLambda lambda Y
-  simp only [if_true, Finset.sum_const, nsmul_eq_mul]
+  simp only [ite_true, Finset.sum_const, nsmul_eq_mul]
   ring
 
 /-- The analytic summation used before applying the numerical condition (5.96). -/
@@ -540,7 +544,7 @@ theorem mixedPairInner_rightSkipped_rough :
           (∑ x ∈ a.points.filter (fun x => a.N ≤ znorm (u - x)),
             (znorm (u - x))⁻¹ ^ 2) * (b.Y * R⁻¹ ^ 2) := by
       unfold mixedPairInner strongLambda lambda Y
-      simp only [Bool.false_eq_true, if_false, if_true, Finset.sum_const,
+      simp only [Bool.false_eq_true, ite_false, ite_true, Finset.sum_const,
         nsmul_eq_mul]
       rw [← Finset.sum_mul]
       rw [Finset.sum_filter]
@@ -581,7 +585,7 @@ theorem mixedPairInner_leftSkipped_rough :
             ∑ y ∈ b.points,
               (if b.N ≤ znorm (x - y) then (znorm (x - y))⁻¹ ^ 2 else 0) := by
         unfold mixedPairInner strongLambda lambda
-        simp only [if_true, Bool.false_eq_true, if_false, max_eq_right hab]
+        simp only [ite_true, Bool.false_eq_true, ite_false, max_eq_right hab]
       _ ≤ a.X * b.X * ∑ _x ∈ a.points, R⁻¹ ^ 2 *
             (C * Real.sqrt (b.points.card : ℝ) * b.N⁻¹ ^ 2) := by
         apply mul_le_mul_of_nonneg_left _ (mul_nonneg a.X_nonneg b.X_nonneg)
@@ -591,7 +595,7 @@ theorem mixedPairInner_leftSkipped_rough :
       _ = C * a.X * b.X * R⁻¹ ^ 2 *
             (if a.N ≤ b.N then a.Y * Real.sqrt b.Y * b.N⁻¹ ^ 2
              else b.Y * Real.sqrt a.Y * a.N⁻¹ ^ 2) := by
-        simp only [hab, if_true, Finset.sum_const, nsmul_eq_mul, Y]
+        simp only [hab, ite_true, Finset.sum_const, nsmul_eq_mul, Y]
         ring
   · have hba : b.N ≤ a.N := le_of_not_ge hab
     have hs : ∀ y : Fin 4 → ℤ,
@@ -607,7 +611,7 @@ theorem mixedPairInner_leftSkipped_rough :
             ∑ x ∈ a.points,
               (if a.N ≤ znorm (y - x) then (znorm (y - x))⁻¹ ^ 2 else 0) := by
         unfold mixedPairInner strongLambda lambda
-        simp only [if_true, Bool.false_eq_true, if_false, max_eq_left hba]
+        simp only [ite_true, Bool.false_eq_true, ite_false, max_eq_left hba]
         apply congrArg (a.X * b.X * ·)
         simp_rw [Finset.mul_sum]
         rw [Finset.sum_comm]
@@ -625,7 +629,7 @@ theorem mixedPairInner_leftSkipped_rough :
       _ = C * a.X * b.X * R⁻¹ ^ 2 *
             (if a.N ≤ b.N then a.Y * Real.sqrt b.Y * b.N⁻¹ ^ 2
              else b.Y * Real.sqrt a.Y * a.N⁻¹ ^ 2) := by
-        simp only [hab, if_false, Finset.sum_const, nsmul_eq_mul, Y]
+        simp only [hab, ite_false, Finset.sum_const, nsmul_eq_mul, Y]
         ring
 
 private theorem mixedTarget_bothSkipped {a b : XYCluster}
@@ -641,7 +645,7 @@ private theorem mixedTarget_bothSkipped {a b : XYCluster}
   have hsaY : 0 < Real.sqrt a.Y := Real.sqrt_pos.2 haY
   have hsbY : 0 < Real.sqrt b.Y := Real.sqrt_pos.2 hbY
   unfold mixedTarget skipXi
-  simp only [if_true]
+  simp only [ite_true]
   rw [Real.sqrt_mul haX.le, Real.sqrt_mul hbX.le]
   field_simp
   rw [← Real.sq_sqrt haX.le, ← Real.sq_sqrt hbX.le]
@@ -656,7 +660,7 @@ private theorem mixedTarget_rightSkipped {a b : XYCluster}
   have hsbX : 0 < Real.sqrt b.X := Real.sqrt_pos.2 hbX
   have hsbY : 0 < Real.sqrt b.Y := Real.sqrt_pos.2 hbY
   unfold mixedTarget skipXi
-  simp only [Bool.false_eq_true, if_false, if_true, mul_one]
+  simp only [Bool.false_eq_true, ite_false, ite_true, mul_one]
   rw [Real.sqrt_mul hbX.le]
   field_simp
   rw [← Real.sq_sqrt hbX.le]
@@ -671,7 +675,7 @@ private theorem mixedTarget_leftSkipped {a b : XYCluster}
   have hsaX : 0 < Real.sqrt a.X := Real.sqrt_pos.2 haX
   have hsaY : 0 < Real.sqrt a.Y := Real.sqrt_pos.2 haY
   unfold mixedTarget skipXi
-  simp only [if_true, Bool.false_eq_true, if_false, mul_one]
+  simp only [ite_true, Bool.false_eq_true, ite_false, mul_one]
   rw [Real.sqrt_mul haX.le]
   field_simp
   rw [← Real.sq_sqrt haX.le]
@@ -817,7 +821,7 @@ theorem mixedPairInner_leftSkipped_le :
       mixedPairInner a b R true false u ≤
           C * a.X * b.X * R⁻¹ ^ 2 *
             (a.Y * Real.sqrt b.Y * b.N⁻¹ ^ 2) := by
-        simpa only [hab, if_true] using hrough a b R u
+        simpa only [hab, ite_true] using hrough a b R u
       _ = (Real.sqrt a.X * a.Y * reverseGain a b) *
             (C * Real.sqrt a.X * b.X * Real.sqrt b.Y * b.N⁻¹ ^ 2 *
               R⁻¹ ^ 2 * forwardGain a b) := by
@@ -859,7 +863,7 @@ theorem mixedPairInner_leftSkipped_le :
       mixedPairInner a b R true false u ≤
           C * a.X * b.X * R⁻¹ ^ 2 *
             (b.Y * Real.sqrt a.Y * a.N⁻¹ ^ 2) := by
-        simpa only [hab, if_false] using hrough a b R u
+        simpa only [hab, ite_false] using hrough a b R u
       _ = (Real.sqrt (a.X * a.Y) * Real.sqrt b.Y * reverseGain a b) *
             (C * Real.sqrt a.X * a.N⁻¹ ^ 2 * b.X * Real.sqrt b.Y *
               R⁻¹ ^ 2 * forwardGain a b) := by

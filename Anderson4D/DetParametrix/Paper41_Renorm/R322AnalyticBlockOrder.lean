@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleTerminal
-import Anderson4D.DetParametrix.Paper41_Renorm.R322CoordinateCollapseClosure
-import Mathlib.Data.List.NodupEquivFin
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleTerminal
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322CoordinateCollapseClosure
+public import Mathlib.Data.List.NodupEquivFin
+
+@[expose] public section
 
 /-!
 # Reindexing R-322 block products into analytic order

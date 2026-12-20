@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322MajorantMoment
-import Anderson4D.Continuum.CellSingular
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322MajorantMoment
+public import Anderson4D.Continuum.CellSingular
+
+@[expose] public section
 
 /-!
 # Approximate-identity estimates for the R-322 collapse

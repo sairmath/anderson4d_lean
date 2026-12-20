@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperActualEndpointCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformED
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformEE
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperActualEndpointCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformED
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformEE
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+
+@[expose] public section
 
 /-!
 # The exceptional-incoming left endpoint transforms

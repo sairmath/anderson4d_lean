@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseSkippedBranches
+module
+
+public import Anderson4D.PermSum.CollapseSkippedBranches
+
+@[expose] public section
 
 /-!
 # Regrouping skipped-branch sets after collapse
@@ -44,7 +48,7 @@ theorem liftWPrime_injective_of_subset
     have hnot₂ :
         r ∉ liftContractFinset r.2 W₂ :=
       not_mem_liftContractFinset_of_subset_nonrootBranches r hW₂
-    simp only [liftWPrime, hs, if_pos] at h
+    simp only [liftWPrime, hs, ite_eq_left] at h
     have herase :=
       congrArg (fun U : Finset (VPos t) => U.erase r) h
     have hlift :

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfPredecessorTransport
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfPredecessorTransport
+
+@[expose] public section
 
 /-! # The analytic prefix step carrying the R-324 predecessor
 

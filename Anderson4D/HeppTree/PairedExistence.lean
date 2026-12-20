@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.ExistenceBounds
+module
+
+public import Anderson4D.HeppTree.ExistenceBounds
+
+@[expose] public section
 
 /-!
 # Paired-vector form of paper Lemma 5.5
@@ -39,7 +43,7 @@ private theorem pe_two_le_valueFiber {m : ℕ} (A : Finset (Fin m))
     apply Finset.one_lt_card.mpr
     exact ⟨j, by simp, k, by simp [hyk], hjk⟩
 
-/-- **Paper Lemma 5.5, paired-vector form.**  A bounded word admitting a
+/-- **Paper Lemma 5.5, paired-vector form.**  A bounded word with a
 pairing across `A/Aᶜ` is realized by a valid marked Hepp tree.  Every branch
 scale is at most `4M`, and every leaf multiplicity is even. -/
 theorem exists_realizing_tree_of_across_pairing

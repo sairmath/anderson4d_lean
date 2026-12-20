@@ -1,15 +1,17 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperWholeSeriesHighProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullZeroShiftProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointProducer
-import Anderson4D.Main.LawCorollary
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperWholeSeriesHighProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullZeroShiftProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointProducer
+public import Anderson4D.Main.CorrectedLaw
+public import Anderson4D.Prop36.Extract.Complete
+
+@[expose] public section
 
 /-!
-# The conditional main theorem
+# Deng–Shen Theorem 1.1
 
-This file supplies the closed paper-order estimates from Section 4.2 and
-assembles the conditional theorem. The Gabriel--Rosati input remains an
-explicit premise inside `MainConditional`; no unconditional theorem is
-declared.
+Paper: T-1.1 — joint convergence in law for finite Fourier-mode families
 -/
 
 set_option warningAsError true
@@ -17,9 +19,7 @@ set_option autoImplicit false
 
 namespace Anderson4D
 
-noncomputable section
-
-open Filter Set
+open Filter
 
 /-- **P-3.5b-det / paper (3.24), closed.**  The deterministic pairing sum
 obeys the paper's second-moment bound, including all three Fourier decay
@@ -42,7 +42,7 @@ theorem deterministic_second_moment_bound (rho : SmoothCutoff) :
     (rho.exists_r324PaperHighWholeSeriesWeightedMajorantBound)
 
 /-- **Conditional Deng--Shen Theorem 1.1.**  For every noise model and
-cutoff, the uniform Gabriel--Rosati input implies the finite-family
+cutoff, the corrected moment family implies the finite-family
 Fourier-mode characteristic-function statement `MainStatement`. -/
 theorem main_conditional (M : NoiseModel) (rho : SmoothCutoff) :
     MainConditional M rho :=
@@ -53,13 +53,22 @@ theorem main_conditional (M : NoiseModel) (rho : SmoothCutoff) :
         rho hsupport)
     (rho.exists_r324PaperHighWholeSeriesWeightedMajorantBound)
 
-/-- Conditional Deng--Shen Theorem 1.1 in the advertised finite-family
-convergence-in-distribution form.  Proposition 3.6 remains the sole explicit
-external hypothesis. -/
+/-- Reduction of finite-family convergence in distribution to the corrected
+moment limits. The proof of `main_law` supplies them from the diagram expansion. -/
 theorem main_conditional_law (M : NoiseModel) (rho : SmoothCutoff) :
     Prop36Family M rho -> MainLawStatement M rho :=
   mainConditionalLaw_of_mainConditional M rho (main_conditional M rho)
 
-end
+/-- At a fixed cutoff only the connected extraction limits are needed. -/
+theorem main_law_of_extractionLimits (M : NoiseModel) (ρ : SmoothCutoff)
+    (h : Prop36.ExtractionLimits ρ) : MainLawStatement M ρ :=
+  mainLawStatement_of_extractionLimits M ρ (main_conditional M ρ) h
+
+/-- **Deng–Shen Theorem 1.1.** For each noise model and smooth cutoff,
+a single positive coupling threshold works for all finite families of modes.
+Below that threshold the rescaled fluctuations converge jointly in law to
+the specified Gaussian vector. -/
+theorem main_law (M : NoiseModel) (ρ : SmoothCutoff) : MainLawStatement M ρ :=
+  main_conditional_law M ρ (Prop36.Extract.prop36CorrectedFamily M ρ)
 
 end Anderson4D

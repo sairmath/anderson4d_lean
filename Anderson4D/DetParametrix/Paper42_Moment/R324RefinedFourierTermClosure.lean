@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedCoreFourier
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedCoreFourier
+
+@[expose] public section
 
 /-!
 # Integrated Fourier terms for residual-refined R-324 cores

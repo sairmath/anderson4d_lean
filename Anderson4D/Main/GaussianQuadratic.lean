@@ -1,4 +1,8 @@
-import Anderson4D.Main.GaussianLimit
+module
+
+public import Anderson4D.Main.GaussianLimit
+
+@[expose] public section
 
 /-!
 # The realified Gaussian quadratic form

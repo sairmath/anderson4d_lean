@@ -1,9 +1,13 @@
-import Anderson4D.Continuum.GreenDerivatives
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import Anderson4D.Continuum.GreenDerivatives
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-!
 # The smooth nonzero-lattice remainder of the torus Green kernel
@@ -638,9 +642,9 @@ private theorem integrableOn_lattice_hess_integrand {x : R4}
     unfold euclideanHeatHess euclideanHeatKernel4 euclideanDistSq
       latticeTranslate
     by_cases hij : i = j
-    · simp only [hij, if_true]
+    · simp only [hij, ite_true]
       fun_prop
-    · simp only [hij, if_false]
+    · simp only [hij, ite_false]
       fun_prop
   · refine (ae_restrict_iff' measurableSet_Ioi).mpr ?_
     exact Filter.Eventually.of_forall fun t ht => by
@@ -736,7 +740,7 @@ private theorem exp_latticeL1_eq_product (k : Z4) :
     _ = ∏ i, exp (-(1 / 2 : ℝ)) ^ Int.natAbs (k i) := by
       apply Finset.prod_congr rfl
       intro i _
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       rw [Nat.cast_natAbs, Int.cast_abs]
       ring
@@ -754,7 +758,7 @@ private theorem one_add_sum_le_prod_one_add
     | @insert i s his ih =>
       rw [Finset.sum_insert his, Finset.prod_insert his]
       have hp : 1 ≤ ∏ j ∈ s, (1 + a j) := by
-        apply Finset.one_le_prod
+        apply Finset.one_le_prod₀
         intro j hj
         linarith [ha j]
       have hai := ha i

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockFubiniClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322ReductionClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322Collapse
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockFubiniClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322ReductionClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322Collapse
+
+@[expose] public section
 
 /-!
 # The exact selected-block kernel update for R-322

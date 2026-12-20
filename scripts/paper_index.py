@@ -26,6 +26,7 @@ OUT = ROOT / "docs" / "PAPER_INDEX.md"
 PAPER_MAP = ROOT / "docs" / "PAPER_MAP.md"
 SRC = ROOT / "Anderson4D"
 
+
 ROW = re.compile(
     r'^\|\s*(?:<a\s+id="[^"]+"></a>)?\*{0,2}'
     r"([A-Za-z]+-[A-Za-z0-9.-]+)\*{0,2}\s*\|"
@@ -43,7 +44,8 @@ AREAS = [
     ("PermSum", "paper §5.4–§5.5 — permutation sums, Props 5.7/5.9/5.10"),
     ("Probability", "paper §2, §3 — white noise, Wick, chaos"),
     ("Parametrix", "paper §3 — the random parametrix"),
-    ("Main", "paper §1 — the conditional Theorem 1.1"),
+    ("Prop36", "paper §3 — normalized Wick and covariance limits"),
+    ("Main", "paper §1 — Theorem 1.1 for finite families"),
 ]
 
 
@@ -119,7 +121,7 @@ def render() -> str:
     w("| Directory | Paper |")
     w("|---|---|")
     for d, what in AREAS:
-        n = len(list((SRC / d).rglob("*.lean"))) if (SRC / d).is_dir() else 0
+        n = sum(1 for _ in (SRC / d).rglob("*.lean"))
         if n:
             w(f"| [Anderson4D/{d}/](../Anderson4D/{d}/) ({n}) | {what} |")
     w("")

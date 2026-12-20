@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseAlphabet
-import Anderson4D.PermSum.CollapseCoordinates
-import Anderson4D.PermSum.CollapseData
+module
+
+public import Anderson4D.PermSum.CollapseAlphabet
+public import Anderson4D.PermSum.CollapseCoordinates
+public import Anderson4D.PermSum.CollapseData
+
+@[expose] public section
 
 /-!
 # Tree-facing collapse coordinates

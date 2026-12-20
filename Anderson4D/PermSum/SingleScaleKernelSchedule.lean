@@ -1,8 +1,12 @@
-import Anderson4D.PermSum.SingleScaleOrientation
-import Anderson4D.PermSum.SingleScaleWeightBridge
-import Anderson4D.PermSum.SingleScaleSharedElimination
-import Anderson4D.PermSum.SingleScalePosition
-import Anderson4D.PermSum.SingleScaleAnchorGlue
+module
+
+public import Anderson4D.PermSum.SingleScaleOrientation
+public import Anderson4D.PermSum.SingleScaleWeightBridge
+public import Anderson4D.PermSum.SingleScaleSharedElimination
+public import Anderson4D.PermSum.SingleScalePosition
+public import Anderson4D.PermSum.SingleScaleAnchorGlue
+
+@[expose] public section
 
 set_option warningAsError true
 
@@ -50,17 +54,17 @@ theorem outwardEdgeTargetPosition_injective {m : ℕ}
   unfold outwardEdgeTargetPosition at heq
   by_cases h₁ : edge₁.1.1 < anchor.1 <;>
     by_cases h₂ : edge₂.1.1 < anchor.1
-  · simp only [h₁, h₂, if_true] at heq
+  · simp only [h₁, h₂, ite_true] at heq
     exact Subtype.ext heq
-  · simp only [h₁, if_true, h₂, if_false] at heq
+  · simp only [h₁, ite_true, h₂, ite_false] at heq
     have hv := congrArg Fin.val heq
     simp only [adjacentSucc] at hv
     omega
-  · simp only [h₁, if_false, h₂, if_true] at heq
+  · simp only [h₁, ite_false, h₂, ite_true] at heq
     have hv := congrArg Fin.val heq
     simp only [adjacentSucc] at hv
     omega
-  · simp only [h₁, h₂, if_false] at heq
+  · simp only [h₁, h₂, ite_false] at heq
     apply Subtype.ext
     apply Fin.ext
     have hv := congrArg Fin.val heq
@@ -89,7 +93,7 @@ theorem outwardPositionIncomingEdge_target {m : ℕ}
   by_cases hleft : edge.1.1 < anchor.1
   · have hrev : reverseIncomingEdge edge.1 = some edge := by
       unfold reverseIncomingEdge
-      rw [dif_pos edge.2]
+      rw [dite_eq_left edge.2]
     simp [outwardEdgeTargetPosition, hleft,
       outwardPositionIncomingEdge, hrev]
   · have hright : anchor.1 < (adjacentSucc edge).1 := by
@@ -98,7 +102,7 @@ theorem outwardPositionIncomingEdge_target {m : ℕ}
     have hfwd :
         forwardIncomingEdge (adjacentSucc edge) = some edge := by
       unfold forwardIncomingEdge
-      rw [dif_pos (by
+      rw [dite_eq_left (by
         simp only [adjacentSucc]
         omega)]
       congr 2
@@ -317,7 +321,7 @@ theorem finAnchorNXKernelStrongEdges_pair_internal
 
 /-! ## Metadata retained by rough marking -/
 
-private def scheduledPairPayload
+def scheduledPairPayload
     {t : PlaneTree} {m : ℕ}
     (Nm : HeppMarking t) (mu : Multiplicities t)
     (cls : Fin m → ActiveNXClass Nm mu)
@@ -433,7 +437,7 @@ private theorem metadata_markFirstSkippedLocatedPairsRough
           | pair i j p =>
               by_cases htouch : nxPairBlockTouchesSkip p
               · rw [markFirstSkippedLocatedPairsRough,
-                  if_pos htouch] at hb
+                  ite_eq_left htouch] at hb
                 rcases List.mem_cons.mp hb with hhead | htail
                 · cases hhead
                   exact
@@ -585,7 +589,7 @@ private theorem leftPair_descends
       (anchorPositionOutwardOffset anchor i)
       (anchorPositionOutwardOffset anchor j) hmapped
   simp only [anchorPositionOutwardOffset,
-    if_pos hi, if_pos hj] at hstep
+    ite_eq_left hi, ite_eq_left hj] at hstep
   omega
 
 private theorem rightPair_ascends
@@ -616,8 +620,8 @@ private theorem rightPair_ascends
       (anchorPositionOutwardOffset anchor i)
       (anchorPositionOutwardOffset anchor j) hmapped
   simp only [anchorPositionOutwardOffset,
-    if_neg (not_lt_of_ge (Nat.le_of_lt hi)),
-    if_neg (not_lt_of_ge (Nat.le_of_lt hj))] at hstep
+    ite_eq_right (not_lt_of_ge (Nat.le_of_lt hi)),
+    ite_eq_right (not_lt_of_ge (Nat.le_of_lt hj))] at hstep
   omega
 
 /-- The position immediately closer to the anchor in the outward run. -/
@@ -710,7 +714,7 @@ private theorem leftIncomingKernel_le_lambda
   let edge : AdjacentIndex m := ⟨i, by omega⟩
   have hrev : reverseIncomingEdge i = some edge := by
     unfold reverseIncomingEdge
-    rw [dif_pos edge.2]
+    rw [dite_eq_left edge.2]
   have hincoming :
       outwardPositionIncomingEdge anchor i = some edge := by
     simp [outwardPositionIncomingEdge, hi, hrev]
@@ -785,7 +789,7 @@ private theorem rightIncomingKernel_le_lambda
     omega⟩
   have hfwd : forwardIncomingEdge i = some edge := by
     unfold forwardIncomingEdge
-    rw [dif_pos (by omega)]
+    rw [dite_eq_left (by omega)]
   have hincoming :
       outwardPositionIncomingEdge anchor i = some edge := by
     simp [outwardPositionIncomingEdge,
@@ -873,7 +877,7 @@ private theorem leftPairInternalKernel_eq_strongLambda
   let edge : AdjacentIndex m := ⟨j, by omega⟩
   have hrev : reverseIncomingEdge j = some edge := by
     unfold reverseIncomingEdge
-    rw [dif_pos edge.2]
+    rw [dite_eq_left edge.2]
   have hincoming :
       outwardPositionIncomingEdge anchor j = some edge := by
     simp [outwardPositionIncomingEdge, hj, hrev]
@@ -964,7 +968,7 @@ private theorem rightPairInternalKernel_eq_strongLambda
   let edge : AdjacentIndex m := ⟨i, by omega⟩
   have hfwd : forwardIncomingEdge j = some edge := by
     unfold forwardIncomingEdge
-    rw [dif_pos (by omega)]
+    rw [dite_eq_left (by omega)]
     congr 2
     apply Fin.ext
     simp

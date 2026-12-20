@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep1
-import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlockCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep1
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlockCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
+
+@[expose] public section
 
 /-!
 # Paper §4.2: the successive removal of the fully paired subintervals

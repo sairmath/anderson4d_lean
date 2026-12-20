@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324AnchorSuffixCount
-import Anderson4D.DetParametrix.Paper42_Moment.R324GradeLedger
-import Anderson4D.DetParametrix.Paper42_Moment.R324LayerGlueCount
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324AnchorSuffixCount
+public import Anderson4D.DetParametrix.Paper42_Moment.R324GradeLedger
+public import Anderson4D.DetParametrix.Paper42_Moment.R324LayerGlueCount
+
+@[expose] public section
 
 /-!
 # Clause B, factored: the anchor lattice series and the composed theorem

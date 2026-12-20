@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcretePhaseATraceAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingBudgetTerminalAdapter
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcretePhaseATraceAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingBudgetTerminalAdapter
+
+@[expose] public section
 
 /-!
 # Proposition 4.1 provider at the R-324 truncation

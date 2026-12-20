@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.Basic
+module
+
+public import Anderson4D.Continuum.Basic
+
+@[expose] public section
 
 /-!
 # Analytic facts about the cutoff covariance
@@ -81,7 +85,7 @@ theorem eta_le_of_bound {C : ℝ} (hC : ∀ x : R4, ρ x ≤ C) (x : R4) :
               mul_le_mul_of_nonneg_left (hC (x - y)) (ρ.nonneg y)
     _ = C := by rw [integral_mul_const, ρ.integral_one, one_mul]
 
-/-- Consequently `η` admits a positive global upper bound depending only
+/-- Consequently `η` has a positive global upper bound depending only
 on the named cutoff. -/
 theorem exists_pos_eta_uniform_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ x : R4, ρ.eta x ≤ C := by

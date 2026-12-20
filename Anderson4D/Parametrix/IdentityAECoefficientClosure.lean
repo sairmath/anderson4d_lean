@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.IdentityGlobalClosure
-import Anderson4D.Parametrix.CoefficientAgreement
+module
+
+public import Anderson4D.Parametrix.IdentityGlobalClosure
+public import Anderson4D.Parametrix.CoefficientAgreement
+
+@[expose] public section
 
 /-!
 # Almost-everywhere coefficient closure for Proposition 3.4
@@ -241,8 +245,6 @@ theorem
         (Measure.pi fun _ => paperMeasure) := by
     have hre := (hx j).re
     convert hre using 1
-    funext u
-    exact Complex.ofReal_re _
   have hsplit :=
     integrable_headTailVariables n
       (fun u : Fin (n + 1) → T4 =>
@@ -282,8 +284,6 @@ theorem ae_ae_leftPairingSplitIntegrability_rightFirst
     have hre :=
       (hx (wickHeadEquiv n (Sum.inl κ))).re
     convert hre using 1
-    funext u
-    exact Complex.ofReal_re _
   exact
     leftPairingSplitIntegrability_of_joint
       M ρ ε n κ x y ω
@@ -521,8 +521,6 @@ theorem caseThreeSummationIntegrability_fixed_of_local
         (Measure.pi fun _ => paperMeasure) := by
     have hre := hambientComplex.re
     convert hre using 1
-    funext v
-    exact Complex.ofReal_re _
   have hambientJoint :
       Integrable
         (fun p :
@@ -939,8 +937,6 @@ theorem ae_ae_renormWordIntegrable_rightFirst
   unfold RenormWordIntegrable
   have hxRe := hx.re
   convert hxRe using 1
-  funext v
-  exact Complex.ofReal_re _
 
 theorem
     ae_ae_gradedParametrix_succ_eq_noise_sub_counterterms_rightFirst
@@ -997,7 +993,7 @@ theorem ae_ae_parametrixP_eq_gradedParametrix_rightFirst
           gradedParametrix M ρ lam ε n x y ω := by
   intro order
   induction order using Nat.strong_induction_on with
-  | h order ih =>
+  | ind order ih =>
     cases order with
     | zero =>
       filter_upwards with y
@@ -1069,8 +1065,6 @@ theorem ae_ae_parametrixP_eq_gradedParametrix_rightFirst
           (hrawAtX
             (wickHeadEquiv n (Sum.inl κ))).re
         convert hre using 1
-        funext u
-        exact Complex.ofReal_re _
       have hnoPrefix :
           ∀ d :
               {d : MarkedSingle (Fin n) //
@@ -1086,8 +1080,6 @@ theorem ae_ae_parametrixP_eq_gradedParametrix_rightFirst
           (hrawAtX
             (wickHeadEquiv n (Sum.inr d.1))).re
         convert hre using 1
-        funext u
-        exact Complex.ofReal_re _
       have hactual :=
         leftParametrixNoiseSource_eq_parametrix_succ_add_counterterms
           M ρ lam ε n x y ω
@@ -1221,8 +1213,6 @@ theorem ae_ae_parametrixP_eq_gradedParametrix
         (hrawAtY
           (wickHeadEquiv n (Sum.inl κ))).re
       convert hre using 1
-      funext u
-      exact Complex.ofReal_re _
     have hnoPrefix :
         ∀ d :
             {d : MarkedSingle (Fin n) //
@@ -1238,8 +1228,6 @@ theorem ae_ae_parametrixP_eq_gradedParametrix
         (hrawAtY
           (wickHeadEquiv n (Sum.inr d.1))).re
       convert hre using 1
-      funext u
-      exact Complex.ofReal_re _
     have hactual :=
       leftParametrixNoiseSource_eq_parametrix_succ_add_counterterms
         M ρ lam ε n x y ω

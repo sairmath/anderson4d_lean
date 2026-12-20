@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+
+@[expose] public section
 
 /-!
 # Exact residual block product with one surviving marker

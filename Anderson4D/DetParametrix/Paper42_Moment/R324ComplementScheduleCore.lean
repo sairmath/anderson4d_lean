@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
-import Anderson4D.Parametrix.CriticalGreenConvolution
-import Anderson4D.Continuum.CutoffFourierDecay
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
+public import Anderson4D.Parametrix.CriticalGreenConvolution
+public import Anderson4D.Continuum.CutoffFourierDecay
+
+@[expose] public section
 
 /-!
 # Cross-pairing complement core estimates at order two
@@ -150,18 +154,18 @@ theorem integral_charT4_mul_etaEpsT4_shift
     rw [integral_const_mul, integral_charT4_paper]
     by_cases hq : q = b
     · subst hq
-      rw [if_pos (by abel), if_pos rfl]
+      rw [ite_eq_left (by abel), ite_eq_left rfl]
       ring
-    · rw [if_neg ?_, if_neg hq, mul_zero]
+    · rw [ite_eq_right ?_, ite_eq_right hq, mul_zero]
       intro h0
       apply hq
       have : b = q := by
         have h := congrArg (fun t => t + q) h0
         simpa using h
       exact this.symm
-  rw [tsum_congr hterm, tsum_eq_single b ?_, if_pos rfl]
+  rw [tsum_congr hterm, tsum_eq_single b ?_, ite_eq_left rfl]
   intro q hq
-  rw [if_neg hq]
+  rw [ite_eq_right hq]
 
 /-! ## Two-variable Green--character orthogonality -/
 
@@ -228,10 +232,10 @@ theorem integral_integral_charT4_greenFn_pair (a b : Z4) :
   rw [integral_congr_ae (Filter.Eventually.of_forall hinner),
     integral_const_mul, integral_charT4_paper]
   by_cases hab : a + b = 0
-  · rw [if_pos hab, if_pos hab]
+  · rw [ite_eq_left hab, ite_eq_left hab]
     push_cast
     ring
-  · rw [if_neg hab, if_neg hab, mul_zero]
+  · rw [ite_eq_right hab, ite_eq_right hab, mul_zero]
 
 /-! ## Translated covariance mass -/
 
@@ -683,7 +687,7 @@ theorem integral_prod_greenFn_mul_tsum_crossModes
   apply tsum_congr
   intro k
   rw [integral_const_mul, integral_prod_charPair_greenFn,
-    if_pos (hab k), hbP k]
+    ite_eq_left (hab k), hbP k]
 
 /-! ## The `ε`-supported diagonal window -/
 
@@ -876,10 +880,10 @@ theorem exists_crossWindow_le_log (ρ : SmoothCutoff) :
     intro k
     simp only [hgdef]
     by_cases hk : k ∈ z4Cube N
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       unfold l2LatticeRadialWeight
       positivity
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
   have hsqsym : ∀ k : Z4, ‖ρ.symbol ε k‖ ^ 4 ≤ ‖ρ.symbol ε k‖ ^ 2 := by
     intro k
     have h1 := ρ.norm_symbol_le_one ε k
@@ -913,7 +917,7 @@ theorem exists_crossWindow_le_log (ρ : SmoothCutoff) :
     by_cases hk : k ∈ z4Cube N
     · refine le_trans ?_ (le_add_of_nonneg_right (hh0 k))
       simp only [hfdef, hgdef]
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
       calc
         ‖ρ.symbol ε k‖ ^ 4 * ((1 + paperModeNormSq k)⁻¹) ^ 2 ≤
             1 * ((1 + paperModeNormSq k)⁻¹) ^ 2 := by
@@ -932,7 +936,7 @@ theorem exists_crossWindow_le_log (ρ : SmoothCutoff) :
           z4EighthRadialTail (N + 1) k =
             l2LatticeRadialWeight 8 k := by
         unfold z4EighthRadialTail
-        rw [if_pos hrad]
+        rw [ite_eq_left hrad]
       rw [htail, l2LatticeRadialWeight_eq_z4SupRadius]
       set s : ℝ := (z4SupRadius k : ℝ) with hsdef
       have hs : (0:ℝ) ≤ s := Nat.cast_nonneg _
@@ -968,7 +972,7 @@ theorem exists_crossWindow_le_log (ρ : SmoothCutoff) :
     apply summable_of_ne_finset_zero (s := z4Cube N)
     intro k hk
     simp only [hgdef]
-    exact if_neg hk
+    exact ite_eq_right hk
   have hhsummable : Summable h := by
     simp only [hhdef]
     exact (summable_z4EighthRadialTail (N + 1)).mul_left _
@@ -981,10 +985,10 @@ theorem exists_crossWindow_le_log (ρ : SmoothCutoff) :
       · apply Finset.sum_congr rfl
         intro k hk
         simp only [hgdef]
-        exact if_pos hk
+        exact ite_eq_left hk
       · intro k hk
         simp only [hgdef]
-        exact if_neg hk
+        exact ite_eq_right hk
     rw [hgeq, ← Finset.mul_sum]
     have hshell := sum_z4Cube_l2LatticeRadialWeight_four_le_log N
     have hlogN : Real.log ((N : ℝ) + 1) ≤ 2 + L := by
@@ -1088,7 +1092,7 @@ theorem detIntegrand_idPairingFinTwo_assemble
         greenFn (x - u 0) * greenFn (u 0 - u 1) *
           greenFn (u 1 - y) := by
     rw [Fin.prod_univ_three]
-    simp only [List.map_nil, List.not_mem_nil, if_false]
+    simp only [List.map_nil, List.not_mem_nil, ite_false]
     have hc0 : (0 : Fin (2 + 1)).castSucc = (0 : Fin (2 + 2)) := rfl
     have hs0 : (0 : Fin (2 + 1)).succ = (1 : Fin (2 + 2)) := rfl
     have hc1 : (1 : Fin (2 + 1)).castSucc = (1 : Fin (2 + 2)) := rfl

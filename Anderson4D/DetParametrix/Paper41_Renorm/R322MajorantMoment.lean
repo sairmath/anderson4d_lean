@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322Taylor
-import Anderson4D.Continuum.PrimitiveEstimate
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322Taylor
+public import Anderson4D.Continuum.PrimitiveEstimate
+
+@[expose] public section
 
 /-!
 # Radial moment ledger for the R-322 collapse

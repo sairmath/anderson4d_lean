@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.SubtreeCollapse
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.HeppTree.SubtreeCollapse
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Transport of skipped branch sets through contraction
@@ -27,6 +31,10 @@ def contractVertexEmbedding {t : PlaneTree} {p : Pos}
     change (contractVertex hp v).1 = (contractVertex hp w).1
     exact congrArg Subtype.val h
 
+@[simp] theorem contractVertexEmbedding_apply {t : PlaneTree} {p : Pos}
+    (hp : IsPos t p) (v : VPos (contractAt t p)) :
+    contractVertexEmbedding hp v = contractVertex hp v := rfl
+
 /-- Lift a finite vertex set from the contracted tree to the original tree. -/
 def liftContractFinset {t : PlaneTree} {p : Pos}
     (hp : IsPos t p) (W : Finset (VPos (contractAt t p))) :
@@ -44,7 +52,7 @@ def liftContractFinset {t : PlaneTree} {p : Pos}
     (W : Finset (VPos (contractAt t p))) (v : VPos t) :
     v ∈ liftContractFinset hp W ↔
       ∃ w ∈ W, contractVertex hp w = v := by
-  simp [liftContractFinset, contractVertexEmbedding]
+  simp [liftContractFinset]
 
 /-- A contracted non-root branch lifts to an original non-root branch. -/
 theorem contractVertex_mem_nonrootBranches
@@ -134,7 +142,7 @@ theorem liftWPrime_subset_nonrootBranches
     (hW : W ⊆ nonrootBranches (contractAt t r.1)) :
     liftWPrime r s W ⊆ nonrootBranches t := by
   by_cases hs : s = 1
-  · simp only [liftWPrime, hs, if_pos, Finset.insert_subset_iff]
+  · simp only [liftWPrime, hs, ite_eq_left, Finset.insert_subset_iff]
     exact ⟨hr, liftContractFinset_subset_nonrootBranches r.2 hW⟩
   · simp only [liftWPrime, hs]
     exact liftContractFinset_subset_nonrootBranches r.2 hW

@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Core.MomentReduction
-import Anderson4D.Continuum.CellChainComplete
-import Anderson4D.DetParametrix.Paper42_Moment.R324ProperConvolutionReindex
-import Anderson4D.DetParametrix.Paper42_Moment.R324LocalWeightedLog
-import Anderson4D.DetParametrix.Paper42_Moment.R324RegularizedWeightedLog
+module
+
+public import Anderson4D.DetParametrix.Core.MomentReduction
+public import Anderson4D.Continuum.CellChainComplete
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ProperConvolutionReindex
+public import Anderson4D.DetParametrix.Paper42_Moment.R324LocalWeightedLog
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RegularizedWeightedLog
+
+@[expose] public section
 
 /-!
 # The proper inserted convolution in R-324 Step 3

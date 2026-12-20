@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedOrdinarySeam
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalSeam
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedOrdinarySeam
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalSeam
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualSumTerminalProjection
+
+@[expose] public section
 
 /-!
 # Phased trace: iterating the ordinary transport along the whole suffix

@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.CollapseFixedWord
+module
+
+public import Anderson4D.PermSum.CollapseFixedWord
+
+@[expose] public section
 
 /-!
 # Raw-collapse finite-sum bound
@@ -122,8 +126,8 @@ theorem collapseRawReindexedSummand_le_fixedWordSummand
           collapseRawLedgerCoefficient_nonneg mu r d
         unfold collapseRawReindexedSummand
         unfold collapseRawFixedWordSummand
-        rw [if_pos hspec,
-          if_pos ⟨hspec, hprimitive, hadjacent⟩]
+        rw [ite_eq_left hspec,
+          ite_eq_left ⟨hspec, hprimitive, hadjacent⟩]
         simpa only [mul_assoc] using
           mul_le_mul_of_nonneg_left hweight hcoeff
       · simp [collapseRawReindexedSummand,

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfRouteAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfRouteAssembly
+
+@[expose] public section
 
 /-!
 # The direct/exceptional half in paper Step 4(A)
@@ -103,7 +107,7 @@ theorem incomingErasedHeadOuterFactor_eq_terminalPost_endpointErasedSignedChain
       exact hedgeOut.trans hpredOut.symm
     · rw [data.terminalPost.residualChainEdgeFactor_of_remaining_nil
           data.terminalPost_remaining,
-        if_neg hedgeActive]
+        ite_eq_right hedgeActive]
 
 end R324PaperOutgoingEndpointTerminal
 

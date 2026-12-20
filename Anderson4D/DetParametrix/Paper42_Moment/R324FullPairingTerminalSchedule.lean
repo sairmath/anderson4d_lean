@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveCarrierGeometry
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleLedger
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticActiveCarrierGeometry
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleLedger
+
+@[expose] public section
 
 /-!
 # The full-pairing terminal schedule for the R-324 Step-1 branch

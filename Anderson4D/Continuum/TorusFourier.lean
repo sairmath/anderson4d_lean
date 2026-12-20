@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.Basic
+module
+
+public import Anderson4D.Continuum.Basic
+
+@[expose] public section
 
 /-!
 # Fourier bookkeeping on the four-dimensional torus
@@ -22,11 +26,11 @@ open Set Algebra Submodule MeasureTheory ComplexConjugate
 
 @[simp] theorem charT4_add (k l : Z4) (x : T4) :
     charT4 (k + l) x = charT4 k x * charT4 l x := by
-  simp only [charT4, Pi.add_apply, fourier_add, Finset.prod_mul_distrib]
+  simp only [charT4, Pi.add_apply, AddCircle.fourier_add, Finset.prod_mul_distrib]
 
 @[simp] theorem charT4_neg (k : Z4) (x : T4) :
     charT4 (-k) x = conj (charT4 k x) := by
-  simp only [charT4, Pi.neg_apply, fourier_neg, map_prod]
+  simp only [charT4, Pi.neg_apply, AddCircle.fourier_neg, map_prod]
 
 @[simp] theorem conj_charT4 (k : Z4) (x : T4) :
     conj (charT4 k x) = charT4 (-k) x := by
@@ -58,23 +62,23 @@ theorem integrable_charT4_mul_conj (k l : Z4) :
 /-- The mean of a one-dimensional Fourier character under probability Haar
 measure. -/
 lemma integral_fourier (k : ℤ) :
-    ∫ x : AddCircle (2 * Real.pi), fourier k x ∂AddCircle.haarAddCircle =
+    ∫ x : AddCircle (2 * Real.pi), AddCircle.fourier k x ∂AddCircle.haarAddCircle =
       if k = 0 then 1 else 0 := by
   rcases eq_or_ne k 0 with rfl | hk
   · simp
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     exact integral_eq_zero_of_add_right_eq_neg
       (μ := AddCircle.haarAddCircle)
-      (fourier_add_half_inv_index hk Real.two_pi_pos)
+      (AddCircle.fourier_add_half_inv_index hk Real.two_pi_pos)
 
 /-- One-dimensional Fourier orthogonality under probability Haar measure. -/
 theorem fourier_orthogonality (n m : ℤ) :
     ∫ x : AddCircle (2 * Real.pi),
-        fourier n x * conj (fourier m x) ∂AddCircle.haarAddCircle =
+        AddCircle.fourier n x * conj (AddCircle.fourier m x) ∂AddCircle.haarAddCircle =
       if n = m then 1 else 0 := by
   have h : ∀ x : AddCircle (2 * Real.pi),
-      fourier n x * conj (fourier m x) = fourier (n + -m) x := fun x => by
-    rw [fourier_add, fourier_neg]
+      AddCircle.fourier n x * conj (AddCircle.fourier m x) = AddCircle.fourier (n + -m) x := fun x => by
+    rw [AddCircle.fourier_add, AddCircle.fourier_neg]
   simp_rw [h, integral_fourier, add_neg_eq_zero]
 
 private lemma prod_ite_apply_eq (k l : Z4) :
@@ -82,28 +86,28 @@ private lemma prod_ite_apply_eq (k l : Z4) :
       if k = l then 1 else 0 := by
   rcases eq_or_ne k l with rfl | h
   · simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     obtain ⟨i, hi⟩ := Function.ne_iff.mp h
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
 
 /-- Product-character orthogonality under the probability Haar measure. -/
 theorem charT4_orthogonality (k l : Z4) :
     ∫ x : T4, charT4 k x * conj (charT4 l x) ∂haarT4 =
       if k = l then 1 else 0 := by
   have h : ∀ x : T4, charT4 k x * conj (charT4 l x) =
-      ∏ i, (fourier (k i) (x i) * conj (fourier (l i) (x i))) := fun x => by
+      ∏ i, (AddCircle.fourier (k i) (x i) * conj (AddCircle.fourier (l i) (x i))) := fun x => by
     simp only [charT4, map_prod, ← Finset.prod_mul_distrib]
   calc
     ∫ x : T4, charT4 k x * conj (charT4 l x) ∂haarT4 =
-        ∫ x : T4, ∏ i, (fourier (k i) (x i) *
-          conj (fourier (l i) (x i)))
+        ∫ x : T4, ∏ i, (AddCircle.fourier (k i) (x i) *
+          conj (AddCircle.fourier (l i) (x i)))
           ∂(Measure.pi fun _ => AddCircle.haarAddCircle) := by
             simp_rw [h]
             rfl
-    _ = ∏ i, ∫ t, fourier (k i) t * conj (fourier (l i) t)
+    _ = ∏ i, ∫ t, AddCircle.fourier (k i) t * conj (AddCircle.fourier (l i) t)
           ∂AddCircle.haarAddCircle :=
       MeasureTheory.integral_fintype_prod_eq_prod
-        fun i t => fourier (k i) t * conj (fourier (l i) t)
+        fun i t => AddCircle.fourier (k i) t * conj (AddCircle.fourier (l i) t)
     _ = ∏ i, if k i = l i then (1 : ℂ) else 0 := by
       simp_rw [fourier_orthogonality]
     _ = if k = l then 1 else 0 := prod_ite_apply_eq k l
@@ -188,9 +192,8 @@ theorem paperFourierCoeff_eq_volume_mul_torusFourierCoeff_neg
       (2 * Real.pi) ^ dim := ENNReal.toReal_ofReal (by positivity)
   simp only [paperFourierCoeff, paperMeasure, integral_smul_measure, h2π,
     Complex.real_smul]
-  congr 1
-  unfold torusFourierCoeff
-  apply integral_congr_ae
+  rw [torusFourierCoeff]
+  refine congrArg (HMul.hMul _) (integral_congr_ae ?_)
   exact Filter.Eventually.of_forall fun x => by
     change charT4 k x * f x = conj (charT4 (-k) x) * f x
     rw [conj_charT4_neg]
@@ -308,14 +311,14 @@ theorem torusFourierSubalgebra_coe :
 /-- A character supported in a single coordinate reads that coordinate
 through the standard circle embedding. -/
 theorem charT4Continuous_single (x : T4) (i : Fin dim) :
-    charT4Continuous (Pi.single i 1) x = fourier 1 (x i) := by
+    charT4Continuous (Pi.single i 1) x = AddCircle.fourier 1 (x i) := by
   simp_rw [charT4Continuous_apply, charT4]
   have hprod := Finset.prod_mul_prod_compl {i}
-    (fun j => fourier ((Pi.single i (1 : ℤ) : Z4) j) (x j))
+    (fun j => AddCircle.fourier ((Pi.single i (1 : ℤ) : Z4) j) (x j))
   rw [Finset.prod_singleton, Finset.prod_congr rfl (fun j hj => ?_)] at hprod
   · rw [← hprod, Finset.prod_const_one, mul_one, Pi.single_eq_same]
   · rw [Finset.mem_compl, Finset.mem_singleton] at hj
-    simp only [Pi.single_eq_of_ne hj, fourier_zero]
+    simp only [Pi.single_eq_of_ne hj, AddCircle.fourier_zero]
 
 /-- Fourier characters separate points of `T4`. -/
 theorem torusFourierSubalgebra_separatesPoints :
@@ -327,8 +330,8 @@ theorem torusFourierSubalgebra_separatesPoints :
   refine ⟨_, ⟨charT4Continuous (Pi.single i 1),
     Algebra.subset_adjoin ⟨Pi.single i 1, rfl⟩, rfl⟩, ?_⟩
   dsimp only
-  rw [charT4Continuous_single, charT4Continuous_single, fourier_one,
-    fourier_one, ne_eq, Subtype.coe_inj]
+  rw [charT4Continuous_single, charT4Continuous_single, AddCircle.fourier_one,
+    AddCircle.fourier_one, ne_eq, Circle.coe_inj]
   contrapose hi
   exact AddCircle.injective_toCircle (ne_of_gt (by positivity)) hi
 
@@ -554,7 +557,7 @@ theorem torusFourierCoeff_finiteSynthesis
   simp only [torusFiniteSynthesis, map_sum, map_smul]
   rw [← coe_torusFourierBasis]
   simp only [torusFourierBasis.repr_self]
-  simp only [lp.coeFn_sum, lp.coeFn_smul, lp.coeFn_single,
+  simp only [FunLike.coe_sum, FunLike.coe_smul, lp.coeFn_single,
     Finset.sum_apply, Pi.smul_apply]
   simp [Pi.single_apply]
 
@@ -660,8 +663,7 @@ theorem normalizedKernelCoeff_eq_iterated_torusFourierCoeff
         integral_const_mul _ _
       _ = charT4 α x *
           ∫ y, conj (charT4 (-β) y) * K x y ∂haarT4 := by
-        congr 1
-        apply integral_congr_ae
+        refine congrArg (HMul.hMul _) (integral_congr_ae ?_)
         exact Filter.Eventually.of_forall fun y => by
           change charT4 β y * K x y =
             conj (charT4 (-β) y) * K x y

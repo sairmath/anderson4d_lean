@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedResidualBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectOutgoingBoundaryGeometry
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedResidualBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectOutgoingBoundaryGeometry
+
+@[expose] public section
 
 /-!
 # Fourier coefficients of direct terminal boundary legs
@@ -94,7 +98,7 @@ theorem assemble_edgeSuccessor_zero_eq_terminalIncomingAnchor
     apply res.edgeSuccessor_zero_ne_last_of_active hactive
     apply Fin.ext
     simpa using hval
-  rw [dif_neg hpos, dif_neg hlast, dif_neg hpos, dif_neg hlast]
+  rw [dite_eq_right hpos, dite_eq_right hlast, dite_eq_right hpos, dite_eq_right hlast]
 
 /-- The maximal active slot has no surviving internal successor. -/
 theorem edgeSuccessor_terminalOutgoingEdgeSlot_eq_last
@@ -148,13 +152,13 @@ theorem incomingBoundaryFactor_eq_incomingEndpointKernel
         (res.terminalIncomingAnchor v)
         (res.terminalIncomingAnchor v) false x := by
   unfold incomingBoundaryFactor residualChainEdgeFactor
-  rw [if_pos res.zero_mem_activeEdgeSlots]
+  rw [ite_eq_left res.zero_mem_activeEdgeSlots]
   have hnotReserved :
       (0 : Fin (m + 1)) ∉ res.remainingOutgoingSlots := by
     unfold remainingOutgoingSlots
     rw [hremaining]
     simp
-  rw [if_neg hnotReserved, hedge]
+  rw [ite_eq_right hnotReserved, hedge]
   unfold edgeDisplacement r324IncomingEndpointKernel
   have hzeroCast :
       (0 : Fin (m + 1)).castSucc =
@@ -180,7 +184,7 @@ theorem outgoingBoundaryFactor_eq_outgoingEndpointKernel
         (res.terminalOutgoingAnchor hactive v)
         (res.terminalOutgoingAnchor hactive v) false y := by
   unfold outgoingBoundaryFactor residualChainEdgeFactor
-  rw [if_pos
+  rw [ite_eq_left
     (res.terminalOutgoingEdgeSlot_mem_activeEdgeSlots hactive)]
   have hnotReserved :
       res.terminalOutgoingEdgeSlot hactive ∉
@@ -188,7 +192,7 @@ theorem outgoingBoundaryFactor_eq_outgoingEndpointKernel
     unfold remainingOutgoingSlots
     rw [hremaining]
     simp
-  rw [if_neg hnotReserved, hedge]
+  rw [ite_eq_right hnotReserved, hedge]
   unfold edgeDisplacement r324OutgoingEndpointKernel
   rw [
     res.assemble_terminalOutgoing_castSucc_eq_terminalOutgoingAnchor

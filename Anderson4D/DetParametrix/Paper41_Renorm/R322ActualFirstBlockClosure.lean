@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322CoordinateCollapseClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockKernelClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockBochnerFubini
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322CoordinateCollapseClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockKernelClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockBochnerFubini
+
+@[expose] public section
 
 /-!
 # The actual first proper-block collapse for R-322
@@ -383,7 +387,7 @@ theorem endpointFiberDetJSum_terminal_one_eq_primitiveKernelDiff
   unfold endpointFiberDetJSum
   rw [nonSplitPairings_one_eq]
   simp only [Finset.filter_singleton]
-  simp only [if_true, Finset.sum_singleton]
+  simp only [ite_true, Finset.sum_singleton]
   rw [detJ_one_eq_primitiveKernel]
   rfl
 

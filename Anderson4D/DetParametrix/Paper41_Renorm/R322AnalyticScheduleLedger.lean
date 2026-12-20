@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleTerminal
-import Anderson4D.DetParametrix.Paper41_Renorm.R322ReductionClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticScheduleTerminal
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322ReductionClosure
+
+@[expose] public section
 
 /-!
 # Exact order ledger for the R-322 analytic schedule

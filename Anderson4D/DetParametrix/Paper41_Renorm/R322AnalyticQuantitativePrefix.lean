@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticCollapseIntegrability
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBudgetScaleInvariant
-import Anderson4D.DetParametrix.Paper41_Renorm.R322ReductionClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticCollapseIntegrability
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBudgetScaleInvariant
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322ReductionClosure
+
+@[expose] public section
 
 /-!
 # Quantitative reachability along the genuine R-322 proper prefix

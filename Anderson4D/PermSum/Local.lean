@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bilinear lattice-cluster bound (Lemma 5.14 of arXiv:2607.10105)

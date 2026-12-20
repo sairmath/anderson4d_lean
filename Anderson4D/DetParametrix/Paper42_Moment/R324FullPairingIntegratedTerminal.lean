@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingCosineSeam
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingBudgetTerminalAdapter
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingCosineSeam
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingBudgetTerminalAdapter
+
+@[expose] public section
 
 /-!
 # Integrated terminal primitive block for a full pairing
@@ -156,7 +160,7 @@ theorem lamEps_pow_integral_terminalGroupedPrimitiveCore_eq_predecessor_mul_prim
                   data.geometry.stop_remaining_eq_singleton).one_le_blockOrder
                 z w u) := by
     funext u
-    rw [
+    erw [
       data.geometry.terminalGroupedPrimitiveCore_eq_predecessor_mul_completeDensity,
       primitiveAssemble_zero]
   rw [hpoint, integral_const_mul]

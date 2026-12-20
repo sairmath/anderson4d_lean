@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
+
+@[expose] public section
 
 /-!
 # The first genuine signed block update in R-324

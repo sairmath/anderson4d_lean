@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
+
+@[expose] public section
 
 /-!
 # Proper selected-block replacement in signed R-324 phase A

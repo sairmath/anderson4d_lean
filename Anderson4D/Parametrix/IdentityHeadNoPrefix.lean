@@ -1,4 +1,8 @@
-import Anderson4D.Parametrix.IdentityHeadPaired
+module
+
+public import Anderson4D.Parametrix.IdentityHeadPaired
+
+@[expose] public section
 
 /-!
 # The no-prefix paired-head extraction

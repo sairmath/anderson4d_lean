@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.Covariance
+module
+
+public import Anderson4D.Continuum.Covariance
+
+@[expose] public section
 
 /-!
 # Dilation and local positivity of cutoff covariances

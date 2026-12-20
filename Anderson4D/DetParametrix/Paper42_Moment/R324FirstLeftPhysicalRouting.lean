@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
-import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockBochnerFubini
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectedBlockBochnerFubini
+
+@[expose] public section
 
 /-!
 # One genuine first-left routing step for the physical R-324 core

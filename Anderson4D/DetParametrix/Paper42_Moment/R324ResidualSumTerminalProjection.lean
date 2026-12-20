@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcretePhaseATraceAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324WholeRootPointwiseNormalization
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcretePhaseATraceAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WholeRootPointwiseNormalization
+
+@[expose] public section
 
 /-!
 # Terminal projection of the exact R-324 residual primitive sum
@@ -92,7 +96,7 @@ theorem terminalProjection_apply
             (current.postSurvivingCoordinate
               head tail hremaining
               (next.terminalCoordinateEmbedding i))
-      rw [ih]
+      erw [ih]
       exact
         current.splitSurvivingPiMeasurableEquiv_apply_snd
           head tail hremaining v
@@ -491,37 +495,37 @@ theorem integral_terminalResidualSumPhysicalCore_eq_iterated
               terminal.residualSumCrossFactor π vl vr)
             ∂Measure.pi fun _ => paperMeasure))
         ∂Measure.pi fun _ => paperMeasure := by
-  letI :
+  let :
       IsFiniteMeasure
         (Measure.pi fun _ :
           terminal.left.SurvivingCoordinate =>
             paperMeasure) :=
     Measure.pi.instIsFiniteMeasure _
-  letI :
+  let :
       IsFiniteMeasure
         (Measure.pi fun _ :
           terminal.right.SurvivingCoordinate =>
             paperMeasure) :=
     Measure.pi.instIsFiniteMeasure _
-  letI :
+  let :
       SigmaFinite
         (Measure.pi fun _ :
           terminal.left.SurvivingCoordinate =>
             paperMeasure) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI :
+  let :
       SigmaFinite
         (Measure.pi fun _ :
           terminal.right.SurvivingCoordinate =>
             paperMeasure) :=
     IsFiniteMeasure.toSigmaFinite _
-  letI :
+  let :
       SFinite
         (Measure.pi fun _ :
           terminal.left.SurvivingCoordinate =>
             paperMeasure) :=
     inferInstance
-  letI :
+  let :
       SFinite
         (Measure.pi fun _ :
           terminal.right.SurvivingCoordinate =>

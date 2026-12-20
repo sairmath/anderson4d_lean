@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DriverClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrabilityProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalResidualSumJointIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324FourierIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DriverClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrabilityProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalResidualSumJointIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FourierIntegrability
+
+@[expose] public section
 
 /-!
 # Discharge of the driver-terminal joint integrability (R-324, gap (a))
@@ -305,9 +309,9 @@ theorem r324TJIE_edgeSlot_mem
     res.r324TJIE_edgeSlot i ∈
       res.activeEdgeSlots := by
   by_cases hi : i.val = 0
-  · rw [r324TJIE_edgeSlot, dif_pos hi]
+  · rw [r324TJIE_edgeSlot, dite_eq_left hi]
     exact res.zero_mem_activeEdgeSlots
-  · rw [r324TJIE_edgeSlot, dif_neg hi]
+  · rw [r324TJIE_edgeSlot, dite_eq_right hi]
     exact
       res.internalVertexEdgeSlot_mem_activeEdgeSlots
         (r324TJIE_activeOrder res
@@ -325,7 +329,7 @@ theorem r324TJIE_edgeSlot_strictMono :
   by_cases hi0 : i.val = 0
   · have hj0 : j.val ≠ 0 := by omega
     simp only [r324TJIE_edgeSlot,
-      hi0, hj0, dif_pos]
+      hi0, hj0, dite_eq_left]
     change
       (0 : Fin (m + 1)) <
         r324InternalVertexEdgeSlot
@@ -386,7 +390,7 @@ theorem r324TJIE_edgeSlot_surjective :
       dsimp only [i]
       omega
     change res.r324TJIE_edgeSlot i = edge.1
-    rw [r324TJIE_edgeSlot, dif_neg hi0]
+    rw [r324TJIE_edgeSlot, dite_eq_right hi0]
     have hindex :
         (⟨i.val - 1, by
             have hilt := i.isLt
@@ -447,7 +451,7 @@ theorem r324TJIE_edgeSlot_lt_target
         (r324TJIE_activeOrder res
           ⟨i.val, hi⟩).1).val := by
   by_cases hi0 : i.val = 0
-  · rw [r324TJIE_edgeSlot, dif_pos hi0]
+  · rw [r324TJIE_edgeSlot, dite_eq_left hi0]
     change
       0 <
         (r324TJIE_activeOrder res
@@ -464,7 +468,7 @@ theorem r324TJIE_edgeSlot_lt_target
     have horder :=
       ((r324TJIE_activeOrder res).lt_iff_lt).mpr
         hjlt
-    rw [r324TJIE_edgeSlot, dif_neg hi0]
+    rw [r324TJIE_edgeSlot, dite_eq_right hi0]
     change
       (r324TJIE_activeOrder res
           ⟨i.val - 1, by
@@ -492,7 +496,7 @@ theorem r324TJIE_index_le_of_edgeSlot_lt_varIdx
       ⟨i.val - 1, by
         have hilt := i.isLt
         omega⟩
-    rw [r324TJIE_edgeSlot, dif_neg hi0] at h
+    rw [r324TJIE_edgeSlot, dite_eq_right hi0] at h
     change
       (r324TJIE_activeOrder res j).1.val + 1 <
         a.1.val + 1 at h
@@ -507,7 +511,7 @@ theorem r324TJIE_index_le_of_edgeSlot_lt_varIdx
           (r324TJIE_activeOrder res).symm a := by
       apply
         ((r324TJIE_activeOrder res).lt_iff_lt).mp
-      rw [(r324TJIE_activeOrder res).apply_symm_apply]
+      erw [(r324TJIE_activeOrder res).apply_symm_apply]
       exact hactive
     have hiVal : i.val = j.val + 1 := by
       dsimp only [j]
@@ -530,7 +534,7 @@ theorem r324TJIE_edgeSuccessor
   unfold edgeSuccessor
   rw [Finset.min'_eq_iff]
   by_cases hi : i.val < res.state.active.card
-  · rw [dif_pos hi]
+  · rw [dite_eq_left hi]
     constructor
     · rw [edgeSuccessorCandidates]
       apply Finset.mem_union_right
@@ -575,7 +579,7 @@ theorem r324TJIE_edgeSuccessor
         rw [← hacandidate]
         exact Fin.mk_le_mk.mpr
           (Nat.succ_le_succ hmono)
-  · rw [dif_neg hi]
+  · rw [dite_eq_right hi]
     constructor
     · rw [edgeSuccessorCandidates]
       exact Finset.mem_union_left _ (by simp)
@@ -625,7 +629,7 @@ theorem r324TJIE_edgeSource
           varIdx
             (r324TJIE_activeOrder res j).1 := by
       apply Fin.ext
-      rw [r324TJIE_edgeSlot, dif_neg hi0]
+      rw [r324TJIE_edgeSlot, dite_eq_right hi0]
       rfl
     have hposition :
         i.castSucc =
@@ -651,7 +655,7 @@ theorem r324TJIE_edgeTarget
         i.succ := by
   rw [res.r324TJIE_edgeSuccessor i]
   by_cases hi : i.val < res.state.active.card
-  · rw [dif_pos hi]
+  · rw [dite_eq_left hi]
     let j : Fin res.state.active.card :=
       ⟨i.val, hi⟩
     have hposition :
@@ -663,7 +667,7 @@ theorem r324TJIE_edgeTarget
     rw [assemble_varIdx, assemble_varIdx]
     exact res.reconstruct_surviving v
       (r324TJIE_activeOrder res j)
-  · rw [dif_neg hi]
+  · rw [dite_eq_right hi]
     have hiLast :
         i.succ =
           Fin.last (res.state.active.card + 1) := by
@@ -779,7 +783,7 @@ theorem r324TJIE_incomingErasedChainProduct_eq_path
           (Finset.subset_univ _))
       intro edge _hedgeUniv hedge
       unfold residualChainEdgeFactor
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hactive
       exact hedge
         (Finset.mem_erase.mpr
@@ -792,11 +796,11 @@ theorem r324TJIE_incomingErasedChainProduct_eq_path
       apply Finset.prod_congr rfl
       intro edge hedge
       unfold residualChainEdgeFactor
-      rw [if_pos (Finset.mem_erase.mp hedge).2]
+      rw [ite_eq_left (Finset.mem_erase.mp hedge).2]
       have hout :
           edge ∉ res.remainingOutgoingSlots := by
         simp [remainingOutgoingSlots, hremaining]
-      rw [if_neg hout]
+      rw [ite_eq_right hout]
     _ =
         ∏ j : Fin res.state.active.card,
           res.state.edges
@@ -1159,7 +1163,7 @@ theorem measurable_r324TwoHalfRootDoubledReconstruct
     Measurable
       (r324TwoHalfRootDoubledReconstruct
         leftRes rightRes) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   generalize hs :
       (momentDoubleFinEquiv m).symm k = s
@@ -1224,7 +1228,7 @@ theorem exists_final_edgeCertificate_of_localBlockProvider_of_le
           r324WithinHalfOrdinaryRunLength_le_length
             res.state.processed res.remaining
         omega
-      rw [of_localBlockProvider, dif_pos hrun]
+      rw [of_localBlockProvider, dite_eq_left hrun]
       exact
         ⟨_,
           (R324WithinHalfCertifiedAnalyticTrace.of_localBlockProvider
@@ -1237,13 +1241,13 @@ theorem exists_final_edgeCertificate_of_localBlockProvider_of_le
           r324WithinHalfOrdinaryRunLength
               res.state.processed res.remaining =
             res.remaining.length
-      · rw [dif_pos hrun]
+      · rw [dite_eq_left hrun]
         exact
           ⟨_,
             (R324WithinHalfCertifiedAnalyticTrace.of_localBlockProvider
               hε hε1 provider res scale
               certificate).terminalCertificate⟩
-      · rw [dif_neg hrun]
+      · rw [dite_eq_right hrun]
         apply ih
         rw [R324WithinHalfResidualPrefix.afterHead_remaining]
         have hlt :=

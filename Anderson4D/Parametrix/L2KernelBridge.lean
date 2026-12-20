@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.L2RandomOperator
-import Anderson4D.Parametrix.L2GreenConvolution
+module
+
+public import Anderson4D.Parametrix.L2RandomOperator
+public import Anderson4D.Parametrix.L2GreenConvolution
+
+@[expose] public section
 
 /-!
 # Kernel-to-operator normalization bridge on torus `L²`
@@ -226,12 +230,12 @@ theorem greenL2Op_char (k : Z4) :
 
 private theorem fourier_arg_neg
     (n : ℤ) (x : AddCircle (2 * Real.pi)) :
-    fourier n (-x) = conj (fourier n x) := by
+    AddCircle.fourier n (-x) = conj (AddCircle.fourier n x) := by
   change
     (AddCircle.toCircle (n • (-x)) : ℂ) =
-      conj (fourier n x)
+      conj (AddCircle.fourier n x)
   rw [zsmul_neg]
-  exact fourier_neg'
+  exact AddCircle.fourier_neg'
 
 /-- A character turns spatial subtraction into multiplication by its
 conjugate. -/
@@ -265,7 +269,7 @@ theorem integral_greenFn_sub_mul_char
         (greenFn (x - y) : ℂ) * charT4 k y =
           (greenFn (-(y - x)) : ℂ) *
             charT4 k (x + (y - x))
-      congr 2 <;> abel
+      congr 2 <;> abel_nf
     _ = ∫ z : T4, f z ∂paperMeasure :=
       by
         have hfmeas : AEStronglyMeasurable f paperMeasure := by
@@ -440,7 +444,7 @@ theorem torusOperatorModeCoeffH_eq_neumannCoeff_tail
         ∑' n : ℕ,
           neumannCoeff M ρ lam ε (n + 1) α β ω := by
   unfold torusOperatorModeCoeffH andersonRecenteredInverse
-  rw [dif_pos (lopInvertible_of_norm_Kop_lt_one greenL2Op
+  rw [dite_eq_left (lopInvertible_of_norm_Kop_lt_one greenL2Op
     (mollifiedPotentialL2Op M ρ lam ε ω) hK)]
   rw [inverseGreen_eq_neumann_andersonK M ρ lam ε ω hK]
   exact inner_neumannInverse_mul_green_sub_eq_neumannCoeff_tail

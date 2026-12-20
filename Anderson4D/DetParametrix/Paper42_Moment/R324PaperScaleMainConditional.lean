@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBracketMainConditional
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperScaleAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBracketMainConditional
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperScaleAssembly
+
+@[expose] public section
 
 /-!
 # Conditional main theorem at the exact paper scale

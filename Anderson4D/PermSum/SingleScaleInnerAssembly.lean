@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleBridge
+module
+
+public import Anderson4D.PermSum.SingleScaleBridge
+
+@[expose] public section
 
 /-!
 # Honest finite assembly for the fixed-class inner sum
@@ -383,10 +387,10 @@ theorem conditionedNXSingleSum_le_sixteen_mul_target {t : PlaneTree}
     _ ≤ 16 * paperDyadicSingleRoughTarget Nm mu R a skipped := by
       cases skipped with
       | false =>
-          simp only [Bool.false_eq_true, if_false]
+          simp only [Bool.false_eq_true, ite_false]
           rw [hX, hN]
           unfold paperDyadicSingleRoughTarget
-          simp only [Bool.false_eq_true, if_false]
+          simp only [Bool.false_eq_true, ite_false]
           have hfactor :
               0 ≤ (a.2 : ℝ) * (a.1 : ℝ)⁻¹ ^ 2 := by
             positivity
@@ -412,9 +416,9 @@ theorem conditionedNXSingleSum_le_sixteen_mul_target {t : PlaneTree}
             _ = 16 * ((a.2 : ℝ) * paperDyadicY Nm mu a *
                 (a.1 : ℝ)⁻¹ ^ 2) := by ring
       | true =>
-          simp only [if_true]
+          simp only [ite_true]
           unfold paperDyadicSingleRoughTarget
-          simp only [if_true, hX]
+          simp only [ite_true, hX]
           have hfactor :
               0 ≤ (a.2 : ℝ) * R⁻¹ ^ 2 := by
             positivity
@@ -467,11 +471,11 @@ private theorem strongLambda_le_lambda (a b : XYCluster) (R : ℝ)
   | true =>
       simp [strongLambda, lambda]
   | false =>
-      simp only [strongLambda, lambda, Bool.false_eq_true, if_false]
+      simp only [strongLambda, lambda, Bool.false_eq_true, ite_false]
       by_cases hstrong : max a.N b.N ≤ znorm (x - y)
-      · rw [if_pos hstrong,
-          if_pos ((le_max_right a.N b.N).trans hstrong)]
-      · rw [if_neg hstrong]
+      · rw [ite_eq_left hstrong,
+          ite_eq_left ((le_max_right a.N b.N).trans hstrong)]
+      · rw [ite_eq_right hstrong]
         positivity
 
 /-- Conditioned copy-level form of the rough pair estimate (5.90).  It is

@@ -1,4 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepEstimate
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepEstimate
+
+@[expose] public section
+
 /-!
 # Quantitative certificates for production R-322 edge states
 The primitive kernel is built from the current heterogeneous internal edges.

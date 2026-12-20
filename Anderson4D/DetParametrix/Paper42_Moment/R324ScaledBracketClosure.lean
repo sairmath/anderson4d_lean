@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ScaledCentralBudget
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ScaledCentralBudget
+
+@[expose] public section
 
 /-!
 # Clause B at the correct scaling

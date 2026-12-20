@@ -1,4 +1,8 @@
-import Anderson4D.Combinatorics.Pairing
+module
+
+public import Anderson4D.Combinatorics.Pairing
+
+@[expose] public section
 
 /-!
 # Head recursion for partial pairings
@@ -200,8 +204,7 @@ theorem optionTailOfFixed_optionFixed (κ : PartialPairing α) :
   apply PartialPairing.ext
   intro i
   apply Option.some.inj
-  rw [optionTailOfFixed_apply]
-  rfl
+  exact optionTailOfFixed_apply (optionFixed κ) rfl i
 
 /-- Reattaching a paired head and its partner after removing them recovers
 the pairing. -/

@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleClassFubini
-import Anderson4D.PermSum.SingleScaleSequence
+module
+
+public import Anderson4D.PermSum.SingleScaleClassFubini
+public import Anderson4D.PermSum.SingleScaleSequence
+
+@[expose] public section
 
 /-!
 # Deterministic minimal-scale anchors
@@ -29,7 +33,7 @@ theorem minimalNXScaleAnchor_le
     {m : ℕ} (hm : 0 < m) (x : Fin m → ActiveNXClass Nm mu)
     (i : Fin m) :
     (x (minimalNXScaleAnchor hm x)).1.1 ≤ (x i).1.1 := by
-  letI : Nonempty (Fin m) := Fin.pos_iff_nonempty.mp hm
+  let : Nonempty (Fin m) := Fin.pos_iff_nonempty.mp hm
   exact Function.argmin_le (fun j => (x j).1.1) i
 
 /-- Paper-length anchor; `totalMultiplicity ≥ 2` makes the carrier

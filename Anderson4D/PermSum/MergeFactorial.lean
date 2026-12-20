@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.FactorialBounds
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.Combinatorics.FactorialBounds
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # The factorial comparison after merging equal runs
@@ -63,7 +67,7 @@ theorem prod_factorial_ratio_le
     (∏ l ∈ s, ((ml l).factorial : ℝ) / ((sl l).factorial : ℝ)) ≤
         ∏ l ∈ s,
           (2 : ℝ) ^ ml l * ((ml l - sl l).factorial : ℝ) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro l hl
         positivity
       · intro l hl

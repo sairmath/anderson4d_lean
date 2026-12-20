@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualStep
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualStep
+
+@[expose] public section
 
 /-!
 # Incoming-endpoint independence at an R-324 head collapse
@@ -38,7 +42,7 @@ private theorem assemble_eq_of_incoming_endpoint
     apply Fin.ext
     exact hzero
   unfold assemble
-  rw [dif_neg hjval, dif_neg hjval]
+  rw [dite_eq_right hjval, dite_eq_right hjval]
 
 namespace R324WithinHalfResidualPrefix
 

@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalCrossProjection
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalTraceFourierBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedNonemptyRootEndpointBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierTermClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalCrossProjection
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalTraceFourierBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedNonemptyRootEndpointBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFourierTermClosure
+
+@[expose] public section
 
 /-!
 # Root joint integrability at an exceptional incoming stop

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedPostCollapseBracketReduction
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep4
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedPostCollapseBracketReduction
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep4
+
+@[expose] public section
 
 /-!
 # Signed refined-quad bridge to the paper Step 4(B) composition factor

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
-import Anderson4D.DetParametrix.Core.ResidualPrimitiveRouting
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
+public import Anderson4D.DetParametrix.Core.ResidualPrimitiveRouting
+
+@[expose] public section
 
 /-!
 # Covariance-product decomposition over R-324 collapse blocks

@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseGeometry
-import Anderson4D.PermSum.CollapseWords
-import Anderson4D.PermSum.MergeRuns
+module
+
+public import Anderson4D.PermSum.CollapseGeometry
+public import Anderson4D.PermSum.CollapseWords
+public import Anderson4D.PermSum.MergeRuns
+
+@[expose] public section
 
 /-!
 # Chain-product decomposition for the Proposition 5.9 collapse
@@ -199,11 +203,11 @@ theorem markerBoundaryCount_le_two_mul_markerCount {B : Type*}
             | inl u' =>
                 cases u'
                 simp [markerBoundaryCount, markerBoundaryIndicator,
-                  markerIndicator, markerCount] at ih ⊢
+                  markerIndicator, markerCount, List.countP_cons] at ih ⊢
                 omega
             | inr b =>
                 simp [markerBoundaryCount, markerBoundaryIndicator,
-                  markerIndicator, markerCount] at ih ⊢
+                  markerIndicator, markerCount, List.countP_cons] at ih ⊢
                 omega
         | inr b =>
             cases y with
@@ -438,7 +442,7 @@ theorem map_tag_collapseSegmentsAux :
       have htailBlocks : ∀ b ∈ bs, b ≠ [] :=
         fun b hb => hbs b (List.mem_cons_of_mem block hb)
       have htail : markerCount collapsed = bs.length := by
-        simpa [markerCount] using hcount
+        simpa [markerCount, List.countP_cons] using hcount
       change Sum.inl () ::
           (collapseSegmentsAux bs collapsed _).map ChainSegment.tag =
         Sum.inl u :: collapsed
@@ -477,7 +481,7 @@ theorem internalProduct_collapseSegmentsAux
       have htailBlocks : ∀ b ∈ bs, b ≠ [] :=
         fun b hb => hbs b (List.mem_cons_of_mem block hb)
       have htail : markerCount collapsed = bs.length := by
-        simpa [markerCount] using hcount
+        simpa [markerCount, List.countP_cons] using hcount
       change listChainProduct edge (block.map Sum.inl) *
           internalSegmentProduct edge
             (collapseSegmentsAux bs collapsed _) =

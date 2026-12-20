@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324TailEndpointHarvest
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TailEndpointHarvest
+
+@[expose] public section
 
 /-!
 # Closing the tail ledger: what the head harvest leaves

@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleReduction
+module
+
+public import Anderson4D.PermSum.SingleScaleReduction
+
+@[expose] public section
 
 /-!
 # The power ledger in paper equation (5.71)
@@ -326,12 +330,12 @@ theorem paper571_rhs_product_eq_collected
         ⟨hlne, rfl⟩)).2
   by_cases hpath : v.1 <+: l₀.1.1 <;>
     by_cases hparent : v = parentV l₀.1
-  · simp only [if_pos hpath, if_pos hparent]
+  · simp only [ite_eq_left hpath, ite_eq_left hparent]
     ring
-  · simp only [if_pos hpath, if_neg hparent]
+  · simp only [ite_eq_left hpath, ite_eq_right hparent]
     ring
   · exact (hpath (hparentPath hparent)).elim
-  · simp only [if_neg hpath, if_neg hparent]
+  · simp only [ite_eq_right hpath, ite_eq_right hparent]
     ring
 
 /-- **Paper equation (5.71)** in direct finite-product form. -/
@@ -398,7 +402,7 @@ theorem paper572_branchPower_le_leafPower
       ht hroot mu compound l₀ N hN
   have hQ : 1 ≤ Q := by
     dsimp only [Q]
-    apply Finset.one_le_prod
+    apply Finset.one_le_prod₀
     intro v hv
     have hv' := Finset.mem_filter.mp hv
     have hvne : v ≠ rootV t := by

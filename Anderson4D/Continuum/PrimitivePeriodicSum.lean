@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveCopiedCell
+module
+
+public import Anderson4D.Continuum.PrimitiveCopiedCell
+
+@[expose] public section
 
 /-!
 # Sum-level periodic reduction for the primitive copied cells

@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.FredholmCoefficientBridge
-import Anderson4D.Continuum.LogAsymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Anderson4D.Parametrix.FredholmCoefficientBridge
+public import Anderson4D.Continuum.LogAsymptotics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-!
 # Vanishing of the Fredholm fixed-mode error

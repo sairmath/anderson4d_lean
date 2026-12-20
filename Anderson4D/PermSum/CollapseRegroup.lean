@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseFubini
-import Anderson4D.PermSum.CollapseRawSum
-import Anderson4D.PermSum.CollapseRHS
+module
+
+public import Anderson4D.PermSum.CollapseFubini
+public import Anderson4D.PermSum.CollapseRawSum
+public import Anderson4D.PermSum.CollapseRHS
+
+@[expose] public section
 
 /-!
 # Fixed-shape regrouping of the raw collapse sum
@@ -204,14 +208,14 @@ theorem collapseInsideWordChainWeight_eq_restricted
         NoAdjacentOutside O
           (wordRenameEquiv (restrictInsideAlphabetEquiv r) n w) :=
       hpredicate.mpr hraw
-    rw [if_pos hraw, if_pos hrenamed]
+    rw [ite_eq_left hraw, ite_eq_left hrenamed]
     apply Finset.prod_congr rfl
     intro j _
     by_cases hj : j ∈ O
     · change j ∈ collapseShapeAdjacentCutIndices shape n at hj
-      rw [if_pos hj, if_pos hj]
+      rw [ite_eq_left hj, ite_eq_left hj]
     · change j ∉ collapseShapeAdjacentCutIndices shape n at hj
-      rw [if_neg hj, if_neg hj, wordRenameEquiv_apply,
+      rw [ite_eq_right hj, ite_eq_right hj, wordRenameEquiv_apply,
         wordRenameEquiv_apply]
       have hleft := restrictEmbedding_apply_inside z r (w j.1)
       have hright :=
@@ -223,7 +227,7 @@ theorem collapseInsideWordChainWeight_eq_restricted
           (wordRenameEquiv (restrictInsideAlphabetEquiv r) n w) := by
       intro h
       exact hraw (hpredicate.mp h)
-    rw [if_neg hraw, if_neg hrenamed]
+    rw [ite_eq_right hraw, ite_eq_right hrenamed]
 
 /-- Shape length is the number of blocks in every datum of the fiber. -/
 theorem RawCollapseData.blocks_length_eq_shape_length
@@ -273,12 +277,12 @@ theorem RawCollapseData.collapseInsideListChainWeight_eq_singleScale
           (wordRenameEquiv (restrictInsideAlphabetEquiv r)
             d.insideLength d.insideWord)
       exact hpredicate.mpr hraw
-    rw [if_pos hraw, if_pos hrenamed]
+    rw [ite_eq_left hraw, ite_eq_left hrenamed]
     apply Finset.prod_congr rfl
     intro j _
     by_cases hj : j ∈ d.adjacentCutIndices
     · simp [hj]
-    · simp only [hj, if_false]
+    · simp only [hj, ite_false]
       rw [restrictedInsideWord_apply, restrictedInsideWord_apply]
       have hleft :=
         restrictEmbedding_apply_inside z r (d.insideWord j.1)
@@ -297,7 +301,7 @@ theorem RawCollapseData.collapseInsideListChainWeight_eq_singleScale
           (wordRenameEquiv (restrictInsideAlphabetEquiv r)
             d.insideLength d.insideWord) at h
       exact hpredicate.mp h
-    rw [if_neg hraw, if_neg hrenamed]
+    rw [ite_eq_right hraw, ite_eq_right hrenamed]
 
 /-! ## Fixed-shape marginal weights -/
 
@@ -460,7 +464,7 @@ theorem collapseRawFixedWordSummand_eq_shapeWeights_of_active
     collapseRawFixedWordSummand mu r z lstar d =
       collapseInsideShapeWeight mu z r shape d.insideList *
         collapseContractedShapeWeight mu z r lstar shape d.collapsed := by
-  rw [collapseRawFixedWordSummand, if_pos hactive]
+  rw [collapseRawFixedWordSummand, ite_eq_left hactive]
   have hblocks := d.blocks_length_eq_shape_length hshape
   have hins := d.insideLength_eq_shape_sum hshape
   have hinside :=
@@ -494,7 +498,7 @@ theorem collapseRawFixedWordSummand_le_shapeWeights
   · exact le_of_eq
       (collapseRawFixedWordSummand_eq_shapeWeights_of_active
         mu z r lstar d shape hshape hactive)
-  · rw [collapseRawFixedWordSummand, if_neg hactive]
+  · rw [collapseRawFixedWordSummand, ite_eq_right hactive]
     exact mul_nonneg
       (collapseInsideShapeWeight_nonneg mu z r shape d.insideList)
       (collapseContractedShapeWeight_nonneg

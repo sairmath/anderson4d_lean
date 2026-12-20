@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.PrimitiveFiberReindex
-import Anderson4D.Continuum.OpenEdgeDiscretization
-import Anderson4D.PermSum.OpenEdgeRawCountFiber
+module
+
+public import Anderson4D.Continuum.PrimitiveFiberReindex
+public import Anderson4D.Continuum.OpenEdgeDiscretization
+public import Anderson4D.PermSum.OpenEdgeRawCountFiber
+
+@[expose] public section
 
 /-!
 # Reindexing an open cell word by its occupied labels

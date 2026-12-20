@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BlockCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+
+@[expose] public section
 
 /-!
 # Fourier configurations of an R-324 covariance product

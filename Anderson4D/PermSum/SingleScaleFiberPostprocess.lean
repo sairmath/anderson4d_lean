@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.SingleScaleFiberAssembly
-import Anderson4D.PermSum.SingleScaleAnchorScaleLedger
-import Anderson4D.PermSum.SingleScaleOuterFiberSum
+module
+
+public import Anderson4D.PermSum.SingleScaleFiberAssembly
+public import Anderson4D.PermSum.SingleScaleAnchorScaleLedger
+public import Anderson4D.PermSum.SingleScaleOuterFiberSum
+
+@[expose] public section
 
 /-!
 # Sharp postprocessing of a fixed `(N,X)` fiber

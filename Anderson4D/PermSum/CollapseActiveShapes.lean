@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseRawSum
-import Anderson4D.PermSum.CollapseShapeLedger
+module
+
+public import Anderson4D.PermSum.CollapseRawSum
+public import Anderson4D.PermSum.CollapseShapeLedger
+
+@[expose] public section
 
 /-!
 # Active collapse shapes
@@ -58,9 +62,9 @@ theorem two_le_blocks_of_splitSpec_of_noProperLeafBlock
       CollapseMultiplicitySpec (splitLeafMultiplicity mu r) d)
     (hprimitive : NoProperLeafBlock d.expandedWord) :
     2 ≤ d.blocks.length := by
-  letI : Nonempty (InsideLeaf r) :=
+  let : Nonempty (InsideLeaf r) :=
     nonempty_insideLeaf r
-  letI : Nonempty (OutsideLeaf r) :=
+  let : Nonempty (OutsideLeaf r) :=
     nonempty_outsideLeaf_of_ne_root r
       (Finset.mem_erase.mp hr).1 hroot
   have hvalid :

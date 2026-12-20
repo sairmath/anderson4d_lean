@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedResidualCore
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedResidualCore
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualIntegrability
+
+@[expose] public section
 
 /-!
 # Ordinary one-head transport of an incoming Fourier phase

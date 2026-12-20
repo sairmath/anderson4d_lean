@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIncomingEndpointReuse
-import Anderson4D.DetParametrix.Paper42_Moment.R324OutgoingExceptionalTerminalBound
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIncomingEndpointReuse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324OutgoingExceptionalTerminalBound
+
+@[expose] public section
 
 /-!
 # Paper Step 4(A): reuse of the retained outgoing endpoint
@@ -222,7 +226,7 @@ theorem terminal_headPredecessorPoint_right_independent
       (if _h0 : predecessor.castSucc.val = 0 then x
         else if _hm : predecessor.castSucc.val = m + 1 then 0
         else _)
-    rw [dif_neg hpval, dif_neg hlast, dif_neg hpval, dif_neg hlast]
+    rw [dite_eq_right hpval, dite_eq_right hlast, dite_eq_right hpval, dite_eq_right hlast]
 
 /-- The post-coordinate predecessor point used as the fixed left input of
 the outgoing terminal section. -/

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.ResidualCollapse
-import Anderson4D.Continuum.PrimitiveProposition41
+module
+
+public import Anderson4D.DetParametrix.Core.ResidualCollapse
+public import Anderson4D.Continuum.PrimitiveProposition41
+
+@[expose] public section
 
 /-!
 # Primitive analytic bounds for the residual R-324 blocks

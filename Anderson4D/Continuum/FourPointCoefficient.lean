@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.GreenFunction
+module
+
+public import Anderson4D.Continuum.GreenFunction
+
+@[expose] public section
 
 /-!
 # Fourier coefficients of the four-point Green kernel

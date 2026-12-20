@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveWindingSector
+module
+
+public import Anderson4D.Continuum.PrimitiveWindingSector
+
+@[expose] public section
 
 /-!
 # Copied paired labels in the bounded lattice box
@@ -344,7 +348,7 @@ theorem primitiveCopiedReductionFiberMultiplicity_eq_ite
         subst z
         exact Finset.mem_filter.mpr ⟨hy, hyu⟩
     simp only [primitiveCopiedReductionFiberMultiplicity, hu,
-      if_true, hfilter, Finset.card_singleton]
+      ite_true, hfilter, Finset.card_singleton]
   · have hfilter :
         (primitiveCanonicalCellCarrier ε n κ).filter
             (fun y => primitiveCopiedReductionTuple n hn y = u) =
@@ -356,7 +360,7 @@ theorem primitiveCopiedReductionFiberMultiplicity_eq_ite
         ⟨y, (Finset.mem_filter.mp hy).1,
           (Finset.mem_filter.mp hy).2⟩
     simp only [primitiveCopiedReductionFiberMultiplicity, hu,
-      if_false, hfilter, Finset.card_empty]
+      ite_false, hfilter, Finset.card_empty]
 
 theorem primitiveCopiedReductionFiberMultiplicity_le_one
     (ε : ℝ) (n : ℕ) (hn : 1 ≤ n)

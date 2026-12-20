@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfEndpointProduct
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfEndpointProduct
+
+@[expose] public section
 
 /-!
 # Exact two-half composition at the common paper endpoint carrier

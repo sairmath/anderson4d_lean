@@ -1,8 +1,12 @@
-import Anderson4D.PermSum.Inductive
-import Anderson4D.PermSum.MergeConstants
-import Anderson4D.PermSum.MergeProfileRegroup
-import Anderson4D.PermSum.MergeRHSApplication
-import Anderson4D.PermSum.MergeWeightBridge
+module
+
+public import Anderson4D.PermSum.Inductive
+public import Anderson4D.PermSum.MergeConstants
+public import Anderson4D.PermSum.MergeProfileRegroup
+public import Anderson4D.PermSum.MergeRHSApplication
+public import Anderson4D.PermSum.MergeWeightBridge
+
+@[expose] public section
 
 /-!
 # The permutation-sum estimate
@@ -68,16 +72,16 @@ theorem paperSum_primitiveChainWeight_eq_primitiveMergeWordFamily
       apply Finset.sum_congr rfl
       intro w _
       by_cases hprimitive : NoProperLeafBlock w.1
-      · rw [if_pos hprimitive]
+      · rw [ite_eq_left hprimitive]
         unfold primitiveChainWeight
-        rw [if_pos hprimitive]
+        rw [ite_eq_left hprimitive]
         congr 1
         exact
           (heppChainWeight_listWord_mergedWordList
             z w.1).symm
-      · rw [if_neg hprimitive]
+      · rw [ite_eq_right hprimitive]
         unfold primitiveChainWeight
-        rw [if_neg hprimitive]
+        rw [ite_eq_right hprimitive]
         simp
 
 /-- One realized compressed profile is controlled uniformly by the

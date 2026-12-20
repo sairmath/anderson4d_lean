@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InternalCellFubini
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InternalCellFubini
+
+@[expose] public section
 
 /-!
 # Endpoint-first factorization on a selected R-324 cell

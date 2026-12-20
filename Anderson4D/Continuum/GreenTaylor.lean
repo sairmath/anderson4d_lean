@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.GreenRemainder
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.FDeriv.Extend
+module
+
+public import Anderson4D.Continuum.GreenRemainder
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+
+@[expose] public section
 
 /-!
 # Local Taylor estimates for the four-dimensional Green kernel
@@ -518,7 +522,7 @@ theorem coordinateCorner_prefix_telescope
         f (coordinateCorner a b i.castSucc))
   fin_cases k <;>
     rw [Finset.sum_filter] <;>
-    simp [Fin.sum_univ_succ]
+    simp [Fin.sum_univ_succ, dim]
   ring
 
 /-- The coordinate expression for the linear Taylor term at `a`. -/
@@ -1153,7 +1157,7 @@ theorem halfOpenRepresentative_mem_Ico
   · simp [halfOpenRepresentative, hi, Real.pi_pos]
   · have hxi := hx i
     rw [abs_le] at hxi
-    simp only [halfOpenRepresentative, hi, if_false]
+    simp only [halfOpenRepresentative, hi, ite_false]
     exact ⟨hxi.1, lt_of_le_of_ne hxi.2 hi⟩
 
 theorem euclideanDistSq_halfOpenRepresentative
@@ -1242,7 +1246,7 @@ theorem greenLocalLift_halfOpenRepresentative
   congr 1
   funext i
   by_cases hi : x i = π
-  · simp only [hi, if_true]
+  · simp only [hi, ite_true]
     apply QuotientAddGroup.eq_iff_sub_mem.mpr
     rw [AddSubgroup.mem_zmultiples_iff]
     refine ⟨(-1 : ℤ), ?_⟩

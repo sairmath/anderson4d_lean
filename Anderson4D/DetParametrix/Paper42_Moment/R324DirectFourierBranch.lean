@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointFirstPhysicalBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointMajorantClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualComplementBudget
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointFirstPhysicalBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointMajorantClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualComplementBudget
+
+@[expose] public section
 
 /-!
 # Direct Fourier evaluation of the four endpoint legs, per refined fibre
@@ -90,7 +94,7 @@ theorem exists_norm_sum_primitiveCovarianceProduct_le
         ∏ _i ∈ (momentCombinedPairing e.1 e.2.1 e.2.2).pairSupport.filter
           (fun i => i < momentCombinedPairing e.1 e.2.1 e.2.2 i),
           M :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun i _ => ρ.etaEpsT4_nonneg ε _)
         (fun i _ => hbound hε hε1 _)
     _ = M ^ ((momentCombinedPairing e.1 e.2.1

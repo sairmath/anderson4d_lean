@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.ReductionEndpointRigidity
+module
+
+public import Anderson4D.DetParametrix.Core.ReductionEndpointRigidity
+
+@[expose] public section
 
 /-!
 # Fixed-signature block collapse for R-324
@@ -425,7 +429,7 @@ theorem momentCombinedSumPairing_restrictions
         else
           Sum.inl (momentLeftRestriction κ i)) =
             Sum.inl i'
-      rw [dif_neg hiNot,
+      rw [dite_eq_right hiNot,
         momentLeftRestriction_apply_of_left κ hκi]
     · have hi :
           i ∈ (momentLeftRestriction κ).singles :=
@@ -437,7 +441,7 @@ theorem momentCombinedSumPairing_restrictions
         else
           Sum.inl (momentLeftRestriction κ i)) =
             Sum.inr j'
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
       change
         Sum.inr (momentCrossRight κ hfull ⟨i, hi⟩) =
           Sum.inr j'
@@ -456,7 +460,7 @@ theorem momentCombinedSumPairing_restrictions
         else
           Sum.inr (momentRightRestriction κ j)) =
             Sum.inl i'
-      rw [dif_pos hj]
+      rw [dite_eq_left hj]
       change
         Sum.inl (momentCrossLeft κ hfull ⟨j, hj⟩) =
           Sum.inl i'
@@ -480,7 +484,7 @@ theorem momentCombinedSumPairing_restrictions
         else
           Sum.inr (momentRightRestriction κ j)) =
             Sum.inr j'
-      rw [dif_neg hjNot,
+      rw [dite_eq_right hjNot,
         momentRightRestriction_apply_of_right κ hκj]
 
 /-- The full doubled pairing determines both within-copy partial pairings. -/
@@ -1015,7 +1019,7 @@ theorem
       e e₀ (hesignature.trans he₀signature.symm)
   rw [hleft, hright]
 
-/-- Every realized signature admits a representative whose two Green
+/-- Every realized signature has a representative whose two Green
 skeletons can be pulled in front of the complete primitive-pairing sum. -/
 theorem
     exists_commonSkeleton_factorization_of_mem_momentContractionSignatures

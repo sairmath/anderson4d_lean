@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.OpenEdgeAugmentation
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.Combinatorics.OpenEdgeAugmentation
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Multiplicity ledger for one opened edge
@@ -101,7 +105,7 @@ theorem wordFiberFactorialLedger_le_openEdgeAugmented
       ∏ x : α,
         ((wordFiberCount
           (openEdgeAugmentedWord w a b) x).factorial : ℝ) := by
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro x _hx
     positivity
   · intro x _hx
@@ -214,7 +218,7 @@ def openEdgeAugmentedMultiplicities
       0
   two_le := by
     intro v hv
-    rw [dif_pos hv]
+    rw [dite_eq_left hv]
     have hold :
         wordFiberCount w ⟨v, hv⟩ =
           leafMultiplicity mu ⟨v, hv⟩ := by
@@ -238,7 +242,7 @@ theorem leafMultiplicity_openEdgeAugmentedMultiplicities
       openEdgeAugmentedLeafMultiplicity w a b l := by
   unfold leafMultiplicity openEdgeAugmentedMultiplicities
   dsimp only
-  rw [dif_pos l.2]
+  rw [dite_eq_left l.2]
 
 /-- The augmented word realizes exactly its packaged multiplicities. -/
 theorem openEdgeAugmentedWord_mem_packagedValidWords

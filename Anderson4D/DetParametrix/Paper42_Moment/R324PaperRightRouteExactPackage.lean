@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftRouteExactPackage
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfExactCompose
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectCompletedLeftBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightExceptionalIncomingSourceBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftRouteExactPackage
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfExactCompose
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightDirectCompletedLeftBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightExceptionalIncomingSourceBridge
+
+@[expose] public section
 
 /-!
 # Common exact output of the second endpoint half

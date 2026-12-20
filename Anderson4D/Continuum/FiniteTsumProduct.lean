@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-!
 # Finite products of absolutely convergent series

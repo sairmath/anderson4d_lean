@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScalePhaseAssembly
+module
+
+public import Anderson4D.PermSum.SingleScalePhaseAssembly
+
+@[expose] public section
 
 set_option warningAsError true
 set_option autoImplicit false

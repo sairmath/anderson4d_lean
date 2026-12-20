@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIncomingStopBudgetAdapter
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIncomingSuffixInsertedBudget
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIncomingStopBudgetAdapter
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperIncomingSuffixInsertedBudget
+
+@[expose] public section
 
 /-!
 # Complete-budget control of the incoming alternating suffix

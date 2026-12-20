@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.SingleScaleSetup
-import Anderson4D.Combinatorics.BinomialBounds
-import Anderson4D.Combinatorics.SequenceCount
+module
+
+public import Anderson4D.PermSum.SingleScaleSetup
+public import Anderson4D.Combinatorics.BinomialBounds
+public import Anderson4D.Combinatorics.SequenceCount
+
+@[expose] public section
 
 /-!
 # Outer dyadic summation in the single-scale estimate
@@ -646,7 +650,7 @@ theorem nxAtP_fiber_eq_nxAtNY {t : PlaneTree}
       nxAtNY Nm mu q := by
   ext a
   have hqP := (Finset.mem_filter.mp hq).2
-  simp only [nxAtP, nxAtNY, nxToNY, Finset.mem_filter]
+  simp only [nxAtP, nxAtNY, Finset.mem_filter]
   constructor
   · rintro ⟨⟨ha, _⟩, haq⟩
     exact ⟨ha, haq⟩
@@ -1178,7 +1182,7 @@ theorem withinPX_multinomial_product_le :
             (multiplicityNY Nm mu) : ℝ) := by push_cast; rfl
     _ ≤ ∏ X ∈ xStarCarrierAtP Nm mu P,
         C ^ multiplicityPX Nm mu P X := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro X hX
         positivity
       · intro X hX
@@ -1264,7 +1268,7 @@ theorem withinNY_multinomial_product_le :
           (Nat.multinomial (nxAtNY Nm mu q)
             (multiplicityNX Nm mu) : ℝ) := by push_cast; rfl
     _ ≤ ∏ q ∈ nyAtP Nm mu P, C ^ multiplicityNY Nm mu q := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro q hq
         positivity
       · intro q hq

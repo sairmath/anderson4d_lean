@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+
+@[expose] public section
 
 /-!
 # The routed slot budget for R-324 (INEQ 2) and the capstone assembly

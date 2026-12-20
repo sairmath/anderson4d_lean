@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.FactorialBounds
-import Mathlib.Combinatorics.Enumerative.Composition
+module
+
+public import Anderson4D.Combinatorics.FactorialBounds
+public import Mathlib.Combinatorics.Enumerative.Composition
+
+@[expose] public section
 
 /-!
 # Composition-count losses in the collapse induction

@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.GreenFunction
+module
+
+public import Anderson4D.Continuum.GreenFunction
+
+@[expose] public section
 
 /-!
 # Singular-kernel toolkit on the torus (paper §5.1, blueprint node I-singconv)
@@ -127,11 +131,11 @@ lemma invSqKer_sub_comm (x y : T4) : invSqKer (x - y) = invSqKer (y - x) := by
 /-! ## Measurability -/
 
 lemma measurable_torusLift : Measurable torusLift := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   have h : Measurable fun u : AddCircle (2 * Real.pi) =>
       ((AddCircle.equivIco (2 * Real.pi) (-Real.pi)) u : ℝ) :=
-    measurable_subtype_coe.comp
+    measurable_subtypeVal.comp
       (AddCircle.measurableEquivIco (2 * Real.pi) (-Real.pi)).measurable
   exact h.comp (measurable_pi_apply i)
 
@@ -150,11 +154,11 @@ private lemma pi_smul_measure (c : ℝ≥0∞) (hc : c ≠ ∞)
     (μ : Measure (AddCircle (2 * Real.pi))) [IsFiniteMeasure μ] :
     (Measure.pi fun _ : Fin dim => c • μ) =
       c ^ (dim : ℕ) • Measure.pi fun _ : Fin dim => μ := by
-  haveI : IsFiniteMeasure (c • μ) :=
-    ⟨by rw [Measure.smul_apply, smul_eq_mul]
+  have : IsFiniteMeasure (c • μ) :=
+    ⟨by rw [smul_apply, smul_eq_mul]
         exact ENNReal.mul_lt_top hc.lt_top (measure_lt_top μ _)⟩
   refine Measure.pi_eq (μ := fun _ : Fin dim => c • μ) fun s hs => ?_
-  simp only [Measure.smul_apply, smul_eq_mul, Measure.pi_pi,
+  simp only [smul_apply, smul_eq_mul, Measure.pi_pi,
     Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin]
 
@@ -434,7 +438,7 @@ private lemma cube_annulus_value {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
   have hind : ∀ x : R4, (Ico a b).indicator (fun y : ℝ => y ^ (-(4 : ℝ))) ‖x‖ =
       {x : R4 | ‖x‖ ∈ Ico a b}.indicator (fun x : R4 => ‖x‖ ^ (-(4 : ℝ))) x := by
     intro x
-    simp only [Set.indicator_apply, Set.mem_setOf_eq]
+    simp only [Set.indicator_apply, Set.mem_ofPred_eq]
   have h1 := radial4 ((Ico a b).indicator fun y : ℝ => y ^ (-(4 : ℝ)))
   have h2 : ∫ x : R4, (Ico a b).indicator (fun y : ℝ => y ^ (-(4 : ℝ))) ‖x‖ ∂volume
       = ∫ x in {x : R4 | ‖x‖ ∈ Ico a b}, ‖x‖ ^ (-(4 : ℝ)) ∂volume := by
@@ -467,7 +471,7 @@ instance : IsFiniteMeasure paperMeasure := by
   rw [paperMeasure_eq_volume]; infer_instance
 
 private lemma measurable_mkT4 : Measurable mkT4 :=
-  measurable_pi_lambda _ fun i =>
+  Measurable.of_eval fun i =>
     AddCircle.measurable_mk'.comp (measurable_pi_apply i)
 
 /-- Integrals over `(𝕋⁴, paperMeasure)` compute over the fundamental cube. -/
@@ -1767,8 +1771,9 @@ private lemma integrableOn_radialRegularizedCube :
     IntegrableOn radialRegularizedCube (Ioi (0 : ℝ)) volume := by
   have hc : Continuous radialRegularizedCube := by
     unfold radialRegularizedCube
-    exact (by fun_prop : Continuous fun y : ℝ => y ^ (3 : ℕ)).mul
-      ((Continuous.inv₀ (by fun_prop) fun y : ℝ => by positivity).pow 3)
+    have hinv : Continuous fun y : ℝ => (y ^ 2 + 1)⁻¹ :=
+      (by fun_prop : Continuous fun y : ℝ => y ^ 2 + 1).inv₀ fun y => by positivity
+    fun_prop
   have hnear : IntegrableOn radialRegularizedCube (Ioc (0 : ℝ) 1) volume :=
     hc.integrableOn_Icc.mono_set Ioc_subset_Icc_self
   have hfarPow :

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+
+@[expose] public section
 
 /-!
 # Rigidity of reduction endpoint signatures
@@ -271,7 +275,7 @@ theorem rightOrientedLaminarEquiv_unique
   have hnonempty :
       ((Finset.univ : Finset L).filter
         fun a => f a ≠ g a).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hempty
     apply hne
     intro a

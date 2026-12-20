@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CappedRebaseAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeCross
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CappedRebaseAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324LedgerThreeCross
+
+@[expose] public section
 
 /-!
 # Collapsing the three capped residual Props to one

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossBudgetIteration
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324NestedCrossBudgetIteration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcreteRoutingClosure
+
+@[expose] public section
 
 /-!
 # Exact Phase-A-to-terminal order ledger for R-324

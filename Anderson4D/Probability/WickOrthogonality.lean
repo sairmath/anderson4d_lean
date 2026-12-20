@@ -1,5 +1,9 @@
-import Anderson4D.Probability.Chaos
-import Mathlib.Algebra.MvPolynomial.Derivation
+module
+
+public import Anderson4D.Probability.Chaos
+public import Mathlib.Algebra.MvPolynomial.Derivation
+
+@[expose] public section
 
 /-!
 # Algebraic orthogonality of multivariate Wick polynomials
@@ -189,7 +193,7 @@ theorem eval_wickMvPolynomial_eq_wickPolynomial
           wickPolynomial C X xs ω := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro xs hlen ω
         cases xs with
         | nil =>
@@ -268,8 +272,8 @@ theorem crossWickList_eq_zero_of_length_ne {ι : Type*}
         omega
 
 /-- Polynomial integration-by-parts interface for a centered Gaussian
-family.  The later noise specialization proves this from `NoiseModel`'s
-joint Gaussianity; it is not an additional axiom. -/
+family. The noise specialization derives this law from the joint
+Gaussianity of `NoiseModel`. -/
 structure GaussianPolynomialLaw
     {ι Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (C : ι → ι → ℝ) (X : ι → Ω → ℝ) : Prop where

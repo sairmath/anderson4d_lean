@@ -1,8 +1,12 @@
-import Anderson4D.PermSum.Statements
-import Anderson4D.HeppTree.BranchExcess
-import Anderson4D.HeppTree.ClusterDiameter
-import Anderson4D.HeppTree.LeafCard
-import Anderson4D.PermSum.SingleScaleInner
+module
+
+public import Anderson4D.PermSum.Statements
+public import Anderson4D.HeppTree.BranchExcess
+public import Anderson4D.HeppTree.ClusterDiameter
+public import Anderson4D.HeppTree.LeafCard
+public import Anderson4D.PermSum.SingleScaleInner
+
+@[expose] public section
 
 /-!
 # Single-scale proof setup
@@ -372,7 +376,7 @@ theorem card_branchChildrenTowardLeaf {t : PlaneTree}
       if v.1 <+: l.1.1 then if v = parentV l.1 then 0 else 1 else 0 := by
   by_cases hvl : v.1 <+: l.1.1
   · by_cases hvp : v = parentV l.1
-    · rw [if_pos hvl, if_pos hvp, Finset.card_eq_zero]
+    · rw [ite_eq_left hvl, ite_eq_left hvp, Finset.card_eq_zero]
       apply Finset.not_nonempty_iff_eq_empty.mp
       intro hs
       obtain ⟨c, hc⟩ := hs
@@ -396,7 +400,7 @@ theorem card_branchChildrenTowardLeaf {t : PlaneTree}
       have hzero := mem_Leaves_iff.mp l.2
       have htwo := mem_BranchNodes_iff.mp hcBranch
       omega
-    · rw [if_pos hvl, if_neg hvp]
+    · rw [ite_eq_left hvl, ite_eq_right hvp]
       have hvlne : v ≠ l.1 := by
         intro h
         subst v
@@ -427,7 +431,7 @@ theorem card_branchChildrenTowardLeaf {t : PlaneTree}
           (Finset.mem_inter.mp (Finset.mem_filter.mp hb).1).1
           (Finset.mem_filter.mp ha).2 (Finset.mem_filter.mp hb).2
       · exact Finset.one_le_card.mpr ⟨c, hmem⟩
-  · simp only [hvl, if_false]
+  · simp only [hvl, ite_false]
     rw [Finset.card_eq_zero]
     apply Finset.not_nonempty_iff_eq_empty.mp
     intro hs
@@ -532,7 +536,7 @@ theorem paper571_exponent_identity {t : PlaneTree}
   by_cases hvl : v.1 <+: l0.1.1
   · by_cases hvp : v = parentV l0.1
     · subst v
-      rw [if_pos (hparentPrefix rfl)]
+      rw [ite_eq_left (hparentPrefix rfl)]
       simp [hvl]
     · simp [hvl, hvp]
   · have hvp : v ≠ parentV l0.1 := fun h => hvl (hparentPrefix h)

@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.Basic
+module
+
+public import Anderson4D.HeppTree.Basic
+
+@[expose] public section
 
 /-!
 # Quantitative counting for the Hepp-tree carrier
@@ -142,7 +146,7 @@ theorem key_mem : ∀ t : PlaneTree, ∀ x ∈ key t, x = 0 ∨ x = 1 := by
       exact ih c hc x hxks
     · exact Or.inr (List.mem_singleton.mp hone)
 
-private theorem tcReal_key_length_le {r : ℕ} {t : PlaneTree}
+theorem tcReal_key_length_le {r : ℕ} {t : PlaneTree}
     (hv : t.isValid = true) (hl : t.leafCount ≤ r) :
     (key t).length ≤ 4 * r := by
   have hsize := size_add_one_le_of_isValid t hv

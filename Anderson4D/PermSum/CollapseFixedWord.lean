@@ -1,8 +1,12 @@
-import Anderson4D.PermSum.CollapseBoundaryChain
-import Anderson4D.PermSum.CollapseInsideChain
-import Anderson4D.PermSum.CollapsePrimitivity
-import Anderson4D.PermSum.CollapseReindexTree
-import Anderson4D.PermSum.CollapseTreeCoordinates
+module
+
+public import Anderson4D.PermSum.CollapseBoundaryChain
+public import Anderson4D.PermSum.CollapseInsideChain
+public import Anderson4D.PermSum.CollapsePrimitivity
+public import Anderson4D.PermSum.CollapseReindexTree
+public import Anderson4D.PermSum.CollapseTreeCoordinates
+
+@[expose] public section
 
 /-!
 # Fixed-word connector for the collapse induction
@@ -90,7 +94,7 @@ theorem RawCollapseData.contractedCollapsedWord_noProperLeafBlock
     (d : RawCollapseData (InsideLeaf r) (OutsideLeaf r))
     (hprimitive : NoProperLeafBlock d.expandedWord) :
     NoProperLeafBlock (contractedCollapsedWord r d) := by
-  letI : Nonempty (InsideLeaf r) := nonempty_insideLeaf r
+  let : Nonempty (InsideLeaf r) := nonempty_insideLeaf r
   have hraw : NoProperLeafBlock d.collapsedWord :=
     d.collapsedWord_noProperLeafBlock hprimitive
   change
@@ -184,7 +188,7 @@ theorem RawCollapseData.collapsedChainProduct_eq_primitiveSeparatedChainWeight
       primitiveSeparatedChainWeight (contractEmbedding z r lstar)
         (contractedCollapsedWord r d) := by
   rw [primitiveSeparatedChainWeight,
-    if_pos (d.contractedCollapsedWord_primitiveSeparated
+    ite_eq_left (d.contractedCollapsedWord_primitiveSeparated
       hprimitive hadjacent)]
   exact d.collapsedChainProduct_eq_heppChainWeight z lstar
 
@@ -210,7 +214,7 @@ theorem RawCollapseData.rawPrimitiveSeparatedChainWeight_eq_originalChain
     rawPrimitiveSeparatedChainWeight (splitLeafPosition r z) d =
       listChainProduct (originalCollapseEdge z) d.expandWord := by
   rw [rawPrimitiveSeparatedChainWeight,
-    if_pos ⟨hprimitive, hadjacent⟩]
+    ite_eq_left ⟨hprimitive, hadjacent⟩]
   rw [splitLeafPosition_eq_originalCollapsePoint z r]
   rfl
 
@@ -247,8 +251,8 @@ theorem RawCollapseData.rawPrimitiveSeparatedChainWeight_le_fixedWordFactors
     d.contractedCollapsedWord_primitiveSeparated hprimitive hadjacent
   rw [d.rawPrimitiveSeparatedChainWeight_eq_originalChain
     z hprimitive hadjacent]
-  rw [singleScaleChainWeight, if_pos hrestricted]
-  rw [primitiveSeparatedChainWeight, if_pos hcontracted]
+  rw [singleScaleChainWeight, ite_eq_left hrestricted]
+  rw [primitiveSeparatedChainWeight, ite_eq_left hcontracted]
   calc
     listChainProduct (originalCollapseEdge z) d.expandWord ≤
         (4 : ℝ) ^ d.insideLength *

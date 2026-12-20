@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperNestedHalfChainGlue
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteTerminalHeadBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteOrderAbsorption
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperNestedHalfChainGlue
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteTerminalHeadBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteOrderAbsorption
+
+@[expose] public section
 
 /-!
 # The literal complete nested run of paper Step 3
@@ -3329,7 +3333,7 @@ theorem integral_completeHeadPullbackDensity_eq_of_tail_eq_nil
       R324NestedCrossResidualPrefix.activeCarrier
     rw [R324NestedCrossResidualPrefix.afterHead_remaining, htail]
     rfl
-  letI : IsEmpty ctx.PostCoordinate :=
+  let : IsEmpty ctx.PostCoordinate :=
     ⟨fun i => by
       have hi : i.val ∈ ctx.next.activeCarrier := i.property
       have hempty : i.val ∈ (∅ : Finset (Fin (2 * m))) :=
@@ -3791,7 +3795,7 @@ theorem exists_prefix_terminal_integral_completeNestedRunDensity_le
                   (post proper.nextRightPostCoordinate)) hpost
           _ = A * ∫ post : step.PostCoordinate → T4, nextDensity post
                 ∂Measure.pi fun _ => paperMeasure := by
-              rw [integral_const_mul]
+              erw [integral_const_mul]
       have hnextOrder' :
           step.next.remainingOrder = nextPrefixOrder + terminalOrder := by
         simpa only [proper,

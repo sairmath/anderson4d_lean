@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointPhasedJointIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointPhasedJointIntegrability
+
+@[expose] public section
 
 /-!
 # The R-324 alternating driver
@@ -203,8 +207,7 @@ theorem lamEps_pow_integral_incomingPhasedResidualDensity_internal_eq_of_eq_zero
     rw [
       res.incomingPhasedResidualDensity_reconstruct_split_of_eq_zero
         head tail hremaining hpred coefficient k ρ ε x y _ v]
-    simp only [primitiveAssemble_zero]
-    rfl
+    erw [primitiveAssemble_zero]
   have hcore :
       (lamEps lam ε : ℂ) ^
             (2 * residualBlockOrder head.2) *

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Core.FinalBound
-import Anderson4D.DetParametrix.Core.ReductionSelectorRigidity
-import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlockCollapse
+module
+
+public import Anderson4D.DetParametrix.Core.FinalBound
+public import Anderson4D.DetParametrix.Core.ReductionSelectorRigidity
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlockCollapse
+
+@[expose] public section
 
 /-!
 # The concrete endpoint fibre for R-322

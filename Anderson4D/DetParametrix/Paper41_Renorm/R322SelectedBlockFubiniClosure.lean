@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectorFubiniClosure
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322SelectorFubiniClosure
+
+@[expose] public section
 
 /-!
 # One-selected-block Fubini closure for R-322

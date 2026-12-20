@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.MollifiedWickSecondMoment
-import Anderson4D.Continuum.PeriodizedCovariance
+module
+
+public import Anderson4D.Parametrix.MollifiedWickSecondMoment
+public import Anderson4D.Continuum.PeriodizedCovariance
+
+@[expose] public section
 
 /-!
 # Uniform spatial bounds for the parametrix Wick factors
@@ -78,13 +82,13 @@ theorem crossSingles_self_le_of_covariance_bound
   apply Finset.sum_le_sum
   intro π _hπ
   unfold crossSinglesEquivCovarianceProduct
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro i _hi
     exact SmoothCutoff.etaEpsT4_nonneg ρ ε _
   · intro i _hi
     exact hB _
 
-/-- The second moment of a fixed Wick factor admits a finite uniform bound
+/-- The second moment of a fixed Wick factor has a finite uniform bound
 over every choice of its spatial labels. -/
 theorem exists_uniform_integral_sq_wickAt_bound
     (ρ : SmoothCutoff) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
@@ -259,7 +263,7 @@ theorem exists_uniform_norm_wickAt_bound_of_continuous
                   xt (varIdx (κ' i).val))) ≤
               ∏ _i ∈ κ'.pairSupport.filter (fun i => i < κ' i),
                 (1 + A) := by
-            apply Finset.prod_le_prod
+            apply Finset.prod_le_prod₀
             · intro i _hi
               exact ρ.etaEpsT4_nonneg ε _
             · intro i _hi
@@ -295,7 +299,7 @@ theorem exists_uniform_norm_wickAt_bound_of_continuous
           (∏ i ∈ κ'.singles,
               |M.xiEps ρ ε ω (xt (varIdx i.val))|) ≤
               ∏ _i ∈ κ'.singles, (1 + X) := by
-            apply Finset.prod_le_prod
+            apply Finset.prod_le_prod₀
             · intro i _hi
               exact abs_nonneg _
             · intro i _hi

@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.CollapseChain
-import Anderson4D.PermSum.CollapseEmbedding
+module
+
+public import Anderson4D.PermSum.CollapseChain
+public import Anderson4D.PermSum.CollapseEmbedding
+
+@[expose] public section
 
 /-!
 # Tree-geometric boundary comparison for the collapse chain

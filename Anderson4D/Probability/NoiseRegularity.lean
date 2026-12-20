@@ -1,9 +1,13 @@
-import Anderson4D.Probability.NoiseConstruction
-import Anderson4D.Probability.MollifiedNoise
-import Anderson4D.Continuum.PeriodizedCovariance
-import Anderson4D.Continuum.FourierCovariance
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+module
+
+public import Anderson4D.Probability.NoiseConstruction
+public import Anderson4D.Probability.MollifiedNoise
+public import Anderson4D.Continuum.PeriodizedCovariance
+public import Anderson4D.Continuum.FourierCovariance
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+
+@[expose] public section
 
 /-!
 # Infinite Fourier series for the mollified noise
@@ -31,18 +35,18 @@ theorem charT4_sub_point (k : Z4) (x y : T4) :
     charT4 k (x - y) = charT4 k x * charT4 (-k) y := by
   simp only [charT4, Pi.sub_apply, Pi.neg_apply]
   calc
-    (∏ i, fourier (k i) (x i - y i)) =
-        ∏ i, fourier (k i) (x i) * fourier (-(k i)) (y i) := by
+    (∏ i, AddCircle.fourier (k i) (x i - y i)) =
+        ∏ i, AddCircle.fourier (k i) (x i) * AddCircle.fourier (-(k i)) (y i) := by
       apply Finset.prod_congr rfl
       intro i hi
-      rw [fourier_neg]
-      simp only [fourier_apply]
+      rw [AddCircle.fourier_neg]
+      simp only [AddCircle.fourier_apply]
       rw [show (k i) • (x i - y i) =
           (k i) • x i + -((k i) • y i) by module]
       rw [AddCircle.toCircle_add, AddCircle.toCircle_neg, Circle.coe_mul,
         Circle.coe_inv_eq_conj]
-    _ = (∏ i, fourier (k i) (x i)) *
-        ∏ i, fourier (-(k i)) (y i) := by
+    _ = (∏ i, AddCircle.fourier (k i) (x i)) *
+        ∏ i, AddCircle.fourier (-(k i)) (y i) := by
       rw [Finset.prod_mul_distrib]
 
 /-! ## Absolute convergence of the random Fourier series -/
@@ -179,7 +183,8 @@ theorem eLpNorm_one_mollifiedRandomCoeff_le
     eLpNorm (M.mollifiedRandomCoeff ρ ε k) 1
         (volume : Measure M.Ω) ≤
       ENNReal.ofReal ‖ρ.symbol ε k‖ := by
-  rw [eLpNorm_one_eq_lintegral_enorm]
+  rw [eLpNorm_one_eq_lintegral_eNorm
+    (M.measurable_mollifiedRandomCoeff ρ ε k).aestronglyMeasurable]
   calc
     ∫⁻ ω, ‖M.mollifiedRandomCoeff ρ ε k ω‖ₑ =
         ∫⁻ ω, ENNReal.ofReal ‖M.mollifiedRandomCoeff ρ ε k ω‖ := by
@@ -218,8 +223,7 @@ theorem ae_summable_norm_mollifiedRandomCoeff
             eLpNorm (M.mollifiedRandomCoeff ρ ε k) 1
               (volume : Measure M.Ω) ≤
           ∑' k : Z4, (a k : ℝ≥0∞) := by
-      apply ENNReal.tsum_le_tsum
-      intro k
+      refine tsum_le_tsum (Pi.le_def.mpr fun k => ?_)
       rw [ENNReal.coe_nnreal_eq]
       change
         eLpNorm (M.mollifiedRandomCoeff ρ ε k) 1
@@ -228,9 +232,7 @@ theorem ae_summable_norm_mollifiedRandomCoeff
       exact M.eLpNorm_one_mollifiedRandomCoeff_le ρ ε k
     exact ne_top_of_le_ne_top htop hle
   exact summable_norm_of_tsum_eLpNorm_ne_top
-    (p := (1 : ℝ≥0∞)) le_rfl
-    (fun k => (M.measurable_mollifiedRandomCoeff ρ ε k).aestronglyMeasurable)
-    hcoeff
+    (p := (1 : ℝ≥0∞)) le_rfl hcoeff
 
 /-- Polynomially weighted random mollified coefficient. -/
 def weightedMollifiedRandomCoeff
@@ -269,7 +271,8 @@ theorem eLpNorm_one_weightedMollifiedRandomCoeff_le
         (volume : Measure M.Ω) ≤
       ENNReal.ofReal
         (latticePolynomialWeight r k * ‖ρ.symbol ε k‖) := by
-  rw [eLpNorm_one_eq_lintegral_enorm]
+  rw [eLpNorm_one_eq_lintegral_eNorm
+    (M.measurable_weightedMollifiedRandomCoeff r ρ ε k).aestronglyMeasurable]
   calc
     ∫⁻ ω, ‖M.weightedMollifiedRandomCoeff r ρ ε k ω‖ₑ =
         ∫⁻ ω, ENNReal.ofReal
@@ -314,8 +317,7 @@ theorem ae_summable_norm_weightedMollifiedRandomCoeff
             eLpNorm (M.weightedMollifiedRandomCoeff r ρ ε k) 1
               (volume : Measure M.Ω) ≤
           ∑' k : Z4, (a k : ℝ≥0∞) := by
-      apply ENNReal.tsum_le_tsum
-      intro k
+      refine tsum_le_tsum (Pi.le_def.mpr fun k => ?_)
       rw [ENNReal.coe_nnreal_eq]
       change
         eLpNorm (M.weightedMollifiedRandomCoeff r ρ ε k) 1
@@ -325,10 +327,7 @@ theorem ae_summable_norm_weightedMollifiedRandomCoeff
       exact M.eLpNorm_one_weightedMollifiedRandomCoeff_le r ρ ε k
     exact ne_top_of_le_ne_top htop hle
   exact summable_norm_of_tsum_eLpNorm_ne_top
-    (p := (1 : ℝ≥0∞)) le_rfl
-    (fun k =>
-      (M.measurable_weightedMollifiedRandomCoeff r ρ ε k).aestronglyMeasurable)
-    hcoeff
+    (p := (1 : ℝ≥0∞)) le_rfl hcoeff
 
 /-- One event of probability one works simultaneously for every
 polynomial degree. -/
@@ -663,7 +662,7 @@ theorem tsum_pair_covariance_collapse
             (if k = -(-k) then 1 else 0) =
         mollifiedModeCoeff ρ ε x k *
           mollifiedModeCoeff ρ ε y (-k)
-    rw [if_pos (by simp), mul_one]
+    rw [ite_eq_left (by simp), mul_one]
   · intro l hl
     have hne : k ≠ -l := by
       intro h
@@ -674,7 +673,7 @@ theorem tsum_pair_covariance_collapse
       mollifiedModeCoeff ρ ε x k *
           mollifiedModeCoeff ρ ε y l *
             (if k = -l then 1 else 0) = 0
-    rw [if_neg hne, mul_zero]
+    rw [ite_eq_right hne, mul_zero]
 
 /-- Exact covariance of the actual real-valued totalized field, in
 single Fourier-series form. -/

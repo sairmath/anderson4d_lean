@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalSchedule
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfStopBeforeLastTrace
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalSchedule
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfStopBeforeLastTrace
+
+@[expose] public section
 
 /-!
 # Certified full-pairing traces stopping at the terminal block

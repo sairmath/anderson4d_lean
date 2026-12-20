@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTraceIntegrable
-import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfToNestedCrossBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTraceIntegrable
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfToNestedCrossBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+
+@[expose] public section
 
 /-!
 # Joint integrability of the nested physical core

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhysicalBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324KeyedDecayBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhysicalBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324KeyedDecayBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorCoreEstimate
+
+@[expose] public section
 
 /-!
 # The signed central-decay budget: low-frequency closure
@@ -486,8 +490,8 @@ theorem exists_deterministicMoment_paper_bound_of_interiorCore_and_highFrequency
       have h1 :
           paperFourthOrderModeDecay α * paperFourthOrderModeDecay β ≤
             1 :=
-        mul_le_one₀ (paperFourthOrderModeDecay_le_one α)
-          (paperFourthOrderModeDecay_nonneg β)
+        (mul_le_of_le_one_left (paperFourthOrderModeDecay_nonneg β)
+          (paperFourthOrderModeDecay_le_one α)).trans
           (paperFourthOrderModeDecay_le_one β)
       calc
         paperFourthOrderModeDecay α * paperFourthOrderModeDecay β *

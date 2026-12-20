@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperMainConditional
-import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyFinal
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperMainConditional
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyFinal
+
+@[expose] public section
 
 /-!
 # Paper Steps 2--3 plus the post-collapse bracket ledger

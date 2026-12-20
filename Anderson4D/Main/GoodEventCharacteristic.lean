@@ -1,5 +1,9 @@
-import Anderson4D.Main.GeometricTruncation
-import Anderson4D.Parametrix.FredholmCoefficientBridge
+module
+
+public import Anderson4D.Main.GeometricTruncation
+public import Anderson4D.Parametrix.FredholmCoefficientBridge
+
+@[expose] public section
 
 /-!
 # Good-event replacement at the characteristic-function level

@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.SubtreeCollapse
-import Anderson4D.PermSum.Statements
+module
+
+public import Anderson4D.HeppTree.SubtreeCollapse
+public import Anderson4D.PermSum.Statements
+
+@[expose] public section
 
 /-!
 # Branch-cardinality ledger for subtree contraction

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PhysicalFiber
-import Anderson4D.Continuum.GreenLiftIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PhysicalFiber
+public import Anderson4D.Continuum.GreenLiftIntegrability
+
+@[expose] public section
 
 /-!
 # Increasing Green-tree integrability for R-324

@@ -1,7 +1,11 @@
-import Anderson4D.PermSum.CollapseGammaRestriction
-import Anderson4D.PermSum.CollapseGamma
-import Anderson4D.PermSum.CollapseBranchLedger
-import Anderson4D.PermSum.SingleScalePowerReverse
+module
+
+public import Anderson4D.PermSum.CollapseGammaRestriction
+public import Anderson4D.PermSum.CollapseGamma
+public import Anderson4D.PermSum.CollapseBranchLedger
+public import Anderson4D.PermSum.SingleScalePowerReverse
+
+@[expose] public section
 
 /-!
 # Exact branch-power ledger under subtree collapse
@@ -198,7 +202,7 @@ theorem gamma2BranchFactor_contract {t : PlaneTree}
     gamma2_contract_branch_formula
       mu r hr0 hrBranch compound s hs v hvBranch]
   by_cases hparent : contractVertex r.2 v = parentV r
-  · rw [if_pos hparent, if_pos hparent, hparent]
+  · rw [ite_eq_left hparent, ite_eq_left hparent, hparent]
     push_cast
     rw [show
       (-2 : ℤ) *
@@ -210,7 +214,7 @@ theorem gamma2BranchFactor_contract {t : PlaneTree}
         (scaleN Nm (parentV r) : ℝ) ≠ 0 := by
       exact_mod_cast (scaleN_pos Nm (parentV r)).ne'
     rw [zpow_add₀ hscale]
-  · rw [if_neg hparent, if_neg hparent]
+  · rw [ite_eq_right hparent, ite_eq_right hparent]
     simp
 
 /-- The parent of a non-root branch is retained by contraction. -/

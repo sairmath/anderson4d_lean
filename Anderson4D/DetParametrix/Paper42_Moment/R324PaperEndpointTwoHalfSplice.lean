@@ -1,17 +1,21 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DirectBoundaryBranch
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStopTraceAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324ShortcutTerminalSchedule
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRefinedStep23Closure
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324DriverClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalCrossProjection
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointFubini
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEndpointTerminalGeometry
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialEndpointGroupedToCompleteRun
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointHalfGlue
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCaseAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBudgetedAlternatingTransport
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DirectBoundaryBranch
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStopTraceAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ShortcutTerminalSchedule
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRefinedStep23Closure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DriverClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalCrossProjection
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalJointIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointFubini
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEndpointTerminalGeometry
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialEndpointGroupedToCompleteRun
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointHalfGlue
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCaseAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBudgetedAlternatingTransport
+
+@[expose] public section
 
 /-!
 # Paper Step 4(A): structural two-half endpoint splice
@@ -416,7 +420,7 @@ theorem incomingErasedHeadOuterFactor_eq_terminalPost_endpointErasedSignedChain
           data.stop_remaining_eq_singleton)
           |>.residualChainEdgeFactor_of_remaining_nil
           rfl,
-        if_neg hedgeActive]
+        ite_eq_right hedgeActive]
 
 /-- Exact joint outgoing-endpoint operation, starting at the initial
 residual half.  The proper prefix is transported while the expression is
@@ -4840,7 +4844,7 @@ cancelled down to its endpoint-erased core, instead of duplicating its
 coordinate-reindexing proof. -/
 theorem r324_invSqKerMass_pos : 0 < invSqKerMass := by
   obtain ⟨Cgreen, hCgreen, hgreen⟩ := greenFn_le
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   have hae :
       (fun z : T4 => greenFn z) ≤ᵐ[paperMeasure]
@@ -5825,7 +5829,7 @@ theorem initial_analytic_endpointErasedScaleProduct_le_closedForm_of_direct
         terminal.endpointErasedScaleProduct
           hactive data.budgetScale := by
     unfold R324WithinHalfResidualPrefix.endpointErasedScaleProduct
-    exact Finset.prod_le_prod
+    exact Finset.prod_le_prod₀
       (fun edge _ =>
         (data.analytic.terminalCertificate.scale_pos edge).le)
       (fun edge _ => data.terminalScale_le edge)
@@ -7270,14 +7274,14 @@ theorem r324RefinedContractionRepresentative_singles_nonempty
       e eCoarse (heSignature.trans heCoarseSignature.symm)).1
   have hcoarseNotFull : ¬eCoarse.1.IsFull := by
     rw [PartialPairing.isFull_iff_singles_eq_empty]
-    exact Finset.nonempty_iff_ne_empty.mp hsingles
+    exact Finset.Nonempty.ne_empty hsingles
   have heNotFull : ¬e.1.IsFull := by
     intro heFull
     exact hcoarseNotFull
       (isFull_of_reductionEndpointSignature_eq
         e.1 eCoarse.1 heFull hleftSignature.symm)
   change e.1.singles.Nonempty
-  apply Finset.nonempty_iff_ne_empty.mpr
+  apply Finset.nonempty_of_ne_empty
   intro hempty
   exact heNotFull
     (PartialPairing.isFull_iff_singles_eq_empty.mpr hempty)

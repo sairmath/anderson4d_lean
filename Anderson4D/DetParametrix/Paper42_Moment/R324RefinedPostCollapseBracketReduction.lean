@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedPostCollapseBracket
-import Anderson4D.DetParametrix.Paper42_Moment.R324ScaledBracketClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedPostCollapseBracket
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ScaledBracketClosure
+
+@[expose] public section
 
 /-!
 # The minimal signed-harvest input for the refined R-324 bracket

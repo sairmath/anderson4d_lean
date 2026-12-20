@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.GreenBounds
-import Anderson4D.Parametrix.IdentityRightOperator
+module
+
+public import Anderson4D.Continuum.GreenBounds
+public import Anderson4D.Parametrix.IdentityRightOperator
+
+@[expose] public section
 
 /-!
 # Right parametrix identity from kernel symmetry

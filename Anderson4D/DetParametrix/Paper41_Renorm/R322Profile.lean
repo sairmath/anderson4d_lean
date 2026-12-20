@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322ApproxIdentity
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322ApproxIdentity
+
+@[expose] public section
 
 /-!
 # The truncated Taylor profile in the R-322 collapse

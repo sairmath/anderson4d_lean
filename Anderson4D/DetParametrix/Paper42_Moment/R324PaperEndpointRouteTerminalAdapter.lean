@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDirectDirectParameterized
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointParameterizedEE
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingBudgetTerminalAdapter
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDirectDirectParameterized
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointParameterizedEE
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingBudgetTerminalAdapter
+
+@[expose] public section
 
 /-!
 # Canonical terminal adapter for the paper endpoint routes

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullStep1ReductionProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324DriverRootInstantiation
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullStep1ReductionProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DriverRootInstantiation
+
+@[expose] public section
 
 /-!
 # The full-pairing half in incoming-first paper order
@@ -477,7 +481,7 @@ theorem lamEps_pow_sum_deterministicFullHalfIntegral_eq_fullHalfZeroShift
   have hempty : transport.final.state.active = ∅ :=
     transport.final_active_eq_finalActive.trans
       (finalActive_eq_empty_of_full hkappa)
-  letI : IsEmpty transport.final.SurvivingCoordinate :=
+  let : IsEmpty transport.final.SurvivingCoordinate :=
     ⟨fun i => by
       have hi : i.1 ∈ (∅ : Finset (Fin (2 * q))) := by
         simpa only [hempty] using i.2
@@ -525,7 +529,7 @@ theorem lamEps_pow_sum_deterministicFullHalfIntegral_eq_fullHalfZeroShift
     unfold fullHalfIncomingCoefficient
     rw [charT4_add]
     ring
-  rw [hfun, integral_const_mul, integral_charT4_paper, if_pos hshift']
+  rw [hfun, integral_const_mul, integral_charT4_paper, ite_eq_left hshift']
   unfold r324PaperTorusMass
   ring
 

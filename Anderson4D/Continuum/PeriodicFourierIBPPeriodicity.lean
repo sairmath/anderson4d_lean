@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.CovariancePeriodizationDerivativeClosure
-import Anderson4D.Continuum.PeriodicFourierIBPIteration
+module
+
+public import Anderson4D.Continuum.CovariancePeriodizationDerivativeClosure
+public import Anderson4D.Continuum.PeriodicFourierIBPIteration
+
+@[expose] public section
 
 /-!
 # Periodicity supplies the endpoint jets for Fourier integration by parts

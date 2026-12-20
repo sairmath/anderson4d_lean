@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPostPrefixState
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepFubini
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPostPrefixState
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperStepFubini
+
+@[expose] public section
 
 /-! # Honest processed integrands for an R-324 within-half step
 

@@ -1,10 +1,14 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperWholeSeriesCapstone
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullFrequency
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCommonLeftCanonical
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualCommonLeftFourier
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperMixedCutoffCompleteRun
-import Anderson4D.DetParametrix.Paper42_Moment.R324DerivativeLossAbsorption
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfRouteAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperWholeSeriesCapstone
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullFrequency
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCommonLeftCanonical
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualCommonLeftFourier
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperMixedCutoffCompleteRun
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DerivativeLossAbsorption
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfRouteAssembly
+
+@[expose] public section
 
 /-!
 # Paper Step 4(B): whole-series high-frequency producer
@@ -158,9 +162,9 @@ theorem r324LeftInternalTranslate_add
   funext i
   simp only [r324LeftInternalTranslateMeasurableEquiv_apply]
   by_cases hi : i.val < m
-  · simp only [hi, if_pos]
+  · simp only [hi, ite_eq_left]
     abel
-  · simp only [hi, if_false]
+  · simp only [hi, ite_false]
 
 /-- The complete grouped residual coefficient, translated as one signed
 family, is integrable against a torus character.  This uses the repository's
@@ -180,11 +184,11 @@ theorem integrable_char_mul_r324ResidualPrimitiveSumProduct_leftTranslate
       paperMeasure := by
   have htranslate : Measurable
       (fun a : T4 => r324LeftInternalTranslateMeasurableEquiv m a v) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     simp only [r324LeftInternalTranslateMeasurableEquiv_apply]
     by_cases hi : i.val < m
-    · simp only [hi, if_pos]
+    · simp only [hi, ite_eq_left]
       exact measurable_const.add measurable_id
     · simp only [hi]
       exact measurable_const
@@ -279,14 +283,14 @@ theorem integral_commonLeftCoordinateShift_eq_two_pi_smul
 to full torus Haar. -/
 theorem quasiMeasurePreserving_commonLeftCoordinateShift
     (coord : Fin dim) :
-    Measure.QuasiMeasurePreserving
+    MeasureTheory.QuasiMeasurePreserving
       (fun q : Real × T4 =>
         q.2 + r324CoordinateDisplacementT4 coord q.1)
       ((volume.restrict (Set.uIoc (-Real.pi) Real.pi)).prod paperMeasure)
       paperMeasure := by
   have hdisplacement : Measurable
       (r324CoordinateDisplacementT4 coord) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     unfold r324CoordinateDisplacementT4 periodizeR4
       r324CoordinateDisplacementR4
@@ -297,7 +301,7 @@ theorem quasiMeasurePreserving_commonLeftCoordinateShift
     · simp only [Function.update_of_ne h]
       fun_prop
   apply QuasiMeasurePreserving.prod_of_right
-  · exact measurable_snd.add (hdisplacement.comp measurable_fst)
+  · exact (measurable_snd.add (hdisplacement.comp measurable_fst)).aemeasurable
   · filter_upwards with t
     rw [paperMeasure_eq_volume]
     exact (measurePreserving_add_right (volume : Measure T4)
@@ -316,7 +320,7 @@ theorem integrable_commonLeftCoordinateShift_char_mul_residual
               (r324LeftInternalTranslateMeasurableEquiv m
                 (a + r324CoordinateDisplacementT4 coord t) v) : Complex))
       ((volume.restrict (Set.uIoc (-Real.pi) Real.pi)).prod paperMeasure) := by
-  letI : IsFiniteMeasure
+  let : IsFiniteMeasure
       (volume.restrict (Set.uIoc (-Real.pi) Real.pi)) := by
     rw [Set.uIoc_of_le (neg_le_self Real.pi_pos.le)]
     infer_instance
@@ -417,7 +421,7 @@ theorem normalized_torusCoefficient_eq_integral_coordinateFourierCoeffOn
       (r324PaperTorusMass : Complex)⁻¹ *
         ∫ a : T4,
           charT4 mode a *
-            fourierCoeffOn (neg_lt_self Real.pi_pos)
+            AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
               (fun t : Real =>
                 source (a + r324CoordinateDisplacementT4 coord t))
               (-(mode coord))
@@ -427,14 +431,14 @@ theorem normalized_torusCoefficient_eq_integral_coordinateFourierCoeffOn
     integral_commonLeftCoordinateShift_eq_two_pi_smul coord F hjoint
   have hinner (a : T4) :
       charT4 mode a *
-          fourierCoeffOn (neg_lt_self Real.pi_pos)
+          AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
             (fun t : Real =>
               source (a + r324CoordinateDisplacementT4 coord t))
             (-(mode coord)) =
         ((2 * Real.pi : Real) : Complex)⁻¹ *
           ∫ t in -Real.pi..Real.pi,
             F (a + r324CoordinateDisplacementT4 coord t) := by
-    rw [fourierCoeffOn_eq_integral]
+    rw [AddCircle.fourierCoeffOn_eq_integral]
     simp only [neg_neg, smul_eq_mul]
     rw [show Real.pi - -Real.pi = 2 * Real.pi by ring]
     rw [Complex.real_smul, ← mul_assoc]
@@ -464,7 +468,7 @@ theorem normalized_torusCoefficient_eq_integral_coordinateFourierCoeffOn
       field_simp [htwoPi]
     _ = ∫ a : T4,
           charT4 mode a *
-            fourierCoeffOn (neg_lt_self Real.pi_pos)
+            AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
               (fun t : Real =>
                 source (a + r324CoordinateDisplacementT4 coord t))
               (-(mode coord))
@@ -485,7 +489,7 @@ theorem r324ResidualCommonLeftTorusCoefficient_eq_integral_fourierCoeffOn
       (r324PaperTorusMass : Complex)⁻¹ *
         ∫ a : T4,
           charT4 mode a *
-            fourierCoeffOn (neg_lt_self Real.pi_pos)
+            AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
               (r324ResidualPrimitiveSumCommonLeftCoordLineC rho eps e0
                 (r324LeftInternalTranslateMeasurableEquiv m a v) coord)
               (-(mode coord))
@@ -506,7 +510,7 @@ theorem r324ResidualCommonLeftTorusCoefficient_eq_integral_fourierCoeffOn
   apply congrArg (fun z : Complex => charT4 mode a * z)
   symm
   apply congrFun
-  apply fourierCoeffOn_congr_ae (neg_lt_self Real.pi_pos)
+  apply AddCircle.fourierCoeffOn_congr_ae (neg_lt_self Real.pi_pos)
   filter_upwards with t
   unfold r324ResidualPrimitiveSumCommonLeftCoordLineC
   rw [← r324LeftInternalTranslate_coordinateDisplacement_eq_commonLeftMomentTranslation]
@@ -569,7 +573,7 @@ theorem norm_r324ResidualCommonLeftTorusCoefficient_le_auxiliaryHaarAverage
     hinnerIntegrable.const_mul rawConstant
   have hpointwise : ∀ a : T4,
       norm (charT4 mode a *
-          fourierCoeffOn (neg_lt_self Real.pi_pos)
+          AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
             (r324ResidualPrimitiveSumCommonLeftCoordLineC rho eps e0
               (r324LeftInternalTranslateMeasurableEquiv m a v) coord)
             (-(mode coord))) <=
@@ -609,7 +613,7 @@ theorem norm_r324ResidualCommonLeftTorusCoefficient_le_auxiliaryHaarAverage
   have hnormIntegral :
       norm (∫ a : T4,
           charT4 mode a *
-            fourierCoeffOn (neg_lt_self Real.pi_pos)
+            AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
               (r324ResidualPrimitiveSumCommonLeftCoordLineC rho eps e0
                 (r324LeftInternalTranslateMeasurableEquiv m a v) coord)
               (-(mode coord))
@@ -630,7 +634,7 @@ theorem norm_r324ResidualCommonLeftTorusCoefficient_le_auxiliaryHaarAverage
     r324PaperTorusMass⁻¹ *
         norm (∫ a : T4,
           charT4 mode a *
-            fourierCoeffOn (neg_lt_self Real.pi_pos)
+            AddCircle.fourierCoeffOn (neg_lt_self Real.pi_pos)
               (r324ResidualPrimitiveSumCommonLeftCoordLineC rho eps e0
                 (r324LeftInternalTranslateMeasurableEquiv m a v) coord)
               (-(mode coord))
@@ -828,7 +832,7 @@ theorem integrable_geometry_mul_commonLeft_of_projection
       geometry
           (R324WithinHalfResidualPrefix.r324CommonTranslate a left) right =
         geometry left right)
-    (hprojection : Measure.QuasiMeasurePreserving
+    (hprojection : MeasureTheory.QuasiMeasurePreserving
       (fun q : T4 × ((I -> T4) × (J -> T4)) =>
         (R324WithinHalfResidualPrefix.r324CommonTranslate q.1 q.2.1,
           q.2.2))
@@ -862,7 +866,7 @@ theorem integrable_geometry_mul_commonLeft_of_projection
     geometry p.1 p.2 * auxiliary p.1 p.2
   have hbase' : Integrable base terminalMeasure := by
     simpa only [base, terminalMeasure] using hbase
-  have hprojection' : Measure.QuasiMeasurePreserving projection
+  have hprojection' : MeasureTheory.QuasiMeasurePreserving projection
       (paperMeasure.prod terminalMeasure) terminalMeasure := by
     simpa only [projection, terminalMeasure] using hprojection
   have hmeas : AEStronglyMeasurable
@@ -1030,8 +1034,8 @@ private theorem r324Reconstruct_commonTranslate_of_active
     res.reconstruct
         (R324WithinHalfResidualPrefix.r324CommonTranslate a v) i =
       res.reconstruct v i + a := by
-  simp only [R324WithinHalfResidualPrefix.reconstruct, hi, dite_true,
-    R324WithinHalfResidualPrefix.r324CommonTranslate_apply]
+  simp only [R324WithinHalfResidualPrefix.reconstruct, hi, dite_true]
+  rfl
 
 private theorem r324EndpointErased_edgeDisplacement_commonTranslate
     {rho : SmoothCutoff} {lam epsilon : Real} {m : Nat}
@@ -1854,7 +1858,7 @@ theorem mixedResidualAuxiliary_commonTranslate_left
     simp only [
       momentDoubleFinEquiv_symm_leftMomentIndex,
       r324LeftInternalTranslateMeasurableEquiv_apply,
-      if_pos hiLeft]
+      ite_eq_left hiLeft]
     exact left.carrier.reconstruct_commonTranslate_of_active
       leftPost a i hiCarrier
   · obtain ⟨i, hi, rfl⟩ :=
@@ -1867,7 +1871,7 @@ theorem mixedResidualAuxiliary_commonTranslate_left
     simp only [
       momentDoubleFinEquiv_symm_rightMomentIndex,
       r324LeftInternalTranslateMeasurableEquiv_apply,
-      if_neg hiRight]
+      ite_eq_right hiRight]
     change right.carrier.reconstruct rightPost i =
       right.carrier.reconstruct rightPost i
     rfl
@@ -2693,8 +2697,8 @@ theorem exists_r324PaperResidualHighPhysicalWeightedMajorantBound
         R324PaperHalfEndpointUniformBound.initialNestedCoefficientEndpointGroupedMajorant
             left.bound right.package.bound e0.2.2 commonCoefficient v <=
           (fourierLoss * centralDecay) * geometryAverage v := by
-      rw [R324PaperHalfEndpointUniformBound.initialNestedCoefficientEndpointGroupedMajorant,
-        R324PaperCommonLeftAverage.coefficientEndpointGroupedMajorant_eq_geometry_mul_norm]
+      rw [R324PaperHalfEndpointUniformBound.initialNestedCoefficientEndpointGroupedMajorant]
+      erw [R324PaperCommonLeftAverage.coefficientEndpointGroupedMajorant_eq_geometry_mul_norm]
       change
         R324PaperCommonLeftAverage.coefficientEndpointGeometry
             left.bound right.package.bound p0 *
@@ -2973,7 +2977,7 @@ theorem R324PaperResidualCommonLeftEndpointInput.toPhysical
   obtain ⟨X, inst, ⟨certificate⟩⟩ :=
     hinput m alpha beta hepsilon hepsilonSmall hlog hm2 hmtrunc
       hexternal hm p hsingles hlarge
-  letI : MeasurableSpace X := inst
+  let : MeasurableSpace X := inst
   refine weighted_norm_le_of_collapsed_endpointIntegral
     (μ := certificate.measure) (lam := 1) (ε := epsilon)
     (m := m) (leftOrder := certificate.leftOrder)

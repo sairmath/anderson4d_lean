@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPhysicalRouting
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfProcessedFubini
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftPhysicalRouting
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfProcessedFubini
+
+@[expose] public section
 
 /-!
 # Physical coordinates at an R-324 first-left processed step
@@ -177,7 +181,7 @@ theorem r324FirstLeft_residualOrderIso_apply_val
       f = B.orderEmbOfFin hcard :=
     Finset.orderEmbOfFin_unique hcard hfmem hfmono
   change
-    ((B.orderIsoOfFin _ j : B).1.val =
+    ((B.orderIsoOfFin hcard j : B).1.val =
       p.1.val + j.val)
   rw [Finset.coe_orderIsoOfFin_apply]
   rw [← congrFun henum j]

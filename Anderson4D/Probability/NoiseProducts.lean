@@ -1,4 +1,8 @@
-import Anderson4D.Probability.FiniteGaussian
+module
+
+public import Anderson4D.Probability.FiniteGaussian
+
+@[expose] public section
 
 /-!
 # Integrability and finite covariance sums for Fourier noise
@@ -46,7 +50,7 @@ theorem memLp_g (k : Z4) (p : ℝ≥0∞) (hp : p ≠ ∞) :
   let modes : Fin 1 → Z4 := fun _ => k
   let μv : Measure (Fin 1 × Bool → ℝ) :=
     Measure.map (M.coordinateVector modes) (volume : Measure M.Ω)
-  letI : IsGaussian μv := M.isGaussian_map_coordinateVector modes
+  let : IsGaussian μv := M.isGaussian_map_coordinateVector modes
   have hid : MemLp id p μv := IsGaussian.memLp_id μv p hp
   have hcoord :
       MemLp (fun x => coordinateComplexCLM (0 : Fin 1) x) p μv :=

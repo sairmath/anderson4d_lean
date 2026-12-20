@@ -1,6 +1,10 @@
-import Anderson4D.Probability.FullPairingRecursion
-import Anderson4D.Main.FixedTruncationLimit
-import Anderson4D.Main.GaussianPSD
+module
+
+public import Anderson4D.Probability.FullPairingRecursion
+public import Anderson4D.Main.FixedTruncationLimit
+public import Anderson4D.Main.GaussianPSD
+
+@[expose] public section
 
 /-!
 # Gaussian identification of fixed-truncation moments
@@ -30,12 +34,11 @@ theorem fourPointHCoeff_zero_ne_zero :
   simp only [zero_add]
   simp [greenModeWeight, Real.pi_ne_zero]
 
-/-- Although Proposition 3.6 presents its witness after fixing `B` and
-`r`, the covariance asymptotic forces any two witnesses to agree on
-their common order range. -/
+/-- Uniqueness of the normalized covariance limit identifies coefficient
+tables on the overlap of two finite order ranges. -/
 theorem Prop36FullData.coeff_eq_of_le
     {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ}
-    (hlam : 0 < lam)
+    (_hlam : 0 < lam)
     {B₁ B₂ r₁ r₂ : ℕ}
     (data₁ : Prop36FullData M ρ lam B₁ r₁)
     (data₂ : Prop36FullData M ρ lam B₂ r₂)
@@ -43,44 +46,8 @@ theorem Prop36FullData.coeff_eq_of_le
     (hm₁pos : 1 ≤ m₁) (hm₁B₁ : m₁ ≤ B₁) (hm₁B₂ : m₁ ≤ B₂)
     (hm₂pos : 1 ≤ m₂) (hm₂B₁ : m₂ ≤ B₁) (hm₂B₂ : m₂ ≤ B₂) :
     data₁.coeff m₁ m₂ = data₂.coeff m₁ m₂ := by
-  let family₁ : Fin r₁ → (Z4 × Z4) × ℕ :=
-    fun _ => (((0 : Z4), (0 : Z4)), m₁)
-  let family₂ : Fin r₂ → (Z4 × Z4) × ℕ :=
-    fun _ => (((0 : Z4), (0 : Z4)), m₁)
-  have hvalid₁ :
-      ∀ i, 1 ≤ (family₁ i).2 ∧ (family₁ i).2 ≤ B₁ :=
-    fun _ => ⟨hm₁pos, hm₁B₁⟩
-  have hvalid₂ :
-      ∀ i, 1 ≤ (family₂ i).2 ∧ (family₂ i).2 ≤ B₂ :=
-    fun _ => ⟨hm₁pos, hm₁B₂⟩
-  obtain ⟨_hmeas₁, _hint₁, C₁, _hC₁, hevent₁⟩ :=
-    data₁.family_clause family₁ hvalid₁
-  obtain ⟨_hmeas₂, _hint₂, C₂, _hC₂, hevent₂⟩ :=
-    data₂.family_clause family₂ hvalid₂
-  have hbound₁ :
-      ∀ᶠ ε in nhdsWithin 0 (Set.Ioi 0),
-        ‖(∫ ω, pmCoeff M ρ lam ε m₁ 0 0 ω *
-              pmCoeff M ρ lam ε m₂ 0 0 ω) -
-            (lamEps lam ε ^ 2 * data₁.coeff m₁ m₂ : ℝ) •
-              fourPointHCoeff 0 0 0 0‖
-          ≤ C₁ * lamEps lam ε ^ 2 / |Real.log ε| :=
-    hevent₁.mono fun ε hε =>
-      hε.2 m₁ m₂ hm₁pos hm₁B₁ hm₂pos hm₂B₁ 0 0 0 0
-  have hbound₂ :
-      ∀ᶠ ε in nhdsWithin 0 (Set.Ioi 0),
-        ‖(∫ ω, pmCoeff M ρ lam ε m₁ 0 0 ω *
-              pmCoeff M ρ lam ε m₂ 0 0 ω) -
-            (lamEps lam ε ^ 2 * data₂.coeff m₁ m₂ : ℝ) •
-              fourPointHCoeff 0 0 0 0‖
-          ≤ C₂ * lamEps lam ε ^ 2 / |Real.log ε| :=
-    hevent₂.mono fun ε hε =>
-      hε.2 m₁ m₂ hm₁pos hm₁B₂ hm₂pos hm₂B₂ 0 0 0 0
-  have ht₁ :=
-    tendsto_normalized_pmCoeff_pair
-      M ρ hlam m₁ m₂ 0 0 0 0 hbound₁
-  have ht₂ :=
-    tendsto_normalized_pmCoeff_pair
-      M ρ hlam m₁ m₂ 0 0 0 0 hbound₂
+  have ht₁ := data₁.covariance m₁ m₂ hm₁pos hm₁B₁ hm₂pos hm₂B₁ 0 0 0 0
+  have ht₂ := data₂.covariance m₁ m₂ hm₁pos hm₁B₂ hm₂pos hm₂B₂ 0 0 0 0
   have heq :
       (data₁.coeff m₁ m₂ : ℂ) * fourPointHCoeff 0 0 0 0 =
         (data₂.coeff m₁ m₂ : ℂ) * fourPointHCoeff 0 0 0 0 :=
@@ -557,7 +524,7 @@ theorem Prop36.memLp_fixedTruncationReal
   by_cases hn : n = 0
   · subst n
     simpa only [Nat.cast_zero] using
-      memLp_zero_iff_aestronglyMeasurable.mpr hAE
+      MeasureTheory.memLp_zero_iff.mpr ⟨hAE, measure_lt_top _ _⟩
   · apply (integrable_norm_rpow_iff hAE
       (by exact_mod_cast hn) (by simp)).mp
     let data := hP36.fullData B n
@@ -604,9 +571,9 @@ theorem Prop36.tendsto_fixedTruncationCharFun
         (fixedTruncationReal M ρ lam ε B s modes c)
         (volume : Measure M.Ω) :=
     hP36.aemeasurable_fixedTruncationReal B modes c ε
-  letI (ε : ℝ) : IsProbabilityMeasure (μ ε) := by
+  let (ε : ℝ) : IsProbabilityMeasure (μ ε) := by
     dsimp only [μ, fixedTruncationLaw]
-    exact Measure.isProbabilityMeasure_map (hAE ε)
+    infer_instance
   apply tendsto_charFun_one_of_moments_gaussian μ v
   · intro ε n
     apply (memLp_map_measure_iff

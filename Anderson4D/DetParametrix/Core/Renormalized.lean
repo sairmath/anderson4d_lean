@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.Kernels
+module
+
+public import Anderson4D.DetParametrix.Core.Kernels
+
+@[expose] public section
 
 /-!
 # Recursive deterministic renormalization and the closed formula

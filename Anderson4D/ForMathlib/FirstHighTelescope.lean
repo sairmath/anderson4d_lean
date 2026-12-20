@@ -1,6 +1,11 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.LinearAlgebra.Multilinear.Curry
+module
+
+public import Mathlib
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.LinearAlgebra.Multilinear.Curry
+
+@[expose] public section
 
 /-!
 # First-high finite telescoping identities
@@ -80,8 +85,8 @@ theorem Finset.prod_add_ordered_firstHigh (s : Finset ι) (low high : ι → A) 
               ∏ j ∈ s with i < j, (low j + high j) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i hi => ?_
-    rw [Finset.filter_insert, if_pos (ha i hi),
-      Finset.filter_insert, if_neg (ha i hi).not_gt, Finset.prod_insert]
+    rw [Finset.filter_insert, ite_eq_left (ha i hi),
+      Finset.filter_insert, ite_eq_right (ha i hi).not_gt, Finset.prod_insert]
     · ac_rfl
     · exact fun hai => ha' (Finset.mem_filter.mp hai).1
   rw [hterm, hsum, ihs]
@@ -168,7 +173,7 @@ Only additivity in each slot is used.  In particular this applies directly to
 the deterministic multilinear carrier underneath a finite Wick expression.
 -/
 theorem MultilinearMap.map_add_firstHigh {n : ℕ}
-    (f : MultilinearMap R (fun _ : Fin n => M) N)
+    (f : MultilinearMap (RingHom.id R) (fun _ : Fin n => M) N)
     (full low high : Fin n → M)
     (hfull : ∀ i, full i = low i + high i) :
     f full = f low + ∑ i, f (firstHighSlot full low high i) := by
@@ -181,7 +186,7 @@ theorem MultilinearMap.map_add_firstHigh {n : ℕ}
           ∀ i : Fin n,
             Fin.tail full i = Fin.tail low i + Fin.tail high i :=
         fun i => hfull i.succ
-      let fLow : MultilinearMap R (fun _ : Fin n => M) N :=
+      let fLow : MultilinearMap (RingHom.id R) (fun _ : Fin n => M) N :=
         f.curryLeft (low 0)
       have hind :=
         ih (f := fLow)

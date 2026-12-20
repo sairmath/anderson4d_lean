@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+
+@[expose] public section
 
 /-!
 # Countable full-pairing configurations for R-324

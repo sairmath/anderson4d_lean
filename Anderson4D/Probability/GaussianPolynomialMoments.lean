@@ -1,5 +1,9 @@
-import Anderson4D.Probability.WickOrthogonality
-import Anderson4D.ForMathlib.QuadraticExpDeriv
+module
+
+public import Anderson4D.Probability.WickOrthogonality
+public import Anderson4D.ForMathlib.QuadraticExpDeriv
+
+@[expose] public section
 
 /-!
 # Gaussian list moments imply polynomial integration by parts

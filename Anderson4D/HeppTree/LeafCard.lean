@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.Admissible
+module
+
+public import Anderson4D.HeppTree.Admissible
+
+@[expose] public section
 
 /-!
 # Cardinality of the leaf carrier
@@ -83,7 +87,7 @@ theorem card_Leaves_eq_leafCount :
       | nil =>
           simp [leafCountList]
       | cons c cs =>
-          simp only [List.length_cons, Nat.succ_ne_zero, if_false,
+          simp only [List.length_cons, Nat.succ_ne_zero, ite_false,
             zero_add, leafCountList]
           rw [max_eq_right]
           exact le_trans (one_le_leafCount c)

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MomentFiberReindex
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MomentFiberReindex
+
+@[expose] public section
 
 /-!
 # Stable residual carriers for the signed R-324 fibre

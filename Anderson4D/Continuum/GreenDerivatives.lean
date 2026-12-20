@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.GreenTimeIntegrals
-import Mathlib.Analysis.Calculus.ParametricIntegral
+module
+
+public import Anderson4D.Continuum.GreenTimeIntegrals
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+
+@[expose] public section
 
 /-!
 # Derivatives of the local Euclidean part of the Green kernel
@@ -226,7 +230,7 @@ theorem hasDerivAt_euclideanHeatKernel4_coord {t : ℝ} (ht : t ≠ 0)
     have hraw := (Real.hasDerivAt_exp
       (-(euclideanDistSq x + 2 * (0 : ℝ) * x i + (0 : ℝ) ^ 2) /
         (4 * t))).comp (0 : ℝ) harg
-    exact hraw.congr_deriv (by ring)
+    exact hraw.congr_deriv (by ring_nf)
   have hraw := hexp.const_mul ((4 * π * t) ^ (-2 : ℤ))
   refine hraw.congr_deriv ?_
   simp only [euclideanHeatGrad, euclideanHeatKernel4]
@@ -259,7 +263,7 @@ theorem hasDerivAt_euclideanHeatGrad_coord {t : ℝ} (ht : t ≠ 0)
         (if i = j then -(2 * t)⁻¹ else 0) 0 := by
     by_cases hij : i = j
     · subst j
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have hraw := (hasDerivAt_id (x := (0 : ℝ))).add_const (x i)
       have hraw' := hraw.neg.div_const (2 * t)
       refine (hraw'.congr_of_eventuallyEq
@@ -268,7 +272,7 @@ theorem hasDerivAt_euclideanHeatGrad_coord {t : ℝ} (ht : t ≠ 0)
         dsimp
         ring
       · simp [div_eq_mul_inv]
-    · rw [if_neg hij]
+    · rw [ite_eq_right hij]
       have hconst := hasDerivAt_const (x := (0 : ℝ)) (c := -(x i) / (2 * t))
       simpa only [coordLine_apply_ne x hij] using hconst
   have hheat := hasDerivAt_euclideanHeatKernel4_coord ht x j
@@ -283,10 +287,10 @@ theorem hasDerivAt_euclideanHeatGrad_coord {t : ℝ} (ht : t ≠ 0)
   simp only [coordLine_zero, euclideanHeatHess, euclideanHeatGrad]
   by_cases hij : i = j
   · subst j
-    simp only [if_pos]
+    simp only [ite_eq_left]
     field_simp [ht]
     ring
-  · simp only [if_neg hij]
+  · simp only [ite_eq_right hij]
     field_simp [ht]
     ring
 
@@ -390,7 +394,7 @@ theorem abs_euclideanHeatHess_le {t : ℝ} (ht : 0 < t)
       rw [euclideanHeatKernel4_eq_timeMajorant ht x]
       by_cases hij : i = j
       · apply le_of_eq
-        rw [if_pos hij]
+        rw [ite_eq_left hij]
         rw [abs_div, abs_inv, abs_mul,
           abs_of_pos (by positivity : (0 : ℝ) < 4 * t ^ 2),
           abs_of_pos (by positivity : (0 : ℝ) < 2 * t)]
@@ -398,7 +402,7 @@ theorem abs_euclideanHeatHess_le {t : ℝ} (ht : 0 < t)
         have hpi : π ≠ 0 := Real.pi_ne_zero
         field_simp
         ring
-      · rw [if_neg hij, abs_zero, add_zero]
+      · rw [ite_eq_right hij, abs_zero, add_zero]
         calc
           |x i * x j / (4 * t ^ 2)| *
                 ((16 * π ^ 2)⁻¹ *
@@ -435,9 +439,9 @@ theorem integrableOn_euclideanHeatHess {x : R4}
   · apply Measurable.aestronglyMeasurable
     unfold euclideanHeatHess euclideanHeatKernel4 euclideanDistSq
     by_cases hij : i = j
-    · simp only [hij, if_true]
+    · simp only [hij, ite_true]
       fun_prop
-    · simp only [hij, if_false]
+    · simp only [hij, ite_false]
       fun_prop
   · refine (ae_restrict_iff' measurableSet_Ioi).mpr
       (Filter.Eventually.of_forall fun t ht => ?_)
@@ -746,9 +750,9 @@ theorem hasDerivAt_euclideanBesselGrad_coord {x : R4}
       apply Measurable.aestronglyMeasurable
       unfold euclideanHeatHess euclideanHeatKernel4 euclideanDistSq coordLine
       by_cases hij : i = j
-      · simp only [hij, if_true]
+      · simp only [hij, ite_true]
         fun_prop
-      · simp only [hij, if_false]
+      · simp only [hij, ite_false]
         fun_prop)
     (by
       refine (ae_restrict_iff' measurableSet_Ioi).mpr
@@ -774,9 +778,9 @@ private theorem integrableOn_euclideanBesselHessIntegrand {x : R4}
   · apply Measurable.aestronglyMeasurable
     unfold euclideanHeatHess euclideanHeatKernel4 euclideanDistSq
     by_cases hij : i = j
-    · simp only [hij, if_true]
+    · simp only [hij, ite_true]
       fun_prop
-    · simp only [hij, if_false]
+    · simp only [hij, ite_false]
       fun_prop
   · refine (ae_restrict_iff' measurableSet_Ioi).mpr
       (Filter.Eventually.of_forall fun t ht => ?_)

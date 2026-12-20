@@ -1,5 +1,9 @@
-import Anderson4D.Probability.ComplexNoiseIsserlis
-import Anderson4D.Combinatorics.Pairing
+module
+
+public import Anderson4D.Probability.ComplexNoiseIsserlis
+public import Anderson4D.Combinatorics.Pairing
+
+@[expose] public section
 
 /-!
 # Regrouping complex Wick expansions
@@ -109,7 +113,7 @@ instance labeledFullPairingFinite (n : ℕ) :
       unfold LabeledFullPairing
       infer_instance
   | more n ih _ihSucc =>
-      letI := ih
+      let := ih
       unfold LabeledFullPairing
       infer_instance
 
@@ -214,8 +218,8 @@ theorem fullPairingCovarianceSum_eq_finWickPairing
           rw [Fintype.sum_prod_type]
           apply Fintype.sum_congr
           intro j
-          simp only [e, labeledFullPairingAddTwoEquiv_apply,
-            labeledFullPairingProduct_add_two]
+          simp only [labeledFullPairingProduct_add_two]
+          simp only [e, labeledFullPairingAddTwoEquiv_apply]
           rw [← Finset.mul_sum]
           exact congrArg (C (v 0) (v j.succ) * ·)
             (ih (fun i => v (j.succAbove i).succ))

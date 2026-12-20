@@ -1,7 +1,11 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324LowFrequencySlack
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCaseAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFixedSlotNumerics
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep4Capstone
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324LowFrequencySlack
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCaseAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFixedSlotNumerics
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperStep4Capstone
+
+@[expose] public section
 
 /-!
 # Paper Step 4(B) only on the genuinely high central-frequency branch

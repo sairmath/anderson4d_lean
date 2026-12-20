@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitivePartitionLeftFactorBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitivePartitionLeftFactorBridge
+
+@[expose] public section
 
 /-!
 # Exact pointwise normalization of one refined R-324 root

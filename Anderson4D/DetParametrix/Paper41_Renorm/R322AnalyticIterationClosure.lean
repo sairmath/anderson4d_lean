@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlockCollapse
-import Anderson4D.Continuum.PrimitiveProposition41
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlockCollapse
+public import Anderson4D.Continuum.PrimitiveProposition41
+
+@[expose] public section
 
 /-!
 # Analytic iteration closure for R-322

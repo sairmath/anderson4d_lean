@@ -1,10 +1,14 @@
-import Anderson4D.PermSum.CollapseActiveShapes
-import Anderson4D.PermSum.CollapseFixedShapeBound
-import Anderson4D.PermSum.CollapseFixedShapeScalar
-import Anderson4D.PermSum.CollapseInduction
-import Anderson4D.PermSum.CollapseScaledShapeSum
-import Anderson4D.PermSum.CollapseShapeLedger
-import Anderson4D.PermSum.SingleScale
+module
+
+public import Anderson4D.PermSum.CollapseActiveShapes
+public import Anderson4D.PermSum.CollapseFixedShapeBound
+public import Anderson4D.PermSum.CollapseFixedShapeScalar
+public import Anderson4D.PermSum.CollapseInduction
+public import Anderson4D.PermSum.CollapseScaledShapeSum
+public import Anderson4D.PermSum.CollapseShapeLedger
+public import Anderson4D.PermSum.SingleScale
+
+@[expose] public section
 
 /-!
 # The inductive permutation-sum estimate

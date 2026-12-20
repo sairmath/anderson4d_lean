@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleTargetLedger
-import Anderson4D.HeppTree.VolumeEstimate
+module
+
+public import Anderson4D.PermSum.SingleScaleTargetLedger
+public import Anderson4D.HeppTree.VolumeEstimate
+
+@[expose] public section
 
 /-!
 # The rough-scale payoff in the one-parity ledger
@@ -199,7 +203,7 @@ private theorem anchorIncomingSkipped_succAbove
         reverseIncomingEdge j.castSucc =
           some ((adjacentIndexSuccEquiv n).symm j) := by
       unfold reverseIncomingEdge
-      rw [dif_pos (by omega)]
+      rw [dite_eq_left (by omega)]
       congr 2
     simp [anchorIncomingSkipped, hleft,
       positionIncomingSkipped, hreverse]
@@ -214,7 +218,7 @@ private theorem anchorIncomingSkipped_succAbove
         forwardIncomingEdge j.succ =
           some ((adjacentIndexSuccEquiv n).symm j) := by
       unfold forwardIncomingEdge
-      rw [dif_pos (by simp)]
+      rw [dite_eq_left (by simp)]
       congr 2
     simp [anchorIncomingSkipped, hanchor,
       positionIncomingSkipped, hforward]

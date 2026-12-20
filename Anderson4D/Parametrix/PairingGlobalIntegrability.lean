@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
-import Anderson4D.Parametrix.PairingMomentClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DetIntegrability
+public import Anderson4D.Parametrix.PairingMomentClosure
+
+@[expose] public section
 
 /-!
 # Global integrability of random pairing profiles

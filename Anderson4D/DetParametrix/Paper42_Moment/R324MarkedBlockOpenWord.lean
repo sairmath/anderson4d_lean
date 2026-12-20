@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellDecomposition
-import Anderson4D.DetParametrix.Core.ResidualPrimitiveRouting
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellDecomposition
+public import Anderson4D.DetParametrix.Core.ResidualPrimitiveRouting
+
+@[expose] public section
 
 /-!
 # The open word on the marked R-324 primitive block

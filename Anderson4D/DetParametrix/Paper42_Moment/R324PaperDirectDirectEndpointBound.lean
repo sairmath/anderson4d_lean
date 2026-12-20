@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDEDDWeightedMajorant
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDEDDWeightedMajorant
+
+@[expose] public section
 
 /-!
 # The direct/direct half after both endpoint Fourier operations

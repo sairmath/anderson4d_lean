@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324BlockPairingSum
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BlockPairingSum
+
+@[expose] public section
 
 /-!
 # Primitive-block replacement preserves endpoint extraction

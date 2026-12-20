@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveCopiedLabels
+module
+
+public import Anderson4D.Continuum.PrimitiveCopiedLabels
+
+@[expose] public section
 
 /-!
 # Boundary-safe copied-cell reduction for the primitive integral
@@ -284,7 +288,7 @@ theorem exists_primitiveInsertedIntegrand_copiedFiber_bound
               (primitiveAssemble n hn z w v) = y →
           primitiveCovarianceProduct ρ ε n κ
               (primitiveAssemble n hn z w v) ≠ 0 →
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let D := primitiveTupleDiameterBracketSq (by omega)
@@ -300,7 +304,7 @@ theorem exists_primitiveInsertedIntegrand_copiedFiber_bound
     exists_abs_primitiveIntegrand_uniform_bound ρ
   refine ⟨C, hC, ?_⟩
   intro n hn G hG κ hfull ε hε hε1 z w y v hfiber hcov
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let x := primitiveAssemble n hn z w v
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε
@@ -393,7 +397,7 @@ theorem exists_primitiveInsertedIntegrand_copiedFiber_lintegral_bound
         ∀ (κ : PartialPairing (Fin (2 * n))), κ.IsFull →
         ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 →
         ∀ (z w : T4) (y : Fin (2 * n) → Z4),
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let D := primitiveTupleDiameterBracketSq (by omega)
@@ -416,7 +420,7 @@ theorem exists_primitiveInsertedIntegrand_copiedFiber_lintegral_bound
     exists_primitiveInsertedIntegrand_copiedFiber_bound ρ
   refine ⟨C, hC, ?_⟩
   intro n hn G hG κ hfull ε hε hε1 z w y
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε
   let D := primitiveTupleDiameterBracketSq (by omega)
@@ -640,7 +644,7 @@ theorem primitiveInsertedIntegrand_copiedFiber_exhaustive_order
           κ ∈ primitiveFullPairings n →
         ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 →
         ∀ (z w : T4) (y : Fin (2 * n) → Z4),
-          letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+          let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
           let R := 1 + 4 * ρ.radius
           let δ := compatibleMeshSize ε
           let D := primitiveTupleDiameterBracketSq (by omega)
@@ -673,7 +677,7 @@ theorem primitiveInsertedIntegrand_copiedFiber_exhaustive_order
     primitiveCopiedCellMaximumTerminalLIntegral_exhaustive_order
   refine ⟨Ccov, Ccell, hCcov, hCcell, ?_⟩
   intro n hn G hG κ hκ ε hε hε1 z w y
-  letI : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
+  let : Nonempty (Fin (2 * n)) := ⟨⟨0, by omega⟩⟩
   let hn1 : 1 ≤ n := by omega
   let R := 1 + 4 * ρ.radius
   let δ := compatibleMeshSize ε

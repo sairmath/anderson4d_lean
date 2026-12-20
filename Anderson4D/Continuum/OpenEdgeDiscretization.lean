@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.Discretization
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+module
+
+public import Anderson4D.Continuum.Discretization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+
+@[expose] public section
 
 /-!
 # Finite cell decomposition with one open pairing edge
@@ -105,7 +109,7 @@ theorem measurable_openEdgeCellAssignment
     {m : ℕ} (κ : PartialPairing (Fin m))
     (a b : Fin m) (ε : ℝ) :
     Measurable (openEdgeCellAssignment κ a b ε) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   by_cases hia : i = a
   · subst i

@@ -1,5 +1,9 @@
-import Anderson4D.Probability.PartialPairingWick
-import Anderson4D.Probability.CovariancePoisson
+module
+
+public import Anderson4D.Probability.PartialPairingWick
+public import Anderson4D.Probability.CovariancePoisson
+
+@[expose] public section
 
 /-!
 # Raw Gaussian products as partial-pairing chaos sums
@@ -570,7 +574,7 @@ theorem covarianceProduct_headEquiv_contraction
 
 end PartialPairing
 
-open PartialPairing
+open Anderson4D.ChaosDecomposition.PartialPairing
 
 /-- Cast an increasing single rank to the definitionally equal length of
 the ordered single-label list. -/
@@ -779,7 +783,7 @@ theorem rawProduct_eq_sum_partialPairingChaos
   induction n with
   | zero =>
       intro v ω
-      letI : Unique (PartialPairing (Fin 0)) :=
+      let : Unique (PartialPairing (Fin 0)) :=
         { default := PartialPairing.id
           uniq := fun κ => by
             apply PartialPairing.ext

@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseLeafExistence
-import Anderson4D.PermSum.CollapseOffMarker
-import Anderson4D.PermSum.CollapseTreeCoordinates
+module
+
+public import Anderson4D.PermSum.CollapseLeafExistence
+public import Anderson4D.PermSum.CollapseOffMarker
+public import Anderson4D.PermSum.CollapseTreeCoordinates
+
+@[expose] public section
 
 /-!
 # Multiplicity ledgers for the collapse induction

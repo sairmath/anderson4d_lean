@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftInitialPhysicalFubini
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfPredecessorTransport
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftInitialPhysicalFubini
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfPredecessorTransport
+
+@[expose] public section
 
 /-!
 # Integral-level residual prefixes for one R-324 half

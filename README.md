@@ -11,115 +11,67 @@ A Lean 4 + mathlib formalization of
 [*The four-dimensional Anderson model: a case study for critical
 SPDEs*](https://arxiv.org/abs/2607.10105) by Yu Deng and Hao Shen (2026).
 
-The repository proves the finite-family convergence-in-distribution form of
-paper Theorem 1.1, conditional on the explicit statement of paper
-Proposition 3.6. Proposition 3.6 is quoted by Deng--Shen from
-Gabriel--Rosati and is represented by an ordinary Lean hypothesis, not an
-axiom. Its proof is outside the formalized scope.
+The Lean theorem [Anderson4D.main_law](Anderson4D/Main/Final.lean#L71)
+proves joint convergence in distribution for every finite family of Fourier
+modes of the renormalized resolvent fluctuation. The result is unconditional.
+The library proves the moment estimates used from Proposition 3.6.
 
-## Start here: run and verify the project
+```lean
+theorem Anderson4D.main_law (M : NoiseModel) (ρ : SmoothCutoff) :
+    MainLawStatement M ρ
+```
 
-Lean files are not run one at a time like scripts. Open the **repository
-root** in a Lean-aware editor or IDE, such as VS Code with the Lean 4
-extension; it will type-check the file you open and all of its imports. Use
-the following setup to verify the entire project from a fresh clone.
+For each model and cutoff there is a single positive threshold. Every positive
+λ below it works for every finite list of frequency pairs, including repeated
+and opposite modes. The law records both real and imaginary coordinates.
+For an empty list both laws are supported on the unique empty vector.
+The distribution-valued convergence in the paper also requires tightness,
+which lies outside this formalization.
 
-### Environment and dependencies
+## Build and verify
 
-| Requirement | Version / purpose |
-|---|---|
-| Git | clone the repository |
-| [`elan`](https://lean-lang.org/lean4/doc/quickstart.html) | installs and selects the pinned Lean toolchain |
-| Lean | **v4.32.1**, fixed by [`lean-toolchain`](lean-toolchain) |
-| mathlib | **v4.32.1**, fixed by [`lakefile.toml`](lakefile.toml) and [`lake-manifest.json`](lake-manifest.json) |
-| Lean-aware editor or IDE | VS Code with the **Lean 4** extension is one recommended option |
-| Bash + Python 3 | required only for `scripts/release_gate.sh` and documentation checks |
-
-You do **not** need to install mathlib or `checkdecls` manually: Lake fetches
-the exact project dependencies. Generating the optional blueprint artifacts
-additionally uses `leanblueprint`, plasTeX, and Graphviz; the PDF form also
-requires TeX Live. None of these are needed to check the Lean proof itself.
-The shell scripts assume macOS, Linux, or a Unix-like environment such as WSL
-on Windows.
-
-### First build and editor check
-
-1. Install `elan` and configure Lean support in your preferred editor or IDE
-   (for example, the **Lean 4** extension in VS Code). `elan` will
-   automatically select Lean v4.32.1 when you enter this repository.
-2. Clone the repository and open a terminal in its root directory:
-
-   ```sh
-   git clone https://github.com/sairmath/anderson4d_lean.git
-   cd anderson4d_lean
-   lake exe cache get
-   lake build
-   ```
-
-   `lake exe cache get` downloads the available precompiled mathlib cache;
-   `lake build` then checks the complete `Anderson4D` library using the Lean
-   version pinned in [`lean-toolchain`](lean-toolchain).
-3. Open the repository root in your editor or IDE, then open
-   [`Verify.lean`](Verify.lean). Inspect each `#check` command in the editor's
-   Lean output view (called **InfoView** in VS Code), and jump to a checked
-   declaration to read its implementation. This is the shortest reader-facing
-   verification file; the slower, full public axiom audit is part of
-   `scripts/release_gate.sh` below.
-4. To inspect the actual final proof, open
-   [`Anderson4D/Main/Final.lean`](Anderson4D/Main/Final.lean). The final law
-   theorem is `Anderson4D.main_conditional_law`; its only non-formalized
-   mathematical input is the explicit hypothesis
-   `Anderson4D.Prop36Family`.
-
-For the full repository audit—including a clean build, zero-`sorry` scan,
-tracked-import check, public axiom audit, documentation links, and blueprint
-declarations—run:
+Install [elan](https://lean-lang.org/lean4/doc/quickstart.html). Lean and
+Mathlib are pinned to **v4.37.0**. Mathlib is the only direct Lake dependency.
+From the repository root in a fresh checkout, run
 
 ```sh
+lake exe cache get
+lake build
+lake env lean Verify.lean
 bash scripts/release_gate.sh
 ```
 
-If `lake build` succeeds and your editor shows no errors in `Verify.lean` or
-`Anderson4D/Main/Final.lean`, Lean has accepted the proof and every imported
-dependency. The separate `release_gate.sh` command checks the repository's stronger
-release and trust policies.
+The gate also uses Bash and Python 3. It checks that every Lean source uses
+the module system and that the umbrella imports every library module. It
+also checks the paper index, documentation links, blueprint declarations,
+theorem signatures and axiom dependencies. The main axiom report is
 
-## Read the blueprint and main theorem
-
-The [live web blueprint](https://sairmath.github.io/anderson4d_lean/blueprint/)
-provides the fully typeset mathematical text, declaration links, and
-[interactive dependency graph](https://sairmath.github.io/anderson4d_lean/blueprint/dep_graph_document.html).
-The [GitHub-native blueprint](BLUEPRINT.md) contains the proof spine, the
-[complete 53-node / 103-edge DAG](BLUEPRINT.md#complete-dag), and one-click
-links from every node to a checked Lean declaration. For an exact lookup by
-paper definition, equation, lemma, or proposition, use
-[PAPER_TO_LEAN](docs/PAPER_TO_LEAN.md).
-
-```mermaid
-flowchart LR
-  DISC["combinatorics · Hepp trees · permutation sums"]
-  CONT["continuum estimates"]
-  DET["deterministic parametrix"]
-  PROB["Wick law · random parametrix"]
-  EXT["external Proposition 3.6"]
-  MAIN["conditional Theorem 1.1 in law"]
-
-  DISC --> CONT --> DET --> PROB --> MAIN
-  EXT -.-> MAIN
+```text
+'Anderson4D.main_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The formal law statement and its proof are:
+### Independent statement and proof
 
-- [Anderson4D.MainLawStatement](Anderson4D/Main/LawCorollary.lean#L189) —
-  finite families of Fourier modes converge in distribution to the explicit
-  Gaussian law;
-- [Anderson4D.main_conditional_law](Anderson4D/Main/Final.lean#L59) — the
-  checked conditional proof;
-- [Anderson4D.Prop36Family](Anderson4D/Main/External.lean#L155) — the sole
-  external hypothesis, represented as an ordinary `Prop`, not an axiom.
-
-The characteristic-function counterpart is
-[Anderson4D.main_conditional](Anderson4D/Main/Final.lean#L47).
+- [Challenge.lean](Challenge.lean) imports only Mathlib. Read the last
+  section for the quantifiers and the covariance. The preceding definitions
+  specify the noise, pairing counterterm, Fourier basis and random operator.
+  Its Lake target is `Challenge`. The single open theorem follows the Palomar
+  template and produces one expected build warning. The proof library and
+  Solution have no holes and never import Challenge.
+- [Solution.lean](Solution.lean) proves `Anderson4D.theorem11` from
+  `main_law`. It checks that both constructions select the same paired
+  intervals and give the same counterterm, operators and probability laws.
+  Thus the [registered statement](Solution/Statement.lean) equals the
+  library statement for each model and cutoff.
+- `lake env lean --run scripts/CheckSolution.lean` uses the Lean kernel to
+  replay the solution over the independent Challenge definitions, omitting
+  the open theorem and checking the proof against its type.
+- [comparator.json](comparator.json) lists the theorem and three permitted
+  axioms. The official check uses `lake comparator --config comparator.json --json`
+  in a clean Linux checkout with Bubblewrap.
+- [formalization.yaml](formalization.yaml) records sources, scope, automation
+  and review. [Verify.lean](Verify.lean) checks the expanded convergence
+  conclusion and existence of both inputs.
 
 ## Mathematical statement
 
@@ -136,9 +88,8 @@ Let ξ be spatial white noise on the four-torus
   </picture>
 </p>
 
-Here 𝒞<sub>ε</sub> is an explicit sum of a number of renormalization
-constants that diverges as ε → 0. For sufficiently small λ, the paper
-proves that
+Here 𝒞<sub>ε</sub> sums the renormalization constants of orders
+2, 4, …, 2⌊|log ε|⌋. For sufficiently small positive λ, the paper proves that
 
 <p align="center">
   <picture>
@@ -160,10 +111,45 @@ converges in law to a centered Gaussian field with covariance
   </picture>
 </p>
 
-The formal target is the corresponding statement for every finite family of
-Fourier modes. The resolvent coefficients come from the genuine bounded
-Fredholm inverse, totalized to zero off its invertibility event; they are not
-defined by an unconditional Neumann series.
+The Lean result concerns the Fourier coefficients of this fluctuation.
+It uses the explicit nonsplit pairing integrals in (3.10)–(3.12) and
+restricts λ so the denominator in the covariance is positive. To define
+the dilation on the torus, Lean scales a compactly supported mollifier
+on ℝ⁴ and periodizes it.
+
+On singular samples, `main_law` sets the recentered difference to zero.
+Equation (1.2) sets the inverse to zero before recentering, giving −G for
+the difference. For small coupling and sufficiently small ε, the probability
+of a singular sample is at most 2ε². The library proves the same limit
+under the paper’s convention in
+[Anderson4D.main_law_paper_convention](Anderson4D/Main/SingularConvention.lean#L116).
+
+### How the moment limits enter
+
+In four dimensions the order of the parametrix grows like |log ε|.
+The proof needs uniform bounds to remove the truncation and exact limits at
+fixed orders to identify the variance. This distinction matters for researchers
+studying critical random operators and renormalization.
+
+1. The parametrix estimates give a good event on which the resolvent
+   coefficients can be replaced by the truncated expansion.
+2. Wick expansion turns joint moments into a finite sum over diagrams.
+   Connected blocks with at least three chains and blocks with extracted
+   intervals vanish after normalization. In the surviving two-chain diagrams,
+   each ranked sequence of double-edge mergers contributes one leading term.
+3. Counting these sequences gives the exact antidiagonal sums (3.28).
+   A geometric series gives the covariance prefactor. The moment method
+   and characteristic functions yield joint convergence in law.
+
+The proof adapts the diagram analysis of Gabriel and Rosati to Deng and
+Shen’s mollified noise and interval subtraction. It proves normalized limits
+for fixed orders and modes in (3.26) and (3.27). The printed rate in (3.26)
+is too strong for odd families. For example, at zero modes the orders
+(1, 1, 2) have no full pairing of the three chains. The two cross-contractions
+give a moment of 2(2π)⁴λ_ε⁴. After division by λ_ε³ this decays as
+|log ε|⁻¹ᐟ², slower than |log ε|⁻¹. This rate comparison is an informal
+explanation. The [proved moment interface](Anderson4D/Prop36/Statement.lean)
+only needs the normalized error to tend to zero.
 
 <a id="key-results"></a>
 ## Key formalized results
@@ -174,19 +160,15 @@ including definitions and auxiliary lemmas, is
 
 | Paper result | Blueprint node | Checked Lean endpoint |
 |---|---|---|
-| Theorem 1.1, conditional law form | [T-1.1](blueprint/src/chapter/main.tex#L84) | [MainLawStatement](Anderson4D/Main/LawCorollary.lean#L189) → [main_conditional_law](Anderson4D/Main/Final.lean#L60) |
-| Proposition 3.5, bound (3.22) | [P-3.5a](blueprint/src/chapter/detparametrix.tex#L54) | [exists_r322_renormC2q_bound](Anderson4D/DetParametrix/Paper41_Renorm/R322AnalyticResidualIteration.lean#L2684) |
-| Proposition 3.5, bound (3.24) | [P-3.5b-det](blueprint/src/chapter/detparametrix.tex#L71) → [P-3.5b](blueprint/src/chapter/parametrix.tex#L69) | [deterministic_second_moment_bound](Anderson4D/Main/Final.lean#L28) → [parametrix_coeff_bound](Anderson4D/Parametrix/MomentBounds.lean#L510) |
-| Proposition 3.6 — external input | [P-3.6](blueprint/src/chapter/main.tex#L7) | [Prop36Family](Anderson4D/Main/External.lean#L155) (statement only) |
-| Proposition 4.1 | [P-4.1](blueprint/src/chapter/continuum.tex#L70) | [proposition41](Anderson4D/Continuum/PrimitiveProposition41.lean#L204) |
-| Proposition 5.6, volume estimate | [P-5.6](blueprint/src/chapter/hepp.tex#L80) | [volume_estimate](Anderson4D/HeppTree/VolumeEstimate.lean#L3502) |
-| Proposition 5.7, permutation sum | [P-5.7](blueprint/src/chapter/permsum.tex#L93) | [permSum_estimate](Anderson4D/PermSum/Main.lean#L314) |
-| Proposition 5.9, inductive estimate | [P-5.9](blueprint/src/chapter/permsum.tex#L80) | [inductive_estimate](Anderson4D/PermSum/Inductive.lean#L162) |
-| Proposition 5.10, single-scale estimate | [P-5.10](blueprint/src/chapter/permsum.tex#L65) | [singleScale_estimate](Anderson4D/PermSum/SingleScale.lean#L542) |
-
-All rows except Proposition 3.6 are proved without `sorry` or
-project-specific axioms. Proposition 3.6 is quoted by Deng--Shen from
-Gabriel--Rosati and remains visible as the theorem's explicit premise.
+| Theorem 1.1, finite-mode law | [T-1.1](blueprint/src/chapter/main.tex#L95) | [Anderson4D.MainLawStatement](Anderson4D/Main/LawCorollary.lean#L192) → [Anderson4D.main_law](Anderson4D/Main/Final.lean#L71) |
+| Proposition 3.5, bound (3.22) | [P-3.5a](blueprint/src/chapter/detparametrix.tex#L54) | [exists_r322_renormC2q_bound](Anderson4D/DetParametrix/Paper41_Renorm/R322AnalyticResidualIteration.lean#L2686) |
+| Proposition 3.5, bound (3.24) | [P-3.5b-det](blueprint/src/chapter/detparametrix.tex#L71) → [P-3.5b](blueprint/src/chapter/parametrix.tex#L72) | [deterministic_second_moment_bound](Anderson4D/Main/Final.lean#L27) → [parametrix_coeff_bound](Anderson4D/Parametrix/MomentBounds.lean#L513) |
+| Proposition 3.6, corrected limits | [P-3.6](blueprint/src/chapter/main.tex#L5) | [Anderson4D.Prop36.Extract.prop36CorrectedFamily](Anderson4D/Prop36/Extract/Complete.lean#L72) |
+| Proposition 4.1 | [P-4.1](blueprint/src/chapter/continuum.tex#L69) | [proposition41](Anderson4D/Continuum/PrimitiveProposition41.lean#L208) |
+| Proposition 5.6, volume estimate | [P-5.6](blueprint/src/chapter/hepp.tex#L79) | [volume_estimate](Anderson4D/HeppTree/VolumeEstimate.lean#L3510) |
+| Proposition 5.7, permutation sum | [P-5.7](blueprint/src/chapter/permsum.tex#L93) | [permSum_estimate](Anderson4D/PermSum/Main.lean#L318) |
+| Proposition 5.9, inductive estimate | [P-5.9](blueprint/src/chapter/permsum.tex#L80) | [inductive_estimate](Anderson4D/PermSum/Inductive.lean#L166) |
+| Proposition 5.10, single-scale estimate | [P-5.10](blueprint/src/chapter/permsum.tex#L65) | [singleScale_estimate](Anderson4D/PermSum/SingleScale.lean#L546) |
 
 ## Important files
 
@@ -200,39 +182,21 @@ Gabriel--Rosati and remains visible as the theorem's explicit premise.
 | [docs/PAPER_NOTES.md](docs/PAPER_NOTES.md) | localized notes on the arXiv v1 text and formalization choices |
 | [docs/R324_PAPER_PROOF.md](docs/R324_PAPER_PROOF.md) | detailed correspondence for the delicate proof of (3.24) |
 | [umbrella `Anderson4D.lean`](Anderson4D.lean) | exhaustive root import for the complete checked library |
-| [Anderson4D/Main/Final.lean](Anderson4D/Main/Final.lean) | final deterministic bound and conditional main-theorem proofs |
+| [Anderson4D/Main/Final.lean](Anderson4D/Main/Final.lean) | deterministic bound and unconditional theorem |
 | [Anderson4D/](Anderson4D/) | Lean source tree |
 | [scripts/release_gate.sh](scripts/release_gate.sh) | aggregate release/trust audit |
 
 Source directories follow the paper: `Combinatorics/`, `HeppTree/`, and
 `PermSum/` contain the discrete core; `Continuum/` and `DetParametrix/`
 contain Sections 3--5; `Probability/` and `Parametrix/` contain the random
-layer; and `Main/` contains the conditional assembly.
+layer. The moment limits are proved in `Prop36/` and applied in `Main/`.
 
-## Build and trust checks
+## Rendering the blueprint
 
-The project uses the Lean toolchain pinned in [lean-toolchain](lean-toolchain).
-From the repository root:
-
-```sh
-lake build
-bash scripts/release_gate.sh
-```
-
-Documentation checks can be run separately:
-
-```sh
-python3 scripts/paper_index.py --check
-python3 scripts/check_doc_links.py
-lake exe checkdecls blueprint/lean_decls
-```
-
-The release gate checks the root build, tracked imports, the zero-`sorry` and
-banned-token policies, blueprint declarations, documentation indexes, and the
-axioms of the public theorem spine. The audited public theorems use only
-Lean's standard `propext`, `Classical.choice`, and `Quot.sound`; the repository
-contains no project-specific `axiom` declarations and no `native_decide` in
-the formalization.
+The mathematical blueprint is maintained under [blueprint/src](blueprint/src).
+Use `python3 scripts/check_blueprint.py` after building Lean to check its
+declaration links. Optional HTML rendering uses `leanblueprint web` and the
+packages in [requirements-docs.txt](requirements-docs.txt).
 
 ## References
 
@@ -243,10 +207,27 @@ the formalization.
 
 ## Authors and citation
 
-This formalization is credited to Yu Deng, Hao Shen, and `sairmath`. The
-mathematical source is the Deng--Shen paper cited above. Citation metadata is
-provided in [`CITATION.cff`](CITATION.cff); a release DOI can be added there
-after the public archival release is created.
+**Peter Liang** is the author and maintainer of this formalization. He set
+the goal, rules and priorities and decided disputed questions. AI agents
+wrote the Lean code. Liang did not write the proofs or review them line by
+line. Please cite both the [software](CITATION.cff) and the paper by
+**Yu Deng and Hao Shen**.
+
+Earlier OpenAI GPT models worked on the conditional result through the Codex
+CLI. Their exact versions were not recorded. Astra (`gpt-6.3-astra`, Codex
+CLI) wrote most of the new Lean code, including the moment arguments that
+remove the hypothesis from the earlier result. Claude Opus 5.5 wrote the
+initial Proposition 3.6 files, fixed issues in the Lean and Mathlib v4.37.0
+port and audited proof milestones. Astra and Gemini 4 Neon reviewed the
+proof plan and source papers. Gemini's work through Antigravity was read-only.
+
+Lean's kernel checks the proof. Comparator checks that the Solution proves
+the Challenge statement using only the three permitted axioms. Readers can
+assess the match to the paper in [Challenge.lean](Challenge.lean), especially
+the definitions of the counterterm and the final convergence statement.
+AI models audited this correspondence. The [automation and review
+record](formalization.yaml) details their roles and the differences from
+the paper. No human peer review of the Lean proofs is claimed.
 
 ## License
 

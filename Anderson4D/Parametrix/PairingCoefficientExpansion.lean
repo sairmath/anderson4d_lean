@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.PairingMeasurability
-import Anderson4D.Parametrix.MomentBounds
+module
+
+public import Anderson4D.Parametrix.PairingMeasurability
+public import Anderson4D.Parametrix.MomentBounds
+
+@[expose] public section
 
 /-!
 # Finite-pairing expansion of parametrix coefficients

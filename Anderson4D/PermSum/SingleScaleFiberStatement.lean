@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleFiberKernelAlignment
-import Anderson4D.PermSum.SingleScaleStatementReduction
+module
+
+public import Anderson4D.PermSum.SingleScaleFiberKernelAlignment
+public import Anderson4D.PermSum.SingleScaleStatementReduction
+
+@[expose] public section
 
 /-!
 # Statement summands on a fixed `(N,X)` fiber
@@ -104,7 +108,7 @@ theorem singleScaleChainWeight_induced_le_finAnchorNXEdgeKernelProduct
   by_cases hno :
       NoAdjacentOutside O
         (inducedWord (leafMultiplicity mu) σ)
-  · rw [if_pos hno]
+  · rw [ite_eq_left hno]
     change
       heppChainWeightExcept z O
           (inducedWord (leafMultiplicity mu) σ) ≤
@@ -121,7 +125,7 @@ theorem singleScaleChainWeight_induced_le_finAnchorNXEdgeKernelProduct
           leftPhase rightPhase anchor)
         x (inducedWord (leafMultiplicity mu) σ)
         (arrangementNXWord_class_eq Nm mu x σ hσ) hno
-  · rw [if_neg hno]
+  · rw [ite_eq_right hno]
     have hpow : 0 ≤ R ^ (2 * O.card) := by
       rw [show 2 * O.card = O.card * 2 by omega,
         pow_mul]

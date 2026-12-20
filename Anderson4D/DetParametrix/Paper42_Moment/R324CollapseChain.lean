@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
+
+@[expose] public section
 
 /-!
 # The general-order Green-chain Parseval collapse
@@ -203,10 +207,10 @@ theorem r324Col_chain_closed (k : ℕ → Z4) (n : ℕ) :
       (Filter.Eventually.of_forall fun z => r324Col_chain_eq k n z)
   rw [hEq, integral_const_mul, integral_charT4_paper]
   by_cases h : r324ColPartial k n = 0
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     push_cast
     ring
-  · rw [if_neg h, if_neg h, mul_zero]
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero]
 
 end
 

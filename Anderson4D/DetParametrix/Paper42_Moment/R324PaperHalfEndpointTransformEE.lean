@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransform
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransform
+
+@[expose] public section
 
 /-!
 # Exact exceptional/exceptional one-half transform

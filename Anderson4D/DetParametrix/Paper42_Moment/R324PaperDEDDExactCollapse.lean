@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDEDDWeightedMajorant
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDEDDWeightedMajorant
+
+@[expose] public section
 
 /-!
 # Exact signed `DE x DD` composition for paper Step 4(A)
@@ -375,8 +379,8 @@ theorem integral_deddFinalRaw_eq_integral_nestedEndpointDensity
         rightIncomingMode rightOutgoingMode pi)]
     apply integral_congr_ae
     filter_upwards with p
-    simp only [deddNestedEndpointDensity, terminal,
-      MeasurableEquiv.symm_apply_apply, productDensity, F]
+    simp only [deddNestedEndpointDensity, terminal, productDensity, F]
+    erw [MeasurableEquiv.symm_apply_apply]
   exact hreorder.trans hnested
 
 /-- Consumer form: any exact product-carrier `DE x DD` collapse is carried

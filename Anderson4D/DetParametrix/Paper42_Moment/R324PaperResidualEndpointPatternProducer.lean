@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactAllCases
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfRouteAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRefinedStep23Closure
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCompleteNestedRun
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfWeightedExit
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactAllCases
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfRouteAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRefinedStep23Closure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperCompleteNestedRun
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfWeightedExit
+
+@[expose] public section
 
 /-!
 # Paper Step 4(A): the residual endpoint-pattern producer

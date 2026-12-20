@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Binomial and multinomial bounds for lacunary exponent tuples
@@ -328,7 +332,7 @@ private theorem lacunary_decay {K r : ℕ} {n : Fin r → ℕ}
     · intro t htmem
       rw [Finset.mem_coe, Finset.mem_Icc] at htmem
       have htr : t < r := by omega
-      simp only [dif_pos htr, Finset.mem_coe, Finset.mem_filter]
+      simp only [dite_eq_left htr, Finset.mem_coe, Finset.mem_filter]
       refine ⟨Finset.mem_univ _, ?_, ?_⟩
       · exact hmono ⟨t, htr⟩ ⟨j + K, hjK⟩ (Fin.mk_le_mk.mpr (by omega))
       · have h1 : n ⟨t, htr⟩ ≤ n ⟨j, hj⟩ :=
@@ -338,7 +342,7 @@ private theorem lacunary_decay {K r : ℕ} {n : Fin r → ℕ}
       rw [Finset.mem_coe, Finset.mem_Icc] at ha hb
       have har : a < r := by omega
       have hbr : b < r := by omega
-      simp only [dif_pos har, dif_pos hbr] at hab
+      simp only [dite_eq_left har, dite_eq_left hbr] at hab
       simpa using hab
   rw [Nat.card_Icc] at hinj
   omega
@@ -352,8 +356,8 @@ private theorem weighted_sum_le (K r : ℕ) (hK1 : 1 ≤ K) (n : Fin r → ℕ)
   classical
   -- extend `n` by zero to a non-increasing sequence on all of `ℕ`
   let N : ℕ → ℕ := fun i => if h : i < r then n ⟨i, h⟩ else 0
-  have hNpos : ∀ (i : ℕ) (h : i < r), N i = n ⟨i, h⟩ := fun i h => dif_pos h
-  have hNneg : ∀ i : ℕ, ¬i < r → N i = 0 := fun i h => dif_neg h
+  have hNpos : ∀ (i : ℕ) (h : i < r), N i = n ⟨i, h⟩ := fun i h => dite_eq_left h
+  have hNneg : ∀ i : ℕ, ¬i < r → N i = 0 := fun i h => dite_eq_right h
   have hNval : ∀ i : Fin r, N i.val = n i := by
     intro i
     rw [hNpos i.val i.isLt]

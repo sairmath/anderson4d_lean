@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Elementary exponential--factorial comparisons
@@ -185,7 +189,7 @@ theorem prod_pow_pred_le_prod_four_pow_factorial
     {α : Type*} (s : Finset α) (q : α → ℕ) :
     (∏ a ∈ s, q a ^ (q a - 1))
       ≤ ∏ a ∈ s, 4 ^ q a * (q a).factorial := by
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro a ha
     exact Nat.zero_le _
   · intro a ha

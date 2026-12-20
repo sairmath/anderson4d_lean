@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointAllShift
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullFrequency
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedBranchDichotomy
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointAllShift
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullFullFrequency
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedBranchDichotomy
+
+@[expose] public section
 
 /-!
 # The two actual endpoint branches

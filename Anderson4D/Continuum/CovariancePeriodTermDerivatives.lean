@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Anderson4D.Continuum.CovarianceDerivativeMajorant
-import Anderson4D.Continuum.CovariancePeriodizationRepresentative
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Anderson4D.Continuum.CovarianceDerivativeMajorant
+public import Anderson4D.Continuum.CovariancePeriodizationRepresentative
+
+@[expose] public section
 
 /-!
 # Coordinate derivatives of one covariance-periodization term

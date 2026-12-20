@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324KeyedDecayBudget
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
-import Anderson4D.Continuum.CutoffFourierDecay
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324KeyedDecayBudget
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+public import Anderson4D.Continuum.CutoffFourierDecay
+
+@[expose] public section
 
 /-!
 # Keyed primitive collapse for the R-324 grouped interior cores
@@ -435,7 +439,7 @@ private theorem r324KeyGroupedRefinedCovarianceWeight_le_keyedDecay
               eighthOrderFrequencyDecay
                 ‖z4EuclideanFrequency
                   (r324KeyedRawSlotMode hm p a i)‖ ^ (4 : ℕ) :=
-        Finset.prod_le_prod
+        Finset.prod_le_prod₀
           (fun i _ => norm_nonneg _)
           (fun i _ => hcoeff _)
       _ = (B * ε⁻¹ ^ (32 : ℕ)) ^ m *
@@ -474,7 +478,7 @@ private theorem r324KeyGroupedRefinedCovarianceWeight_le_keyedDecay
                   ‖z4EuclideanFrequency
                     (r324RefinedRawIncrementKey hm p a i)‖ ^
                       (2 : ℕ) :=
-          Finset.prod_le_prod
+          Finset.prod_le_prod₀
             (fun i _ => by positivity)
             (fun i _ =>
               pow_le_pow_left₀ (hD0 i)

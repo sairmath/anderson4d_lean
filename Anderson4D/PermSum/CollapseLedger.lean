@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.Words
+module
+
+public import Anderson4D.PermSum.Words
+
+@[expose] public section
 
 /-!
 # Factorial ledger for the collapse coordinates

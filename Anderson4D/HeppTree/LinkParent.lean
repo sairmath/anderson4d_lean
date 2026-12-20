@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.AutomorphismGeometry
-import Anderson4D.ForMathlib.ConnectedParent
+module
+
+public import Anderson4D.HeppTree.AutomorphismGeometry
+public import Anderson4D.ForMathlib.ConnectedParent
+
+@[expose] public section
 
 /-!
 # Parent-function encoding of a connected child-link graph

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedUniformBoundary
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperChainBound
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointIntegratedUniformBoundary
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperChainBound
+
+@[expose] public section
 
 /-!
 # Grouped majorant after the four endpoint integrations

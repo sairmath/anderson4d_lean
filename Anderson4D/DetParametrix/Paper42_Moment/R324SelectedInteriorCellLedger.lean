@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellEndpointFactorization
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellNormFactorization
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellEndpointFactorization
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectedCellNormFactorization
+
+@[expose] public section
 
 /-!
 # Selected coefficient ledger after endpoint integration

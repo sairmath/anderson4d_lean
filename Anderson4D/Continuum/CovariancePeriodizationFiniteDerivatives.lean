@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.CovariancePeriodTermDerivatives
+module
+
+public import Anderson4D.Continuum.CovariancePeriodTermDerivatives
+
+@[expose] public section
 
 /-!
 # Finite-window derivatives of the covariance periodization

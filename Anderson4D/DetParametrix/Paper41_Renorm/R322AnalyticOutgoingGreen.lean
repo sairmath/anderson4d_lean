@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProcessedIntegrandBridge
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProcessedIntegrandBridge
+
+@[expose] public section
 
 /-! # Free outgoing edges along the R-322 collapse schedule
 

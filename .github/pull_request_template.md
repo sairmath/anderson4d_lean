@@ -12,5 +12,6 @@ Describe the mathematical or documentation change.
 
 - [ ] `lake build`
 - [ ] `bash scripts/release_gate.sh`
-- [ ] No `sorry`, `admit`, project-specific axiom, or `native_decide`
-- [ ] Documentation and `blueprint/lean_decls` updated when required
+- [ ] Only the Palomar placeholder in `Challenge.lean` remains open
+- [ ] No project-specific axioms or `native_decide`
+- [ ] Documentation and blueprint sources updated when required

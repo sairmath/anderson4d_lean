@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualChainSignature
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualChainSignature
+
+@[expose] public section
 
 /-!
 # Residual-refined physical fibres for R-324

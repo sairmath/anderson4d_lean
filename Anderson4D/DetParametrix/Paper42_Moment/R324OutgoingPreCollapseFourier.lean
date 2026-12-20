@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ShortcutStopTraceAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ShortcutStopTraceAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+
+@[expose] public section
 
 /-!
 # Outgoing Fourier integration before the terminal shortcut collapse

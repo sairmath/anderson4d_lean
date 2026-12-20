@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.CutoffFourierDecay
-import Anderson4D.DetParametrix.Core.MomentReduction
+module
+
+public import Anderson4D.Continuum.CutoffFourierDecay
+public import Anderson4D.DetParametrix.Core.MomentReduction
+
+@[expose] public section
 
 /-!
 # High-frequency cutoff payoff for R-324

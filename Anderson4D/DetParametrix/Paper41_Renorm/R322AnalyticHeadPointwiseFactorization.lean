@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBlockOrder
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticHeadSkeletonFactorization
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticBlockOrder
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticHeadSkeletonFactorization
+
+@[expose] public section
 
 /-!
 # Pointwise first-step factorization of the actual R-322 fibre

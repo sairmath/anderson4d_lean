@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PermCrossMinorant
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PermCrossMinorant
+
+@[expose] public section
 
 /-!
 # Factorial obstruction to an uncapped injective cross bound

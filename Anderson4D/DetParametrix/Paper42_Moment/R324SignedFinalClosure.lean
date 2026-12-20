@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FinalDeterministicClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324CountableFinalClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FinalDeterministicClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CountableFinalClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+
+@[expose] public section
 
 /-!
 # Final R-324 closure from the signed phase-A certificate

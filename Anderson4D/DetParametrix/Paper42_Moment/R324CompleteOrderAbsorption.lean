@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteTerminalHeadBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteTerminalHeadBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitiveIterationClosure
+
+@[expose] public section
 
 /-!
 # Absorbing the complete nested-cross order ledger

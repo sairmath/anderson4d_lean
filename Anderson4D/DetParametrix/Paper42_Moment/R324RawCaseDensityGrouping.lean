@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedRoutedEndpointBudget
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+
+@[expose] public section
 
 /-!
 # Exact endpoint-case grouping of the raw signed R-324 slot series
@@ -48,14 +52,14 @@ private theorem integrable_tsum_of_summable_integral_norm
       ‖F₁ i‖ = ∫ x, ‖F i x‖ ∂μ := by
     dsimp only [F₁]
     rw [Integrable.norm_toL1]
-    rw [integral_norm_eq_lintegral_enorm
+    rw [MeasureTheory.integral_norm_eq_lintegral_eNorm
       (hF_int i).aestronglyMeasurable]
     simp only [edist_zero_right]
   have hF₁_norm : Summable fun i => ‖F₁ i‖ := by
     exact hF_sum.congr fun i => (hnorm i).symm
   have hF₁_enorm :
       (∑' i, ‖F₁ i‖ₑ) ≠ ⊤ :=
-    tsum_enorm_ne_top_iff_summable_norm.mpr hF₁_norm
+    tsum_eNorm_ne_top_iff_summable_norm.mpr hF₁_norm
   have hcoe :
       (⇑(∑' i, F₁ i) : α → ℝ) =ᵐ[μ]
         fun x => ∑' i, F₁ i x :=
@@ -130,13 +134,13 @@ theorem integrable_r324RawCaseDensityTerm
       ρ.integrable_norm_r324KeyGroupedRefinedEndpointCore
         hm hε p.1 p.2
     unfold r324RawCaseDensityTerm
-    simp only [hcase, if_pos]
+    simp only [hcase, ite_eq_left]
     simpa only [smul_eq_mul] using
       (hcore.const_mul
         (|lamEps lam ε| ^ (2 * m))).mul_const
           (r324GroupedIncrementCost hm p.2 i)
   · unfold r324RawCaseDensityTerm
-    simp only [hcase, if_false]
+    simp only [hcase, ite_false]
     exact integrable_zero _ _ _
 
 theorem integral_r324RawCaseDensityTerm
@@ -153,10 +157,10 @@ theorem integral_r324RawCaseDensityTerm
         0 := by
   by_cases hcase :
       r324RefinedEndpointReductionCase p.1 = cases
-  · simp only [r324RawCaseDensityTerm, hcase, if_pos]
+  · simp only [r324RawCaseDensityTerm, hcase, ite_eq_left]
     rw [integral_mul_const, integral_const_mul]
     rfl
-  · simp only [r324RawCaseDensityTerm, hcase, if_false,
+  · simp only [r324RawCaseDensityTerm, hcase, ite_false,
       integral_zero]
 
 theorem integral_norm_r324RawCaseDensityTerm

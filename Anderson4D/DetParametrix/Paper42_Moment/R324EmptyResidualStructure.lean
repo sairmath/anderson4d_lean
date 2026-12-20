@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WholeRootPointwiseNormalization
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WholeRootPointwiseNormalization
+
+@[expose] public section
 
 /-!
 # The empty residual branch of the R-324 reduction

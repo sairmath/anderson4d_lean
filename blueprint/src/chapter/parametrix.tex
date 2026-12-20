@@ -17,20 +17,23 @@ The chaos-integrated kernels, the parametrix identity, and the
   (3.13)--(3.15)]\label{D-para}
   \uses{D-Im,D-RI,D-C2q,I-noise}
   \lean{Anderson4D.parametrixP, Anderson4D.pmCoeff, Anderson4D.multFun,
-    Anderson4D.neumannCoeff, Anderson4D.modeHcoeff}\leanok
+    Anderson4D.neumannCoeff, Anderson4D.modeHcoeff,
+    Anderson4D.measurableFredholmRecenteredInverse,
+    Anderson4D.measurableFredholmModeHcoeff}\leanok
   Random \(\mathcal{RI}_{m,\kappa}\), \(\mathcal{P}_m\),
   \(\mathcal{P}_\varepsilon = \sum_{m\le A}\mathcal{P}_m\). Operator
   realization: \(K_\varepsilon := G \circ M_\varepsilon\) with
   \(M_\varepsilon\) multiplication by
   \(\lambda_\varepsilon\xi_\varepsilon - \mathcal{C}_\varepsilon\);
   invertibility predicate \(:=\) invertibility of \(1 - K_\varepsilon\) in
-  \(\mathcal{B}(L^2)\); primary mode objects
-  \(\mathrm{modeCoeffH}(\alpha,\beta) = \big\langle e_{-\alpha},
-  \big((1-K_\varepsilon)^{-1}G - G\big)e_\beta\big\rangle\) on the
-  invertibility event and \(0\) off it; the conditioned HS-difference
-  lemma \((1-K_\varepsilon)^{-1}G - G =
-  (1-K_\varepsilon)^{-1}\,G M_\varepsilon G\) with the
-  \((1+\log)\)-weighted Hilbert--Schmidt bound.
+  \(\mathcal{B}(L^2)\). With the probability Haar inner product the
+  measurable Fredholm coefficient on the invertibility event is
+  \[
+    \frac{(2\pi)^4}{\lambda_\varepsilon}\big\langle e_{-\alpha},
+      \big((1-K_\varepsilon)^{-1}G-G\big)e_\beta\big\rangle .
+  \]
+  It is zero on singular samples. The factor \((2\pi)^4\) restores
+  the Lebesgue normalization in (3.23).
 \end{definition}
 
 \begin{proposition}[Parametrix identity; paper Prop.~3.4]\label{P-3.4}
@@ -85,7 +88,8 @@ The chaos-integrated kernels, the parametrix identity, and the
   sums ((3.30)--(3.31)); \(\mathbb{E}\|\mathcal{P}_\varepsilon\| \le
   \varepsilon^{-12}\), \(\mathbb{E}(\|\mathcal{R}_\varepsilon\| +
   \|\mathcal{R}'_\varepsilon\|) \le \varepsilon^{30}\); the Chebyshev good
-  event \(Z_\varepsilon^c\); Neumann inversion and
+  event \(Z_\varepsilon^c\). Inverting the small residual by a
+  Neumann series and using the compact Fredholm alternative gives
   \(\|\mathcal{L}_\varepsilon^{-1} - \mathcal{P}_\varepsilon\|_{L^2\to L^2}
   \le \varepsilon^{12}\) (3.33).
 \end{proposition}

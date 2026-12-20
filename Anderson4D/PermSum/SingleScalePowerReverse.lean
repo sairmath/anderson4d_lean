@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScalePowerLedger
+module
+
+public import Anderson4D.PermSum.SingleScalePowerLedger
+
+@[expose] public section
 
 /-!
 # Reverse single-scale power comparison
@@ -84,7 +88,7 @@ theorem offPathInverseRatioProduct_le_fullProduct
     branchesOffLeafPath_subset_nonrootBranches l₀
   have hdiff :
       1 ≤ ∏ v ∈ u \ s, inverseParentScaleRatio Nm v := by
-    apply Finset.one_le_prod
+    apply Finset.one_le_prod₀
     intro v hv
     exact one_le_inverseParentScaleRatio_of_mem_nonrootBranches Nm
       (Finset.mem_sdiff.mp hv).1

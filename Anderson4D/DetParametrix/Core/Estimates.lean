@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Core.Constants
-import Anderson4D.Continuum.PrimitiveSymmetry
-import Anderson4D.DetParametrix.Core.FrequencyRouting
-import Anderson4D.DetParametrix.Core.ReductionIteration
-import Anderson4D.DetParametrix.Core.ReductionSymmetry
+module
+
+public import Anderson4D.DetParametrix.Core.Constants
+public import Anderson4D.Continuum.PrimitiveSymmetry
+public import Anderson4D.DetParametrix.Core.FrequencyRouting
+public import Anderson4D.DetParametrix.Core.ReductionIteration
+public import Anderson4D.DetParametrix.Core.ReductionSymmetry
+
+@[expose] public section
 
 /-!
 # Deterministic estimate bookkeeping for Proposition 3.5

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfUniformMajorant
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfUniformMajorant
+
+@[expose] public section
 
 /-!
 # Coefficient-parametric two-half endpoint exit

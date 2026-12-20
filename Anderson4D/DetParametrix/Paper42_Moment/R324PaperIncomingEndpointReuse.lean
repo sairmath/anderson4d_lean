@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalSeam
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEndpointStopAtTerminal
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertificateScaledPrimitiveDefect
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalSeam
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfEndpointStopAtTerminal
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertificateScaledPrimitiveDefect
+
+@[expose] public section
 
 /-!
 # Paper Step 4(A): reuse of the paired incoming endpoint

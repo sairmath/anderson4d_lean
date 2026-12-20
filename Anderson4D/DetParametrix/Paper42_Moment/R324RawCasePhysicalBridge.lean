@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RawCaseDensityGrouping
-import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorRestrictedSignedBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalModeIntegration
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RawCaseDensityGrouping
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SelectorRestrictedSignedBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalModeIntegration
+
+@[expose] public section
 
 /-!
 # Exact physical representation boundary for the raw R-324 case density
@@ -619,7 +623,7 @@ theorem
         hm ε α β p a.1.1 ≠ 0 := by
     simpa only [
       r324RefinedRawEndpointNonzeroKeySet,
-      Set.mem_compl_iff, Set.mem_setOf_eq] using a.2
+      Set.mem_compl_iff, Set.mem_ofPred_eq] using a.2
   exact not_ne_iff.mp hnot
 
 theorem summable_r324RefinedRawEndpointCore

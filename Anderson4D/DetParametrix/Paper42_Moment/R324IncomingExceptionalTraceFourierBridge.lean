@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324StopTraceJointIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalPhysicalFubini
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324StopTraceJointIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalPhysicalFubini
+
+@[expose] public section
 
 /-!
 # From the initial R-324 trace to an incoming stop Fourier density

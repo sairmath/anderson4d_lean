@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.PrimitiveEndpointPeriodic
-import Anderson4D.Continuum.PrimitiveBaseBound
+module
+
+public import Anderson4D.Continuum.PrimitiveEndpointPeriodic
+public import Anderson4D.Continuum.PrimitiveBaseBound
+
+@[expose] public section
 
 /-!
 # Scaling ledger for the endpoint-preserving R-51 estimate
@@ -503,8 +507,8 @@ theorem primitiveR51GlobalDecayBound_le_exponential
           Real.exp (24 * (n : ℝ)) := by
         apply Real.exp_le_exp.mpr
         nlinarith
-      _ = Real.exp ((n : ℝ) * 24) := by ring
-      _ = Real.exp 24 ^ n := Real.exp_nat_mul 24 n
+      _ = Real.exp ((n : ℝ) * 24) := by ring_nf
+      _ = Real.exp 24 ^ n := Real.exp_natCast_mul n 24
   have hfiber :
       ((((3 ^ 4) ^ (2 * n) : ℕ) : ℝ)) =
         ((3 : ℝ) ^ 8) ^ n := by

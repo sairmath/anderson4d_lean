@@ -1,5 +1,9 @@
-import Anderson4D.HeppTree.Leaves
-import Anderson4D.PermSum.CollapseRHS
+module
+
+public import Anderson4D.HeppTree.Leaves
+public import Anderson4D.PermSum.CollapseRHS
+
+@[expose] public section
 
 /-!
 # Scale-tail ledger for the P-5.9 to P-5.7 merge

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingStopTraceAssembly
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingStopTraceAssembly
+
+@[expose] public section
 
 /-!
 # Exact final-head geometry for a full R-324 pairing
@@ -250,7 +254,7 @@ theorem terminal_headOuterChainProductAfter_eq_one
     intro heq
     exact hedgeOutside (heq ▸ hzeroHead)
   unfold residualChainEdgeFactor
-  rw [if_neg]
+  rw [ite_eq_right]
   rw [data.terminal_afterHead_activeEdgeSlots_eq_singleton]
   simpa only [Finset.mem_singleton] using hedgeNeZero
 

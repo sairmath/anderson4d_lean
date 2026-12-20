@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.ReductionSelectorRigidity
+module
+
+public import Anderson4D.DetParametrix.Core.ReductionSelectorRigidity
+
+@[expose] public section
 
 /-!
 # Exact coordinate reindexing of an R-324 moment fibre

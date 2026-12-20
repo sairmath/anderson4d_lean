@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.MomentReduction
+module
+
+public import Anderson4D.DetParametrix.Core.MomentReduction
+
+@[expose] public section
 
 /-!
 # The ordinary-to-inserted majorant bridge for empty residual R-324 fibres

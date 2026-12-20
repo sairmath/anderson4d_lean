@@ -1,4 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftShiftedGreenAdapter
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FirstLeftShiftedGreenAdapter
+
+@[expose] public section
+
 /-! # Carrier-relative edges of the genuine first-left R-324 block -/
 set_option warningAsError true
 set_option autoImplicit false

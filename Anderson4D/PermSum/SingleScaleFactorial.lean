@@ -1,5 +1,9 @@
-import Anderson4D.Combinatorics.FactorialBounds
-import Anderson4D.PermSum.SingleScaleSetup
+module
+
+public import Anderson4D.Combinatorics.FactorialBounds
+public import Anderson4D.PermSum.SingleScaleSetup
+
+@[expose] public section
 
 /-!
 # Factorial absorption after the fixed-class inner estimate
@@ -139,13 +143,13 @@ theorem sqrt_pow_le_two_pow_mul_prod_sqrt_factorial
       X ^ M = ∏ a ∈ s, X ^ q a := by
         rw [Finset.prod_pow_eq_pow_sum, hsum]
       _ ≤ ∏ a ∈ s, (q a) ^ q a := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro a ha
           exact Nat.zero_le _
         · intro a ha
           exact Nat.pow_le_pow_left (hX a ha) (q a)
       _ ≤ ∏ a ∈ s, 4 ^ q a * (q a).factorial := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro a ha
           exact Nat.zero_le _
         · intro a ha
@@ -244,7 +248,7 @@ theorem singleScaleFactorialEnvelope_le
     Real.sqrt_nonneg _
   have hexp :
       Real.exp (M : ℝ) = (Real.exp 1) ^ M := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     norm_num
   unfold singleScaleFactorialEnvelope
@@ -425,7 +429,7 @@ theorem prod_singleScaleFactorialEnvelope_le
         ∏ a ∈ nxCarrier Nm mu,
           (B ^ multiplicityNX Nm mu a * deficit a *
             ∏ l ∈ leavesAtNX Nm mu a, leafFac l) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · exact henvNonneg
       · exact hpoint
     _ = B ^ totalMultiplicity mu *

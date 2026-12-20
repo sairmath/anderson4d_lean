@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperShellParts
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperShellParts
+
+@[expose] public section
 
 /-!
 # Cross-cut trace and exterior parts
@@ -135,7 +139,7 @@ theorem residualIntervalTrace_filter_lt_ordConnectedWithin
   rw [residualIntervalTrace_filter_lt active p hmp2]
   rw [FinsetOrdConnectedWithin, Set.ordConnected_def]
   intro x hx y hy z hz
-  simp only [Set.mem_setOf_eq, Finset.mem_filter] at hx hy ⊢
+  simp only [Set.mem_ofPred_eq, Finset.mem_filter] at hx hy ⊢
   have hxyz : x ≤ z ∧ z ≤ y := hz
   refine ⟨z.2, ?_, ?_⟩
   · exact hx.2.1.trans hxyz.1
@@ -154,7 +158,7 @@ theorem residualIntervalTrace_filter_ge_ordConnectedWithin
   rw [residualIntervalTrace_filter_ge active p hp1]
   rw [FinsetOrdConnectedWithin, Set.ordConnected_def]
   intro x hx y hy z hz
-  simp only [Set.mem_setOf_eq, Finset.mem_filter] at hx hy ⊢
+  simp only [Set.mem_ofPred_eq, Finset.mem_filter] at hx hy ⊢
   have hxyz : x ≤ z ∧ z ≤ y := hz
   refine ⟨z.2, ?_, ?_⟩
   · have hxge := hx.2.1
@@ -174,7 +178,7 @@ theorem residualIntervalExterior_filter_lt_ordConnectedWithin
   rw [residualIntervalExterior_filter_lt active p hp1 hmp2]
   rw [FinsetOrdConnectedWithin, Set.ordConnected_def]
   intro x hx y hy z hz
-  simp only [Set.mem_setOf_eq, Finset.mem_filter] at hx hy ⊢
+  simp only [Set.mem_ofPred_eq, Finset.mem_filter] at hx hy ⊢
   have hxyz : x ≤ z ∧ z ≤ y := hz
   have hzy : z.1 ≤ y.1 := hxyz.2
   exact ⟨z.2, hzy.trans_lt hy.2⟩
@@ -189,7 +193,7 @@ theorem residualIntervalExterior_filter_ge_ordConnectedWithin
   rw [residualIntervalExterior_filter_ge active p hp1 hmp2]
   rw [FinsetOrdConnectedWithin, Set.ordConnected_def]
   intro x hx y hy z hz
-  simp only [Set.mem_setOf_eq, Finset.mem_filter] at hx hy ⊢
+  simp only [Set.mem_ofPred_eq, Finset.mem_filter] at hx hy ⊢
   have hxyz : x ≤ z ∧ z ≤ y := hz
   have hxz : x.1 ≤ z.1 := hxyz.1
   exact ⟨z.2, hx.2.trans_le hxz⟩

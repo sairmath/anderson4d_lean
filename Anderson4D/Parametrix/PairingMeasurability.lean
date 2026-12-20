@@ -1,6 +1,10 @@
-import Anderson4D.Parametrix.Measurability
-import Anderson4D.Parametrix.MomentBounds
-import Anderson4D.Probability.CovariancePoisson
+module
+
+public import Anderson4D.Parametrix.Measurability
+public import Anderson4D.Parametrix.MomentBounds
+public import Anderson4D.Probability.CovariancePoisson
+
+@[expose] public section
 
 /-!
 # Measurability for individual parametrix pairing coefficients
@@ -50,9 +54,9 @@ theorem measurable_detIntegrand
     intro e _he
     by_cases hskip :
         e.val ∈ ((extract κ).map fun p => p.2.val + 1)
-    · simp only [hskip, if_true]
+    · simp only [hskip, ite_true]
       exact measurable_const
-    · simp only [hskip, if_false]
+    · simp only [hskip, ite_false]
       exact measurable_greenFn.comp
         ((measurable_pi_apply e.castSucc).sub
           (measurable_pi_apply e.succ))

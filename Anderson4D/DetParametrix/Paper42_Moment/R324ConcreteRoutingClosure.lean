@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedRoutingClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedRoutingClosure
+
+@[expose] public section
 
 /-!
 # Concrete construction of the refined R-324 routing data

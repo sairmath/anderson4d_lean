@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.FourPointFourier
+module
+
+public import Anderson4D.Continuum.FourPointFourier
+
+@[expose] public section
 
 /-!
 # Haar-product integrability for one lifted Green edge

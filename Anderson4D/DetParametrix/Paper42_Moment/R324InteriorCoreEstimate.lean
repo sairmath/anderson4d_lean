@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324InsertedMajorantBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InsertedMajorantBridge
+
+@[expose] public section
 
 /-!
 # The interior-core reduction of the R-324 middle estimate (INEQ 1)
@@ -52,7 +56,7 @@ theorem box_subset_torusDistSq_le (r : ℝ) :
     rw [torusDistSq_eq_sum_norm_sq]
     refine Finset.sum_le_sum fun i _ => ?_
     exact pow_le_pow_left₀ (norm_nonneg _) (hcoord i) 2
-  refine Set.mem_setOf_eq ▸ hsum.trans ?_
+  refine Set.mem_ofPred_eq ▸ hsum.trans ?_
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul]
   nlinarith [sq_nonneg r]
@@ -69,7 +73,7 @@ theorem two_pi_mul_haarAddCircle_closedBall
   have hvol :=
     AddCircle.volume_closedBall (2 * Real.pi)
       (x := (0 : AddCircle (2 * Real.pi))) (r / 2)
-  rw [AddCircle.volume_eq_smul_haarAddCircle, Measure.smul_apply,
+  rw [AddCircle.volume_eq_smul_haarAddCircle, smul_apply,
     smul_eq_mul] at hvol
   rw [hvol]
   congr 1
@@ -86,7 +90,7 @@ theorem paperMeasure_box (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
           Metric.closedBall (0 : AddCircle (2 * Real.pi)) (r / 2)) =
       ENNReal.ofReal (r ^ 4) := by
   unfold paperMeasure haarT4
-  rw [Measure.smul_apply, Measure.pi_pi, smul_eq_mul]
+  rw [smul_apply, Measure.pi_pi, smul_eq_mul]
   have hprod :
       (∏ _i : Fin dim,
         AddCircle.haarAddCircle

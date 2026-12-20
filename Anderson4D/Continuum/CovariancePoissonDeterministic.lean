@@ -1,8 +1,12 @@
-import Anderson4D.Continuum.FourierCovariance
-import Anderson4D.Continuum.SingularConv
-import Anderson4D.Continuum.CovarianceSymmetry
-import Anderson4D.Continuum.TorusFourier
-import Mathlib.Analysis.Fourier.Convolution
+module
+
+public import Anderson4D.Continuum.FourierCovariance
+public import Anderson4D.Continuum.SingularConv
+public import Anderson4D.Continuum.CovarianceSymmetry
+public import Anderson4D.Continuum.TorusFourier
+public import Mathlib.Analysis.Fourier.Convolution
+
+@[expose] public section
 
 /-!
 # Poisson summation for the mollified covariance
@@ -264,7 +268,7 @@ private theorem cutoff_neg (x : R4) :
   have hx₄ : x₄ = x := by
     funext i
     fin_cases i <;>
-      simp [x₄, x₃, x₂, x₁, x₀, coordinateFlipR4]
+      simp [x₄, x₃, x₂, x₁, x₀, coordinateFlipR4, dim]
   calc
     ρ (-x) = ρ x₀ := rfl
     _ = ρ x₁ := h₀.symm
@@ -465,7 +469,7 @@ private theorem conj_charT4_poissonQuotient (q : Z4) (x : R4) :
       negativeCharR4 (latticeFrequencyR4 q) x := by
   rw [conj_charT4]
   unfold charT4 poissonQuotient negativeCharR4 latticeFrequencyR4
-  simp_rw [fourier_coe_apply]
+  simp_rw [AddCircle.fourier_coe_apply]
   rw [← Complex.exp_sum]
   congr 1
   have hpi : (Real.pi : ℂ) ≠ 0 :=
@@ -524,7 +528,7 @@ theorem measurable_etaEpsT4 (ε : ℝ) :
   intro k
   apply Measurable.const_mul
   exact ρ.continuous_eta.measurable.comp
-    (measurable_pi_lambda _ fun i =>
+    (Measurable.of_eval fun i =>
       (measurable_const.mul
         (((measurable_pi_apply i).comp measurable_torusLift).add
           measurable_const)))
@@ -1185,7 +1189,7 @@ private theorem complexFourierCovarianceT4_poissonQuotient
         fun z : T4 => (ρ.etaEpsT4 ε z : ℂ) :=
     hpaperHaar.ae_le haeHaar
   have hpull :=
-    measurePreserving_poissonQuotient.quasiMeasurePreserving.ae_eq
+    measurePreserving_poissonQuotient.quasiMeasurePreserving.ae_eq_comp
       haePaper
   have hbase :
       A =ᵐ[volume.restrict poissonBox] B := by
@@ -1228,7 +1232,7 @@ private theorem complexFourierCovarianceT4_poissonQuotient
           (volume.restrict poissonBox) :=
       MeasurePreserving.symm e hforward
     have hk :=
-      hback.quasiMeasurePreserving.ae_eq hbase
+      hback.quasiMeasurePreserving.ae_eq_comp hbase
     filter_upwards [hk] with x hx
     have he :
         e.symm x + covariancePeriodVector k = x := by

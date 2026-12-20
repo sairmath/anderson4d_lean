@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.L2LatticeSum
-import Mathlib.Analysis.Normed.Group.InfiniteSum
+module
+
+public import Anderson4D.Parametrix.L2LatticeSum
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+
+@[expose] public section
 
 /-!
 # Canonical `L²` operators from parametrix Fourier coefficients
@@ -44,18 +48,18 @@ theorem torusFourierMatrixCoeff_rankOne
   by_cases hp : p = (α, β)
   · subst p
     simp
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     by_cases hβ : p.2 = β
-    · rw [if_pos hβ]
+    · rw [ite_eq_left hβ]
       have hneg : -α ≠ -p.1 := by
         intro hα
         apply hp
         apply Prod.ext
         · exact (neg_inj.mp hα).symm
         · exact hβ
-      rw [if_neg hneg]
+      rw [ite_eq_right hneg]
       simp
-    · rw [if_neg hβ]
+    · rw [ite_eq_right hβ]
       simp
 
 def finiteFourierMatrixOperator
@@ -364,7 +368,7 @@ theorem ae_summable_parametrixOrderFourierMatrix
           (∫⁻ ω, ENNReal.ofReal (f p ω)
             ∂(volume : Measure M.Ω))) < ∞ := by
     exact lt_of_le_of_lt
-      (ENNReal.tsum_le_tsum hterm)
+      (tsum_le_tsum (Pi.le_def.mpr hterm))
       hBsum.tsum_ofReal_lt_top
   have hlintegral :
       (∫⁻ ω,

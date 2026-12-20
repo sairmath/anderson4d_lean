@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualPrimitiveCoordinateExpansion
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ResidualPrimitiveCoordinateExpansion
+
+@[expose] public section
 
 /-!
 # Realizing residual primitive coordinates in one refined R-324 fibre
@@ -66,7 +70,7 @@ theorem r324PrimitiveCoordinatesWithResidual_apply_residual
             e₀.1 e₀.2.1 e₀.2.2 B⟩ =
       coordinates B := by
   unfold r324PrimitiveCoordinatesWithResidual
-  rw [dif_pos B.2]
+  rw [dite_eq_left B.2]
 
 /-- Evaluation away from the residual block family retains the baseline
 primitive coordinate. -/
@@ -93,7 +97,7 @@ theorem r324PrimitiveCoordinatesWithResidual_apply_nonresidual
         (momentRefinedFiberEquivPrimitivePartitionFiber
           e₀ he₀ ⟨e₀, he₀⟩) B := by
   unfold r324PrimitiveCoordinatesWithResidual
-  rw [dif_neg hB]
+  rw [dite_eq_right hB]
 
 /-- A left extraction block cannot also be a nonempty residual block. -/
 theorem momentLeftExtractionBlock_not_mem_nonemptyResidual

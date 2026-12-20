@@ -1,8 +1,12 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualStep
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticCollapseIntegrability
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualStep
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticPrimitiveCertificate
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticCollapseIntegrability
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
+
+@[expose] public section
 
 /-!
 # Quantitative one-block closure for an R-324 within-half suffix

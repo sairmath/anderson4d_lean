@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalStepCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticReachableIntegrability
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticTerminalStepCollapse
+
+@[expose] public section
 
 /-!
 # Fixed-endpoint integrability at the R-322 terminal step

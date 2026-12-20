@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticOutgoingGreen
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticOutgoingGreen
+
+@[expose] public section
 
 /-! # Quantitative carrier-relative R-322 update
 

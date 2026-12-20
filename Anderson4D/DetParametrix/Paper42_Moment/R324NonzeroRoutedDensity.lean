@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324RawCasePhysicalBridge
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RawCasePhysicalBridge
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+
+@[expose] public section
 
 /-!
 # Corrected endpoint-nonzero routed densities for R-324
@@ -55,14 +59,14 @@ private theorem integrable_tsum_of_summable_integral_norm_nonzeroRoute
       ‖F₁ i‖ = ∫ x, ‖F i x‖ ∂μ := by
     dsimp only [F₁]
     rw [Integrable.norm_toL1]
-    rw [integral_norm_eq_lintegral_enorm
+    rw [MeasureTheory.integral_norm_eq_lintegral_eNorm
       (hF_int i).aestronglyMeasurable]
     simp only [edist_zero_right]
   have hF₁_norm : Summable fun i => ‖F₁ i‖ := by
     exact hF_sum.congr fun i => (hnorm i).symm
   have hF₁_enorm :
       (∑' i, ‖F₁ i‖ₑ) ≠ ⊤ :=
-    tsum_enorm_ne_top_iff_summable_norm.mpr hF₁_norm
+    tsum_eNorm_ne_top_iff_summable_norm.mpr hF₁_norm
   have hcoe :
       (⇑(∑' i, F₁ i) : α → E) =ᵐ[μ]
         fun x => ∑' i, F₁ i x :=
@@ -635,15 +639,15 @@ theorem summable_r324RefinedEndpointNonzeroRouteInternalTerm
     exact
       ((ρ.summable_r324RefinedRawCovarianceWeight
         hm hε p).subtype
-          {a : ℕ |
+          (fun a : ℕ =>
             ρ.r324RefinedRawFullPairingIntegral
-              hm ε α β p a ≠ 0}).subtype
-        {a :
+              hm ε α β p a ≠ 0)).subtype
+        (fun a :
             ρ.R324RefinedEndpointNonzeroRawConfiguration
-              hm ε α β p |
+              hm ε α β p =>
           ρ.r324RefinedEndpointNonzeroRouteLabel
             hm ε α β hexternal hε hε1 hmtrunc p a =
-              route}
+              route)
   apply Summable.of_norm
   exact
     (hweight.mul_left
@@ -726,15 +730,15 @@ theorem
     exact
       ((ρ.summable_r324RefinedRawCovarianceWeight
         hm hε p).subtype
-          {a : ℕ |
+          (fun a : ℕ =>
             ρ.r324RefinedRawFullPairingIntegral
-              hm ε α β p a ≠ 0}).subtype
-        {a :
+              hm ε α β p a ≠ 0)).subtype
+        (fun a :
             ρ.R324RefinedEndpointNonzeroRawConfiguration
-              hm ε α β p |
+              hm ε α β p =>
           ρ.r324RefinedEndpointNonzeroRouteLabel
             hm ε α β hexternal hε hε1 hmtrunc p a =
-              route}
+              route)
   have hscaled :=
     hweight.mul_left
       (r324NonzeroRouteInteriorSkeletonL1 route)
@@ -804,14 +808,14 @@ theorem integrable_r324RefinedEndpointNonzeroRouteInternalTerm
         r324RenormalizedInteriorCore route.1.1
           (fun i => v (leftMomentIndex i)) :=
     (measurable_r324RenormalizedInteriorCore route.1.1).comp
-      (measurable_pi_lambda _ fun i =>
+      (Measurable.of_eval fun i =>
         measurable_pi_apply (leftMomentIndex i))
   have hright :
       Measurable fun v : Fin (2 * m) → T4 =>
         r324RenormalizedInteriorCore route.1.2.1
           (fun i => v (rightMomentIndex i)) :=
     (measurable_r324RenormalizedInteriorCore route.1.2.1).comp
-      (measurable_pi_lambda _ fun i =>
+      (Measurable.of_eval fun i =>
         measurable_pi_apply (rightMomentIndex i))
   have hcov :
       Measurable fun v : Fin (2 * m) → T4 =>
@@ -1088,15 +1092,15 @@ theorem
       hm hε α β p
   have hsub :=
     (hraw.subtype
-      {a : ℕ |
+      (fun a : ℕ =>
         ρ.r324RefinedRawFullPairingIntegral
-          hm ε α β p a ≠ 0}).subtype
-      {a :
+          hm ε α β p a ≠ 0)).subtype
+      (fun a :
           ρ.R324RefinedEndpointNonzeroRawConfiguration
-            hm ε α β p |
+            hm ε α β p =>
         ρ.r324RefinedEndpointNonzeroRouteLabel
           hm ε α β hexternal hε hε1 hmtrunc p a =
-            route}
+            route)
   exact hsub.congr fun a => by
     unfold r324RefinedRawEndpointL1
     apply integral_congr_ae
@@ -2681,7 +2685,7 @@ theorem sum_r324RefinedEndpointNonzeroRouteIncrement
             hm ε α β hexternal hε hε1 hmtrunc
             pr.1 pr.2) := by
       by_contra hnone
-      letI :
+      let :
           IsEmpty
             (ρ.R324RefinedEndpointNonzeroRouteFiber
               hm ε α β hexternal hε hε1 hmtrunc
@@ -2701,7 +2705,7 @@ theorem sum_r324RefinedEndpointNonzeroRouteIncrement
       Finset.sum_ite_eq' Finset.univ
         (⟨0, hm⟩ : Fin m)
         (fun _ => z4EuclideanFrequency (α + β)),
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
 
 /-- Direct constructor of the central countable routing output from the
 route weights. -/
@@ -2811,7 +2815,7 @@ theorem
           simp only [
             r324RefinedEndpointNonzeroRouteIncrement,
             routeTerm] at hterm ⊢
-          rw [if_pos hterm]
+          rw [ite_eq_left hterm]
       rw [hincrement]
       exact
         ρ.norm_r324RefinedEndpointNonzeroRouteMomentTerm_le_weight_mul_decay

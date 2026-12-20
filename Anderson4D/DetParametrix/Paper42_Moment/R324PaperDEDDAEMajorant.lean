@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDEDDExactCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDirectDirectEndpointBound
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDEDDExactCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperDirectDirectEndpointBound
+
+@[expose] public section
 
 /-!
 # Literal `DE x DD` endpoint factorization and majorant
@@ -558,7 +562,7 @@ theorem ae_norm_deddPaperNestedEndpointDensity_le_compensatedGrouped
           rightDD.transport.final.SurvivingCoordinate => paperMeasure)]
         majorant := by
     filter_upwards [hleftProduct, hrightProduct] with p hp hq
-    simpa only [density, majorant, endpointWeight, terminal, Prod.eta] using
+    exact
       norm_endpointDensity_mul_transportEndpointDensity_le_compensatedGrouped
         (beta := beta) leftDE rightDD hrightOutgoing hright pi p.1 p.2 hp hq
   have hpull := terminal.ae_norm_initialNestedPullback_le

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfProcessedIntegrand
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfProcessedIntegrand
+
+@[expose] public section
 
 /-! # Outer Fubini for one processed R-324 within-half step
 

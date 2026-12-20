@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.Random
-import Anderson4D.Probability.PartialPairingWick
+module
+
+public import Anderson4D.Parametrix.Random
+public import Anderson4D.Probability.PartialPairingWick
+
+@[expose] public section
 
 /-!
 # Bridge from `wickAt` to recursive Wick polynomials
@@ -157,7 +161,7 @@ theorem wickAt_summand_eq_partialPairingWickWeight
       ρ.etaEpsT4 ε
         (xt (varIdx i.val) - xt (varIdx (κ' i).val)))
   exact congrArg (fun n : ℕ => (-1 : ℝ) ^ n)
-    κ'.card_representatives_eq_card_pairs.symm
+    (by convert κ'.card_representatives_eq_card_pairs.symm)
 
 /-- `wickAt` is the explicit partial-pairing Wick expansion on the ordered
 subtype of the original pairing's single indices. -/

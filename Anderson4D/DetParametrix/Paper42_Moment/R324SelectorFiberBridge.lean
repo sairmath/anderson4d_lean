@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CrossSlotHighFrequencySelection
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CrossSlotHighFrequencySelection
+
+@[expose] public section
 
 /-!
 # Exact selector-fibre bridge for R-324 Fourier configurations
@@ -52,7 +56,7 @@ theorem tsum_eq_tsum_nonzero_subtype
         apply tsum_congr
         intro ω
         have hnot : ¬term ω.1 ≠ 0 := by
-          simpa only [S, Set.mem_compl_iff, Set.mem_setOf_eq]
+          simpa only [S, Set.mem_compl_iff, Set.mem_ofPred_eq]
             using ω.2
         exact not_ne_iff.mp hnot
       _ = 0 := tsum_zero
@@ -135,7 +139,7 @@ theorem r324SelectedHighPairModeFactor_eq
       j = r324CrossSlotPairIndex κp κm π selected
   · subst j
     unfold r324SelectedHighPairModeFactor
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     unfold r324HighCovarianceModeTerm
     rw [Set.indicator_of_mem]
     · rfl
@@ -143,7 +147,7 @@ theorem r324SelectedHighPairModeFactor_eq
         ρ.firstLargeCrossPairModeForNonzeroConfiguration_mem_highModeSet
           ε α β κp κm π hexternal hε hε1 hmtrunc ω
   · unfold r324SelectedHighPairModeFactor
-    rw [if_neg hj]
+    rw [ite_eq_right hj]
 
 /-- Hence the whole fixed-mode covariance product is unchanged. -/
 theorem r324SelectedHighCovarianceConfigurationTerm_eq

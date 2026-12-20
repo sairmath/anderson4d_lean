@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTerminalFubini
-import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
-import Anderson4D.DetParametrix.Paper42_Moment.R324PhaseAOrderLedgerBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertifiedTerminalFubini
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InitialTwoHalfRootIntegrability
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PhaseAOrderLedgerBridge
+
+@[expose] public section
 
 /-!
 # Certified nonempty-root endpoint bridge for R-324

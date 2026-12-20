@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324BracketCoreFourier
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324BracketCoreFourier
+
+@[expose] public section
 
 /-!
 # Clause B: the bulk region is already clause A

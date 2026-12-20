@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.GreenBounds
-import Anderson4D.DetParametrix.Core.ReductionPrimitive
-import Mathlib.Order.Filter.Finite
+module
+
+public import Anderson4D.Continuum.GreenBounds
+public import Anderson4D.DetParametrix.Core.ReductionPrimitive
+public import Mathlib.Order.Filter.Finite
+
+@[expose] public section
 
 /-!
 # Off-diagonal representatives for the R-322 primitive input
@@ -178,7 +182,7 @@ theorem ae_pi_eval_ne_eval
     ∀ᵐ v : Fin (n + 1) → T4
         ∂(Measure.pi fun _ => paperMeasure),
       v i ≠ v j := by
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   obtain ⟨k, hk⟩ := Fin.exists_succAbove_eq hij.symm
   let e :=
@@ -234,7 +238,7 @@ theorem ae_pi_eval_ne_const
     ∀ᵐ v : Fin m → T4
         ∂(Measure.pi fun _ => paperMeasure),
       v i ≠ x := by
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   exact Measure.ae_eval_ne
     (fun _ : Fin m => paperMeasure) i x

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteNestedCrossIteration
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteNestedCrossIteration
+
+@[expose] public section
 
 /-!
 # Quantitative iteration for complete grouped cross heads

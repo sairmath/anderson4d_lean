@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+
+@[expose] public section
 
 /-!
 # The Step 4 marking is trivial at a nonpositive threshold
@@ -44,7 +48,7 @@ variable (ρ : SmoothCutoff)
 theorem r324HighModeSet_eq_univ {ε L : ℝ} (hL : L ≤ 0) :
     r324HighModeSet ε L = Set.univ := by
   ext k
-  simp only [r324HighModeSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  simp only [r324HighModeSet, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
   have hsqrt : 0 ≤ Real.sqrt ε := Real.sqrt_nonneg ε
   have h1 : Real.sqrt ε / 2 * L ≤ 0 := by nlinarith
   exact h1.trans (norm_nonneg _)
@@ -93,9 +97,9 @@ theorem r324MarkedPairingCovarianceProductOn_eq_plain
   apply Finset.prod_congr rfl
   intro i _hi
   by_cases hmarked : i = marked
-  · rw [if_pos hmarked]
+  · rw [ite_eq_left hmarked]
     exact ρ.r324ProjectedCovarianceC_eq_etaEpsT4 hε hL _
-  · rw [if_neg hmarked]
+  · rw [ite_eq_right hmarked]
 
 end SmoothCutoff
 

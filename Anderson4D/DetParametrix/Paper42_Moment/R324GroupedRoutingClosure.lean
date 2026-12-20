@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConfigurationDecay
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiber
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConfigurationDecay
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointAggregate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedFiber
+
+@[expose] public section
 
 /-!
 # Grouped residual routing closure for R-324

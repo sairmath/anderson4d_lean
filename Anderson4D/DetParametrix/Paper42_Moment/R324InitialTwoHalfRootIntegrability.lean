@@ -1,6 +1,10 @@
-import Anderson4D.Continuum.PrimitiveR51Assembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324ConcretePhaseATraceAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324FourierIntegrability
+module
+
+public import Anderson4D.Continuum.PrimitiveR51Assembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ConcretePhaseATraceAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FourierIntegrability
+
+@[expose] public section
 
 /-!
 # Root integrability for the initial two-half R-324 density
@@ -234,7 +238,7 @@ theorem initial_residualChainEdgeFactor_complex_eq
     rw [initial_activeEdgeSlots]
     exact Finset.mem_univ edge
   unfold residualChainEdgeFactor
-  rw [if_pos hactive]
+  rw [ite_eq_left hactive]
   by_cases hreserved :
       edge ∈
         (initial ρ lam ε pairing).remainingOutgoingSlots
@@ -242,7 +246,7 @@ theorem initial_residualChainEdgeFactor_complex_eq
         edge ∈ extractedRightEdges pairing :=
       (initial_mem_remainingOutgoingSlots_iff
         ρ lam ε pairing edge).mp hreserved
-    simp only [hreserved, hextracted, if_true]
+    simp only [hreserved, hextracted, ite_true]
     norm_num
   · have hextracted :
         edge ∉ extractedRightEdges pairing :=
@@ -250,7 +254,7 @@ theorem initial_residualChainEdgeFactor_complex_eq
         hreserved
           ((initial_mem_remainingOutgoingSlots_iff
             ρ lam ε pairing edge).mpr h)
-    simp only [hreserved, hextracted, if_false]
+    simp only [hreserved, hextracted, ite_false]
     unfold R324WithinHalfResidualPrefix.edgeDisplacement
       originalGreenEdge
     rw [initial_edgeSuccessor ρ lam ε pairing edge]
@@ -405,7 +409,7 @@ theorem initial_residualPrimitiveProduct_eq
   rw [extractionBlock_prod_eq_analyticSchedule]
   apply Finset.prod_congr rfl
   intro j _hj
-  rw [initial_remainingBlockIndex_eq_analyticBlockEquiv]
+  erw [initial_remainingBlockIndex_eq_analyticBlockEquiv]
 
 /-- Exact pointwise form of the genuine initial within-half residual:
 renormalized Green skeleton times all complete primitive block sums. -/
@@ -466,7 +470,7 @@ theorem measurable_r322ExtractionBlockPrimitiveSum
   exact
     (measurable_primitiveCovarianceProduct ρ ε
       (residualBlockOrder B.1) σ.1).comp
-      (measurable_pi_lambda _ fun i =>
+      (Measurable.of_eval fun i =>
         measurable_pi_apply
           ((residualPrimitiveBlockOrderIso pairing B.1
             (extractionBlock_isFullyPairedOn_of_mem
@@ -561,7 +565,7 @@ theorem exists_norm_r324InitialPrimitiveBlockProduct_le
   intro v
   rw [Real.norm_eq_abs, Finset.abs_prod]
   exact
-    Finset.prod_le_prod
+    Finset.prod_le_prod₀
       (fun B _ => abs_nonneg _)
       (fun B _ => by
         simpa only [Real.norm_eq_abs] using
@@ -683,7 +687,7 @@ theorem exists_norm_r324MarkedPairingCovarianceProductOn_le
           (ρ.etaEpsT4 ε
             (v i - v (pairing i)) : ℂ)‖) ≤
         ∏ _i ∈ B.filter (fun i => i < pairing i), D := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _hi
         exact norm_nonneg _
       · intro i _hi
@@ -791,7 +795,7 @@ theorem integrable_r324Flatten_initialTwoHalfMarkedPhysicalCore
             (fun i => p.2.2.2.2 (leftMomentIndex i)) :=
     (ρ.measurable_r324InitialPrimitiveBlockProduct
       ε κp).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           (measurable_pi_apply
             (leftMomentIndex i)).comp hv)
   have hrightMeas :
@@ -801,7 +805,7 @@ theorem integrable_r324Flatten_initialTwoHalfMarkedPhysicalCore
             (fun i => p.2.2.2.2 (rightMomentIndex i)) :=
     (ρ.measurable_r324InitialPrimitiveBlockProduct
       ε κm).comp
-        (measurable_pi_lambda _ fun i =>
+        (Measurable.of_eval fun i =>
           (measurable_pi_apply
             (rightMomentIndex i)).comp hv)
   have hcrossMeas :

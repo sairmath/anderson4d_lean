@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfCompletedRoute
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfCompletedRoute
+
+@[expose] public section
 
 /-!
 # Budget-synchronized transport stopping before an outgoing terminal

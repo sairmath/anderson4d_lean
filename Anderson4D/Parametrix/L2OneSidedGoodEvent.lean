@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.L2GreenCompact
-import Anderson4D.Parametrix.PerrBoundaryAlgebra
+module
+
+public import Anderson4D.Parametrix.L2GreenCompact
+public import Anderson4D.Parametrix.PerrBoundaryAlgebra
+
+@[expose] public section
 
 /-!
 # Paper-faithful one-sided parametrix good event
@@ -513,7 +517,7 @@ theorem
       canonicalPhysicalTruncatedParametrixL2Operator
         M ρ lam ε A ω‖ ≤
       ε ^ 12 := by
-  letI : Nontrivial TorusL2 :=
+  let : Nontrivial TorusL2 :=
     nontrivial_of_ne (torusFourierBasis (0 : Z4)) 0
       (torusFourierBasis.orthonormal.ne_zero 0)
   have hωcopy := hω

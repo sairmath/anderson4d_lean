@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CountableConfigurations
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CountableConfigurations
+
+@[expose] public section
 
 /-!
 # Frequency conservation through the cross-contraction slots
@@ -258,7 +262,7 @@ theorem r324LeftPairModeContribution_r324CrossSlotPairIndex
       ¬(rightMomentIndex (π i).1).val < m := by
     simp only [rightMomentIndex]
     omega
-  rw [if_pos hleft, if_neg hright, sub_zero]
+  rw [ite_eq_left hleft, ite_eq_right hright, sub_zero]
 
 /-- Every enumerated pair outside the image of the cross-slot
 enumeration contributes zero to left-copy translation. -/

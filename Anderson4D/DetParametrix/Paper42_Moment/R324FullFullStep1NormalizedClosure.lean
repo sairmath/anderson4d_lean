@@ -1,9 +1,13 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullStep1ReductionProducer
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingHalfEstimate
-import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullUniformBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324EmptyResidualStructure
-import Anderson4D.Parametrix.Identity
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullStep1ReductionProducer
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingHalfEstimate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324SignedPhaseAOneBlockUpdate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullFullUniformBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EmptyResidualStructure
+public import Anderson4D.Parametrix.Identity
+
+@[expose] public section
 
 /-!
 # Paper-faithful incoming input for R-324 Step 1
@@ -199,7 +203,7 @@ theorem norm_r324IncomingMode_le
     (hG0 : ∀ z, z ≠ 0 → |G0 z| ≤ A0 * invSqKer z) (α : Z4) :
     ‖r324IncomingMode G0 α‖ ≤
       A0 * ∫ z, invSqKer z ∂paperMeasure := by
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   have hG0int : Integrable G0 paperMeasure :=
     (integrable_invSqKer.const_mul A0).mono
@@ -365,7 +369,7 @@ theorem integral_terminalPost_rawLocal_eq
     data.geometry.trace.stopPrefix.afterHead
       data.geometry.terminalData.terminal []
       data.geometry.stop_remaining_eq_singleton
-  letI : IsEmpty post.SurvivingCoordinate :=
+  let : IsEmpty post.SurvivingCoordinate :=
     ⟨fun i => by
       let j : Fin (2 * q) := i.1
       have hi : j ∈ post.state.active := i.2
@@ -823,7 +827,7 @@ private theorem integrable_certified_terminalEdge
     Integrable
       (data.geometry.trace.stopPrefix.state.edges edge)
       paperMeasure := by
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   refine
     (integrable_invSqKer.const_mul (budget.stopScale edge)).mono
@@ -864,7 +868,7 @@ private theorem integrable_terminalRawLocal_of_stop
     data.geometry.trace.stopPrefix.afterHead
       data.geometry.terminalData.terminal []
       data.geometry.stop_remaining_eq_singleton
-  letI : IsEmpty post.SurvivingCoordinate :=
+  let : IsEmpty post.SurvivingCoordinate :=
     ⟨fun i => by
       let j : Fin (2 * q) := i.1
       have hi : j ∈ post.state.active := i.2
@@ -887,7 +891,7 @@ private theorem integrable_terminalRawLocal_of_stop
       rw [Measure.pi_empty_univ]
     rw [hzero] at hmass
     simp at hmass
-  letI : NeZero μpost := ⟨hμpost⟩
+  let : NeZero μpost := ⟨hμpost⟩
   have hsections :=
     data.geometry.trace.stopPrefix
       |>.eventually_integrable_weightedHeadLocal_of_integrable
@@ -930,11 +934,11 @@ private theorem integrable_terminalRawLocal_of_stop
       |>.mpr hraw
   apply htranslated.congr
   filter_upwards with t
-  dsimp only [Function.comp_apply, ctx]
-  rw [show translation t = fun j => t j - y by
+  have htr : translation t = fun j => t j - y := by
     funext j
     rw [ctx.physicalBlockTranslation_apply]
-    abel]
+    abel_nf
+  exact congrArg (fun s => ((ctx.rawLocalIntegrand ρ ε (x - y) s : ℂ))) htr
 
 /-- The terminal raw-local block, after the honest standard-block change of
 coordinates, is exactly the four physical kernels of (4.17).  In particular
@@ -1324,7 +1328,7 @@ theorem integrable_terminalPrimitiveKernelDiff_of_provider
         (fun j => data.certificate.memE (ctx.internalSlot j))
         (fun j => data.certificate.bound (ctx.internalSlot j))
         hprop u hu
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   refine (hM.const_mul Jscale).mono hJmeas.aestronglyMeasurable ?_
   filter_upwards [paperMeasure.ae_ne (0 : T4)] with u hu
@@ -1474,7 +1478,7 @@ theorem
         simpa only [ctx, R324WithinHalfStepContext.internalEdges,
           R324WithinHalfResidualPrefix.headContext] using
           data.certificate.measurable (ctx.internalSlot j))
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   have hJint : Integrable J paperMeasure := by
     refine (hM.const_mul Jscale).mono hJmeas.aestronglyMeasurable ?_

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualPrefix
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfResidualPrefix
+
+@[expose] public section
 
 /-!
 # Surviving coordinates of an R-324 within-half residual prefix
@@ -56,7 +60,7 @@ theorem reconstruct_surviving
     (i : res.SurvivingCoordinate) :
     res.reconstruct v i.1 = v i := by
   unfold reconstruct
-  rw [dif_pos i.2]
+  rw [dite_eq_left i.2]
   apply congrArg v
   apply Subtype.ext
   rfl
@@ -70,11 +74,11 @@ variable
 
 include tail hremaining
 
-private abbrev ctx :
+abbrev ctx :
     R324WithinHalfStepContext pairing :=
   res.headContext head tail hremaining
 
-private abbrev post :
+abbrev post :
     R324WithinHalfResidualPrefix ρ lam ε pairing :=
   res.afterHead head tail hremaining
 

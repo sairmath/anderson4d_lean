@@ -1,4 +1,8 @@
-import Anderson4D.HeppTree.EmbeddingOrbit
+module
+
+public import Anderson4D.HeppTree.EmbeddingOrbit
+
+@[expose] public section
 
 /-!
 # Anchored admissible embeddings

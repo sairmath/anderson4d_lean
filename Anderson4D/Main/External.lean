@@ -1,19 +1,24 @@
-import Anderson4D.Parametrix.Random
-import Anderson4D.Continuum.FourPointCoefficient
+module
+
+public import Anderson4D.Prop36.Statement
+
+@[expose] public section
 
 /-!
-# The external input: Proposition 3.6 (blueprint node P-3.6)
+# Corrected Proposition 3.6 and the small-coupling threshold
 
-Paper: P-mom — the external input Prop 3.6 (Gabriel–Rosati)
+The main proof uses the normalized Wick and covariance limits in
+`Prop36Corrected`. The explicit table has geometric bound constant one
+at every positive coupling, so the threshold is uniform in the truncation
+and moment order.
 
-The frozen statement of Deng–Shen's Proposition 3.6 in coefficient form
-(PAPER_MAP remark 6): existence of the moment-asymptotics data
-`𝔛 m₁ m₂` and constants under which the joint moments of the parametrix
-mode coefficients `pmCoeff` Wick-factorize ((3.26)) and the pair
-covariances converge to multiples of the four-point kernel coefficients
-((3.27)–(3.28)).  The main theorem (`Anderson4D.Main.Theorem`) is frozen
-*conditionally* on this proposition, quantified over all couplings.
+`Prop36WithConstant` records the original printed rates for reference.
+The rate in (3.26) fails for some odd families. None of the main proofs
+uses this historical definition.
 -/
+
+set_option warningAsError true
+set_option autoImplicit false
 
 namespace Anderson4D
 
@@ -64,126 +69,47 @@ def Prop36WithConstant
                 fourPointHCoeff α₁ β₁ α₂ β₂‖
               ≤ C' * lamEps lam ε ^ 2 / |Real.log ε|
 
-/-- **Proposition 3.6 of the paper (node P-3.6), coefficient form.**
-There is one positive coefficient-bound constant, uniform over the
-fixed moment bound `B` and family size `r`; after fixing `B,r`, the
-coefficient table may still be chosen existentially.  The clauses are:
-
-* **bound clause** (part of (3.27)): `|𝔛 m₁ m₂| ≤ C (Cλ)^{m₁+m₂-2}`;
-* **sum clause** ((3.28)): the sum is over positive orders
-  `m₁,m₂ ≥ 1`; it equals `(λ/(√2·π))^{m-2}` for even `m`
-  and zero for odd `m`;
-* **Wick factorization** ((3.26)): for every family of `r` mode/order
-  triples, eventually as `ε ↓ 0` the joint moment of the `pmCoeff`s
-  differs from its full-pairing (Wick) factorization by
-  `O(λ_ε^r/|log ε|)`; the paper's family `(m_j, α_j, β_j)` is packaged as
-  `modes : Fin r → (Z4 × Z4) × ℕ` — component `.1` the mode pair
-  `(α_j, β_j)`, component `.2` the order `m_j` — so a single quantifier
-  covers it.  The same clause records the implicit regularity used when
-  the paper calls these quantities moments: the coefficients are
-  measurable and every displayed finite product is integrable;
-* **covariance asymptotics** ((3.27)): each pair moment is
-  `λ_ε² 𝔛 m₁ m₂ · fourPointHCoeff + O(λ_ε²/|log ε|)`.
-
-Norms `‖·‖` are the complex modulus.  The eventuality filter is
-`ε ↓ 0` within `(0, ∞)`. -/
-structure Prop36 (M : NoiseModel) (ρ : SmoothCutoff) (lam : ℝ) where
-  /-- The paper's uniform geometric coefficient-bound constant. -/
-  boundConstant : ℝ
-  boundConstant_pos : 0 < boundConstant
-  withBoundConstant :
-    Prop36WithConstant M ρ lam boundConstant
+/-- The corrected moment input at a single coupling. -/
+structure Prop36 (M : NoiseModel) (ρ : SmoothCutoff) (lam : ℝ) : Prop where
+  corrected : Prop36Corrected M ρ lam
 
 namespace Prop36
 
-/-- Canonical coefficient table selected after fixing the paper's
-finite order and family parameters. -/
-def coefficientTable
-    {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ}
-    (h : Prop36 M ρ lam) (B r : ℕ) : ℕ → ℕ → ℝ :=
-  Classical.choose (h.withBoundConstant B r)
+variable {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ}
 
-theorem coefficientTable_spec
-    {M : NoiseModel} {ρ : SmoothCutoff} {lam : ℝ}
-    (h : Prop36 M ρ lam) (B r : ℕ) :
-    (∀ m₁ m₂ : ℕ, 1 ≤ m₁ → 1 ≤ m₂ →
-      |h.coefficientTable B r m₁ m₂| ≤
-        h.boundConstant *
-          (h.boundConstant * lam) ^ (m₁ + m₂ - 2)) ∧
-    (∀ m : ℕ, 2 ≤ m →
-      (∑ p ∈ (Finset.HasAntidiagonal.antidiagonal m).filter
-          (fun p => 1 ≤ p.1 ∧ 1 ≤ p.2),
-          h.coefficientTable B r p.1 p.2) =
-        if Even m then
-          (lam / (Real.sqrt 2 * Real.pi)) ^ (m - 2)
-        else 0) ∧
-    ∀ modes : Fin r → (Z4 × Z4) × ℕ,
-      (∀ j, 1 ≤ (modes j).2 ∧ (modes j).2 ≤ B) →
-      (∀ ε : ℝ, ∀ j, Measurable
-        (pmCoeff M ρ lam ε (modes j).2
-          (modes j).1.1 (modes j).1.2)) ∧
-      (∀ ε : ℝ, Integrable
-        (fun ω => ∏ j, pmCoeff M ρ lam ε (modes j).2
-          (modes j).1.1 (modes j).1.2 ω)) ∧
-      ∃ C' : ℝ, 0 < C' ∧
-        ∀ᶠ ε in nhdsWithin 0 (Set.Ioi (0 : ℝ)),
-          (‖(∫ ω, ∏ j, pmCoeff M ρ lam ε (modes j).2 (modes j).1.1
-                (modes j).1.2 ω) -
-              ∑ κ ∈ Finset.univ.filter
-                  (fun κ : PartialPairing (Fin r) => κ.IsFull),
-                ∏ i ∈ κ.pairSupport.filter (fun i => i < κ i),
-                  (∫ ω, pmCoeff M ρ lam ε (modes i).2 (modes i).1.1
-                      (modes i).1.2 ω *
-                    pmCoeff M ρ lam ε (modes (κ i)).2 (modes (κ i)).1.1
-                      (modes (κ i)).1.2 ω)‖
-            ≤ C' * lamEps lam ε ^ r / |Real.log ε|) ∧
-          ∀ m₁ m₂ : ℕ, 1 ≤ m₁ → m₁ ≤ B →
-            1 ≤ m₂ → m₂ ≤ B → ∀ α₁ β₁ α₂ β₂ : Z4,
-            ‖(∫ ω, pmCoeff M ρ lam ε m₁ α₁ β₁ ω *
-                pmCoeff M ρ lam ε m₂ α₂ β₂ ω) -
-              (lamEps lam ε ^ 2 *
-                  h.coefficientTable B r m₁ m₂ : ℝ) •
-                fourPointHCoeff α₁ β₁ α₂ β₂‖
-              ≤ C' * lamEps lam ε ^ 2 / |Real.log ε| :=
-  Classical.choose_spec (h.withBoundConstant B r)
+/-- The same table works for every truncation and family size. -/
+def coefficientTable (_h : Prop36 M ρ lam) (_B _r : ℕ) : ℕ → ℕ → ℝ :=
+  coeffTable lam
+
+/-- The geometric coefficient bound is uniform in all parameters. -/
+def boundConstant (_h : Prop36 M ρ lam) : ℝ := 1
+
+theorem boundConstant_pos (h : Prop36 M ρ lam) : 0 < h.boundConstant :=
+  zero_lt_one
 
 end Prop36
 
-/-- Uniform-in-coupling form of the external input.  This is the
-precise hypothesis needed by the conditional main theorem to choose a
-single small-coupling threshold before `lam` is quantified. -/
+/-- The family premise of the conditional theorem, definitionally equal
+to the corrected Proposition 3.6 for all positive couplings. -/
 def Prop36Family (M : NoiseModel) (ρ : SmoothCutoff) : Prop :=
-  ∃ C : ℝ, 0 < C ∧
-    ∀ lam : ℝ, 0 < lam → Prop36WithConstant M ρ lam C
+  Prop36CorrectedFamily M ρ
 
-/-- The single coefficient-bound constant selected once for the whole
-positive-coupling family. -/
-noncomputable def Prop36Family.boundConstant
+def Prop36Family.boundConstant
     {M : NoiseModel} {ρ : SmoothCutoff}
-    (h : Prop36Family M ρ) : ℝ :=
-  Classical.choose h
+    (_h : Prop36Family M ρ) : ℝ := 1
 
 theorem Prop36Family.boundConstant_pos
     {M : NoiseModel} {ρ : SmoothCutoff}
     (h : Prop36Family M ρ) :
     0 < h.boundConstant :=
-  (Classical.choose_spec h).1
+  zero_lt_one
 
-theorem Prop36Family.withBoundConstant
-    {M : NoiseModel} {ρ : SmoothCutoff}
-    (h : Prop36Family M ρ) :
-    ∀ lam : ℝ, 0 < lam →
-      Prop36WithConstant M ρ lam h.boundConstant :=
-  (Classical.choose_spec h).2
-
-/-- A uniform family specializes to Proposition 3.6 data at every
-positive coupling, retaining the family's single selected constant. -/
-noncomputable def Prop36Family.prop36
+/-- Specialize the family at any positive coupling. -/
+theorem Prop36Family.prop36
     {M : NoiseModel} {ρ : SmoothCutoff}
     (h : Prop36Family M ρ) {lam : ℝ} (hlam : 0 < lam) :
     Prop36 M ρ lam :=
-  ⟨h.boundConstant, h.boundConstant_pos,
-    h.withBoundConstant lam hlam⟩
+  ⟨h lam hlam⟩
 
 @[simp] theorem Prop36Family.prop36_boundConstant
     {M : NoiseModel} {ρ : SmoothCutoff}

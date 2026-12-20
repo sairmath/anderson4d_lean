@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyFinal
-import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCompositionBridge
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324HdetAssemblyFinal
+public import Anderson4D.DetParametrix.Paper42_Moment.R324RefinedQuadCompositionBridge
+
+@[expose] public section
 
 /-!
 # Summation at the paper's central-frequency scale

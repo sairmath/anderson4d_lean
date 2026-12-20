@@ -1,5 +1,9 @@
-import Anderson4D.Main.Theorem
-import Anderson4D.Main.GoodEventCharacteristic
+module
+
+public import Anderson4D.Main.Theorem
+public import Anderson4D.Main.GoodEventCharacteristic
+
+@[expose] public section
 
 /-!
 # Final conditional-theorem assembly

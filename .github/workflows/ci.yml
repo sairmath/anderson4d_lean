@@ -22,9 +22,7 @@ jobs:
   build_project:
     runs-on: ubuntu-latest
     name: Build project
-    # A cold build of the 800+ modules can take a little over two hours on a
-    # hosted runner. Keep the explicit ceiling aligned with GitHub's default
-    # instead of failing at the former 120-minute boundary.
+    # Allow the full hosted runner limit for a cold build of the library.
     timeout-minutes: 360
     steps:
       - name: Cleanup to free disk space
@@ -44,22 +42,14 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Build project and check root imports
+      - name: Build Anderson4D, Challenge and Solution
         uses: leanprover/lean-action@434f25c2f80ded67bba02502ad3a86f25db50709 # 2025-07-02
         with:
           build: true
-          # This repository has no Lake lint driver.  Forcing `lint: true`
-          # makes lean-action run `lake lint`, which fails before documentation
-          # is compiled.  The project-specific release checks live below and
-          # in scripts/release_gate.sh.
           lint: false
-          mk_all-check: true
+          # The release gate checks the umbrella's public imports and
+          # keeps the independent Challenge and Solution roots separate.
+          mk_all-check: false
 
       - name: Run complete release and trust gate
-        run: bash scripts/release_gate.sh
-
-      # BLUEPRINT.md is the checked-in, GitHub-native reader interface.  Do not
-      # invoke docgen-action here: even with deployment disabled it installs an
-      # unpinned leanblueprint release and builds a TeX PDF in a second container.
-      # The release contract is instead checked above by exact Markdown links,
-      # root-import parity, and all 167 blueprint declarations.
+        run: bash scripts/release_gate.sh --require-modules

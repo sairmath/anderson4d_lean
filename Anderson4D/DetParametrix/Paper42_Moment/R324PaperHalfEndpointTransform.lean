@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointUniformBound
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointUniformBound
+
+@[expose] public section
 
 /-!
 # Exact signed transform interface for one paper endpoint half

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfCoefficientParametric
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactPackage
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperTwoHalfCoefficientParametric
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperRightRouteExactPackage
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+
+@[expose] public section
 
 /-!
 # Common-left Fourier averaging after the endpoint collapse

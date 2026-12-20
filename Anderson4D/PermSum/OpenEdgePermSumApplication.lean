@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.OpenEdgeMultiplicity
-import Anderson4D.PermSum.Main
+module
+
+public import Anderson4D.PermSum.OpenEdgeMultiplicity
+public import Anderson4D.PermSum.Main
+
+@[expose] public section
 
 /-!
 # Proposition 5.7 on a fixed one-open-edge word fibre
@@ -50,7 +54,7 @@ theorem primitiveChainWeight_le_paperSum_of_mem
   have hledger :
       1 ≤ ∏ l : HeppLeaf t,
         (((leafMultiplicity mu l).factorial : ℕ) : ℝ) := by
-    apply Finset.one_le_prod
+    apply Finset.one_le_prod₀
     intro l _hl
     exact_mod_cast (Nat.factorial_pos
       (leafMultiplicity mu l))

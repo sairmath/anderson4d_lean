@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalInteriorCell
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedResidualPhysicalInteriorCell
+
+@[expose] public section
 
 /-!
 # Fourier bridge for the marked residual physical core

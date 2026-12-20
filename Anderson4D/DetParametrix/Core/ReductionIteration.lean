@@ -1,4 +1,8 @@
-import Anderson4D.Combinatorics.PairingExtract
+module
+
+public import Anderson4D.Combinatorics.PairingExtract
+
+@[expose] public section
 
 /-!
 # Accounting for the deterministic interval-reduction loop

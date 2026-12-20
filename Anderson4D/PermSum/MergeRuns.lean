@@ -1,6 +1,10 @@
-import Anderson4D.Combinatorics.PrimitiveWord
-import Mathlib.Data.List.Destutter
-import Mathlib.Data.List.Perm.Subperm
+module
+
+public import Anderson4D.Combinatorics.PrimitiveWord
+public import Mathlib.Data.List.Destutter
+public import Mathlib.Data.List.Perm.Subperm
+
+@[expose] public section
 
 /-!
 # Merging adjacent equal letters
@@ -52,9 +56,9 @@ private theorem mem_destutter'_ne_iff (x a : α) :
   | b :: l => by
       rw [List.destutter'_cons]
       by_cases hab : a ≠ b
-      · simp only [if_pos hab, List.mem_cons, mem_destutter'_ne_iff]
+      · simp only [ite_eq_left hab, List.mem_cons, mem_destutter'_ne_iff]
       · have hab' : a = b := not_ne_iff.mp hab
-        simp only [if_neg hab, mem_destutter'_ne_iff]
+        simp only [ite_eq_right hab, mem_destutter'_ne_iff]
         simp [hab']
 
 @[simp]
@@ -124,12 +128,12 @@ theorem listChainProduct_mergeEqualRuns [Monoid R] (edge : α → α → R)
           rw [List.destutter'_cons]
           by_cases hab : a ≠ b
           · obtain ⟨t, ht⟩ := destutter'_ne_eq_cons b l
-            simp only [if_pos hab, ht, listChainProduct]
+            simp only [ite_eq_left hab, ht, listChainProduct]
             rw [← ht, ih]
           · have hab' : a = b := not_ne_iff.mp hab
             subst b
             have hself : ¬a ≠ a := fun h => h rfl
-            simp only [if_neg hself, listChainProduct, hdiag, one_mul]
+            simp only [ite_eq_right hself, listChainProduct, hdiag, one_mul]
             exact ih a
 
 end Runs
@@ -218,9 +222,8 @@ theorem mergedWord_noAdjacentEqual (w : Fin m → α) :
   intro heq
   apply h
   convert heq using 1
-  · simp [mergedWordList, List.get_eq_getElem]
-  · simp [mergedWordList, List.get_eq_getElem]
-    congr
+  · rfl
+  · rfl
 
 /-- Word-level form of run-merging invariance for a generic edge product. -/
 theorem mergedWordList_chainProduct [Monoid R] (edge : α → α → R)

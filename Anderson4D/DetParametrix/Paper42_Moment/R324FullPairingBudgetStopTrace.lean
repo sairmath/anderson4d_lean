@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingStopTraceAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfBudgetInvariant
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingStopTraceAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfBudgetInvariant
+
+@[expose] public section
 
 /-!
 # Quantitative full-pairing traces stopping before the terminal block

@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointFiberClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointFiberClosure
+
+@[expose] public section
 
 /-!
 # Endpoint budgets for grouped refined R-324 fibres
@@ -239,7 +243,7 @@ theorem r324MomentSignatureRepresentative_mem
     r324MomentSignatureRepresentative m s ∈
       momentContractionFiber m s := by
   unfold r324MomentSignatureRepresentative
-  rw [dif_pos hs]
+  rw [dite_eq_left hs]
   exact
     Classical.choose_spec
       (momentContractionFiber_nonempty_iff_mem_signatures.mpr hs)

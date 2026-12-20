@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBudgetedEndpointStop
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBudgetedEndpointStop
+
+@[expose] public section
 
 /-!
 # Structural one-half endpoint routes for paper Step 4(A)

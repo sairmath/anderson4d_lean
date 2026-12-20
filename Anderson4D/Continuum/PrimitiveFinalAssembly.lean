@@ -1,5 +1,9 @@
-import Anderson4D.Continuum.PrimitiveFiberReindex
-import Anderson4D.Continuum.PrimitiveMarkingReindex
+module
+
+public import Anderson4D.Continuum.PrimitiveFiberReindex
+public import Anderson4D.Continuum.PrimitiveMarkingReindex
+
+@[expose] public section
 
 /-!
 # Final primitive-pairing ledger
@@ -78,7 +82,7 @@ theorem pairedFactorialLedger_le_one
       (∏ l : HeppLeaf t,
         sqrtFactorial (leafMultiplicity mu l)) ≤ 1 := by
   rw [← Finset.prod_mul_distrib]
-  apply Finset.prod_le_one
+  apply Finset.prod_le_one₀
   · intro l hl
     exact mul_nonneg
       (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
@@ -989,7 +993,7 @@ theorem branchExponent_mem_endpointExponentFinset
     simpa [scaleN, BranchExponentData.toHeppMarking,
       BranchExponentData.raw_apply_of_mem N.1 anchor.2] using this
 
-/-- Valid logarithmic branch data admitting an embedding with the two
+/-- Valid logarithmic branch data for an embedding with the two
 chosen leaves fixed at `x₀,x₁`. -/
 abbrev EndpointValidBranchExponentData
     (t : PlaneTree) (bound M : ℕ)

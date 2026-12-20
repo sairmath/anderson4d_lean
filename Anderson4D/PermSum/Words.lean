@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Words, the definitional factorial ledger, and word-level collapse
@@ -215,7 +219,7 @@ theorem collapse_expand (s : List (Unit ⊕ B)) (bs : List (List A))
         have hbs' : ∀ blk ∈ bs, blk ≠ [] :=
           fun blk hblk => hbs blk (List.mem_cons_of_mem _ hblk)
         have hlen' : markerCount s = bs.length := by
-          simpa [markerCount] using hlen
+          simpa [markerCount, List.countP_cons] using hlen
         have hs' : s = [] ∨ ∃ b s', s = Sum.inr b :: s' := by
           cases s with
           | nil => exact Or.inl rfl
@@ -329,7 +333,7 @@ theorem count_inr_collapse [DecidableEq A] [DecidableEq B] (b : B) (w : List (A 
       simp [collapse, List.count_cons, ih]
     | inl a =>
       cases w with
-      | nil => simp [collapse, List.count_cons]
+      | nil => simp [collapse]
       | cons y w' =>
         cases y with
         | inl a' =>
@@ -364,7 +368,7 @@ def sigmaFstFiber {ι : Type*} {β : ι → Type*} (a : ι) :
   left_inv := by rintro ⟨⟨i, y⟩, rfl⟩; rfl
   right_inv y := rfl
 
-private theorem sigma_mk_eq_of_fst_eq {ι : Type*} {β : ι → Type*} (x : Σ i, β i) {c : ι}
+theorem sigma_mk_eq_of_fst_eq {ι : Type*} {β : ι → Type*} (x : Σ i, β i) {c : ι}
     (h : x.1 = c) : (⟨c, h ▸ x.2⟩ : Σ i, β i) = x := by
   rcases x with ⟨i, y⟩
   subst h

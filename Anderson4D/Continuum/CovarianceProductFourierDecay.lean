@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Sym
-import Anderson4D.Continuum.CovariancePeriodizationDerivativeClosure
-import Anderson4D.Continuum.FiniteProductEighthDerivative
-import Anderson4D.Continuum.PeriodicFourierIBPPeriodicity
+module
+
+public import Mathlib.Algebra.BigOperators.Sym
+public import Anderson4D.Continuum.CovariancePeriodizationDerivativeClosure
+public import Anderson4D.Continuum.FiniteProductEighthDerivative
+public import Anderson4D.Continuum.PeriodicFourierIBPPeriodicity
+
+@[expose] public section
 
 /-!
 # Fourier decay for finite products of periodized covariance factors
@@ -291,7 +295,7 @@ theorem abs_iteratedDeriv_etaPeriodizationCoordLineProduct_le
                   ε⁻¹ ^ (p : Multiset ι).count j) *
                 ρ.auxiliaryCutoff.etaPeriodizationR4 ε
                   (Function.update (x j) (i j) (a j + t))) := by
-            apply Finset.prod_le_prod
+            apply Finset.prod_le_prod₀
             · intro j _hj
               exact abs_nonneg _
             · intro j _hj
@@ -458,7 +462,7 @@ theorem norm_fourierCoeffOn_etaPeriodizationCoordLineProductC_le_auxIntegral
     (ρ : SmoothCutoff) (u : Finset ι) {ε : ℝ} (hε : 0 < ε)
     (x : ι → R4) (i : ι → Fin dim) (a : ι → ℝ)
     {n : ℤ} (hn : n ≠ 0) :
-    ‖fourierCoeffOn
+    ‖AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos)
         (ρ.etaPeriodizationCoordLineProductC u ε x i a) n‖ ≤
       |(n : ℝ)|⁻¹ ^ 8 * (2 * Real.pi)⁻¹ *
@@ -514,7 +518,7 @@ theorem norm_fourierCoeffOn_etaPeriodizationCoordLineProductC_le
     (ρ : SmoothCutoff) (u : Finset ι) {ε : ℝ} (hε : 0 < ε)
     (x : ι → R4) (i : ι → Fin dim) (a : ι → ℝ)
     {n : ℤ} (hn : n ≠ 0) :
-    ‖fourierCoeffOn
+    ‖AddCircle.fourierCoeffOn
         (neg_lt_self Real.pi_pos)
         (ρ.etaPeriodizationCoordLineProductC u ε x i a) n‖ ≤
       |(n : ℝ)|⁻¹ ^ 8 * (2 * Real.pi)⁻¹ *

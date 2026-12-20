@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Core.ResidualIntervalChain
+module
+
+public import Anderson4D.DetParametrix.Core.ResidualIntervalChain
+
+@[expose] public section
 
 /-!
 # A cross-cut shell is contiguous in each half

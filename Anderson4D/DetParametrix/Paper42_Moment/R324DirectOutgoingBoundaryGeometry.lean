@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointFiberClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfQuantitativeStep
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointFiberClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324WithinHalfQuantitativeStep
+
+@[expose] public section
 
 /-!
 # Direct outgoing boundary geometry for R-324

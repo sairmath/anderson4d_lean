@@ -1,5 +1,9 @@
-import Anderson4D.Parametrix.PairingCoefficientExpansion
-import Anderson4D.Parametrix.PairingMomentFubini
+module
+
+public import Anderson4D.Parametrix.PairingCoefficientExpansion
+public import Anderson4D.Parametrix.PairingMomentFubini
+
+@[expose] public section
 
 /-!
 # Closing the analytic interfaces in the parametrix second moment

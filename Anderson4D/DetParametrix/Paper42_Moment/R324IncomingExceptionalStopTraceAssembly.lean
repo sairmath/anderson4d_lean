@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepTrace
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStop
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingOuterIndependence
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324StopBeforeStepTrace
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingExceptionalStop
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingOuterIndependence
+
+@[expose] public section
 
 /-!
 # Certified traces stopping before an exceptional incoming collapse

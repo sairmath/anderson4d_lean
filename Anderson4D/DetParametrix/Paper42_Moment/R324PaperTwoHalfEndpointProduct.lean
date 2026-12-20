@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformED
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformEE
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformED
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperHalfEndpointTransformEE
+
+@[expose] public section
 
 /-!
 # Common ordered carrier after the four paper endpoint operations

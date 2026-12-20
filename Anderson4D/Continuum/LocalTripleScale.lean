@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.CellSingular
+module
+
+public import Anderson4D.Continuum.CellSingular
+
+@[expose] public section
 
 /-!
 # The scale-covariant local triple convolution
@@ -90,7 +94,7 @@ private theorem measurePreserving_localMkT4 :
 
 private theorem measurable_localMkT4 :
     Measurable localMkT4 :=
-  measurable_pi_lambda _ fun i =>
+  Measurable.of_eval fun i =>
     AddCircle.measurable_mk'.comp (measurable_pi_apply i)
 
 private theorem local_torus_integral_eq_cube {g : T4 → ℝ}

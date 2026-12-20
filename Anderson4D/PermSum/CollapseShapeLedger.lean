@@ -1,6 +1,10 @@
-import Anderson4D.PermSum.CollapseAlphabet
-import Anderson4D.PermSum.CollapseCompositionCount
-import Anderson4D.PermSum.CollapseFubini
+module
+
+public import Anderson4D.PermSum.CollapseAlphabet
+public import Anderson4D.PermSum.CollapseCompositionCount
+public import Anderson4D.PermSum.CollapseFubini
+
+@[expose] public section
 
 /-!
 # Shape ledger for the P-5.9 collapse sum

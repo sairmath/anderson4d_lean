@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftDirectExactTransformClosed
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftExceptionalExactTransform
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftDirectExactTransformClosed
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperLeftExceptionalExactTransform
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperOutgoingEndpointTargetIntegrability
+
+@[expose] public section
 
 /-!
 # Integrability of the completed left endpoint targets

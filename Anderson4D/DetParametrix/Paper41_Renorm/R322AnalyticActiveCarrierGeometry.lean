@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperHeadCollapse
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322AnalyticProperHeadCollapse
+
+@[expose] public section
 
 /-!
 # Active carriers along the R-322 analytic schedule

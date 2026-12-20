@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PeriodizedCovariance
+module
+
+public import Anderson4D.Continuum.PeriodizedCovariance
+
+@[expose] public section
 
 /-!
 # Hyperoctahedral symmetry of the cutoff covariance
@@ -79,9 +83,9 @@ theorem measurePreserving_coordinateFlipR4 (i : Fin dim) :
       (f := fun j x => if j = i then -x else x) fun j => ?_
     by_cases hji : j = i
     · subst j
-      simp only [if_pos]
+      simp only [ite_eq_left]
       exact Measure.measurePreserving_neg _
-    · simp only [if_neg hji]
+    · simp only [ite_eq_right hji]
       exact MeasurePreserving.id _
   change MeasurePreserving (coordinateFlipR4 i)
   convert hpi using 1
@@ -298,10 +302,10 @@ theorem etaPeriodTermR4_coordinateFlip
           i (-(ε⁻¹ * (x i + covariancePeriodVector k i))) := by
     funext j
     rcases eq_or_ne j i with rfl | hji
-    · simp [coordinateFlipR4, coordinateFlipZ4Equiv,
+    · simp [coordinateFlipR4,
         coordinateFlipZ4, covariancePeriodVector]
       ring
-    · simp [coordinateFlipR4, coordinateFlipZ4Equiv,
+    · simp [coordinateFlipR4,
         coordinateFlipZ4, covariancePeriodVector,
         Function.update_of_ne hji]
   rw [hvec]

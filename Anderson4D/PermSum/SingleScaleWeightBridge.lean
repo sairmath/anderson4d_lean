@@ -1,4 +1,8 @@
-import Anderson4D.PermSum.SingleScaleInnerAssembly
+module
+
+public import Anderson4D.PermSum.SingleScaleInnerAssembly
+
+@[expose] public section
 
 /-!
 # Pointwise chain-weight bridge for the single-scale proof
@@ -73,8 +77,8 @@ theorem latticeEdgeWeight_le_nxClassLambda_unskipped
   change latticeEdgeWeight (z l) (z r) ≤
     c.lambda R false (z l) (z r)
   rw [lambda]
-  simp only [Bool.false_eq_true, if_false]
-  rw [if_pos hcN]
+  simp only [Bool.false_eq_true, ite_false]
+  rw [ite_eq_left hcN]
   exact latticeEdgeWeight_le_norm_inv_sq (z l) (z r) hdist
 
 /--
@@ -144,8 +148,8 @@ theorem latticeEdgeWeight_le_nxClassStrongLambda_unskipped
   change latticeEdgeWeight (z l) (z r) ≤
     strongLambda ca cb R false (z l) (z r)
   rw [strongLambda]
-  simp only [Bool.false_eq_true, if_false]
-  rw [if_pos hmax]
+  simp only [Bool.false_eq_true, ite_false]
+  rw [ite_eq_left hmax]
   exact latticeEdgeWeight_le_norm_inv_sq (z l) (z r) hdist
 
 /-- A skipped local edge contributes exactly `R⁻²`, hence its omitted
@@ -154,7 +158,7 @@ theorem sq_mul_lambda_skipped
     (c : XYCluster) (R : ℝ) (hR : R ≠ 0)
     (u x : Fin 4 → ℤ) :
     R ^ 2 * c.lambda R true u x = 1 := by
-  simp only [lambda, if_true]
+  simp only [lambda, ite_true]
   field_simp
 
 /-- Strong-kernel version of `sq_mul_lambda_skipped`. -/
@@ -162,7 +166,7 @@ theorem sq_mul_strongLambda_skipped
     (a b : XYCluster) (R : ℝ) (hR : R ≠ 0)
     (x y : Fin 4 → ℤ) :
     R ^ 2 * strongLambda a b R true x y = 1 := by
-  simp only [strongLambda, if_true]
+  simp only [strongLambda, ite_true]
   field_simp
 
 /-! ## Uniform pointwise and product interfaces -/
@@ -197,12 +201,12 @@ theorem edgeStatementFactor_le_scaled_nxClassLambda
           R skipped (z l) (z r) := by
   cases skipped with
   | false =>
-      simp only [edgeStatementFactor, Bool.false_eq_true, if_false,
+      simp only [edgeStatementFactor, Bool.false_eq_true, ite_false,
         one_mul]
       exact latticeEdgeWeight_le_nxClassLambda_unskipped
         ht hroot Nm mu z hz R (hlr rfl) ha hra
   | true =>
-      simp only [edgeStatementFactor, if_true]
+      simp only [edgeStatementFactor, ite_true]
       exact le_of_eq
         (sq_mul_lambda_skipped
           (nxClassCluster ht hroot Nm mu z hz a ha)
@@ -231,12 +235,12 @@ theorem edgeStatementFactor_le_scaled_nxClassStrongLambda
           R skipped (z l) (z r) := by
   cases skipped with
   | false =>
-      simp only [edgeStatementFactor, Bool.false_eq_true, if_false,
+      simp only [edgeStatementFactor, Bool.false_eq_true, ite_false,
         one_mul]
       exact latticeEdgeWeight_le_nxClassStrongLambda_unskipped
         ht hroot Nm mu z hz R (hlr rfl) ha hb hla hrb
   | true =>
-      simp only [edgeStatementFactor, if_true]
+      simp only [edgeStatementFactor, ite_true]
       exact le_of_eq
         (sq_mul_strongLambda_skipped
           (nxClassCluster ht hroot Nm mu z hz a ha)
@@ -269,7 +273,7 @@ theorem heppChainWeightExcept_le_R_pow_mul_kernelProduct
         ∏ j : AdjacentIndex m,
           ((if j ∈ O then R ^ 2 else 1) * K j) := by
       unfold heppChainWeightExcept
-      exact Finset.prod_le_prod
+      exact Finset.prod_le_prod₀
         (fun j _ => by
           split_ifs
           · exact zero_le_one
@@ -325,9 +329,9 @@ theorem nxClassEdgeKernel_nonneg {t : PlaneTree} {m : ℕ}
     0 ≤ nxClassEdgeKernel ht hroot Nm mu z hz
       R O strongEdges cls w j := by
   by_cases hstrong : j ∈ strongEdges
-  · simp only [nxClassEdgeKernel, hstrong, if_pos, strongLambda]
+  · simp only [nxClassEdgeKernel, hstrong, ite_eq_left, strongLambda]
     split_ifs <;> first | exact sq_nonneg _ | exact le_rfl
-  · simp only [nxClassEdgeKernel, hstrong, if_false, lambda]
+  · simp only [nxClassEdgeKernel, hstrong, ite_false, lambda]
     split_ifs <;> first | exact sq_nonneg _ | exact le_rfl
 
 /--
@@ -360,7 +364,7 @@ theorem heppChainWeightExcept_le_nxClassEdgeKernelProduct
     simpa [skipped] using hs
   by_cases hj : j ∈ strongEdges
   · rw [nxClassEdgeKernel]
-    simp only [hj, if_true]
+    simp only [hj, ite_true]
     have hlocal :=
       edgeStatementFactor_le_scaled_nxClassStrongLambda
         ht hroot Nm mu z hz R hR skipped hneq
@@ -368,7 +372,7 @@ theorem heppChainWeightExcept_le_nxClassEdgeKernelProduct
         (hcls j.1) (hcls (adjacentSucc j))
     simpa [skipped] using hlocal
   · rw [nxClassEdgeKernel]
-    simp only [hj, if_false]
+    simp only [hj, ite_false]
     have hlocal :=
       edgeStatementFactor_le_scaled_nxClassLambda
         ht hroot Nm mu z hz R hR skipped hneq

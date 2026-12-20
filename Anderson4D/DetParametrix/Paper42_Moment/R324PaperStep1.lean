@@ -1,9 +1,13 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CharacterCosineEstimate
-import Anderson4D.DetParametrix.Paper42_Moment.R324EmptyInsertedMajorantBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
-import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorLogBudgetProof
-import Anderson4D.Continuum.PrimitiveProposition41
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CharacterCosineEstimate
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EmptyInsertedMajorantBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324DifferenceRetainingCore
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FrequencyConservation
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorLogBudgetProof
+public import Anderson4D.Continuum.PrimitiveProposition41
+
+@[expose] public section
 
 /-!
 # Paper §4.2, Step 1: the deterministic (full-pairing) terms

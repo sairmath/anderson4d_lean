@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
-import Anderson4D.DetParametrix.Paper41_Renorm.R322FiberIterationClosure
-import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitivePartition
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedCollapseClosure
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322FiberIterationClosure
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PrimitivePartition
+
+@[expose] public section
 
 /-!
 # Independent primitive coordinates of one refined R-324 fibre

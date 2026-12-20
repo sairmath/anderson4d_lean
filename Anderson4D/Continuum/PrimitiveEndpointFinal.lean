@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveEndpointExtremal
+module
+
+public import Anderson4D.Continuum.PrimitiveEndpointExtremal
+
+@[expose] public section
 
 /-!
 # Final endpoint-preserving lattice assembly

@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324Prop41ProviderAtTruncation
-import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324Prop41ProviderAtTruncation
+public import Anderson4D.DetParametrix.Paper42_Moment.R324EndpointErasedPhaseABoundary
+
+@[expose] public section
 
 /-!
 # Compatible analytic and complete-budget traces for R-324
@@ -79,7 +83,7 @@ private theorem analyticUpdate_mono
           r324WithinHalfInternalEdgeScaleProduct
             (res.headContext head tail hremaining) large := by
       unfold r324WithinHalfInternalEdgeScaleProduct
-      exact Finset.prod_le_prod
+      exact Finset.prod_le_prod₀
         (fun j _ =>
           (hsmall.scale_pos
             ((res.headContext head tail hremaining).internalSlot j)).le)
@@ -309,7 +313,7 @@ theorem analytic_activeEdgeScaleProduct_le
         data.analytic.terminalScale edge) ≤
       ∏ edge ∈ data.analytic.terminalPrefix.activeEdgeSlots,
         data.budgetScale edge := by
-  exact Finset.prod_le_prod
+  exact Finset.prod_le_prod₀
     (fun edge _ =>
       (data.analytic.terminalCertificate.scale_pos edge).le)
     (fun edge _ => data.terminalScale_le edge)

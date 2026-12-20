@@ -1,9 +1,13 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBudgetedAlternatingTransport
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullHalfIncomingZeroShift
-import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCaseAssembly
-import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfTraceScaleLedger
-import Anderson4D.DetParametrix.Paper42_Moment.R324CertificateScaledPrimitiveDefect
-import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedBlockProductClosure
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperBudgetedAlternatingTransport
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperFullHalfIncomingZeroShift
+public import Anderson4D.DetParametrix.Paper42_Moment.R324PaperEndpointCaseAssembly
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TwoHalfTraceScaleLedger
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CertificateScaledPrimitiveDefect
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IntegratedBlockProductClosure
+
+@[expose] public section
 
 /-!
 # Paper Step 4(A): complete full/full zero-shift producer
@@ -296,7 +300,7 @@ theorem exists_fullPairing_half_endpointZeroShift_bound
   have hinternalLe : internalScale <= budgetInternalScale := by
     dsimp only [internalScale, budgetInternalScale,
       r324WithinHalfInternalEdgeScaleProduct]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro j _hj
       exact pack.data.trace.stopCertificate.scale_pos
         (stopCtx.internalSlot j) |>.le

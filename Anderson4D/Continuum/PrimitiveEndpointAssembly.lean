@@ -1,4 +1,8 @@
-import Anderson4D.Continuum.PrimitiveFinalAssembly
+module
+
+public import Anderson4D.Continuum.PrimitiveFinalAssembly
+
+@[expose] public section
 
 /-!
 # Endpoint-preserving primitive lattice assembly
@@ -469,7 +473,7 @@ theorem primitiveFixedDataEndpointContribution_le
         n t (pairedMarking d))
   · have hScardNat : 0 < S.card :=
       Finset.card_pos.mpr
-        (Finset.nonempty_iff_ne_empty.mpr hSempty)
+        (Finset.nonempty_of_ne_empty hSempty)
     have hScard : (0 : ℝ) < ((S.card : ℕ) : ℝ) := by
       exact_mod_cast hScardNat
     have hscaled :
@@ -691,8 +695,8 @@ theorem primitiveActiveEndpointCode_injective
     have hv :=
       congrArg (fun N : BranchExponentData t (Nat.log 2 (4 * M)) =>
         (N v).1) hbranchLog
-    simpa [primitiveActiveEndpointBranchData,
-      pairedMarking, RealizationData.toHeppMarking,
+    simp only [primitiveActiveEndpointBranchData, logBranchDataOfScaleBound_apply] at hv
+    simpa [pairedMarking, RealizationData.toHeppMarking,
       BranchExponentData.toHeppMarking] using hv
   have hhalf :
       pairedLeafHalfAssignment d.1 =
@@ -895,8 +899,8 @@ theorem primitiveEndpointTreeIncidenceSum_eq_active
       apply Finset.sum_congr rfl
       intro d hd
       by_cases hP : P d
-      · rw [if_pos hP]
-      · rw [if_neg hP]
+      · rw [ite_eq_left hP]
+      · rw [ite_eq_right hP]
         dsimp only [F]
         symm
         exact
@@ -1227,17 +1231,17 @@ theorem sum_treeRealized_primitiveEndpointLatticeStatistic_eq_incidence
     by_cases hend :
         y (primitiveEndpointLeft n hn) = x₀ ∧
           y (primitiveEndpointRight n hn) = x₁
-    · rw [if_pos hend]
+    · rw [ite_eq_left hend]
       by_cases hpairs :
           (primitiveCompatibleAcrossPairings A y).Nonempty
-      · rw [if_pos ⟨hend.1, hend.2, hpairs⟩]
+      · rw [ite_eq_left ⟨hend.1, hend.2, hpairs⟩]
       · have hempty :=
           Finset.not_nonempty_iff_eq_empty.mp hpairs
-        rw [if_neg (fun h => hpairs h.2.2)]
+        rw [ite_eq_right (fun h => hpairs h.2.2)]
         rw [hempty]
         simp only [Finset.card_empty, Nat.cast_zero, zero_mul]
-    · rw [if_neg hend]
-      rw [if_neg (fun h => hend ⟨h.1, h.2.1⟩)]
+    · rw [ite_eq_right hend]
+      rw [ite_eq_right (fun h => hend ⟨h.1, h.2.1⟩)]
   have hcover :
       ∀ y ∈ Y,
         ∃ d : PairedValidRealizationData t M (2 * n),
@@ -1338,6 +1342,11 @@ theorem primitiveDirectReductionWeight_eq_one_of_constant
   unfold primitiveDirectReductionWeight
     primitiveTupleDiameterBracketSq
   simp [latticeBracketSq, znorm]
+  -- the nonemptiness proofs carry the unfolded type `∃ x, x ∈ univ`; restate them
+  have hne : (Finset.univ : Finset (Fin (2 * n))).Nonempty :=
+    ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
+  change (Finset.univ.sup' hne fun _ => Finset.univ.sup' hne fun _ => (1 : ℝ)) = 1
+  simp
 
 theorem primitiveCompatibleAcrossPairings_card_le_factorial
     {n : ℕ} (A : Finset (Fin (2 * n)))
@@ -1455,16 +1464,16 @@ theorem primitiveEndpointTreeIncidenceSum_leaf_le_factorial
     by_cases hend :
         y (primitiveEndpointLeft n hn) = x₀ ∧
           y (primitiveEndpointRight n hn) = x₁
-    · rw [if_pos hend]
+    · rw [ite_eq_left hend]
       by_cases hpairs :
           (primitiveCompatibleAcrossPairings A y).Nonempty
-      · rw [if_pos ⟨hend.1, hend.2, hpairs⟩]
+      · rw [ite_eq_left ⟨hend.1, hend.2, hpairs⟩]
       · have hempty :=
           Finset.not_nonempty_iff_eq_empty.mp hpairs
-        rw [if_neg (fun h => hpairs h.2.2), hempty]
+        rw [ite_eq_right (fun h => hpairs h.2.2), hempty]
         simp only [Finset.card_empty, Nat.cast_zero, zero_mul]
-    · rw [if_neg hend]
-      rw [if_neg (fun h => hend ⟨h.1, h.2.1⟩)]
+    · rw [ite_eq_right hend]
+      rw [ite_eq_right (fun h => hend ⟨h.1, h.2.1⟩)]
   rw [hleft]
   exact hsum
 
@@ -1517,7 +1526,7 @@ theorem primitiveEndpointTreeIncidenceSum_leaf_le_factorialLog
       apply Finset.sum_eq_zero
       intro y hy
       unfold primitiveEndpointLatticeStatistic
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hyend
       obtain ⟨_hybox, Nm, mu, hyreal⟩ :=
         rdec_mem_treeRealized.mp hy

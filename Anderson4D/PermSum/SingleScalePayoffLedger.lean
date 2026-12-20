@@ -1,5 +1,9 @@
-import Anderson4D.PermSum.SingleScaleOuterAssembly
-import Anderson4D.PermSum.SingleScalePowerLedger
+module
+
+public import Anderson4D.PermSum.SingleScaleOuterAssembly
+public import Anderson4D.PermSum.SingleScalePowerLedger
+
+@[expose] public section
 
 /-!
 # Leaf payoff ledger for the end of Proposition 5.10
@@ -121,7 +125,7 @@ theorem globalBaseScaleFactorialOuterPayoff_eq
     (fun v hv => by
       by_cases hc : v ∈ compound
       · simp only [leafMultiplicity, originalOuterLeafPayoff, hc,
-          if_pos]
+          ite_eq_left]
         rw [sqrtFactorial_mul_quarterFactorial]
         ring
       · have hm : 2 ≤ mu.m v := mu.two_le v hv
@@ -129,7 +133,7 @@ theorem globalBaseScaleFactorialOuterPayoff_eq
             (scaleN Nm (parentV v) : ℝ) ≠ 0 := by
           exact_mod_cast (scaleN_pos Nm (parentV v)).ne'
         simp only [leafMultiplicity, originalOuterLeafPayoff, hc,
-          if_false, simpleScaleExponent]
+          ite_false, simpleScaleExponent]
         rw [← zpow_natCast]
         have hexp :
             (-2 : ℤ) * (mu.m v : ℤ) +
@@ -174,7 +178,7 @@ theorem globalBaseScaleFactorialOuterPayoff_eq
             (scaleN Nm (parentV l) : ℝ) ^ (-4 : ℤ) := by
     apply Finset.prod_congr rfl
     intro l hl
-    rw [if_neg (Finset.mem_sdiff.mp hl).2]
+    rw [ite_eq_right (Finset.mem_sdiff.mp hl).2]
   have hc :
       (∏ l ∈ compoundLeaves t compound,
           if l ∈ compound then
@@ -190,7 +194,7 @@ theorem globalBaseScaleFactorialOuterPayoff_eq
               ((-2 : ℤ) * (mu.m l : ℤ)) := by
     apply Finset.prod_congr rfl
     intro l hl
-    rw [if_pos (Finset.mem_inter.mp hl).2]
+    rw [ite_eq_left (Finset.mem_inter.mp hl).2]
   rw [hs, hc, Finset.prod_mul_distrib, Finset.prod_mul_distrib]
   ring
 

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlock
-import Anderson4D.DetParametrix.Paper41_Renorm.R322Collapse
-import Anderson4D.DetParametrix.Paper41_Renorm.R322Normalize
+module
+
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322OneBlock
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322Collapse
+public import Anderson4D.DetParametrix.Paper41_Renorm.R322Normalize
+
+@[expose] public section
 
 /-!
 # Closing one proper-block collapse

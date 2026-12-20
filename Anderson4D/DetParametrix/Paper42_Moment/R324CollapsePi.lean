@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CollapseChain
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CollapseChain
+
+@[expose] public section
 
 /-!
 # The general-order half-chain collapse on the physical product space
@@ -128,7 +132,7 @@ theorem r324Col_norm_piChain : ∀ (n : ℕ) (q : ℕ → Z4) (a : T4)
 
 theorem r324Col_measurable_tail (n : ℕ) :
     Measurable fun v : Fin (n + 1) → T4 => Fin.tail v :=
-  measurable_pi_lambda _ fun j => measurable_pi_apply j.succ
+  Measurable.of_eval fun j => measurable_pi_apply j.succ
 
 theorem r324Col_measurable_piAbs : ∀ n : ℕ,
     Measurable fun p : T4 × (Fin n → T4) => r324ColPiAbs n p.1 p.2 := by
@@ -429,10 +433,10 @@ theorem r324Col_piChain_closed (n : ℕ) (q : ℕ → Z4) :
     (Filter.Eventually.of_forall fun a => r324Col_piChain_integral n q a),
     integral_const_mul, integral_charT4_paper]
   by_cases h : r324ColPartial q n = 0
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     push_cast
     ring
-  · rw [if_neg h, if_neg h, mul_zero]
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero]
 
 end
 

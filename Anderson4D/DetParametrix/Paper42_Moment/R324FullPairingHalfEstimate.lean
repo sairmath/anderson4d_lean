@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingGroupedHalfTerminalBridge
-import Anderson4D.DetParametrix.Paper42_Moment.R324Step4CosineLoss
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingGroupedHalfTerminalBridge
+public import Anderson4D.DetParametrix.Paper42_Moment.R324Step4CosineLoss
+
+@[expose] public section
 
 /-!
 # Quantitative terminal estimate for one full-pairing half
@@ -406,7 +410,7 @@ theorem
   let M : T4 → ℝ :=
     primitiveKernelMajorant primitiveConstant lam ε supportConstant
       (residualBlockOrder data.geometry.terminalData.terminal.2)
-  letI : NullSingletonClass paperMeasure :=
+  let : NullSingletonClass paperMeasure :=
     ⟨paperMeasure_singleton⟩
   have hJscale : 0 < Jscale :=
     data.certificate.internalEdgeScaleProduct_pos

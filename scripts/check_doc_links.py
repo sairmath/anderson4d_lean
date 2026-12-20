@@ -7,9 +7,8 @@ does not invoke Lean. It verifies:
 * relative Markdown/HTML link targets exist;
 * Markdown and HTML fragments resolve;
 * GitHub-style ``#L`` fragments are within the target file;
-* a link labelled ``Anderson4D.<name>`` in the audited paper/blueprint indexes
-  points to the exact public Lean declaration line bearing that fully
-  qualified name.
+* links to Lean lines in the paper and blueprint guides resolve to the
+  named public declarations, including short names in the §4.2 tables.
 """
 from __future__ import annotations
 
@@ -32,6 +31,14 @@ EXACT_DECLARATION_INDEXES = {
     ROOT / "README.md",
     ROOT / "BLUEPRINT.md",
     PAPER_TO_LEAN,
+    ROOT / "docs" / "R324_PAPER_PROOF.md",
+    ROOT / "Anderson4D" / "DetParametrix" / "Paper42_Moment" / "README.md",
+}
+DECLARATION_LABELS = {
+    "formal law statement": "Anderson4D.MainLawStatement",
+    "checked proof": "Anderson4D.main_law",
+    "moment limits": "Anderson4D.Prop36.Extract.prop36CorrectedFamily",
+    "eight-fold periodic integration-by-parts bound": "norm_fourierCoeffOn_negPi_pi_le_eighthDeriv_integral",
 }
 
 INLINE_LINK = re.compile(r"!?\[([^\]]*)\]\(([^)]+)\)")
@@ -41,7 +48,6 @@ EXPLICIT_ANCHOR = re.compile(r"<(?:a\s+[^>]*\b(?:id|name)|[^>]+\bid)=[\"']([^\"'
 HTML_ID = re.compile(r"\b(?:id|name)=[\"']([^\"']+)[\"']", re.IGNORECASE)
 HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 LINE_FRAGMENT = re.compile(r"^L(\d+)(?:-L?(\d+))?$")
-DECL_LABEL = re.compile(r"^Anderson4D(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
 NODE_LABEL = re.compile(r"^[A-Za-z]+-[A-Za-z0-9.-]+$")
 DECL = re.compile(
     r"^\s*(?:(?:private|protected|noncomputable)\s+)*"
@@ -74,6 +80,8 @@ def visible_markdown_lines(path: Path) -> list[tuple[int, str]]:
             continue
         if fenced:
             continue
+        # Keep declaration names inside links such as [`foo`](Bar.lean#L10).
+        raw = re.sub(r"\[`([\w.']+)`\]\(", r"[\1](", raw)
         result.append((line_no, re.sub(r"`[^`\n]*`", "", raw)))
     return result
 
@@ -181,6 +189,18 @@ def lean_declarations(path: Path) -> dict[str, int]:
     return declarations
 
 
+def declaration_line(declarations: dict[str, int], label: str) -> int | None:
+    name = DECLARATION_LABELS.get(label, label)
+    if name in declarations:
+        return declarations[name]
+    if "." in name:
+        return None
+    if "Anderson4D." + name in declarations:
+        return declarations["Anderson4D." + name]
+    matches = [line for key, line in declarations.items() if key.endswith("." + name)]
+    return matches[0] if len(matches) == 1 else None
+
+
 def check() -> tuple[list[str], int, int]:
     errors: list[str] = []
     relative_count = 0
@@ -249,11 +269,12 @@ def check() -> tuple[list[str], int, int]:
             if (
                 source in EXACT_DECLARATION_INDEXES
                 and target_path.suffix == ".lean"
-                and DECL_LABEL.fullmatch(link.label)
+                and (fragment or link.label.startswith("Anderson4D."))
             ):
                 declaration_count += 1
-                declarations = declaration_cache.setdefault(target_path, lean_declarations(target_path))
-                actual_line = declarations.get(link.label)
+                if target_path not in declaration_cache:
+                    declaration_cache[target_path] = lean_declarations(target_path)
+                actual_line = declaration_line(declaration_cache[target_path], link.label)
                 if actual_line is None:
                     errors.append(
                         f"{source.relative_to(ROOT)}:{link.line}: declaration not found in "
@@ -268,7 +289,7 @@ def check() -> tuple[list[str], int, int]:
                         f"not {fragment or 'an unnumbered target'}"
                     )
 
-            if source == PAPER_TO_LEAN and target_path.suffix == ".tex" and NODE_LABEL.fullmatch(link.label):
+            if source in EXACT_DECLARATION_INDEXES and target_path.suffix == ".tex" and NODE_LABEL.fullmatch(link.label):
                 line_match = LINE_FRAGMENT.fullmatch(fragment)
                 linked_line = int(line_match.group(1)) if line_match else None
                 target_lines = target_path.read_text().splitlines()

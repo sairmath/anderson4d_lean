@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalIntegrability
-import Anderson4D.Continuum.PrimitiveMajorantIntegral
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324FullPairingTerminalIntegrability
+public import Anderson4D.Continuum.PrimitiveMajorantIntegral
+
+@[expose] public section
 
 /-!
 # Automatic cosine integrability at a full-pairing terminal block

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedTrace
-import Anderson4D.DetParametrix.Paper42_Moment.R324AlternatingDriver
-import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalBoundaryLegFourier
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324IncomingPhasedTrace
+public import Anderson4D.DetParametrix.Paper42_Moment.R324AlternatingDriver
+public import Anderson4D.DetParametrix.Paper42_Moment.R324TerminalBoundaryLegFourier
+
+@[expose] public section
 
 /-!
 # Driver instantiation at the genuine refined physical root
@@ -63,7 +67,7 @@ theorem residualPrimitiveProduct_of_remaining_nil
     (ρ' : SmoothCutoff) (ε' : ℝ) (v : Fin m → T4) :
     res.residualPrimitiveProduct ρ' ε' v = 1 := by
   unfold residualPrimitiveProduct
-  haveI : IsEmpty (Fin res.remaining.length) := by
+  have : IsEmpty (Fin res.remaining.length) := by
     rw [hnil]
     exact Fin.isEmpty'
   exact Finset.prod_of_isEmpty _
@@ -82,7 +86,7 @@ theorem residualChainEdgeFactor_of_remaining_nil
       else 1 := by
   unfold residualChainEdgeFactor
   rw [res.remainingOutgoingSlots_of_remaining_nil hnil]
-  simp only [List.not_mem_nil, if_false]
+  simp only [List.not_mem_nil, ite_false]
 
 /-- The slot-zero-erased chain product of a nonempty completed
 half-chain is the outgoing boundary factor times the endpoint-erased
@@ -111,7 +115,7 @@ theorem incomingErasedResidualChainProduct_eq_outgoing_mul_endpointErased
           (Finset.mem_erase.mpr
             ⟨(Finset.mem_erase.mp hedgeUniv).1, hmem⟩)
       unfold residualChainEdgeFactor
-      rw [if_neg hnotActive]
+      rw [ite_eq_right hnotActive]
     _ =
         res.residualChainEdgeFactor x y v
             (res.terminalOutgoingEdgeSlot hactive) *
@@ -225,7 +229,7 @@ theorem incomingErasedResidualChainProduct_of_active_empty
     exact (Finset.mem_erase.mp hedge).1
       (Finset.mem_singleton.mp hmem)
   unfold residualChainEdgeFactor
-  rw [if_neg hnotActive]
+  rw [ite_eq_right hnotActive]
 
 /-- **Degenerate terminal evaluation.**  At a terminal prefix whose
 active carrier is empty, every interior factor is exhausted and the

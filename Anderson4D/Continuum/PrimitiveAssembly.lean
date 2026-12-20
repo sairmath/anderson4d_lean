@@ -1,7 +1,11 @@
-import Anderson4D.Continuum.Discretization
-import Anderson4D.HeppTree.PairedIncidence
-import Anderson4D.HeppTree.VolumeEstimate
-import Anderson4D.PermSum.Assembly
+module
+
+public import Anderson4D.Continuum.Discretization
+public import Anderson4D.HeppTree.PairedIncidence
+public import Anderson4D.HeppTree.VolumeEstimate
+public import Anderson4D.PermSum.Assembly
+
+@[expose] public section
 
 /-!
 # Primitive-pairing assembly at lattice level

@@ -1,6 +1,10 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteNestedCrossBudgetIteration
-import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorLogBudgetProof
-import Anderson4D.Parametrix.Identity
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324CompleteNestedCrossBudgetIteration
+public import Anderson4D.DetParametrix.Paper42_Moment.R324InteriorLogBudgetProof
+public import Anderson4D.Parametrix.Identity
+
+@[expose] public section
 
 /-!
 # The final complete nested-cross head

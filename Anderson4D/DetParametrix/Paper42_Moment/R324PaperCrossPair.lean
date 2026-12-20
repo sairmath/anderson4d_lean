@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.ResidualCollapse
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+module
+
+public import Anderson4D.DetParametrix.Core.ResidualCollapse
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkerPreservingResidualCollapse
+
+@[expose] public section
 
 /-!
 # Every cross-cut primitive block carries a cross pair

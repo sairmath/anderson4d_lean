@@ -1,5 +1,9 @@
-import Anderson4D.DetParametrix.Core.FinalBound
-import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+module
+
+public import Anderson4D.DetParametrix.Core.FinalBound
+public import Anderson4D.DetParametrix.Paper42_Moment.R324ProjectedCovariance
+
+@[expose] public section
 
 /-!
 # A single projected residual covariance slot for R-324

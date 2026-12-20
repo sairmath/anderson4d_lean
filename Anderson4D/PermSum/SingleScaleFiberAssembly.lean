@@ -1,8 +1,12 @@
-import Anderson4D.PermSum.SingleScaleFiberKernelAlignment
-import Anderson4D.PermSum.SingleScaleBaseCompletion
-import Anderson4D.PermSum.SingleScaleFiberStatement
-import Anderson4D.PermSum.SingleScaleInterpolatedGain
-import Anderson4D.PermSum.WeightFilters
+module
+
+public import Anderson4D.PermSum.SingleScaleFiberKernelAlignment
+public import Anderson4D.PermSum.SingleScaleBaseCompletion
+public import Anderson4D.PermSum.SingleScaleFiberStatement
+public import Anderson4D.PermSum.SingleScaleInterpolatedGain
+public import Anderson4D.PermSum.WeightFilters
+
+@[expose] public section
 
 /-!
 # Fixed-fiber assembly

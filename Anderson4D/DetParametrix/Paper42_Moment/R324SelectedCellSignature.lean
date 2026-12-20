@@ -1,4 +1,8 @@
-import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedBlockOccupiedLabels
+module
+
+public import Anderson4D.DetParametrix.Paper42_Moment.R324MarkedBlockOccupiedLabels
+
+@[expose] public section
 
 /-!
 # Exact signature fibres of the selected R-324 cells
