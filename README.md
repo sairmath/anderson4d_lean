@@ -162,7 +162,7 @@ including definitions and auxiliary lemmas, is
 |---|---|---|
 | Theorem 1.1, finite-mode law | [T-1.1](blueprint/src/chapter/main.tex#L95) | [Anderson4D.MainLawStatement](Anderson4D/Main/LawCorollary.lean#L192) → [Anderson4D.main_law](Anderson4D/Main/Final.lean#L71) |
 | Proposition 3.5, bound (3.22) | [P-3.5a](blueprint/src/chapter/detparametrix.tex#L54) | [exists_r322_renormC2q_bound](Anderson4D/DetParametrix/Paper41_Renorm/R322AnalyticResidualIteration.lean#L2686) |
-| Proposition 3.5, bound (3.24) | [P-3.5b-det](blueprint/src/chapter/detparametrix.tex#L71) → [P-3.5b](blueprint/src/chapter/parametrix.tex#L72) | [deterministic_second_moment_bound](Anderson4D/Main/Final.lean#L27) → [parametrix_coeff_bound](Anderson4D/Parametrix/MomentBounds.lean#L513) |
+| Proposition 3.5, bound (3.24) | [P-3.5b-det](blueprint/src/chapter/detparametrix.tex#L71) → [P-3.5b](blueprint/src/chapter/parametrix.tex#L72) | [deterministic_second_moment_bound](Anderson4D/Main/Final.lean#L27) → [mainSecondMomentInput_of_deterministicMomentBound](Anderson4D/Main/DeterministicClosure.lean#L34) |
 | Proposition 3.6, corrected limits | [P-3.6](blueprint/src/chapter/main.tex#L5) | [Anderson4D.Prop36.Extract.prop36CorrectedFamily](Anderson4D/Prop36/Extract/Complete.lean#L72) |
 | Proposition 4.1 | [P-4.1](blueprint/src/chapter/continuum.tex#L69) | [proposition41](Anderson4D/Continuum/PrimitiveProposition41.lean#L208) |
 | Proposition 5.6, volume estimate | [P-5.6](blueprint/src/chapter/hepp.tex#L79) | [volume_estimate](Anderson4D/HeppTree/VolumeEstimate.lean#L3510) |
@@ -212,6 +212,12 @@ the goal, rules and priorities and decided disputed questions. AI agents
 wrote the Lean code. Liang did not write the proofs or review them line by
 line. Please cite both the [software](CITATION.cff) and the paper by
 **Yu Deng and Hao Shen**.
+
+The first public release of this repository, in August 2026, assumed
+Proposition 3.6 with the printed rate in (3.26), which is too strong for odd
+families. The note on this formalization in version 2 of the arXiv paper
+describes that release. The current version drops this hypothesis and proves
+the corrected limits described above.
 
 Earlier OpenAI GPT models worked on the conditional result through the Codex
 CLI. Their exact versions were not recorded. Astra (`gpt-6.3-astra`, Codex

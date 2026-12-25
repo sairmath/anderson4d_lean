@@ -178,10 +178,11 @@ substitution for the exact weighted Cayley identity), iteration (5.23)–(5.29).
    $\mathbb{E}[Z_i\overline{Z_j}]$ is available alongside
    $\mathbb{E}[Z_iZ_j]$ (D-limit, DESIGN §2.2).
 8. **Closed-formula renormalization** (DESIGN
-   §5.7bis): `detRIkernel`/`renormJ` are *defined* by the closed formulas
-   (3.6)/(3.12) over a combinatorial endpoint-extraction; the paper's
-   recursive Def 3.1 and the closed-form Props 3.2/3.3 merge into one
-   equivalence theorem. Node bookkeeping: D-RI's Lean home hosts
+   §5.7bis): `detIntegrand`/`renormJ` are *defined* by the closed formulas
+   (3.6)/(3.12) over a combinatorial endpoint-extraction.
+   `detRIkernel` applies the edge replacements of Def 3.1 given by (3.7),
+   and `detRIkernel_eq_detIntegrand` proves that the result is the closed
+   formula. Node bookkeeping: D-RI's Lean home hosts
    the extraction + closed-form definitions; P-3.2/P-3.3 become the
    equivalence lemmas.
 9. **Word-model statements**:

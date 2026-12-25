@@ -442,10 +442,14 @@ relative-interval selector on a shrinking `active : Finset (Fin m)` —
 fuel recursion, no type-changing induction, no integrals) produces the
 $(\ell_i, r_i)$ lists, and $\mathcal{RI}$, $\mathcal{J}_{2q,\sigma}$ are
 **defined** by the closed formulas (3.6)/(3.12) with those endpoints.
-The equivalence with the paper's recursive definition (= Props. 3.2/3.3
-read backwards) is a single checked equivalence theorem. Nothing is lost —
-the equivalence is proved, not assumed — and the definitional layer needs no
-integral-manipulating recursion.
+Each step of the paper's recursion replaces one chain edge by its endpoint
+difference, by the one-step identity (3.7). `detRIkernel` makes these
+replacements in extraction order. `detRIkernel_eq_detIntegrand` proves that
+the result is the closed formula, and `detRIrecursiveFull_eq_detRIfull` gives
+the integrated form. Identity (3.7) is proved separately in
+`raw_sub_counterterm_eq_difference`, with its translation-invariance and
+integrability hypotheses stated explicitly. The paper's recursion on
+integrated kernels is not itself defined in Lean.
 
 ### 5.8 Green's function representation
 

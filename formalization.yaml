@@ -99,7 +99,10 @@ automation:
     with only propext, Quot.sound and Classical.choice permitted. Faithfulness
     to the paper rests on the definitions and theorem in Challenge.lean
     and their audit against the source by AI models. See the README for
-    the scope of these checks.
+    the scope of these checks. The first public release of this repository,
+    in August 2026, assumed Proposition 3.6 with its printed rate. The current
+    version drops this hypothesis and proves the corrected limits described
+    under `fidelity`.
 
 fidelity:
   divergences: >-
